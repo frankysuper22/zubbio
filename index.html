@@ -348,6 +348,12 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .tplayers span.me{outline:2px solid var(--gold)}
 .tplayers b{font:400 20px/1 'Lilita One',sans-serif;color:#ffe066}
 .tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
+.pkprize{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,224,102,.45);font-size:clamp(16px,2.3vw,22px);text-align:left;animation:dlgIn .4s cubic-bezier(.3,1.5,.5,1)}
+.pkprize:empty{display:none}
+.pkprize em{font:400 1.5em/1.1 'Lilita One',sans-serif;color:#ffe066;font-style:normal}
+.pkprize b{color:#fff}
+.pkpile{font-size:15px;display:grid;place-items:end center;min-width:2.8em}
+.pkwait{font-size:.9em;color:#ffd9d9}
 .flychip{position:fixed;left:0;top:0;width:20px;height:20px;border-radius:50%;z-index:95;pointer-events:none;border:3px dashed rgba(255,255,255,.9);
   box-shadow:0 3px 7px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.15)}
 #scoreList li.got,.tplayers span.got{animation:got .9s ease}
@@ -518,7 +524,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 <canvas id="fx"></canvas>
 <div id="banner"></div>
 <div id="toast" role="status"><b>POKENO!</b><span>Ultimo giro: continua per lo ZUBBIO</span></div>
-<div id="pokeno" class="ov"><div class="pk"><div class="stamp">POKENO!</div><p>Riga completata: si passa al giro successivo</p><div class="bar"><i></i></div><small>Tocca per continuare subito</small></div></div>
+<div id="pokeno" class="ov"><div class="pk"><div class="stamp">POKENO!</div><p>Riga completata: si passa al giro successivo</p><div class="pkprize" id="pkPrize"></div><div class="bar"><i></i></div><small>Tocca per continuare subito</small></div></div>
 <div id="zubbio" class="ov"><div class="rays"></div><div><div class="zw" id="zw"></div><div class="zsub">Hai fatto ZUBBIO!<small>Tocca per una nuova partita</small></div></div></div>
 
 <div id="dialog" class="modal" role="dialog" aria-modal="true"><div class="dlg"><h3 id="dT"></h3><p id="dM"></p><div class="btns" id="dB"></div></div></div>
@@ -1409,6 +1415,7 @@ function renderGame(room){
   announcePots(room, L);
   if(MP.seedNext){ MP.seedNext = false; seedAnim(room); }
   showPokeno(room);
+  pokenoPrize(room, L);
   if(room.status === "ended") showEnd(room);
 }
 
@@ -1448,6 +1455,10 @@ function checkMine(room){
   const zubbio = cards.every(c => !c.up);
   if(pokeno) got.add("pokeno");
   if(zubbio && g.laps === 1) got.add("zubbio");
+  // il POKENO (giri non finali) si segna per primo, così tutti vedono subito la sua schermata
+  if(pokeno && g.laps > 1 && !g.pokeno){
+    MP.db.tx(`rooms/${MP.code}/game/pokeno`, cur => cur ? undefined : {pid: PID, name: ident.name, round: r}).catch(() => {});
+  }
   // "contemporaneamente" = completata con la stessa carta estratta (prima che ne esca un'altra)
   const n = Math.min(g.n || 0, (g.deck || []).length);
   for(const key of got){
@@ -1466,9 +1477,7 @@ function checkMine(room){
     MP.db.tx(`rooms/${MP.code}/status`, v => v === "playing" ? "ended" : undefined).catch(() => {});
     return;
   }
-  if(pokeno && g.laps > 1){
-    MP.db.tx(`rooms/${MP.code}/game/pokeno`, cur => cur ? undefined : {pid: PID, name: ident.name, round: r}).catch(() => {});
-  } else if(pokeno && g.laps === 1 && MP.lastLapWarned !== r){
+  if(pokeno && g.laps === 1 && MP.lastLapWarned !== r){
     MP.lastLapWarned = r;
     $("toast").classList.add("on");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 3500);
@@ -1488,6 +1497,23 @@ function showPokeno(room){
   burst(innerWidth/2, innerHeight/2, 120, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]);
   const r = g.round;
   setTimeout(() => nextRound(r), 5000);
+}
+
+// nella schermata POKENO si vede chi vince la posta e le fiche gli volano sul nome
+function pokenoPrize(room, L){
+  const g = gameOf(room), pk = g.pokeno, box = $("pkPrize");
+  if(!pk || pk.round !== g.round || room.status !== "playing") return;
+  const w = L.wins[`r${g.round}_pokeno`];
+  if(!w){ if(MP.pkSig !== "wait:" + g.round){ MP.pkSig = "wait:" + g.round; box.innerHTML = `<span class="pkwait">Si contano le fiche…</span>`; } return; }
+  const sig = g.round + ":" + w.ids.slice().sort().join(",");
+  if(MP.pkSig === sig) return;
+  MP.pkSig = sig;
+  const shared = w.ids.length > 1, h = Math.min(w.amt, 10);
+  const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR.pokeno};bottom:${j * .34}em"></i>`).join("");
+  box.innerHTML = `<div class="pkpile" id="pkPile"><div class="stk" style="--h:${h}">${chips}</div></div>` +
+    `<div><b id="pkWho">${esc(w.ids.map(id => w.names[id]).join(" e "))}</b> ${shared ? "si dividono" : "vince"} la posta del Pokeno<br>` +
+    `<em>+${w.each} fiche${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
+  requestAnimationFrame(() => { flyChips($("pkPile"), $("pkWho"), w.amt, POSTA_COLOR.pokeno, 250); play("chips", w.amt); });
 }
 
 function nextRound(r){
@@ -1529,12 +1555,12 @@ function announcePots(room, L){
     const before = MP.seen[pk];
     MP.seen[pk] = sig;
     if(!MP.primed) continue;
+    if(w.key === "pokeno" && laps > 1 && gameOf(room).pokeno) continue;   // ci pensa la schermata POKENO
     flyWin(w);
     if(w.key === "zubbio") continue;
     const shared = w.ids.length > 1, mine = w.ids.includes(PID);
     const who = esc(w.ids.map(id => w.names[id]).join(" e "));
     const extra = w.rem ? ` · ${w.rem} allo ZUBBIO` : "";
-    if(w.key === "pokeno" && laps > 1 && !before) continue;   // ci pensa la schermata POKENO
     if(mine && !before) enqueue({k: w.key, sub: `+${w.each} fiche per te!${shared ? " (divisa)" : ""}`});
     else mpToast(`<b>${who}</b> ${shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
   }
