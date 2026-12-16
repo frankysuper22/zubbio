@@ -85,25 +85,24 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
   .main{gap:8px}
   .rim{border-radius:18px}
   #board{border-radius:12px}
-  .side{flex-wrap:nowrap;gap:6px;align-items:stretch}
-  .side>*{flex:1 1 0;max-width:none}
   #app{gap:6px}
   .main{gap:6px}
-  .side .panel{padding:4px 6px;border-radius:12px}
-  .gp{flex:1.6 1 0!important}
-  .gp h4{display:none}
-  .side .goals{gap:3px;height:100%;align-content:center}
-  .side .goal{padding:3px 5px;font-size:11px;gap:4px;white-space:nowrap;border-radius:7px}
-  .side .goal i{width:8px;height:8px}
-  .side #histBox{position:relative}
-  .side #histBox h4{position:absolute;top:3px;right:7px;margin:0;font-size:0}
-  .side #histBox #hc{font-size:16px}
-  .side .fan{height:42px}
-  .side .fan .mini,.side .fan .empty{width:30px;height:42px}
-  .side .fan .empty{font-size:9px}
-  .side #status{flex:0 0 44px;justify-content:center;padding:4px}
-  .side #status svg{width:28px;height:28px}
-  .side #status span{display:none}
+  /* sul telefono resta solo la cartella: il resto si apre con il pulsante ☰ */
+  header{position:relative}
+  #homeBtn,#leave{position:absolute;left:0;top:0}
+  header #infoBtn{display:grid;position:absolute;right:0;top:0}
+  .side{position:fixed;z-index:41;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;
+    flex-direction:column;flex-wrap:nowrap;gap:10px;transform:translateY(calc(100% + 30px));transition:transform .35s cubic-bezier(.3,1.25,.5,1)}
+  .side>*{flex:none;max-width:none}
+  body.drawer .side{transform:none}
+  .side .panel{padding:12px;background:linear-gradient(#1b6b47,#0d3f29);border:1px solid #ffffff2a}
+  .side .fan{height:70px}
+  #tabMiniBox,.mpside .score{display:none}
+  body .links #scoreBtn{display:inline-flex}
+  body.drawer .mpside .score{display:block;position:fixed;z-index:41;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-height:70vh;overflow:auto;padding:12px 14px;background:linear-gradient(#1b6b47,#0d3f29);border:1px solid #ffffff2a}
+  body.drawer .mpside .score h4{display:flex}
+  body.drawer #scoreList{max-height:none}
+  body.drawer #drawerBg{display:block;position:fixed;inset:0;z-index:40;background:#0008}
 }
 @media (max-width:599px) and (orientation:portrait) and (max-height:720px){
   .logo{font-size:26px}
@@ -276,7 +275,7 @@ a.big{text-decoration:none}
 .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:#25d366;color:#05310f;font-weight:900;text-decoration:none}
 
 /* ---------- multigiocatore: in partita ---------- */
-body:not(.mp) #roomPill,body:not(.mp) #mpSide,body:not(.mp) #leave{display:none}
+body:not(.mp) #roomPill,body:not(.mp) #mpSide,body:not(.mp) #leave,body.mp #homeBtn,#infoBtn,#drawerBg,.links #scoreBtn{display:none}
 body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 #roomPill{justify-self:start;display:flex;align-items:center;gap:8px;padding:8px 14px}
 #roomPill b{font:400 30px/1 'Lilita One',sans-serif;color:var(--gold);text-shadow:0 3px 0 #5a2a00}
@@ -350,6 +349,16 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
 .pkprize{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,224,102,.45);font-size:clamp(16px,2.3vw,22px);text-align:left;animation:dlgIn .4s cubic-bezier(.3,1.5,.5,1)}
 .pkprize:empty{display:none}
+/* ---------- amministratore ---------- */
+.giftable{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:1px 4px;margin:-1px -4px;outline:1px dashed #ffd23f88}
+.giftable:hover,.giftable:focus-visible{background:#ffd23f22}
+.gifti{width:18px;height:18px;flex:none;animation:bshine 2s ease-in-out infinite}
+.adminbox:empty{display:none}
+.adminbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#5a1030,#2a0a40);border:1px solid #ffd23f88}
+.adminbox b{color:#ffd23f;font:400 18px/1 'Lilita One',sans-serif}
+.adminbox input{width:110px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:0}
+.adminbox .big{width:auto;flex:1 1 160px;min-height:40px;padding:4px 16px;font-size:16px}
+#giftSheet select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:0}
 /* ---------- personalizzazioni avanzate ---------- */
 body.anim-aurora,body.anim-aurora .screen,.anim-aurora-pv{background-size:400% 400%!important;animation:aurora 18s ease-in-out infinite}
 @keyframes aurora{50%{background-position:100% 50%}}
@@ -576,6 +585,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
       <svg viewBox="0 0 100 100"><use href="#s-spades" fill="#111"/></svg>
     </div>
     <div class="acts">
+      <button class="panel round" id="homeBtn" aria-label="Torna al menu" title="Torna al menu"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <label class="panel folder"><span class="cap">Cartella</span><span id="folderN">1</span>
         <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 9l7 7 7-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <select id="folder" aria-label="Scegli cartella"></select>
@@ -583,6 +593,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
       <button class="panel round" id="reset" aria-label="Nuovo giro" title="Nuovo giro"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.5v4.5H15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="panel round" id="sound" aria-label="Suoni"></button>
       <button class="panel round" id="leave" aria-label="Esci dalla partita" title="Esci dalla partita"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 16l-4-4 4-4M5 12h11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="panel round" id="infoBtn" aria-label="Mostra i dettagli" title="Dettagli"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     </div>
   </header>
 
@@ -607,7 +618,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
           <small id="drawCount">Nessuna carta estratta</small>
           <b id="dealerName"></b>
           <button class="big gold" id="drawBtn" disabled>Estrai carta</button>
-          <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button></div>
+          <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button><button class="linkbtn" id="scoreBtn">Classifica</button></div>
         </div>
       </div>
       <button class="panel tabmini" id="tabMiniBox" aria-label="Apri il tabellone"><h4>Tabellone <small id="tabMiniNote"></small></h4><div class="tbl" id="tabMini"></div></button>
@@ -616,6 +627,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   </div>
 </div>
 
+<div id="drawerBg"></div>
 <div id="home" class="screen">
   <div class="home">
     <div class="accbar" id="accBar"></div>
@@ -632,6 +644,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
   <p class="shopacc" id="shopAcc"></p>
+  <div class="adminbox" id="shopAdmin"></div>
   <p class="shopcoll" id="shopColl"></p>
   <p class="note">Le fiche che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendile per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.</p>
   <div class="tabs" id="shopTabs"></div>
@@ -648,6 +661,16 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <label id="accPin2Row">Ripeti il codice<input id="accPin2" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password" placeholder="••••"></label>
   <p class="err" id="accErr"></p>
   <div class="btns"><button id="accCancel">Annulla</button><button class="pri" id="accGo">Accedi</button></div>
+</div></div>
+<div id="giftSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="dlg accdlg">
+  <h3 id="giftTitle">Regalo</h3>
+  <p class="note">Sei l'amministratore: quello che regali arriva subito nell'account di questo giocatore.</p>
+  <label>Fiche da regalare<input id="giftAmt" type="number" inputmode="numeric" min="1" value="100"></label>
+  <div class="btns"><button class="pri" id="giftCoins">Regala le fiche</button></div>
+  <label>Oggetto da regalare<select id="giftItem"></select></label>
+  <div class="btns"><button class="pri" id="giftObj">Regala l'oggetto</button><button id="giftAll">Regala tutta la collezione</button></div>
+  <p class="err" id="giftErr"></p>
+  <div class="btns"><button id="giftClose">Chiudi</button></div>
 </div></div>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
@@ -1606,7 +1629,7 @@ function renderLobby(room){
     <h4>Modalità e giri</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
-    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${nameHTML(p.name, p.look)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
+    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
@@ -2071,7 +2094,7 @@ function rankList(room, L){
 function renderScores(room, L){
   const did = dealerIdOf(room);
   $("scoreList").innerHTML = rankList(room, L).map((r,i) =>
-    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look)}${r.id === did && room.status === "playing" ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${r.id === did && room.status === "playing" ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
 }
 
 function showEnd(room){
@@ -2089,7 +2112,7 @@ function showEnd(room){
   document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Fiche vinte";
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano fiche nel salvadanaio` : `Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio`}: spendile nel negozio!</small>`;
   renderWallets();
-  $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+  $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
@@ -2131,13 +2154,21 @@ const ACT = {
   account: () => openAccount("login"),
   leave: () => leaveRoom()
 };
-$("mpBox").addEventListener("click", e => { const b = e.target.closest("[data-act]"); if(b && !b.disabled && ACT[b.dataset.act]){ e.preventDefault(); ACT[b.dataset.act](b); } });
+$("mpBox").addEventListener("click", e => { if(giftClick(e)) return; const b = e.target.closest("[data-act]"); if(b && !b.disabled && ACT[b.dataset.act]){ e.preventDefault(); ACT[b.dataset.act](b); } });
 $("mpBox").addEventListener("keydown", e => {
   if(e.key !== "Enter") return;
   if(e.target.id === "codeIn") ACT.joinCode();
   else if(e.target.id === "nameIn"){ const b = $("mpBox").querySelector('[data-act="join"],[data-act="create"]'); if(b) ACT[b.dataset.act](b); }
 });
 $("goSingle").onclick = startSingle;
+// gioco singolo: freccia per tornare al menu (la partita resta salvata)
+$("homeBtn").onclick = () => { play("click"); document.body.classList.remove("drawer"); MODE = "home"; showScreen("home"); };
+// telefono: ☰ apre traguardi e storico (o la classifica nel multigiocatore)
+const toggleDrawer = on => { document.body.classList.toggle("drawer", on); play("click"); };
+$("infoBtn").onclick = () => toggleDrawer(!document.body.classList.contains("drawer"));
+$("scoreBtn").onclick = () => toggleDrawer(true);
+$("drawerBg").onclick = () => toggleDrawer(false);
+PHONE.addEventListener("change", () => document.body.classList.remove("drawer"));
 $("goMulti").onclick = () => startMulti(null);
 $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
@@ -2280,12 +2311,20 @@ function renderWallets(){
 }
 
 // nome con colore e distintivo, come lo vedono tutti
-const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo});
-function nameHTML(name, look){
+const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null});
+// amministratore: solo l'account franky (dopo l'accesso con il suo codice)
+const ADMIN = "franky";
+const isAdmin = () => ACC.u === ADMIN && !!ACC.user;
+const GIFT_SVG = `<svg class="gifti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e0233a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff4f5e"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd23f"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" fill="none" stroke="#ffd23f" stroke-width="2"/></svg>`;
+function nameHTML(name, look, giftable){
   const c = ALL_ITEMS[look?.c], b = ALL_ITEMS[look?.b];
   const badge = b && b.svg ? `<svg class="badge ${b.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
   const style = c && c.color && c.id !== "n-bianco" ? ` style="color:${c.color}"` : "";
-  return `<span class="pn2">${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span></span>`;
+  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>`;
+  // l'amministratore tocca il nome di un altro giocatore con account per fargli un regalo
+  if(giftable && isAdmin() && look?.u && look.u !== ACC.u)
+    return `<button class="pn2 giftable" data-gift="${esc(look.u)}" data-gname="${esc(name || "")}" title="Fai un regalo">${inner}${GIFT_SVG}</button>`;
+  return `<span class="pn2">${inner}</span>`;
 }
 const myName = () => ACC.user?.name || ident.name || "Il tuo nome";
 function updateLook(){
@@ -2423,7 +2462,7 @@ function renderShop(){
     const tryBtn = (shopTab === "effetti" || shopTab === "girata") ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
     return `<div class="item r-${rar} ${eq ? "eq" : ""} ${own ? "own" : ""}" data-id="${it.id}"><span class="rar">${RAR[rar]}</span><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${it.desc ? `<small class="desc">${it.desc}</small>` : ""}${action}${tryBtn}</div>`;
   }).join("");
-  renderWallets(); renderAccount();
+  renderWallets(); renderAccount(); renderAdmin();
 }
 function openShop(){ play("click"); renderShop(); $("shop").classList.add("on"); $("shop").scrollTop = 0; }
 function equip(id){
@@ -2463,6 +2502,7 @@ function buy(it){
 $("shop").addEventListener("click", e => {
   const acc = e.target.closest("[data-accopen]");
   if(acc){ openAccount(acc.dataset.accopen); return; }
+  if(e.target.closest("[data-adm]")){ adminAddSelf(); return; }
   const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try]");
   if(!t || t.disabled) return;
   if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); }
@@ -2537,7 +2577,7 @@ function onProfile(p){
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}};
   applyTheme();
   if($("shop").classList.contains("on")) renderShop();
-  updateLook();
+  updateLook(); showGift(p.gift);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -2658,6 +2698,72 @@ async function initAccount(){
   try{ s = JSON.parse(localStorage.getItem("zubbio-acc") || "null"); }catch(e){}
   if(s && s.u && s.h){ ACC.u = s.u; ACC.h = s.h; renderAccount(); startSession(s.u, s.h).catch(() => {}); }
   else renderAccount();
+}
+
+/* ============ AMMINISTRATORE ============ */
+function renderAdmin(){
+  const box = $("shopAdmin");
+  box.innerHTML = isAdmin() ? `<b>Pannello admin</b><input id="admAmt" type="number" inputmode="numeric" min="1" value="1000" aria-label="Fiche da aggiungere"><button class="big gold" data-adm="add">Aggiungi fiche</button>` : "";
+}
+const giveCoins = (u, n) => MP.db.tx(`users/${u}`, cur => { if(!cur) return undefined; cur.coins = (cur.coins || 0) + n; return cur; });
+async function adminAddSelf(){
+  if(!isAdmin()) return;
+  const n = Math.floor(+$("admAmt").value || 0);
+  if(n < 1) return;
+  try{ await giveCoins(ACC.u, n); play("chips", 10); burst(innerWidth/2, innerHeight*.3, 80); mpToast(`Aggiunte <b>${n}</b> fiche`); }
+  catch(e){ dialog("Non riuscito", "Non riesco a collegarmi: riprova tra poco.", [["Ok", null, 1]]); }
+}
+let giftTo = null;
+function giftClick(e){
+  const g = e.target.closest && e.target.closest("[data-gift]");
+  if(!g || !isAdmin()) return false;
+  e.preventDefault(); e.stopPropagation();
+  giftTo = {u: g.dataset.gift, name: g.dataset.gname};
+  $("giftTitle").textContent = `Regalo per ${giftTo.name}`;
+  $("giftErr").textContent = "";
+  $("giftItem").innerHTML = Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
+  $("giftSheet").classList.add("on"); play("click");
+  return true;
+}
+document.addEventListener("click", giftClick, true);
+async function sendGift(kind){
+  if(!giftTo || !isAdmin()) return;
+  const u = giftTo.u, from = ACC.user.name;
+  let what;
+  try{
+    if(kind === "coins"){
+      const n = Math.floor(+$("giftAmt").value || 0);
+      if(n < 1) throw new Error("Scrivi quante fiche");
+      const r = await giveCoins(u, n);
+      if(!r.committed) throw new Error("Questo account non esiste più");
+      what = `${n} fiche`;
+    } else {
+      const ids = kind === "all" ? Object.keys(ALL_ITEMS) : [$("giftItem").value];
+      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return undefined; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
+      if(!r.committed) throw new Error("Questo account non esiste più");
+      what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
+    }
+    await MP.db.update(`users/${u}`, {gift: {from, what, at: Date.now()}});
+    $("giftSheet").classList.remove("on");
+    play("chips", 10); play("point", 2); burst(innerWidth/2, innerHeight*.4, 100);
+    mpToast(`Hai regalato <b>${esc(what)}</b> a ${esc(giftTo.name)}`);
+  }catch(e){ $("giftErr").textContent = e.message || "Non riuscito, riprova"; play("unflip"); }
+}
+$("giftCoins").onclick = () => sendGift("coins");
+$("giftObj").onclick = () => sendGift("item");
+$("giftAll").onclick = () => sendGift("all");
+$("giftClose").onclick = () => $("giftSheet").classList.remove("on");
+$("giftSheet").onclick = e => { if(e.target.id === "giftSheet") $("giftSheet").classList.remove("on"); };
+// chi riceve un regalo lo vede comparire
+function showGift(g){
+  if(!g || !g.at) return;
+  const k = "zubbio-gift-" + ACC.u;
+  let seen = 0; try{ seen = +localStorage.getItem(k) || 0; }catch(e){}
+  if(g.at <= seen) return;
+  try{ localStorage.setItem(k, g.at); }catch(e){}
+  if(Date.now() - g.at > 864e5) return;
+  play("chips", 10); play("point", 2); burst(innerWidth/2, innerHeight*.35, 120);
+  mpToast(`🎁 <b>${esc(g.from)}</b> ti ha regalato ${esc(g.what)}!`);
 }
 
 /* ============ AVVIO ============ */
