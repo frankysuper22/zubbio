@@ -238,9 +238,8 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 @media (max-width:599px){
   #home.screen{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .home{gap:10px;position:relative}
-  .home .langsw{position:absolute;top:0;right:0}
-  .home .accbar{justify-self:start;min-height:38px}
-  .home .accbar{max-width:calc(100% - 92px);flex-wrap:wrap;font-size:13px}
+  .home .accbar{min-height:38px;font-size:13px;padding:4px 10px}
+  .friendbtn{padding:6px 11px;font-size:14px}
   .home .accbar .accbtn{padding:6px 9px;font-size:12px}
   .home .langsw button{font-size:0;gap:0;padding:7px 9px}
   .home .langsw svg{width:24px;height:16px}
@@ -461,6 +460,40 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
   #duGame{grid-template-columns:minmax(250px,330px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"top board" "mid board" "me board" ". board";column-gap:18px;padding:16px}
   .ducur{width:96px}
 }
+/* ---------- amici ---------- */
+.hometop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
+.friendbtn{position:relative;display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;background:#0005;border:1px solid var(--line);color:#fff;font-weight:900;font-size:15px}
+.friendbtn svg{width:24px;height:24px}
+.friendbtn .hcount{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;font-size:12px;line-height:22px}
+.friendsdlg{width:min(480px,100%);display:grid;gap:12px;text-align:left;max-height:88vh;overflow:auto}
+.friendsdlg h3{text-align:center}
+.friendsdlg h4{margin:6px 0 0;font-size:15px;color:#e6f5ec}
+.friendsdlg p{margin:0}
+.friendsdlg .joinrow input{font:800 18px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:#0006;color:#fff;width:100%;text-transform:none;letter-spacing:0}
+.fcode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#0004;border:1px dashed #ffd23f88}
+.fcode span{font-size:13px;font-weight:800;color:#cfe9dc}
+.fcode b{font:400 26px/1 'Lilita One',sans-serif;color:#ffe066;letter-spacing:.06em;user-select:all}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.flist li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:#0003}
+.flist li .dot{width:10px;height:10px;border-radius:50%;background:#777;flex:none}
+.flist li.on .dot{background:#2ecc71;box-shadow:0 0 8px #2ecc71}
+.flist .fn{flex:1;min-width:0;display:grid;gap:2px;font-weight:800}
+.flist .fn small{font-size:12px;color:#a9cdb9;font-weight:700}
+.flist li.on .fn small{color:#7dff8a}
+.mini{min-height:32px;padding:3px 10px;border-radius:10px;font-weight:900;font-size:13px;background:#ffffff18;border:1px solid var(--line);color:#fff;white-space:nowrap}
+.mini.gold{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00;border:0}
+.mini.blue{background:linear-gradient(#5cc8ff,#1f5fd1);border:0}
+.mini.red{background:linear-gradient(#ff5466,#b3001b);border:0}
+.mini.x{width:32px;padding:0}
+.addfr{margin-left:6px;min-height:26px;padding:1px 8px;border-radius:99px;background:#1f5fd1;color:#fff;font-weight:900;font-size:12px;white-space:nowrap}
+.kickb{margin-left:6px;min-height:26px;padding:1px 8px;border-radius:99px;background:#b3001b;color:#fff;font-weight:900;font-size:12px}
+.admtag{display:inline-block;margin-left:5px;font:900 9px/1.6 Nunito,sans-serif;padding:0 5px;border-radius:5px;background:linear-gradient(90deg,#ff5e5b,#b84dff);color:#fff;vertical-align:middle;letter-spacing:.05em;font-style:normal}
+#dbgBtn{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:97;width:44px;height:44px;border-radius:50%;background:#000a;border:1px solid #ff5e5b88;display:none;place-items:center}
+#dbgBtn svg{width:26px;height:26px}
+body.isadmin #dbgBtn{display:grid}
+.dbgdlg{width:min(720px,100%);display:grid;gap:10px}
+#dbgOut{margin:0;max-height:62vh;overflow:auto;text-align:left;font:12px/1.45 ui-monospace,Consolas,monospace;background:#000a;color:#b8ffcc;padding:12px;border-radius:12px;white-space:pre-wrap;word-break:break-all}
+#giftSheet .admrow{display:grid;gap:8px;padding:10px;border-radius:12px;background:#ffffff10}
 /* ---------- gioco automatico ---------- */
 .autobtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 12px;border-radius:12px;background:#0005;border:1px solid #7fe0ff66;color:#cfe9dc;font-weight:900;font-size:14px}
 body.hasauto.mp .autobtn{display:flex}
@@ -825,9 +858,12 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 <div id="drawerBg"></div>
 <div id="home" class="screen">
   <div class="home">
+    <div class="hometop">
+    <button class="friendbtn" id="goFriends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6" fill="#7fe0ff"/><path d="M2 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5z" fill="#7fe0ff"/><circle cx="17" cy="9" r="2.8" fill="#ffd23f"/><path d="M14.5 13.6c.8-.3 1.6-.4 2.5-.4 3 0 5 2 5 5.3h-4.5" fill="#ffd23f"/></svg><span>Amici</span><b class="hcount" id="friendN"></b></button>
     <div class="langsw" id="langSw" role="group" aria-label="Lingua / Language">
       <button data-lang="it" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</button>
       <button data-lang="en" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+    </div>
     </div>
     <div class="accbar" id="accBar"></div>
     <div class="homefan" id="homeFan"></div>
@@ -887,6 +923,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <div class="btns"><button class="pri" id="giftCoins">Regala le fiche</button></div>
   <label>Oggetto da regalare<select id="giftItem"></select></label>
   <div class="btns"><button class="pri" id="giftObj">Regala l'oggetto</button><button id="giftAll">Regala tutta la collezione</button></div>
+  <div class="admrow" id="giftAdm" hidden></div>
   <p class="err" id="giftErr"></p>
   <div class="btns"><button id="giftClose">Chiudi</button></div>
 </div></div>
@@ -904,6 +941,9 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <button class="big ghost" id="chestClose">Chiudi</button>
 </div></div>
 <div id="chestOpen"><div class="rays"></div><div class="cobox"><div class="cochest" id="coChest"></div><div class="coreveal" id="coReveal"></div><div class="cobtns" id="coBtns"></div></div></div>
+<div id="friendSheet" class="modal" role="dialog" aria-modal="true" aria-label="Amici"><div class="dlg friendsdlg" id="friendBox"></div></div>
+<div id="dbgSheet" class="modal" role="dialog" aria-modal="true" aria-label="Debug"><div class="dlg dbgdlg"><h3>Debug</h3><pre id="dbgOut"></pre><div class="row2"><button class="big gold" id="dbgCopy">Copia tutto</button><button class="big ghost" id="dbgClear">Cancella errori</button></div><button class="big ghost" id="dbgClose">Chiudi</button></div></div>
+<button id="dbgBtn" aria-label="Debug" title="Debug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="6" ry="7" fill="#ff5e5b" stroke="#4a0010" stroke-width="1.4"/><circle cx="12" cy="6.5" r="3.2" fill="#222"/><path d="M12 8v13M6 11H2M6 15H2M6 19l-3 2M18 11h4M18 15h4M18 19l3 2M10 4 8 1M14 4l2-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
 
@@ -1759,6 +1799,7 @@ async function joinRoom(code){
   try{ room = await MP.db.get(`rooms/${code}`); }catch(e){ mpError("Non riesco a collegarmi, riprova"); return; }
   if(!room){ mpError(`Non trovo nessuna partita con il codice ${code}`); return; }
   const me = room.players && room.players[PID] && room.players[PID].name;
+  if(room.banned?.[PID]){ mpError("Un admin ti ha tolto da questa partita"); return; }
   const count = Object.values(room.players || {}).filter(p => p && p.name).length;
   if(!me && room.status !== "lobby"){ mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
   if(!me && count >= 30){ mpError("La partita è piena (massimo 30 giocatori)"); return; }
@@ -1774,6 +1815,7 @@ function enterRoom(code){
   MP.db.presence(`rooms/${code}/players/${PID}/online`);
   if(MP.unwatch) MP.unwatch();
   MP.unwatch = MP.db.watch(`rooms/${code}`, onRoom);
+  pushPresence();
 }
 
 async function leaveRoom(){
@@ -1863,7 +1905,7 @@ function renderLobby(room){
     <h4>Modalità e giri</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
-    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
+    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}${frAddBtn(id, p)}${room.status === "lobby" ? kickBtn(id, "act") : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
@@ -2353,7 +2395,7 @@ function showEnd(room){
   }
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano fiche nel salvadanaio` : `Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio`}: spendile nel negozio!</small>`;
   renderWallets();
-  $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+  $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
@@ -2393,7 +2435,8 @@ const ACT = {
   share: () => shareLink(),
   shop: () => openShop(),
   account: () => openAccount("login"),
-  leave: () => leaveRoom()
+  leave: () => leaveRoom(),
+  kick: b => kickAsk(b.dataset.pid, "mp")
 };
 $("mpBox").addEventListener("click", e => { if(giftClick(e)) return; const b = e.target.closest("[data-act]"); if(b && !b.disabled && ACT[b.dataset.act]){ e.preventDefault(); ACT[b.dataset.act](b); } });
 $("mpBox").addEventListener("keydown", e => {
@@ -2557,16 +2600,18 @@ function renderWallets(){
 }
 
 // nome con colore e distintivo, come lo vedono tutti
-const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null});
+const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
 // amministratore: solo l'account franky (dopo l'accesso con il suo codice)
 const ADMIN = "franky";
-const isAdmin = () => ACC.u === ADMIN && !!ACC.user;
+// FRANKY è il capo: può nominare altri admin. Gli admin regalano, cacciano dalle stanze e vedono il debug.
+const isSuper = () => ACC.u === ADMIN && !!ACC.user;
+const isAdmin = () => !!ACC.user && (ACC.u === ADMIN || ACC.user.admin === true);
 const GIFT_SVG = `<svg class="gifti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e0233a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff4f5e"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd23f"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" fill="none" stroke="#ffd23f" stroke-width="2"/></svg>`;
 function nameHTML(name, look, giftable){
   const c = ALL_ITEMS[look?.c], b = ALL_ITEMS[look?.b];
   const badge = b && b.svg ? `<svg class="badge ${b.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
   const style = c && c.color && c.id !== "n-bianco" ? ` style="color:${c.color}"` : "";
-  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>`;
+  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>${look?.a ? `<i class="admtag">ADMIN</i>` : ""}`;
   // l'amministratore tocca il nome di un altro giocatore con account per fargli un regalo
   if(giftable && isAdmin() && look?.u && look.u !== ACC.u)
     return `<button class="pn2 giftable" data-gift="${esc(look.u)}" data-gname="${esc(name || "")}" title="Fai un regalo">${inner}${GIFT_SVG}</button>`;
@@ -2820,11 +2865,11 @@ const accError = e => /permission/i.test(String(e && (e.code || e.message)))
 
 function onProfile(p){
   if(!p || p.pinHash !== ACC.h){ logout(); return; }
-  ACC.user = {name: p.name};
+  ACC.user = {name: p.name, admin: !!p.admin};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null};
   applyTheme();
   if($("shop").classList.contains("on")) renderShop();
-  updateLook(); showGift(p.gift); maybeDaily();
+  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -3232,6 +3277,7 @@ async function duelJoin(code){
   if(!room){ duErr(`Non trovo nessuna sfida con il codice ${code}`); return; }
   if(room.kind !== "duel"){ $("duel").classList.remove("on"); startMulti(code); return; }
   const me = room.players?.[PID]?.name, count = duelIds(room).length;
+  if(room.banned?.[PID]){ duErr("Un admin ti ha tolto da questa sfida"); return; }
   if(!me && count >= 2){ duErr("Questa sfida ha già due giocatori"); return; }
   if(!me && room.status !== "lobby"){ duErr("Questa sfida è già iniziata"); return; }
   const upd = {[`players/${PID}/name`]: name, [`players/${PID}/look`]: lookOf(), [`players/${PID}/online`]: true};
@@ -3246,6 +3292,7 @@ function duelEnter(code){
   MP.db.presence(`rooms/${code}/players/${PID}/online`);
   if(D.unwatch) D.unwatch();
   D.unwatch = MP.db.watch(`rooms/${code}`, onDuelRoom);
+  pushPresence();
 }
 function onDuelRoom(room){
   D.room = room;
@@ -3280,7 +3327,7 @@ function renderDuelLobby(room, ids){
   $("duBox").innerHTML = `<h2>Sfida 1 contro 1</h2><p>Codice della sfida</p><div class="codebig">${esc(D.code)}</div>
     ${ps.length < 2 ? `<a class="wa" href="https://wa.me/?text=${encodeURIComponent("Ti sfido a Zubbio, 1 contro 1! Entra qui: " + url)}" target="_blank" rel="noopener">Invia su WhatsApp</a>
     <button class="big ghost" data-du="share">Copia il link</button><p class="note" id="duShareMsg"></p>` : ""}
-    <div class="duslots"><div class="duslot">${nameHTML(ps[0].name, ps[0].look, 1)}</div><span class="vs">VS</span><div class="duslot ${ps[1] ? "" : "empty"}">${ps[1] ? nameHTML(ps[1].name, ps[1].look, 1) : "In attesa…"}</div></div>
+    <div class="duslots"><div class="duslot">${nameHTML(ps[0].name, ps[0].look, 1)}${frAddBtn(ids[0], ps[0])}${kickBtn(ids[0], "du")}</div><span class="vs">VS</span><div class="duslot ${ps[1] ? "" : "empty"}">${ps[1] ? nameHTML(ps[1].name, ps[1].look, 1) + frAddBtn(ids[1], ps[1]) + kickBtn(ids[1], "du") : "In attesa…"}</div></div>
     <h4>Velocità delle carte</h4>
     <div class="duspeed">${SPEEDS.map((s,i) => `<button data-du="speed" data-s="${i}" class="${sp === i ? "on" : ""}" ${host ? "" : "disabled"}>${s.name}<br><small>ogni ${String(s.iv/1000).replace(".", ",")} s</small></button>`).join("")}</div>
     ${host ? `<button class="big gold" data-du="start" ${ps.length < 2 ? "disabled" : ""}>${ps.length < 2 ? "Aspetta l'avversario…" : "Inizia la sfida!"}</button>` : `<p class="note">Aspetta che ${esc(ps[0].name)} faccia iniziare la sfida.</p>`}
@@ -3311,6 +3358,7 @@ $("duBox").addEventListener("click", e => {
   else if(a === "start"){ play("click"); duelStartOnline(); }
   else if(a === "speed"){ play("click"); MP.db.update(`rooms/${D.code}`, {speed: +b.dataset.s}); }
   else if(a === "share") shareDuel();
+  else if(a === "kick") kickAsk(b.dataset.pid, "duel");
 });
 $("duBox").addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "duCode") duelJoin(e.target.value); });
 $("goDuel").onclick = openDuel;
@@ -3348,6 +3396,7 @@ function giftClick(e){
   $("giftErr").textContent = "";
   $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
   $("giftSheet").classList.add("on"); play("click");
+  renderGiftAdmin(giftTo.u);
   return true;
 }
 document.addEventListener("click", giftClick, true);
@@ -3395,6 +3444,217 @@ function showGift(g){
   play("chips", 10); play("point", 2); burst(innerWidth/2, innerHeight*.35, 120);
   mpToast(`🎁 <b>${esc(g.from)}</b> ti ha regalato ${esc(g.what)}!`);
 }
+
+/* ============ AMICI ============ */
+// Il codice amico è il nome dell'account. Le richieste stanno in users/<lui>/freq, gli amici in users/<io>/friends,
+// e ognuno pubblica in users/<io>/pres se è online e in quale partita si trova.
+const FR = {me:null, pres:{}, watches:{}, link:null, pushed:false};
+const friendURL = u => (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#amico-" + u;
+const isFriend = u => !!FR.me?.friends?.[u];
+function frAddBtn(id, p){
+  const u = p?.look?.u;
+  if(id === PID || !u || !ACC.user || u === ACC.u || isFriend(u)) return "";
+  return `<button class="addfr" data-fradd="${esc(u)}" title="Aggiungi agli amici">+ amico</button>`;
+}
+const kickBtn = (id, where) => isAdmin() && id && id !== PID ? `<button class="kickb" data-${where}="kick" data-pid="${esc(id)}">Caccia</button>` : "";
+function myWhere(){
+  if(D.mode === "online" && D.code && $("duel").classList.contains("on")) return {room: D.code, kind: "duel"};
+  if(MP.code) return {room: MP.code, kind: "mp"};
+  return {room: null, kind: null};
+}
+function pushPresence(){
+  if(!ACC.u || !ACC.user || !MP.db) return;
+  const w = myWhere();
+  MP.db.update(`users/${ACC.u}`, {pres: {name: ACC.user.name, look: lookOf(), seen: MP.db.now(), room: w.room, kind: w.kind}}).catch(() => {});
+}
+setInterval(pushPresence, 45000);
+addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") pushPresence(); });
+const lsNum = k => { try{ return +localStorage.getItem(k) || 0; }catch(e){ return 0; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+function friendsOnProfile(p){
+  FR.me = p;
+  const fs = Object.keys(p.friends || {});
+  for(const f of fs) if(!FR.watches[f]) FR.watches[f] = MP.db.watch(`users/${f}/pres`, v => { FR.pres[f] = v; if($("friendSheet").classList.contains("on")) renderFriends(); });
+  for(const f in FR.watches) if(!fs.includes(f)){ FR.watches[f](); delete FR.watches[f]; delete FR.pres[f]; }
+  // nuove richieste di amicizia
+  const reqs = p.freq || {}, kq = "zubbio-freq-" + ACC.u, seenQ = lsNum(kq);
+  let maxQ = seenQ;
+  for(const r of Object.values(reqs)) if(r && r.at > seenQ){ maxQ = Math.max(maxQ, r.at); mpToast(`<b>${esc(r.name)}</b> vuole essere tuo amico!`); play("point", 0); }
+  if(maxQ > seenQ) lsSet(kq, maxQ);
+  // inviti a una partita
+  const inv = p.inv, ki = "zubbio-inv-" + ACC.u;
+  if(inv && inv.at > lsNum(ki)){
+    lsSet(ki, inv.at);
+    if(Date.now() - inv.at < 15 * 60000 && inv.room !== myWhere().room){
+      play("point", 1);
+      dialog(`${inv.name} ti invita!`, inv.kind === "duel" ? `Vuoi entrare nella sfida ${inv.room}?` : `Vuoi entrare nella partita ${inv.room}?`, [["No"], ["Entra", () => goRoom(inv.room), 1]]);
+    }
+  }
+  $("friendN").textContent = Object.keys(reqs).length || "";
+  if($("friendSheet").classList.contains("on")) renderFriends();
+  if(!FR.pushed || FR.adm !== !!p.admin){ FR.pushed = true; FR.adm = !!p.admin; pushPresence(); }
+  handleFriendLink();
+}
+function goRoom(code){ location.href = location.pathname + location.search + "#" + code; location.reload(); }
+function ago(ms){
+  const m = Math.floor(ms / 60000);
+  return m < 1 ? "adesso" : m < 60 ? `${m} min fa` : m < 1440 ? `${Math.floor(m/60)} ore fa` : `${Math.floor(m/1440)} giorni fa`;
+}
+function renderFriends(){
+  const box = $("friendBox");
+  if(!ACC.u || !ACC.user){
+    box.innerHTML = `<h3>Amici</h3><p class="note">Per avere amici serve un account: così ti ritrovano su ogni dispositivo e puoi invitarli alle partite.</p>
+      <button class="big gold" data-fr="new">Crea il tuo account</button><button class="big ghost" data-fr="login">Accedi</button><button class="big ghost" data-fr="close">Chiudi</button>`;
+    return;
+  }
+  const me = FR.me || {}, reqs = Object.entries(me.freq || {}), now = Date.now() + SRV_OFF, w = myWhere();
+  const st = u => { const p = FR.pres[u] || {}, on = !!(p.seen && now - p.seen < 100000); return {p, on}; };
+  const fs = Object.entries(me.friends || {}).sort((a,b) => st(b[0]).on - st(a[0]).on || String(a[1].name).localeCompare(b[1].name));
+  const row = ([u,f]) => {
+    const {p, on} = st(u);
+    const where = on ? (p.room ? (p.kind === "duel" ? `In sfida ${p.room}` : `In partita ${p.room}`) : "Online") : p.seen ? `Visto ${ago(now - p.seen)}` : "Offline";
+    const adm = isSuper() ? `<button class="mini ${p.look?.a ? "red" : ""}" data-fr="admin" data-u="${esc(u)}" data-on="${p.look?.a ? 1 : 0}">${p.look?.a ? "Togli admin" : "Rendi admin"}</button>` : "";
+    return `<li class="${on ? "on" : ""}"><i class="dot"></i><span class="fn">${nameHTML(p.name || f.name, p.look ? {...p.look, u} : {u}, 1)}<small>${where}</small></span>
+      ${on && p.room && p.room !== w.room ? `<button class="mini gold" data-fr="join" data-room="${esc(p.room)}">Raggiungi</button>` : ""}
+      ${w.room ? `<button class="mini blue" data-fr="invite" data-u="${esc(u)}">Invita</button>` : ""}${adm}
+      <button class="mini x" data-fr="remove" data-u="${esc(u)}" data-name="${esc(f.name)}" aria-label="Togli dagli amici">✕</button></li>`;
+  };
+  box.innerHTML = `<h3>Amici</h3>
+    <div class="fcode"><span>Il tuo codice amico</span><b>${esc(ACC.u.toUpperCase())}</b></div>
+    <div class="row2"><a class="wa" href="https://wa.me/?text=${encodeURIComponent("Aggiungimi come amico su Zubbio! " + friendURL(ACC.u))}" target="_blank" rel="noopener">Invia su WhatsApp</a><button class="big ghost" data-fr="copy">Copia il link</button></div>
+    <div class="joinrow"><input id="frIn" maxlength="20" placeholder="Codice amico" autocomplete="off" aria-label="Codice amico"><button class="big gold" data-fr="add">Aggiungi</button></div>
+    <p class="err" id="frErr"></p>
+    ${reqs.length ? `<h4>Richieste di amicizia</h4><ul class="flist">${reqs.map(([u,r]) => `<li class="on"><i class="dot"></i><span class="fn">${esc(r.name)}<small>vuole essere tuo amico</small></span><button class="mini gold" data-fr="accept" data-u="${esc(u)}">Accetta</button><button class="mini" data-fr="decline" data-u="${esc(u)}">Rifiuta</button></li>`).join("")}</ul>` : ""}
+    <h4>I tuoi amici (${fs.length})</h4>
+    ${fs.length ? `<ul class="flist">${fs.map(row).join("")}</ul>` : `<p class="note">Ancora nessun amico: manda il tuo codice o il link, oppure tocca "+ amico" accanto a un giocatore nella stanza.</p>`}
+    <button class="big ghost" data-fr="close">Chiudi</button>`;
+}
+function openFriends(){ play("click"); renderFriends(); $("friendSheet").classList.add("on"); }
+const frErr = m => { const e = $("frErr"); if(e) e.textContent = m; else mpToast(esc(m)); play("unflip"); };
+async function sendFriendReq(raw){
+  const u = unameOf(raw);
+  if(!ACC.user){ FR.link = u; openFriends(); return; }
+  if(!u){ frErr("Scrivi il codice amico"); return; }
+  if(u === ACC.u){ frErr("Questo sei tu!"); return; }
+  if(isFriend(u)){ frErr("È già tuo amico"); return; }
+  let other;
+  try{ other = await MP.db.get(`users/${u}/name`); }catch(e){ frErr("Non riesco a collegarmi, riprova"); return; }
+  if(!other){ frErr("Non esiste un account con questo codice"); return; }
+  if(FR.me?.freq?.[u]){ acceptFriend(u); return; }
+  await MP.db.update(`users/${u}/freq`, {[ACC.u]: {name: ACC.user.name, at: Date.now()}});
+  play("lock"); mpToast(`Richiesta di amicizia mandata a <b>${esc(other)}</b>`);
+  const i = $("frIn"); if(i) i.value = "";
+}
+async function acceptFriend(u){
+  const name = FR.me?.freq?.[u]?.name || (await MP.db.get(`users/${u}/name`)) || u, now = Date.now();
+  await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: {name, since: now}, [`freq/${u}`]: null});
+  await MP.db.update(`users/${u}`, {[`friends/${ACC.u}`]: {name: ACC.user.name, since: now}, [`freq/${ACC.u}`]: null});
+  play("point", 2); burst(innerWidth/2, innerHeight*.35, 80);
+  mpToast(`Ora tu e <b>${esc(name)}</b> siete amici!`);
+}
+async function inviteFriend(u){
+  const w = myWhere();
+  if(!w.room){ frErr("Prima crea o entra in una partita"); return; }
+  await MP.db.update(`users/${u}`, {inv: {from: ACC.u, name: ACC.user.name, room: w.room, kind: w.kind, at: Date.now()}});
+  play("lock"); mpToast(`Invito mandato a <b>${esc(FR.me?.friends?.[u]?.name || u)}</b>`);
+}
+async function setAdminFlag(u, on){
+  if(!isSuper()) return;
+  await MP.db.update(`users/${u}`, {admin: on ? true : null});
+  play("lock"); mpToast(on ? `<b>${esc(u.toUpperCase())}</b> ora è admin` : `<b>${esc(u.toUpperCase())}</b> non è più admin`);
+}
+$("friendBox").addEventListener("click", e => {
+  const b = e.target.closest("[data-fr]"); if(!b) return;
+  const a = b.dataset.fr, u = b.dataset.u;
+  if(a === "close"){ $("friendSheet").classList.remove("on"); }
+  else if(a === "new" || a === "login"){ $("friendSheet").classList.remove("on"); openAccount(a); }
+  else if(a === "add") sendFriendReq($("frIn").value);
+  else if(a === "copy"){ const url = friendURL(ACC.u); if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => mpToast("Link copiato! Incollalo nella chat."), () => mpToast(esc(url))); else mpToast(esc(url)); }
+  else if(a === "accept") acceptFriend(u);
+  else if(a === "decline"){ MP.db.update(`users/${ACC.u}`, {[`freq/${u}`]: null}); play("click"); }
+  else if(a === "remove") dialog("Togliere dagli amici?", `${b.dataset.name} non sarà più tuo amico.`, [["Annulla"], ["Togli", async () => { await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: null}); await MP.db.update(`users/${u}`, {[`friends/${ACC.u}`]: null}); }, 1]]);
+  else if(a === "join"){ play("click"); goRoom(b.dataset.room); }
+  else if(a === "invite") inviteFriend(u);
+  else if(a === "admin") setAdminFlag(u, b.dataset.on !== "1");
+});
+$("friendBox").addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "frIn") sendFriendReq(e.target.value); });
+$("friendSheet").onclick = e => { if(e.target.id === "friendSheet") $("friendSheet").classList.remove("on"); };
+$("goFriends").onclick = openFriends;
+// "+ amico" accanto ai giocatori nelle stanze
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-fradd]");
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  b.disabled = true; b.textContent = "✓"; sendFriendReq(b.dataset.fradd);
+}, true);
+// link "Aggiungimi come amico" (#amico-nome)
+function handleFriendLink(){
+  if(!FR.link) return;
+  if(ACC.u && !ACC.user) return;   // l'account sta ancora arrivando
+  const u = FR.link;
+  if(!ACC.user){ openFriends(); return; }
+  FR.link = null;
+  if(u === ACC.u || isFriend(u)) return;
+  dialog("Nuovo amico", `Vuoi aggiungere ${u.toUpperCase()} ai tuoi amici?`, [["No"], ["Aggiungi", () => sendFriendReq(u), 1]]);
+}
+
+/* ============ ADMIN: CACCIA E DEBUG ============ */
+function kickAsk(pid, where){
+  if(!isAdmin() || !pid) return;
+  const room = where === "duel" ? D.room : MP.room, name = room?.players?.[pid]?.name || "?";
+  dialog("Cacciare dalla stanza?", `${name} verrà tolto e non potrà rientrare in questa stanza.`, [["Annulla"], ["Caccia", () => kickPlayer(pid, where), 1]]);
+}
+async function kickPlayer(pid, where){
+  const code = where === "duel" ? D.code : MP.code, room = where === "duel" ? D.room : MP.room;
+  if(!code || !room) return;
+  const upd = {[`players/${pid}`]: null, [`banned/${pid}`]: true};
+  for(const [n, who] of Object.entries(room.folders || {})) if(who === pid) upd[`folders/${n}`] = null;
+  if(Array.isArray(room.order) && room.status === "lobby") upd.order = null;
+  await MP.db.update(`rooms/${code}`, upd);
+  play("unflip"); mpToast(`<b>${esc(room.players?.[pid]?.name || "")}</b> è stato cacciato`);
+}
+function renderGiftAdmin(u){
+  const box = $("giftAdm");
+  if(!isSuper()){ box.hidden = true; return; }
+  box.hidden = false; box.innerHTML = `<small>Admin…</small>`;
+  MP.db.get(`users/${u}/admin`).then(on => {
+    box.innerHTML = `<b>${on ? "È un admin" : "Non è admin"}</b><button class="big ${on ? "red" : "blue"}" data-admset="${on ? 0 : 1}">${on ? "Togli admin" : "Rendi admin"}</button>`;
+  }).catch(() => { box.innerHTML = ""; });
+}
+$("giftAdm").addEventListener("click", async e => {
+  const b = e.target.closest("[data-admset]"); if(!b || !giftTo) return;
+  await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
+});
+// pannello debug: lo vedono solo gli admin
+const BUILD = "2026-12-16";
+const DEBUG = {log: [], timer: null};
+const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
+addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
+addEventListener("unhandledrejection", e => dbgLog(`Promessa: ${e.reason && (e.reason.message || e.reason)}`));
+function dbgText(){
+  const room = (myWhere().kind === "duel" ? D.room : MP.room) || null;
+  const info = {
+    versione: BUILD, ora: new Date().toLocaleString(), pid: PID, account: ACC.u, admin: isAdmin(), capo: isSuper(), modo: MODE, lingua: LANG.cur,
+    server_offset_ms: SRV_OFF, online: navigator.onLine, schermo: `${innerWidth}x${innerHeight} @${devicePixelRatio}x`, mock: MOCK,
+    partita: MP.code ? {codice: MP.code, giro: MP.round, carta: MP.lastN, cartella: MP.myFolder, finita: MP.ended} : null,
+    sfida: D.mode ? {modo: D.mode, codice: D.code, carta: D.n, finita: D.over, vita_mia: D.me ? hpOf(D.me) : null, vita_avversario: D.opp ? hpOf(D.opp) : null} : null,
+    automatico: AUTO.on, salvadanaio: {fiche: shop.coins, oggetti: shop.owned.length, casse: shop.chests, giornaliero: shop.daily, in_uso: shop.equipped},
+    amici: FR.me ? Object.keys(FR.me.friends || {}) : null, errori: DEBUG.log, browser: navigator.userAgent
+  };
+  let s = JSON.stringify(info, null, 2);
+  if(room) s += "\n\nSTANZA " + (myWhere().room || "") + "\n" + JSON.stringify(room, null, 1).slice(0, 8000);
+  return s;
+}
+function openDebug(){
+  if(!isAdmin()) return;
+  $("dbgOut").textContent = dbgText(); $("dbgSheet").classList.add("on");
+  clearInterval(DEBUG.timer); DEBUG.timer = setInterval(() => { if(!$("dbgSheet").classList.contains("on")) return clearInterval(DEBUG.timer); $("dbgOut").textContent = dbgText(); }, 1000);
+}
+$("dbgBtn").onclick = () => { play("click"); openDebug(); };
+$("dbgClose").onclick = () => $("dbgSheet").classList.remove("on");
+$("dbgClear").onclick = () => { DEBUG.log = []; $("dbgOut").textContent = dbgText(); };
+$("dbgCopy").onclick = () => { if(navigator.clipboard) navigator.clipboard.writeText(dbgText()).then(() => mpToast("Copiato!")); };
+$("dbgSheet").onclick = e => { if(e.target.id === "dbgSheet") $("dbgSheet").classList.remove("on"); };
 
 /* ============ GIOCO AUTOMATICO (si compra nel negozio) ============ */
 // gira da solo le carte che brillano e, se sei il mazziere, estrae le carte: tu lasci andare la partita
@@ -3623,6 +3883,7 @@ $("coBtns").addEventListener("click", e => {
 function closeChestOpen(){ $("chestOpen").className = ""; document.body.classList.remove("chesting"); }
 document.addEventListener("click", e => { if(e.target.closest("[data-openchests]")){ e.preventDefault(); openChests(); } });
 function renderHomeBadges(){
+  document.body.classList.toggle("isadmin", isAdmin());
   document.body.classList.toggle("hasauto", hasAuto());
   if(AUTO.on && !hasAuto()) setAuto(false);
   const n = Object.values(shop.chests || {}).reduce((s,x) => s + (x > 0 ? x : 0), 0);
@@ -3728,6 +3989,18 @@ const EN = {
   "Torna domani":"Come back tomorrow", "Usa subito":"Use it now", "NUOVO!":"NEW!", "Fiche":"Chips", "Hai già tutti gli oggetti!":"You already have every item!", "in uso!":"in use!", "Apri la cassa":"Open the chest",
   "Hai vinto la partita!":"You won the game!", "Grazie per aver giocato!":"Thanks for playing!", "Non riesco ad aprire la cassa: riprova tra poco.":"I couldn't open the chest: try again in a moment.", "Casse":"Chests",
   // gioco automatico
+  // amici e admin
+  "Amici":"Friends", "+ amico":"+ friend", "Aggiungi agli amici":"Add as friend", "Caccia":"Kick", "Il tuo codice amico":"Your friend code", "Codice amico":"Friend code", "Aggiungi":"Add",
+  "Richieste di amicizia":"Friend requests", "vuole essere tuo amico":"wants to be your friend", "vuole essere tuo amico!":"wants to be your friend!", "Accetta":"Accept", "Rifiuta":"Decline",
+  "Raggiungi":"Join", "Invita":"Invite", "Rendi admin":"Make admin", "Togli admin":"Remove admin", "Togli dagli amici":"Remove friend", "Online":"Online", "Offline":"Offline", "adesso":"just now",
+  "I tuoi amici":"Your friends", "Per avere amici serve un account: così ti ritrovano su ogni dispositivo e puoi invitarli alle partite.":"You need an account to have friends: that way they find you on every device and you can invite them to games.",
+  "Ancora nessun amico: manda il tuo codice o il link, oppure tocca \"+ amico\" accanto a un giocatore nella stanza.":"No friends yet: send your code or the link, or tap \"+ friend\" next to a player in the room.",
+  "Scrivi il codice amico":"Type the friend code", "Questo sei tu!":"That's you!", "È già tuo amico":"Already your friend", "Non esiste un account con questo codice":"There's no account with this code",
+  "Prima crea o entra in una partita":"First create or join a game", "Togliere dagli amici?":"Remove from friends?", "Togli":"Remove", "Nuovo amico":"New friend", "No":"No",
+  "Richiesta di amicizia mandata a":"Friend request sent to", "Ora tu e":"You and", "siete amici!":"are now friends!", "Invito mandato a":"Invite sent to",
+  "ora è admin":"is now an admin", "non è più admin":"is no longer an admin", "è stato cacciato":"was kicked", "Cacciare dalla stanza?":"Kick from the room?",
+  "Un admin ti ha tolto da questa partita":"An admin removed you from this game", "Un admin ti ha tolto da questa sfida":"An admin removed you from this duel",
+  "È un admin":"Is an admin", "Non è admin":"Not an admin", "Admin…":"Admin…", "Debug":"Debug", "Copia tutto":"Copy all", "Cancella errori":"Clear errors", "Copiato!":"Copied!",
   "Poteri":"Powers", "Gioco automatico":"Auto play", "Sbloccato":"Unlocked", "Automatico: spento":"Auto: off", "Automatico: acceso":"Auto: on",
   "Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie le fiche al posto tuo. Si accende e spegne quando vuoi.":"In multiplayer games it flips your cards, draws when you're the dealer and collects the chips for you. Turn it on and off whenever you like.",
   "Gioco automatico acceso: le carte si girano da sole e le fiche arrivano lo stesso":"Auto play on: your cards flip by themselves and the chips still come in"
@@ -3737,6 +4010,14 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^In (sfida|partita) (\w+)$/, (m,k,c) => `In ${k === "sfida" ? "duel" : "game"} ${c}`],
+  [/^Visto (.+)$/, (m,a) => `Seen ${trEN(a)}`],
+  [/^(\d+) min fa$/, (m,n) => `${n} min ago`], [/^(\d+) ore fa$/, (m,n) => `${n} h ago`], [/^(\d+) giorni fa$/, (m,n) => `${n} days ago`],
+  [/^(.+) ti invita!$/, (m,w) => `${w} invites you!`],
+  [/^Vuoi entrare nella (sfida|partita) (\w+)\?$/, (m,k,c) => `Do you want to join the ${k === "sfida" ? "duel" : "game"} ${c}?`],
+  [/^(.+) non sarà più tuo amico\.$/, (m,w) => `${w} won't be your friend anymore.`],
+  [/^Vuoi aggiungere (.+) ai tuoi amici\?$/, (m,w) => `Do you want to add ${w} to your friends?`],
+  [/^(.+) verrà tolto e non potrà rientrare in questa stanza\.$/, (m,w) => `${w} will be removed and won't be able to come back to this room.`],
   [/^Riscatta il giorno (\d+)$/, (m,n) => `Claim day ${n}`],
   [/^Giorno (\d+)$/, (m,n) => `Day ${n}`],
   [/^(\d+) \+ (.+)$/, (m,n,w) => `${n} + ${EN[w] || w}`],
@@ -3812,7 +4093,7 @@ function trEN(s){
 // traduzione dello schermo: ogni testo ricorda l'originale italiano, così si torna indietro
 const TX = new WeakMap(), AX = new WeakMap(), ATTRS = ["aria-label", "title", "placeholder", "label"];
 const NOTR = ".pn2,.codebig,#roomCode,.dun,[translate=no]";
-const WA = [["Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ", "Play Zubbio with me! Open the link and type your name: "], ["Ti sfido a Zubbio, 1 contro 1! Entra qui: ", "I challenge you to Zubbio, 1 vs 1! Join here: "]];
+const WA = [["Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ", "Play Zubbio with me! Open the link and type your name: "], ["Ti sfido a Zubbio, 1 contro 1! Entra qui: ", "I challenge you to Zubbio, 1 vs 1! Join here: "], ["Aggiungimi come amico su Zubbio! ", "Add me as a friend on Zubbio! "]];
 const trWa = h => WA.reduce((s,[a,b]) => s.replace(encodeURIComponent(a), encodeURIComponent(b)), h);
 function txText(n){
   const p = n.parentElement;
@@ -3863,6 +4144,8 @@ initAccount();
 if(!load()) loadFolder(1);
 $("folder").value = folder; $("folderN").textContent = folder;
 buildBoard(); sizeBoard(); syncCards(); renderTags(); renderHistory(); renderLaps();
+const fmLink = location.hash.match(/^#amico-([a-z0-9-]{2,20})$/i);
+if(fmLink){ FR.link = fmLink[1].toLowerCase(); window.history.replaceState(null, "", location.pathname + location.search); setTimeout(handleFriendLink, 900); }
 const startCode = location.hash.slice(1).toUpperCase();
 if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
 else showScreen("home");
