@@ -341,7 +341,7 @@ function cardSVG(name){
   else body = PIPS[r].map(([x,y]) => pip(s,x,y,r === "10" ? 46 : 50, y > 175)).join("");
   const fs = r === "10" ? 40 : 48, ls = r === "10" ? ` letter-spacing="-3"` : "";
   const corner = `<text x="31" y="60" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="${fs}"${ls} fill="${col}">${r}</text>${pip(s,31,88,28)}`;
-  return svgCache[name] = `<svg viewBox="0 0 250 350" aria-hidden="true"><rect x="1" y="1" width="248" height="348" rx="18" fill="url(#paper)" stroke="#d9d2c2" stroke-width="2"/>`+
+  return svgCache[name] = `<svg viewBox="0 0 250 350" fill="${col}" aria-hidden="true"><rect x="1" y="1" width="248" height="348" rx="18" fill="url(#paper)" stroke="#d9d2c2" stroke-width="2"/>`+
     `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="2"/>${body}<g>${corner}</g><g transform="rotate(180 125 175)">${corner}</g></svg>`;
 }
 const BACK = `<svg viewBox="0 0 250 350" aria-hidden="true"><use href="#cardback" width="250" height="350"/></svg>`;
