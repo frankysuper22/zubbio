@@ -438,6 +438,75 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
   #duGame{grid-template-columns:minmax(250px,330px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"top board" "mid board" "me board" ". board";column-gap:18px;padding:16px}
   .ducur{width:96px}
 }
+/* ---------- premio del giorno e casse ---------- */
+.homextra{gap:10px}
+.homextra .big{position:relative;font-size:16px;min-height:56px;gap:8px;padding:6px 10px}
+.hico{display:grid;place-items:center;width:30px;height:30px;flex:none}
+.hico svg{width:100%;height:100%}
+.hdot{position:absolute;top:6px;right:8px;width:12px;height:12px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 2px #0c3423,0 0 10px #ff3b3b;display:none;animation:hpblink 1s infinite}
+.hdot.on{display:block}
+.hcount{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#ff3b3b;color:#fff;font:900 14px/24px Nunito,sans-serif}
+.hcount:empty{display:none}
+.dailydlg,.chestdlg{width:min(460px,100%);display:grid;gap:14px}
+.dailydlg p,.chestdlg p{margin:0}
+.d7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dt{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;padding:10px 4px;border-radius:14px;background:#0004;border:2px solid #ffffff1c;min-height:96px}
+.dt small{font-size:12px;font-weight:800;color:#cfe9dc}
+.dt b{font:400 20px/1 'Lilita One',sans-serif;color:#ffe066}
+.dt svg{width:30px;height:30px}
+.dt.big{grid-column:span 2;background:linear-gradient(#5a2a8a,#2a0f4a);border-color:#b84dff99}
+.dt.big svg{width:66px;height:54px}
+.dt.big b{font-size:18px}
+.dt.got{opacity:.55}
+.dt.got::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:900 44px/1 Nunito,sans-serif;color:#7dff8a;text-shadow:0 2px 6px #000}
+.dt.today{border-color:var(--gold);box-shadow:0 0 0 3px #ffd23f55,0 0 22px #ffd23f88;animation:dtpulse 1.2s ease-in-out infinite}
+@keyframes dtpulse{50%{transform:scale(1.05)}}
+.dt.claimed{animation:dtclaim .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes dtclaim{40%{transform:scale(1.25) rotate(-4deg)}}
+.chrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:#0003;margin-bottom:8px;text-align:left}
+.chrow svg{width:64px;height:54px}
+.chrow b{font:400 20px/1.1 'Lilita One',sans-serif;color:#fff;display:block}
+.chrow small{font-size:12px;color:#cfe9dc;font-weight:700}
+.chrow .big{width:auto;min-height:44px;font-size:17px;padding:4px 14px}
+.chrow .n{font:400 22px/1 'Lilita One',sans-serif;color:#ffe066;margin-right:4px}
+.chrow.leggendaria{background:linear-gradient(90deg,#4a3200,#1a1000);box-shadow:inset 0 0 0 1px #ffd70066}
+.chrow.epica{background:linear-gradient(90deg,#3a1460,#160628);box-shadow:inset 0 0 0 1px #b84dff66}
+#chestOpen{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:#000000f0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;padding:20px;overflow:auto}
+#chestOpen.on{display:grid}
+body.chesting #fx{z-index:96}
+#chestOpen .rays{opacity:0;transition:opacity .4s}
+#chestOpen.open .rays{opacity:1}
+.cobox{position:relative;display:grid;gap:16px;justify-items:center;width:min(380px,100%)}
+.cochest svg{width:min(220px,60vw);height:auto;overflow:visible}
+#chestOpen.shake .cochest{animation:cshake .12s linear infinite}
+@keyframes cshake{25%{transform:rotate(-4deg) translateX(-3px)}75%{transform:rotate(4deg) translateX(3px)}}
+.cochest .lid{transform-box:fill-box;transform-origin:20% 100%;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#chestOpen.open .cochest .lid{transform:translateY(-14px) rotate(-38deg)}
+.cochest .glowc{opacity:0;transition:opacity .4s}
+#chestOpen.open .cochest .glowc{opacity:1}
+#chestOpen.revealed .cochest{display:none}
+.cocard{display:grid;justify-items:center;gap:8px;padding:16px 16px 18px;border-radius:20px;width:100%;background:linear-gradient(#1b4d36,#0b2a1c);border:3px solid #9aa5b1;animation:coin .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes coin{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+.cocard.r-r{border-color:#3d8bff;box-shadow:0 0 30px #3d8bff88}
+.cocard.r-e{border-color:#b84dff;box-shadow:0 0 40px #b84dffaa;background:linear-gradient(#3a1460,#160628)}
+.cocard.r-l{border-color:#ffd700;box-shadow:0 0 60px #ffd700cc;background:linear-gradient(#4a3200,#1a1000)}
+.cocard .rar{position:static;font-size:13px;padding:3px 12px;border-radius:99px;background:#5b6573;color:#fff;font-weight:900}
+.cocard.r-r .rar{background:#2f7be0}.cocard.r-e .rar{background:#8a3ad8}.cocard.r-l .rar{background:linear-gradient(90deg,#ffd700,#ff9f1c);color:#3a1d00}
+.cocard .copv{width:100%;height:150px;display:grid;place-items:center}
+.cocard .copv>svg{height:140px;width:auto}
+.cocard>b{font:400 28px/1.1 'Lilita One',sans-serif;color:#fff}
+.cocard>small{font-size:14px;color:#cfe9dc;font-weight:800}
+.cocard em{font-style:normal;font-weight:900;font-size:16px;color:#ffe066}
+.cocard em.new{font:400 24px/1 'Lilita One',sans-serif;color:#7dff8a;animation:tagpop .8s cubic-bezier(.3,1.8,.5,1) infinite alternate}
+.cocoins{display:flex;align-items:center;gap:10px;font:400 48px/1 'Lilita One',sans-serif;color:#ffe066}
+.cobtns{display:grid;gap:10px;width:100%}
+.endrw{display:grid;justify-items:center;gap:8px;margin:12px auto 0;padding:12px 16px;border-radius:16px;background:#0008;border:1px solid #ffd23f66;max-width:420px}
+.endrw b{font:400 22px/1.1 'Lilita One',sans-serif;color:#ffe066}
+.rwl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:17px}
+.rwl span{display:inline-flex;align-items:center;gap:6px}
+.rwl svg{width:40px;height:34px}
+.rwl .wonchips svg{width:22px;height:22px}
+.rwc svg{width:28px;height:24px;vertical-align:middle}
 /* ---------- amministratore ---------- */
 .giftable{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:1px 4px;margin:-1px -4px;outline:1px dashed #ffd23f88}
 .giftable:hover,.giftable:focus-visible{background:#ffd23f22}
@@ -730,6 +799,10 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
     <button class="big red" id="goMulti">Multigiocatore</button>
     <button class="big blue" id="goDuel"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 3l9 9-2 2-9-9V3zM20 3v2l-9 9-2-2 9-9zM5 15l4 4-2 2-1-1-2 2-1-1 2-2-1-1zM19 15l-4 4 2 2 1-1 2 2 1-1-2-2 1-1z" fill="#fff"/></svg>1 contro 1</button>
     <button class="big ghost" id="goShop">Negozio <span class="wallet"></span></button>
+    <div class="row2 homextra">
+      <button class="big ghost" id="goDaily"><span class="hico" id="dailyIco"></span>Premio del giorno<i class="hdot" id="dailyDot"></i></button>
+      <button class="big ghost" id="goChests"><span class="hico" id="chestIco"></span>Casse<b class="hcount" id="chestN"></b></button>
+    </div>
     <small>Gioca da solo con la tua cartella, sfida qualcuno 1 contro 1, oppure crea una partita e invita parenti e amici.</small>
   </div>
 </div>
@@ -780,6 +853,20 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <p class="err" id="giftErr"></p>
   <div class="btns"><button id="giftClose">Chiudi</button></div>
 </div></div>
+<div id="dailySheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dailyTitle"><div class="dlg dailydlg">
+  <h3 id="dailyTitle">Premio del giorno</h3>
+  <p class="note" id="dailyNote"></p>
+  <div class="d7" id="dailyGrid"></div>
+  <button class="big gold" id="dailyGo">Riscatta</button>
+  <button class="big ghost" id="dailyClose">Chiudi</button>
+</div></div>
+<div id="chestSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="chestTitle"><div class="dlg chestdlg">
+  <h3 id="chestTitle">Le tue casse</h3>
+  <div id="chestList"></div>
+  <p class="note chesthow">Come si ottengono: vinci contro Zia Carmela o il Professore (Cassa), finisci una partita multigiocatore (Cassa), vinci una sfida online o arriva al giorno 7 del premio del giorno (Cassa epica), vinci una partita multigiocatore (Cassa leggendaria).</p>
+  <button class="big ghost" id="chestClose">Chiudi</button>
+</div></div>
+<div id="chestOpen"><div class="rays"></div><div class="cobox"><div class="cochest" id="coChest"></div><div class="coreveal" id="coReveal"></div><div class="cobtns" id="coBtns"></div></div></div>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
 
@@ -2220,6 +2307,12 @@ function showEnd(room){
       : "Partita finita!";
   }
   document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Fiche vinte";
+  const mineE = list.some(r => r.id === PID), manyE = (room.order || []).length >= 2 && typeof room.startedAt === "number";
+  const wonE = mineE && manyE && top.some(r => r.id === PID) && top[0].pts > 0, rwE = wonE ? MP_WIN : MP_PLAY;
+  if(mineE && manyE){
+    $("endWho").innerHTML += `<span class="endrw"><b>${wonE ? "Hai vinto la partita!" : "Grazie per aver giocato!"}</b>${rewardHTML(rwE)}<button class="big gold" data-openchests>Apri la cassa</button></span>`;
+    if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt);
+  }
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano fiche nel salvadanaio` : `Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio`}: spendile nel negozio!</small>`;
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
@@ -2404,10 +2497,10 @@ const SHOP_ITEMS = {
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
 const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
-let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}};
+let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
-  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}};
+  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null};
 }catch(e){}
 // account: nome + codice di 4 cifre; i dati stanno sul server, così si ritrovano su ogni dispositivo
 const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
@@ -2417,6 +2510,7 @@ let shopTab = "fronte";
 
 const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="4" fill="#f2b705"/></svg>`;
 function renderWallets(){
+  try{ renderHomeBadges(); }catch(e){}
   document.querySelectorAll(".wallet").forEach(e => e.innerHTML = `${chipIcon(e.classList.contains("big") ? 22 : 16)}<b>${shop.coins}</b> fiche`);
 }
 
@@ -2684,10 +2778,10 @@ const accError = e => /permission/i.test(String(e && (e.code || e.message)))
 function onProfile(p){
   if(!p || p.pinHash !== ACC.h){ logout(); return; }
   ACC.user = {name: p.name};
-  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}};
+  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null};
   applyTheme();
   if($("shop").classList.contains("on")) renderShop();
-  updateLook(); showGift(p.gift);
+  updateLook(); showGift(p.gift); maybeDaily();
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -2703,8 +2797,8 @@ function logout(){
 }
 // il salvadanaio di chi giocava senza account passa nell'account (una volta sola)
 function takeGuestShop(){
-  const g = {coins: shop.coins, owned: shop.owned.slice(), equipped: {...shop.equipped}};
-  try{ localStorage.setItem("zubbio-shop", JSON.stringify({coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}})); }catch(e){}
+  const g = {coins: shop.coins, owned: shop.owned.slice(), equipped: {...shop.equipped}, chests: {...(shop.chests || {})}};
+  try{ localStorage.setItem("zubbio-shop", JSON.stringify({coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily: shop.daily})); }catch(e){}
   return g;
 }
 async function createAccount(name, pin){
@@ -2715,7 +2809,7 @@ async function createAccount(name, pin){
   const db = await ensureDb();
   const salt = Math.random().toString(36).slice(2, 12);
   const h = await sha256(u + ":" + pin + ":" + salt);
-  const prof = {name, salt, pinHash: h, coins: shop.coins, owned: Object.fromEntries(shop.owned.map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, created: Date.now()};
+  const prof = {name, salt, pinHash: h, coins: shop.coins, owned: Object.fromEntries(shop.owned.map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: {...(shop.chests || {})}, daily: shop.daily || null, created: Date.now()};
   const r = await db.tx(`users/${u}`, cur => cur ? undefined : prof);
   if(!r.committed) throw new Error("Questo nome è già usato: scegline un altro, oppure accedi");
   takeGuestShop();
@@ -2732,12 +2826,13 @@ async function login(name, pin){
   const h = await sha256(u + ":" + pin + ":" + p.salt);
   if(h !== p.pinHash){ ACC.failed++; setTimeout(() => { ACC.failed = 0; }, 60000); throw new Error("Codice sbagliato"); }
   // le fiche e gli oggetti di questo dispositivo si aggiungono all'account
-  const g = (shop.coins || shop.owned.length) ? takeGuestShop() : null;
+  const g = (shop.coins || shop.owned.length || Object.values(shop.chests || {}).some(n => n > 0)) ? takeGuestShop() : null;
   if(g){
     await db.tx(`users/${u}`, cur => {
       if(!cur) return null;
       cur.coins = (cur.coins || 0) + g.coins;
       cur.owned = {...(cur.owned || {}), ...Object.fromEntries(g.owned.map(id => [id, true]))};
+      cur.chests = {...(cur.chests || {})}; for(const k in g.chests) cur.chests[k] = (cur.chests[k] || 0) + g.chests[k];
       return cur;
     });
   }
@@ -2814,12 +2909,12 @@ async function initAccount(){
 // Due cartelle, un mazzo. Esce una carta alla volta a tempo: chi ce l'ha deve toccarla prima della carta dopo,
 // altrimenti è persa. Ogni combinazione completata toglie vita all'avversario: chi arriva a 0 perde.
 const DUEL_PTS = {coppia:2, doppia:3, tris:4, full:6, poker:6, colore:5, scala:5, reale:8, centro:1, angoli:4, diagonali:6};
-const DUEL_HP = 30, DUEL_CD = 3200, DUEL_WIN_ONLINE = 6;
+const DUEL_HP = 30, DUEL_CD = 3200, DUEL_WIN_ONLINE = 100;
 const SPEEDS = [{iv:5000, name:"Tranquilla"}, {iv:3500, name:"Normale"}, {iv:2500, name:"Fulmine"}];
 const CPUS = [
-  {name:"Nonno Pino", lv:"Facile", icon:"👴", p:.72, min:1500, max:4700, speed:0, reward:2},
-  {name:"Zia Carmela", lv:"Normale", icon:"👵", p:.87, min:900, max:3000, speed:1, reward:4},
-  {name:"Il Professore", lv:"Difficile", icon:"🧐", p:.96, min:450, max:1800, speed:2, reward:8}
+  {name:"Nonno Pino", lv:"Facile", icon:"👴", p:.72, min:1500, max:4700, speed:0, reward:20},
+  {name:"Zia Carmela", lv:"Normale", icon:"👵", p:.87, min:900, max:3000, speed:1, reward:40, chest:"comune"},
+  {name:"Il Professore", lv:"Difficile", icon:"🧐", p:.96, min:450, max:1800, speed:2, reward:80, chest:"comune"}
 ];
 const D = {on:false, timer:null, cpuT:[], unwatch:null, code:null, room:null, small:null};
 let SRV_OFF = 0;
@@ -2858,7 +2953,7 @@ function duelSetup(err, invite){
   $("duBox").innerHTML = `<h2>1 contro 1</h2>
     <p class="note">Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.</p>
     <h4>Contro il computer</h4>
-    <div class="ducpu">${CPUS.map((c,i) => `<button data-du="cpu" data-lv="${i}"><span class="lv">${c.icon}</span><span><b>${c.name}</b><small>${c.lv} · una carta ogni ${String(SPEEDS[c.speed].iv/1000).replace(".", ",")} secondi</small></span><span class="rw">${chipIcon(16)} +${c.reward}</span></button>`).join("")}</div>
+    <div class="ducpu">${CPUS.map((c,i) => `<button data-du="cpu" data-lv="${i}"><span class="lv">${c.icon}</span><span><b>${c.name}</b><small>${c.lv} · una carta ogni ${String(SPEEDS[c.speed].iv/1000).replace(".", ",")} secondi</small></span><span class="rw">${chipIcon(16)} +${c.reward}${c.chest ? `<span class="rwc">${chestSVG(c.chest)}</span>` : ""}</span></button>`).join("")}</div>
     <h4>Contro un amico</h4>
     ${nameField}
     <button class="big blue" data-du="create">Crea una sfida</button>
@@ -3021,12 +3116,12 @@ function duelFinish(again){
   const a = hpOf(D.me), b = hpOf(D.opp), res = a === b ? "draw" : a > b ? "win" : "lose";
   if(again && res === D.result) return;
   D.result = res;
-  const reward = res === "win" ? (D.mode === "cpu" ? D.cpu.reward : DUEL_WIN_ONLINE) : 0;
-  const got = reward && !D.paid && !(D.mode === "online" && duelRewarded(D.code + ":" + D.t0));
-  if(got){ D.paid = true; addCoinsMine(reward); }
+  const rw = res !== "win" ? null : D.mode === "cpu" ? {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}} : {coins: DUEL_WIN_ONLINE, chests: {epica: 1}};
+  const got = rw && !D.paid && !(D.mode === "online" && duelRewarded(D.code + ":" + D.t0));
+  if(got){ D.paid = true; grant(rw, D.mode === "online" ? "duel:" + D.code + ":" + D.t0 : null); }
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
-  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br><span class="wonchips">${chipIcon(22)} +${reward} fiche</span>` : "");
+  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "");
   duelAgainBtn();
   if(res === "win"){ play("zubbio"); burst(innerWidth/2, innerHeight*.4, 160); runFx(); }
   else if(res === "lose") play("pokeno");
@@ -3208,7 +3303,7 @@ function giftClick(e){
   giftTo = {u: g.dataset.gift, name: g.dataset.gname};
   $("giftTitle").textContent = `Regalo per ${giftTo.name}`;
   $("giftErr").textContent = "";
-  $("giftItem").innerHTML = Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
+  $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
   $("giftSheet").classList.add("on"); play("click");
   return true;
 }
@@ -3224,6 +3319,11 @@ async function sendGift(kind){
       const r = await giveCoins(u, n);
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = `${n} fiche`;
+    } else if(kind === "item" && $("giftItem").value.startsWith("chest:")){
+      const k = $("giftItem").value.slice(6);
+      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; applyReward(cur, {chests: {[k]: 1}}); return cur; });
+      if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
+      what = "una " + CHESTS[k].name;
     } else {
       const ids = kind === "all" ? Object.keys(ALL_ITEMS) : [$("giftItem").value];
       const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
@@ -3251,6 +3351,214 @@ function showGift(g){
   if(Date.now() - g.at > 864e5) return;
   play("chips", 10); play("point", 2); burst(innerWidth/2, innerHeight*.35, 120);
   mpToast(`🎁 <b>${esc(g.from)}</b> ti ha regalato ${esc(g.what)}!`);
+}
+
+/* ============ PREMI: GIORNALIERO E CASSE ============ */
+const CHESTS = {
+  comune: {name:"Cassa", desc:"Un oggetto a caso del negozio", wood:"#9a5b2c", dark:"#4a230c", band:"#d9b45a"},
+  epica: {name:"Cassa epica", desc:"Almeno un oggetto raro, spesso epico", wood:"#7a35c9", dark:"#2e0d57", band:"#f0d7ff"},
+  leggendaria: {name:"Cassa leggendaria", desc:"Un oggetto leggendario assicurato", wood:"#e0a419", dark:"#6b4300", band:"#fff6c8"}
+};
+const CHEST_ORDER = ["leggendaria", "epica", "comune"];
+const DAILY = [{coins:100}, {coins:150}, {coins:200}, {coins:250}, {coins:300}, {coins:400}, {coins:1000, chest:"epica"}];
+const MP_WIN = {coins:500, chests:{leggendaria:1}}, MP_PLAY = {chests:{comune:1}};
+let chestUid = 0;
+function chestSVG(type){
+  const c = CHESTS[type] || CHESTS.comune, u = "ch" + (++chestUid);
+  const glow = type === "leggendaria" ? "#ffe066" : type === "epica" ? "#d9a6ff" : "#ffe9a8";
+  return `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.wood}"/><stop offset="1" stop-color="${c.dark}"/></linearGradient>
+    <radialGradient id="${u}g"><stop offset="0" stop-color="${glow}" stop-opacity=".95"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>
+    <ellipse class="glowc" cx="60" cy="46" rx="58" ry="40" fill="url(#${u}g)"/>
+    <rect x="10" y="46" width="100" height="48" rx="7" fill="url(#${u}w)" stroke="${c.dark}" stroke-width="3"/>
+    <path d="M14 60h92M14 78h92" stroke="${c.dark}" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="22" y="46" width="11" height="48" fill="${c.band}" stroke="${c.dark}" stroke-width="2"/><rect x="87" y="46" width="11" height="48" fill="${c.band}" stroke="${c.dark}" stroke-width="2"/>
+    <g class="lid"><path d="M10 48V34Q10 12 60 12Q110 12 110 34V48Z" fill="url(#${u}w)" stroke="${c.dark}" stroke-width="3"/>
+      <path d="M22 48V22Q27 16 33 15V48ZM87 48V15Q93 16 98 22V48Z" fill="${c.band}" stroke="${c.dark}" stroke-width="2"/>
+      ${type === "leggendaria" ? `<path d="M50 30l5-8 5 6 5-6 5 8z" fill="#fff6c8" stroke="${c.dark}" stroke-width="1.5"/>` : type === "epica" ? `<path d="M60 20l4 6-4 6-4-6z" fill="#f0d7ff" stroke="${c.dark}" stroke-width="1.5"/>` : ""}</g>
+    <rect x="51" y="40" width="18" height="20" rx="4" fill="${c.band}" stroke="${c.dark}" stroke-width="2.5"/><circle cx="60" cy="48" r="3" fill="${c.dark}"/><path d="M60 50v5" stroke="${c.dark}" stroke-width="2.5"/></svg>`;
+}
+// --- dare premi (fiche e casse), una volta sola per chiave ---
+const today = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+function applyReward(cur, rw, key){
+  if(key){
+    cur.credited = {...(cur.credited || {})};
+    if(cur.credited[key]) return false;
+    cur.credited[key] = 1;
+    const ks = Object.keys(cur.credited); if(ks.length > 60) delete cur.credited[ks[0]];
+  }
+  cur.coins = (cur.coins || 0) + (rw.coins || 0);
+  cur.chests = {...(cur.chests || {})};
+  for(const k in (rw.chests || {})) cur.chests[k] = (cur.chests[k] || 0) + rw.chests[k];
+  return true;
+}
+function takeProfile(v){
+  if(!v) return;
+  shop.coins = Math.max(0, +v.coins || 0); shop.chests = v.chests || {}; shop.daily = v.daily || null;
+  if(v.owned) shop.owned = Array.isArray(v.owned) ? v.owned : Object.keys(v.owned);
+  renderWallets();
+}
+async function grant(rw, key){
+  if(ACC.u && MP.db){
+    try{
+      const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return applyReward(cur, rw, key) ? cur : undefined; });
+      if(r.committed && r.value){ takeProfile(r.value); return true; }
+    }catch(e){}
+    return false;
+  }
+  const ok = applyReward(shop, rw, key);
+  if(ok){ saveShop(); renderWallets(); }
+  return ok;
+}
+function rewardHTML(rw){
+  const parts = [];
+  if(rw.coins) parts.push(`<span class="wonchips">${chipIcon(22)} +${rw.coins} fiche</span>`);
+  for(const k in (rw.chests || {})) parts.push(`<span>${chestSVG(k)} ${rw.chests[k] > 1 ? rw.chests[k] + " × " : ""}${CHESTS[k].name}</span>`);
+  return `<div class="rwl">${parts.join("")}</div>`;
+}
+
+// --- premio del giorno: 7 giorni di fila, se salti un giorno si riparte dal giorno 1 ---
+function dailyCalc(d){
+  if(d && d.last === today()) return {can:false, day:d.streak || 1};
+  return {can:true, day: d && d.last === today(-1) ? ((d.streak || 0) % 7) + 1 : 1};
+}
+function renderDaily(fresh){
+  const s = dailyCalc(shop.daily);
+  $("dailyGrid").innerHTML = DAILY.map((rw,i) => {
+    const n = i + 1, st = (s.can ? n < s.day : n <= s.day) ? "got" : s.can && n === s.day ? "today" : "";
+    return `<div class="dt ${st} ${n === 7 ? "big" : ""} ${fresh === n ? "claimed" : ""}"><small>Giorno ${n}</small>${n === 7 ? chestSVG(rw.chest) : chipIcon(30)}<b>${rw.coins}${rw.chest ? " + " + CHESTS[rw.chest].name : ""}</b></div>`;
+  }).join("");
+  $("dailyNote").textContent = s.can ? "Torna ogni giorno per premi sempre più grandi: se salti un giorno si riparte dal giorno 1." : `Già riscattato oggi. Torna domani per il giorno ${s.day % 7 + 1}!`;
+  $("dailyGo").disabled = !s.can;
+  $("dailyGo").textContent = s.can ? `Riscatta il giorno ${s.day}` : "Torna domani";
+}
+function openDaily(){ renderDaily(); $("dailySheet").classList.add("on"); }
+async function claimDaily(){
+  const s = dailyCalc(shop.daily);
+  if(!s.can) return;
+  const day = s.day, rw = DAILY[day - 1], d = today();
+  const apply = cur => {
+    const c = dailyCalc(cur.daily);
+    if(!c.can || c.day !== day) return false;
+    applyReward(cur, {coins: rw.coins, chests: rw.chest ? {[rw.chest]: 1} : {}});
+    cur.daily = {streak: day, last: d};
+    return true;
+  };
+  $("dailyGo").disabled = true;
+  let ok = false;
+  if(ACC.u && MP.db){
+    try{ const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return apply(cur) ? cur : undefined; }); if(r.committed && r.value){ takeProfile(r.value); ok = true; } }catch(e){}
+  } else { ok = apply(shop); if(ok){ saveShop(); renderWallets(); } }
+  if(!ok){ renderDaily(); return; }
+  renderDaily(day);
+  const t = $("dailyGrid").children[day - 1].getBoundingClientRect();
+  play("chips", 12); play("point", day === 7 ? 3 : 1); burst(t.left + t.width/2, t.top + t.height/2, day === 7 ? 160 : 90);
+  mpToast(`+${rw.coins} fiche${rw.chest ? " e una " + CHESTS[rw.chest].name : ""}!`);
+}
+$("goDaily").onclick = () => { play("click"); openDaily(); };
+$("dailyGo").onclick = claimDaily;
+$("dailyClose").onclick = () => $("dailySheet").classList.remove("on");
+$("dailySheet").onclick = e => { if(e.target.id === "dailySheet") $("dailySheet").classList.remove("on"); };
+let dailyAuto = false;
+function maybeDaily(){
+  if(dailyAuto || !$("home").classList.contains("on") || !dailyCalc(shop.daily).can) return;
+  if(ACC.u && !ACC.user) return;   // aspetta che arrivi l'account
+  dailyAuto = true; setTimeout(openDaily, 600);
+}
+
+// --- casse ---
+const POOL = () => Object.values(ALL_ITEMS).filter(it => it.price > 0);
+const CHEST_W = {comune:{c:55, r:30, e:12, l:3}, epica:{r:55, e:35, l:10}};
+const pickR = a => a[Math.floor(Math.random() * a.length)];
+const dupCoins = it => Math.max(15, Math.round(it.price * .4));
+function rollChest(type, owned){
+  if(type === "leggendaria"){
+    for(const r of ["l", "e", "r"]){ const fr = POOL().filter(it => rarOf(it) === r && !owned.has(it.id)); if(fr.length) return {id: pickR(fr).id}; }
+    return {coins: 3000};
+  }
+  const w = CHEST_W[type] || CHEST_W.comune;
+  let x = Math.random() * 100, rar = null;
+  for(const [k,v] of Object.entries(w)){ if((x -= v) < 0){ rar = k; break; } }
+  rar = rar || Object.keys(w).pop();
+  const ofR = POOL().filter(it => rarOf(it) === rar), fresh = ofR.filter(it => !owned.has(it.id));
+  // di solito esce qualcosa di nuovo, a volte un doppione (che diventa fiche)
+  return {id: (fresh.length && Math.random() < .8 ? pickR(fresh) : pickR(ofR)).id};
+}
+function renderChests(){
+  const ch = shop.chests || {};
+  $("chestList").innerHTML = CHEST_ORDER.map(k => `<div class="chrow ${k}">${chestSVG(k)}<span><b>${CHESTS[k].name}</b><small>${CHESTS[k].desc}</small></span>
+    <span><span class="n">×${ch[k] || 0}</span><button class="big ${k === "leggendaria" ? "gold" : k === "epica" ? "blue" : "ghost"}" data-open="${k}" ${ch[k] > 0 ? "" : "disabled"}>Apri</button></span></div>`).join("");
+}
+function openChests(){ play("click"); renderChests(); $("chestSheet").classList.add("on"); }
+$("goChests").onclick = openChests;
+$("chestClose").onclick = () => $("chestSheet").classList.remove("on");
+$("chestSheet").onclick = e => { if(e.target.id === "chestSheet") $("chestSheet").classList.remove("on"); };
+$("chestList").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if(b && !b.disabled) openChest(b.dataset.open); });
+const CO = {busy:false, type:null, pick:null};
+async function openChest(type){
+  if(CO.busy || !((shop.chests || {})[type] > 0)) return;
+  CO.busy = true;
+  const owned = new Set(shop.owned), pick = rollChest(type, owned), it = pick.id && ALL_ITEMS[pick.id];
+  const dup = !!(it && owned.has(it.id));
+  const apply = cur => {
+    if(!((cur.chests || {})[type] > 0)) return false;
+    cur.chests = {...cur.chests, [type]: cur.chests[type] - 1};
+    if(it){
+      const has = Array.isArray(cur.owned) ? cur.owned.includes(it.id) : !!(cur.owned || {})[it.id];
+      if(has) cur.coins = (cur.coins || 0) + dupCoins(it);
+      else if(Array.isArray(cur.owned)) cur.owned = [...cur.owned, it.id];
+      else cur.owned = {...(cur.owned || {}), [it.id]: true};
+    } else cur.coins = (cur.coins || 0) + pick.coins;
+    return true;
+  };
+  let ok = false;
+  if(ACC.u && MP.db){
+    try{ const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return apply(cur) ? cur : undefined; }); if(r.committed && r.value){ takeProfile(r.value); ok = true; } }catch(e){}
+  } else { ok = apply(shop); if(ok){ saveShop(); renderWallets(); } }
+  if(!ok){ CO.busy = false; dialog("Non riuscito", "Non riesco ad aprire la cassa: riprova tra poco.", [["Ok", null, 1]]); return; }
+  CO.type = type; CO.pick = pick; CO.dup = dup;
+  renderChests();
+  $("chestSheet").classList.remove("on");
+  const ov = $("chestOpen");
+  ov.className = "on shake"; document.body.classList.add("chesting");
+  $("coChest").innerHTML = chestSVG(type); $("coReveal").innerHTML = ""; $("coBtns").innerHTML = "";
+  play("deal");
+  setTimeout(() => {
+    ov.className = "on open";
+    const rar = it ? rarOf(it) : "l", cols = {c:["#ffffff","#cfd6dd","#9aa5b1"], r:["#7fc0ff","#3d8bff","#ffffff"], e:["#e0b3ff","#b84dff","#ffffff"], l:["#ffe066","#ffd700","#ff9f1c","#ffffff"]}[rar];
+    const r = $("coChest").getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, rar === "l" ? 200 : rar === "e" ? 150 : 100, cols);
+    play(rar === "l" || rar === "e" ? "zubbio" : "point", 2);
+    if(rar === "l") runFx();
+    setTimeout(revealChest, 650);
+  }, 1300);
+}
+function revealChest(){
+  const {type, pick, dup} = CO, it = pick.id && ALL_ITEMS[pick.id];
+  $("chestOpen").classList.add("revealed");
+  if(it){
+    const rar = rarOf(it), cat = CAT_OF[it.id];
+    $("coReveal").innerHTML = `<div class="cocard r-${rar}"><span class="rar">${RAR[rar]}</span><div class="pv copv">${preview(cat, it)}</div><b>${it.name}</b><small>${SHOP_ITEMS[cat].title}</small>${dup ? `<em>Ce l'avevi già: +${dupCoins(it)} fiche</em>` : `<em class="new">NUOVO!</em>`}</div>`;
+  } else $("coReveal").innerHTML = `<div class="cocard r-l"><div class="cocoins">${chipIcon(56)} +${pick.coins}</div><b>Fiche</b><small>Hai già tutti gli oggetti!</small></div>`;
+  const left = (shop.chests || {})[type] || 0;
+  $("coBtns").innerHTML = (it && !dup ? `<button class="big gold" data-co="use">Usa subito</button>` : "") +
+    (left > 0 ? `<button class="big blue" data-co="again">Apri un'altra ${CHESTS[type].name} (${left})</button>` : "") +
+    `<button class="big ghost" data-co="close">Chiudi</button>`;
+  CO.busy = false;
+}
+$("coBtns").addEventListener("click", e => {
+  const b = e.target.closest("[data-co]"); if(!b) return;
+  const a = b.dataset.co;
+  if(a === "use"){ play("lock"); equip(CO.pick.id); closeChestOpen(); mpToast(`<b>${esc(ALL_ITEMS[CO.pick.id].name)}</b> in uso!`); }
+  else if(a === "again"){ closeChestOpen(); openChest(CO.type); }
+  else { play("click"); closeChestOpen(); }
+});
+function closeChestOpen(){ $("chestOpen").className = ""; document.body.classList.remove("chesting"); }
+document.addEventListener("click", e => { if(e.target.closest("[data-openchests]")){ e.preventDefault(); openChests(); } });
+function renderHomeBadges(){
+  const n = Object.values(shop.chests || {}).reduce((s,x) => s + (x > 0 ? x : 0), 0);
+  $("chestN").textContent = n ? n : "";
+  $("dailyDot").classList.toggle("on", dailyCalc(shop.daily).can);
+  if(!$("chestIco").firstChild){ $("chestIco").innerHTML = chestSVG(n ? "leggendaria" : "comune"); $("dailyIco").innerHTML = `<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e0233a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff4f5e"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd23f"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" fill="none" stroke="#ffd23f" stroke-width="2"/></svg>`; }
 }
 
 /* ============ LINGUA (italiano / inglese) ============ */
@@ -3340,13 +3648,29 @@ const EN = {
   "HAI VINTO!":"YOU WIN!", "HAI PERSO":"YOU LOSE", "PAREGGIO":"DRAW", "FINE":"OVER", "VIA!":"GO!", "Rivincita":"Rematch", "Aspetta la rivincita…":"Waiting for the rematch…", "L'avversario è uscito":"Your opponent left", "L'avversario ha lasciato la sfida.":"Your opponent left the duel.",
   "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore.":"If you leave, the duel ends for the other player too.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
   "In attesa…":"Waiting…", "Velocità delle carte":"Card speed", "Aspetta l'avversario…":"Waiting for your opponent…", "Inizia la sfida!":"Start the duel!", "Sfida chiusa":"Duel closed", "Non fai più parte di questa sfida.":"You're no longer part of this duel.",
-  "Questa sfida non esiste più.":"This duel no longer exists.", "Sfida in corso":"Duel in progress", "Questi due stanno già giocando.":"These two are already playing.", "Questa sfida ha già due giocatori":"This duel already has two players", "Questa sfida è già iniziata":"This duel has already started", "Tu":"You"
+  "Questa sfida non esiste più.":"This duel no longer exists.", "Sfida in corso":"Duel in progress", "Questi due stanno già giocando.":"These two are already playing.", "Questa sfida ha già due giocatori":"This duel already has two players", "Questa sfida è già iniziata":"This duel has already started", "Tu":"You",
+  // premi e casse
+  "Premio del giorno":"Daily reward", "Casse":"Chests", "Le tue casse":"Your chests", "Cassa":"Chest", "Cassa epica":"Epic chest", "Cassa leggendaria":"Legendary chest",
+  "una Cassa":"a Chest", "una Cassa epica":"an Epic chest", "una Cassa leggendaria":"a Legendary chest",
+  "Un oggetto a caso del negozio":"A random item from the shop", "Almeno un oggetto raro, spesso epico":"At least a rare item, often epic", "Un oggetto leggendario assicurato":"A guaranteed legendary item", "Apri":"Open",
+  "Come si ottengono: vinci contro Zia Carmela o il Professore (Cassa), finisci una partita multigiocatore (Cassa), vinci una sfida online o arriva al giorno 7 del premio del giorno (Cassa epica), vinci una partita multigiocatore (Cassa leggendaria).":"How to get them: beat Aunt Carmela or The Professor (Chest), finish a multiplayer game (Chest), win an online duel or reach day 7 of the daily reward (Epic chest), win a multiplayer game (Legendary chest).",
+  "Torna ogni giorno per premi sempre più grandi: se salti un giorno si riparte dal giorno 1.":"Come back every day for bigger and bigger rewards: if you skip a day you start again from day 1.",
+  "Torna domani":"Come back tomorrow", "Usa subito":"Use it now", "NUOVO!":"NEW!", "Fiche":"Chips", "Hai già tutti gli oggetti!":"You already have every item!", "in uso!":"in use!", "Apri la cassa":"Open the chest",
+  "Hai vinto la partita!":"You won the game!", "Grazie per aver giocato!":"Thanks for playing!", "Non riesco ad aprire la cassa: riprova tra poco.":"I couldn't open the chest: try again in a moment.", "Casse":"Chests"
 };
 const RK_EN = {Asso:"Ace", Jack:"Jack", Donna:"Queen", Re:"King"}, SU_EN = {cuori:"hearts", quadri:"diamonds", fiori:"clubs", picche:"spades"};
 const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|picche)$/, (m,r,su) => `${RK_EN[r] || r} of ${SU_EN[su]}`);
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Riscatta il giorno (\d+)$/, (m,n) => `Claim day ${n}`],
+  [/^Giorno (\d+)$/, (m,n) => `Day ${n}`],
+  [/^(\d+) \+ (.+)$/, (m,n,w) => `${n} + ${EN[w] || w}`],
+  [/^Già riscattato oggi\. Torna domani per il giorno (\d+)!$/, (m,n) => `Already claimed today. Come back tomorrow for day ${n}!`],
+  [/^\+(\d+) fiche( e una (.+))?!$/, (m,n,x,w) => `+${n} chips${w ? " and " + (EN["una " + w] || w) : ""}!`],
+  [/^Apri un'altra (.+) \((\d+)\)$/, (m,w,n) => `Open another ${EN[w] || w} (${n})`],
+  [/^Ce l'avevi già: \+(\d+) fiche$/, (m,n) => `You already had it: +${n} chips`],
+  [/^(\d+) × (.+)$/, (m,n,w) => `${n} × ${EN[w] || w}`],
   [/^Cartella (\d+)$/, (m,n) => `Board ${n}`],
   [/^Cartella (\d+), di (.+)$/, (m,n,w) => `Board ${n}, ${w}'s`],
   [/^Carta (\d+) di 52: (.+)$/, (m,n,c) => `Card ${n} of 52: ${enCard(c)}`],
@@ -3469,6 +3793,7 @@ const startCode = location.hash.slice(1).toUpperCase();
 if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
 else showScreen("home");
 setLang(LANG.cur);
+renderHomeBadges(); setTimeout(maybeDaily, 1200);
 }
 </script>
 </body>
