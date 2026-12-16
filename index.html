@@ -2625,7 +2625,7 @@ async function login(name, pin){
   const g = (shop.coins || shop.owned.length) ? takeGuestShop() : null;
   if(g){
     await db.tx(`users/${u}`, cur => {
-      if(!cur) return undefined;
+      if(!cur) return null;
       cur.coins = (cur.coins || 0) + g.coins;
       cur.owned = {...(cur.owned || {}), ...Object.fromEntries(g.owned.map(id => [id, true]))};
       return cur;
@@ -2705,7 +2705,8 @@ function renderAdmin(){
   const box = $("shopAdmin");
   box.innerHTML = isAdmin() ? `<b>Pannello admin</b><input id="admAmt" type="number" inputmode="numeric" min="1" value="1000" aria-label="Fiche da aggiungere"><button class="big gold" data-adm="add">Aggiungi fiche</button>` : "";
 }
-const giveCoins = (u, n) => MP.db.tx(`users/${u}`, cur => { if(!cur) return undefined; cur.coins = (cur.coins || 0) + n; return cur; });
+// se i dati non sono ancora scaricati Firebase passa prima "null": si risponde null e lui riprova con i dati veri
+const giveCoins = (u, n) => MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.coins = (cur.coins || 0) + n; return cur; });
 async function adminAddSelf(){
   if(!isAdmin()) return;
   const n = Math.floor(+$("admAmt").value || 0);
@@ -2735,12 +2736,12 @@ async function sendGift(kind){
       const n = Math.floor(+$("giftAmt").value || 0);
       if(n < 1) throw new Error("Scrivi quante fiche");
       const r = await giveCoins(u, n);
-      if(!r.committed) throw new Error("Questo account non esiste più");
+      if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = `${n} fiche`;
     } else {
       const ids = kind === "all" ? Object.keys(ALL_ITEMS) : [$("giftItem").value];
-      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return undefined; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
-      if(!r.committed) throw new Error("Questo account non esiste più");
+      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
+      if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
     }
     await MP.db.update(`users/${u}`, {gift: {from, what, at: Date.now()}});
