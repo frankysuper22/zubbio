@@ -78,6 +78,42 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
   .logo{font-size:40px}
   .side .panel{padding:8px}.side>*{flex-basis:140px}
 }
+/* ---------- telefono in verticale ---------- */
+@media (max-width:599px) and (orientation:portrait){
+  #app{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));gap:8px}
+  .logo{font-size:32px}
+  .main{gap:8px}
+  .rim{border-radius:18px}
+  #board{border-radius:12px}
+  .side{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .side>*{flex:1 1 0;max-width:none}
+  #app{gap:6px}
+  .main{gap:6px}
+  .side .panel{padding:4px 6px;border-radius:12px}
+  .gp{flex:1.6 1 0!important}
+  .gp h4{display:none}
+  .side .goals{gap:3px;height:100%;align-content:center}
+  .side .goal{padding:3px 5px;font-size:11px;gap:4px;white-space:nowrap;border-radius:7px}
+  .side .goal i{width:8px;height:8px}
+  .side #histBox{position:relative}
+  .side #histBox h4{position:absolute;top:3px;right:7px;margin:0;font-size:0}
+  .side #histBox #hc{font-size:16px}
+  .side .fan{height:42px}
+  .side .fan .mini,.side .fan .empty{width:30px;height:42px}
+  .side .fan .empty{font-size:9px}
+  .side #status{flex:0 0 44px;justify-content:center;padding:4px}
+  .side #status svg{width:28px;height:28px}
+  .side #status span{display:none}
+}
+@media (max-width:599px) and (orientation:portrait) and (max-height:720px){
+  .logo{font-size:26px}
+  .brand svg{display:none}
+}
+#board.phone{grid-template-columns:repeat(5,var(--cw));grid-template-rows:none;row-gap:2px}
+#board.phone .rtag{grid-column:1/-1;writing-mode:horizontal-tb;transform:none;justify-self:start;height:var(--rh);padding:0 9px;margin-top:2px;font-size:10px}
+#board.phone .rtag:first-child{margin-top:0}
+#board.phone .spacer{display:none}
+#board.phone .ctag{height:var(--bh);font-size:10px;padding:0 2px}
 
 /* ---------- table ---------- */
 .rim{padding:var(--pad);border-radius:26px;background:linear-gradient(150deg,#8a5230,#5a2d15 45%,#371808);
@@ -92,7 +128,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 .tag.pop{animation:tagpop .6s cubic-bezier(.3,1.8,.5,1)}
 @keyframes tagpop{40%{scale:1.25}}
 
-.card{position:relative;perspective:1000px;cursor:pointer;outline-offset:4px}
+.card{position:relative;height:var(--ch);perspective:1000px;cursor:pointer;outline-offset:4px}
 .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
 .card.down .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:calc(var(--cw) * .072);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -243,7 +279,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
   <div class="main">
     <div id="stage"><div class="rim"><div id="board"></div></div></div>
     <aside class="side">
-      <div class="panel"><h4>Traguardi</h4>
+      <div class="panel gp"><h4>Traguardi</h4>
         <div class="goals">
           <div class="goal" id="g-centro"><i></i>Centro</div>
           <div class="goal" id="g-angoli"><i></i>Angoli</div>
@@ -332,7 +368,20 @@ function faceArt(r,s,col){
     top + `<text x="125" y="230" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="112" fill="${col}">${r}</text>` + pip(s,125,270,40);
 }
 const svgCache = {};
-function cardSVG(name){
+// Carta "a numeri grandi": per gli schermi piccoli (telefono, storico)
+function bigCardSVG(name){
+  const key = name + "|big";
+  if(svgCache[key]) return svgCache[key];
+  const {s,r} = parse(name), col = isRed(s) ? RED : BLK, face = "JQK".includes(r);
+  const ten = r === "10";
+  const frame = face ? `<rect x="12" y="12" width="226" height="326" rx="12" fill="url(#${isRed(s) ? "tintR" : "tintB"})" stroke="url(#goldG)" stroke-width="5"/>`+
+    `<path d="M160 96 154 50l24 20 22-34 22 34 24-20-6 46z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="4" stroke-linejoin="round" transform="translate(-14 0) scale(.95)"/>` : "";
+  return svgCache[key] = `<svg viewBox="0 0 250 350" fill="${col}" aria-hidden="true"><rect x="1" y="1" width="248" height="348" rx="18" fill="url(#paper)" stroke="#d9d2c2" stroke-width="2"/>${frame}`+
+    `<text x="${ten ? 14 : 24}" y="132" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="${ten ? 108 : 132}"${ten ? ` letter-spacing="-8"` : ""} fill="${col}">${r}</text>`+
+    pip(s,68,186,84) + pip(s,166,268,124) + `</svg>`;
+}
+function cardSVG(name, big){
+  if(big) return bigCardSVG(name);
   if(svgCache[name]) return svgCache[name];
   const {s,r} = parse(name), col = isRed(s) ? RED : BLK;
   let body;
@@ -485,29 +534,44 @@ function buildBoard(){
     h += `<div class="tag rtag" id="rt${r}"><span>${ROW_NAMES[r]}</span></div>`;
     for(let c=0;c<5;c++) h += `<div class="card" data-i="${r*5+c}" role="button" tabindex="0"><div class="inner"><div class="face front"></div><div class="face back">${BACK}</div></div></div>`;
   }
-  h += `<div></div>` + COL_NAMES.map((n,c) => `<div class="tag ctag" id="ct${c}"><span>${n}</span></div>`).join("");
+  h += `<div class="spacer"></div>` + COL_NAMES.map((n,c) => `<div class="tag ctag" id="ct${c}"><span>${n}</span></div>`).join("");
   $("board").innerHTML = h;
   cardEls = [...document.querySelectorAll(".card")];
 }
 function syncCards(){
   cardEls.forEach((el,i) => {
     const c = cards[i];
-    if(el.dataset.n !== c.name){ el.dataset.n = c.name; el.querySelector(".front").innerHTML = cardSVG(c.name); }
+    const key = c.name + (bigCards ? "|big" : "");
+    if(el.dataset.n !== key){ el.dataset.n = key; el.querySelector(".front").innerHTML = cardSVG(c.name, bigCards); }
     el.classList.toggle("down", !c.up);
     el.setAttribute("aria-label", cardName(c.name) + (c.up ? "" : ", girata"));
   });
 }
+const PHONE = matchMedia("(max-width:599px) and (orientation:portrait)");
+let bigCards = false;
 function sizeBoard(){
   const st = $("stage").getBoundingClientRect(), b = $("board").style;
-  const small = Math.min(st.width, st.height) < 520;
-  const pad = small ? 7 : 11, ip = small ? 7 : 12, lw = small ? 22 : 30, bh = small ? 22 : 28;
-  const gap = Math.max(4, Math.min(10, st.width/110));
-  const fromW = (st.width - 2*(pad+ip) - lw - 5*gap) / 5;
-  const fromH = ((st.height - 2*(pad+ip) - bh - 5*gap) / 5) / 1.4;
+  const phone = PHONE.matches;
+  $("board").classList.toggle("phone", phone);
+  let pad, ip, lw, bh, gap, rh = 13, fromW, fromH;
+  if(phone){
+    // telefono: niente colonna a sinistra, i nomi delle righe stanno sopra ogni riga
+    pad = 4; ip = 6; lw = 0; bh = 20; gap = 4;
+    fromW = (st.width - 2*(pad+ip) - 4*gap) / 5;
+    fromH = ((st.height - 2*(pad+ip) - bh - 5*(rh+2) - 10*2) / 5) / 1.4;
+  } else {
+    const small = Math.min(st.width, st.height) < 520;
+    pad = small ? 7 : 11; ip = small ? 7 : 12; lw = small ? 22 : 30; bh = small ? 22 : 28;
+    gap = Math.max(4, Math.min(10, st.width/110));
+    fromW = (st.width - 2*(pad+ip) - lw - 5*gap) / 5;
+    fromH = ((st.height - 2*(pad+ip) - bh - 5*gap) / 5) / 1.4;
+  }
   const cw = Math.max(30, Math.min(fromW, fromH, 170));
   document.querySelector(".rim").style.setProperty("--pad", pad+"px");
-  b.setProperty("--ip", ip+"px"); b.setProperty("--lw", lw+"px"); b.setProperty("--bh", bh+"px");
+  b.setProperty("--ip", ip+"px"); b.setProperty("--lw", lw+"px"); b.setProperty("--bh", bh+"px"); b.setProperty("--rh", rh+"px");
   b.setProperty("--gap", gap+"px"); b.setProperty("--cw", cw+"px"); b.setProperty("--ch", cw*1.4+"px");
+  const big = phone || cw < 72;
+  if(big !== bigCards){ bigCards = big; if(cardEls.length) syncCards(); }
 }
 new ResizeObserver(() => { sizeBoard(); fxSize(); }).observe($("stage"));
 
@@ -700,14 +764,14 @@ function renderHistory(anim){
   const last = history.slice(-3);
   const rot = last.length === 1 ? [0] : last.length === 2 ? [-9,9] : [-14,0,14];
   $("fan").innerHTML = history.length
-    ? last.map((n,i) => `<div class="mini" style="transform:translateX(${rot[i]*1.6}px) rotate(${rot[i]}deg);z-index:${i}">${cardSVG(n)}</div>`).join("")
+    ? last.map((n,i) => `<div class="mini" style="transform:translateX(${rot[i]*1.6}px) rotate(${rot[i]}deg);z-index:${i}">${cardSVG(n, true)}</div>`).join("")
     : `<div class="empty">Vuoto</div>`;
   if(anim && !RM.matches){ const top = $("fan").lastElementChild; top && top.animate([{transform:"translateY(-30px) scale(1.3)",opacity:0},{transform:top.style.transform,opacity:1}],{duration:350,easing:"cubic-bezier(.3,1.5,.5,1)"}); }
 }
 $("histBox").onclick = () => {
   if(!history.length) return;
   play("click");
-  $("hgrid").innerHTML = history.map((n,i) => `<div title="${cardName(n)}"><b>${i+1}</b>${cardSVG(n)}</div>`).reverse().join("");
+  $("hgrid").innerHTML = history.map((n,i) => `<div title="${cardName(n)}"><b>${i+1}</b>${cardSVG(n, true)}</div>`).reverse().join("");
   $("sheet").classList.add("on"); $("closeH").focus();
 };
 $("closeH").onclick = () => $("sheet").classList.remove("on");
