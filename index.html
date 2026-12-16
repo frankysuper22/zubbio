@@ -7,13 +7,13 @@
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@900&family=IM+Fell+English+SC&family=Bangers&family=Press+Start+2P&family=Limelight&family=Orbitron:wght@900&family=Cinzel:wght@900&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#1e8a5a;--bg2:#106040;--bg3:#06301f;--f1:#24a06a;--f2:#13734a;--f3:#0c5234;--gold:#f2c14e;--gold-l:#fff1b0;--gold-d:#a8741c;--red:#d7263d;--ink:#fff;--panel:rgba(0,0,0,.28);--line:rgba(255,255,255,.14);color-scheme:dark}
+:root{--tableBg:radial-gradient(ellipse 90% 70% at 50% 40%,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%);--bg1:#1e8a5a;--bg2:#106040;--bg3:#06301f;--f1:#24a06a;--f2:#13734a;--f3:#0c5234;--gold:#f2c14e;--gold-l:#fff1b0;--gold-d:#a8741c;--red:#d7263d;--ink:#fff;--panel:rgba(0,0,0,.28);--line:rgba(255,255,255,.14);color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{color:var(--ink);font:800 15px/1.3 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;
-  background:radial-gradient(ellipse 90% 70% at 50% 40%,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%) fixed,var(--bg3)}
+  background:var(--tableBg);background-color:var(--bg3);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
   background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(115deg,rgba(0,0,0,.08) 0 2px,transparent 2px 5px)}
 button,select{font:inherit;color:inherit}
@@ -227,7 +227,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 
 /* ---------- menu iniziale ---------- */
 .screen{position:fixed;inset:0;z-index:85;display:none;place-items:center;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse 90% 70% at 50% 40%,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%) var(--bg3)}
+  background:var(--tableBg);background-color:var(--bg3)}
 .screen.on{display:grid}
 .home{display:grid;justify-items:center;gap:20px;text-align:center;width:min(440px,100%)}
 .home .logo{font-size:clamp(58px,17vw,100px)}
@@ -350,6 +350,51 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
 .pkprize{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,224,102,.45);font-size:clamp(16px,2.3vw,22px);text-align:left;animation:dlgIn .4s cubic-bezier(.3,1.5,.5,1)}
 .pkprize:empty{display:none}
+/* ---------- personalizzazioni avanzate ---------- */
+body.anim-aurora,body.anim-aurora .screen,.anim-aurora-pv{background-size:400% 400%!important;animation:aurora 18s ease-in-out infinite}
+@keyframes aurora{50%{background-position:100% 50%}}
+body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(1.8px 1.8px at 30% 22%,#fff 50%,transparent 55%) 0 0/310px 310px,radial-gradient(1.4px 1.4px at 72% 58%,#fff 50%,transparent 55%) 0 0/230px 230px;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}
+.card.spin{animation:spin3 .75s cubic-bezier(.3,1.3,.5,1);z-index:3}
+@keyframes spin3{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.22)}100%{transform:rotate(360deg) scale(1)}}
+.card.glowfx .face,.gdemo.glowfx .face{animation:glowfx .9s ease-out}
+@keyframes glowfx{30%{box-shadow:0 0 0 3px var(--gl),0 0 30px 12px var(--gl)}}
+.shopcoll{margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:#e6f5ec}
+.shopcoll b{color:#ffe066}
+.cbar{flex:1;max-width:260px;height:9px;border-radius:9px;background:#0006;overflow:hidden}
+.cbar i{display:block;height:100%;background:linear-gradient(90deg,#4dc3ff,#b84dff,#ffd700)}
+.item{position:relative}
+.item .rar{position:absolute;top:8px;left:8px;z-index:2;font-size:10px;font-weight:900;padding:2px 8px;border-radius:99px;background:#5b6573;color:#fff}
+.item.r-r{border-color:rgba(77,163,255,.55)}.item.r-r .rar{background:#2f7be0}
+.item.r-e{border-color:rgba(184,77,255,.6);background:linear-gradient(#2a1340aa,#0003)}.item.r-e .rar{background:#8a3ad8}
+.item.r-l{border:2px solid transparent;background:linear-gradient(#2a2008,#120c02) padding-box,linear-gradient(120deg,#ffd700,#ff6ec7,#6ed2ff,#ffd700) border-box;background-size:100% 100%,300% 300%;animation:legend 4s linear infinite}
+.item.r-l .rar{background:linear-gradient(90deg,#ffd700,#ff9f1c);color:#3a1d00}
+@keyframes legend{to{background-position:0 0,300% 0}}
+.item.eq{border-color:var(--gold)!important}
+.item .desc{font-size:12px;color:#cfe9dc;font-weight:700;min-height:2.4em}
+.decks{display:flex;justify-content:center;align-items:center;height:100%}
+.decks svg{height:112px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.decks svg:first-child{transform:rotate(-8deg) translateX(10px)}
+.decks svg:last-child{transform:rotate(8deg) translateX(-10px)}
+.tpv{width:100%;height:100%;border-radius:14px;border:3px solid #5a2d15;display:grid;place-items:center;box-shadow:0 4px 8px rgba(0,0,0,.4);overflow:hidden}
+.tfelt{width:62%;height:62%;border-radius:10px;border:5px solid #5a2d15;box-shadow:inset 0 0 0 2px rgba(242,193,78,.7)}
+.gdemo{position:relative;width:78px;height:109px;perspective:600px}
+.gdemo .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
+.gdemo.down .inner{transform:rotateY(180deg)}
+.gdemo .face{position:absolute;inset:0;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.gdemo .face svg{width:100%;height:100%}
+.gdemo .back{transform:rotateY(180deg)}
+.gdemo.spin{animation:spin3 .75s cubic-bezier(.3,1.3,.5,1)}
+.fwtag{width:100%;font-size:11px;color:#ffe066;font-weight:800}
+.nm-fire{background-image:linear-gradient(90deg,#ff3d00,#ffb300,#fff176,#ffb300,#ff3d00);animation-duration:1.6s!important}
+.nm-ice{background-image:linear-gradient(90deg,#9fdcff,#ffffff,#7fd4ff,#e6f7ff,#9fdcff)}
+.nm-galaxy{background-image:linear-gradient(90deg,#b84dff,#4dc3ff,#ff8fd1,#ffffff,#b84dff);filter:drop-shadow(0 0 4px rgba(184,77,255,.8))}
+.nm-neon{color:#ff4fd8!important;text-shadow:0 0 4px #ff4fd8,0 0 10px #ff4fd8,0 0 18px #ff2bd6;animation:neonf 2.4s infinite}
+@keyframes neonf{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.5}97%{opacity:1}}
+.bd-flame{animation:flick 1s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flick{50%{transform:scale(1.14) rotate(-5deg);filter:drop-shadow(0 0 4px #ff9f1c)}}
+.bd-shine{animation:bshine 2s ease-in-out infinite}
+@keyframes bshine{50%{filter:drop-shadow(0 0 6px #ffd700) brightness(1.35)}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .modes button{display:grid;gap:4px;padding:12px 10px;border-radius:14px;background:#ffffff12;border:2px solid var(--line);text-align:center;min-height:72px}
 .modes button b{font:400 21px/1 'Lilita One',sans-serif;color:#fff}
@@ -401,7 +446,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .pn2{display:inline-flex;align-items:center;gap:.3em;max-width:100%;vertical-align:middle}
 .pn2>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
 .pn2 .badge{width:1.15em;height:1.15em;flex:none}
-.nm-rainbow,.nm-gold{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 3s linear infinite}
+.nm-rainbow,.nm-gold,.nm-fire,.nm-ice,.nm-galaxy{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 3s linear infinite}
 .nm-rainbow{background-image:linear-gradient(90deg,#ff5252,#ffb84d,#fff04d,#5dff8f,#4dc3ff,#b84dff,#ff5252)}
 .nm-gold{background-image:linear-gradient(90deg,#b8860b,#ffd700,#fff6c2,#ffd700,#b8860b);animation-duration:2.2s}
 @keyframes rb{to{background-position:200% 0}}
@@ -587,6 +632,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
   <p class="shopacc" id="shopAcc"></p>
+  <p class="shopcoll" id="shopColl"></p>
   <p class="note">Le fiche che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendile per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.</p>
   <div class="tabs" id="shopTabs"></div>
   <div class="items" id="shopGrid"></div>
@@ -689,44 +735,156 @@ const parse = n => { const [,s,rk] = n.split("_"); return {s, r: rk === "A" ? "A
 const rank = n => parse(n).r;
 const cardName = n => { const {s,r} = parse(n); return `${RANK_IT[r] || r} di ${SUIT_IT[s]}`; };
 
-function faceArt(r,s,col){
-  const tint = isRed(s) ? "url(#tintR)" : "url(#tintB)";
+/* ============ STILI DEL MAZZO ============ */
+// ogni mazzo ha la sua carta, i suoi simboli, la sua scrittura, la sua cornice e le sue figure
+const DECKS = {
+  classic:  {paper:["#fffefb","#f3ecdc"], edge:"#d9d2c2", ink:{hearts:RED, diamonds:RED, clubs:BLK, spades:BLK}, font:"Playfair Display,Georgia,serif", fw:900, rk:1, suits:"classic", frame:"classic"},
+  quattro:  {paper:["#fffefb","#f1f1f4"], edge:"#cfd3dc", ink:{hearts:"#d4213b", diamonds:"#1f6fd1", clubs:"#13924a", spades:"#1c1d26"}, font:"Playfair Display,Georgia,serif", fw:900, rk:1, suits:"classic", frame:"classic"},
+  vintage:  {paper:["#f4e4c1","#d8bd88"], edge:"#7a5a2c", ink:{hearts:"#9e2a20", diamonds:"#9e2a20", clubs:"#3b2a1a", spades:"#3b2a1a"}, font:"'IM Fell English SC',Georgia,serif", fw:400, rk:1.05, suits:"classic", frame:"vintage"},
+  fumetto:  {paper:["#fffbea","#fff0c4"], edge:"#111", ink:{hearts:"#e8202a", diamonds:"#ff6a00", clubs:"#1d3fd8", spades:"#111"}, font:"Bangers,Impact,sans-serif", fw:400, rk:1.1, suits:"comic", frame:"comic"},
+  pixel:    {paper:["#e9f2c9","#cddb9c"], edge:"#26361a", ink:{hearts:"#c4302b", diamonds:"#c4302b", clubs:"#1e2a14", spades:"#1e2a14"}, font:"'Press Start 2P',monospace", fw:400, rk:.56, suits:"pixel", frame:"pixel"},
+  deco:     {paper:["#15171c","#23262e"], edge:"#c9a14a", ink:{hearts:"#ff5a6e", diamonds:"#ff5a6e", clubs:"#f2c14e", spades:"#f2c14e"}, font:"Limelight,Georgia,serif", fw:400, rk:.95, suits:"classic", frame:"deco", dark:true},
+  neon:     {paper:["#0b0b18","#15153a"], edge:"#2de2e6", ink:{hearts:"#ff2bd6", diamonds:"#ffb31a", clubs:"#2de2e6", spades:"#7dff6a"}, font:"Orbitron,sans-serif", fw:900, rk:.82, suits:"neon", frame:"neon", dark:true},
+  cristallo:{paper:["#f2fbff","#b9dcff"], edge:"#7fb7e6", ink:{hearts:"#d4145a", diamonds:"#7b2cff", clubs:"#0b6e8a", spades:"#1b2a4a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"crystal"},
+  reale:    {paper:["#17120a","#2b2010"], edge:"#f2c14e", ink:{hearts:"#ff5577", diamonds:"#ff5577", clubs:"#ffd54a", spades:"#ffd54a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"gold", dark:true}
+};
+let DSTYLE = {...DECKS.classic, id:"f-classico"};
+function deckOf(it){
+  const base = DECKS[it?.deck || "classic"] || DECKS.classic;
+  return {...base, ...(it?.paper ? {paper: it.paper} : {}), id: it?.id || "f-classico"};
+}
+// un simbolo (seme) nello stile del mazzo
+function pipS(st, s, x, y, z, flip){
+  const col = st.ink[s], X = x - z/2, Y = y - z/2, tr = flip ? ` transform="rotate(180 ${x} ${y})"` : "";
+  const u = extra => `<use href="#${st.suits === "pixel" ? "px" : "s"}-${s}" x="${X}" y="${Y}" width="${z}" height="${z}"${tr} ${extra}/>`;
+  switch(st.suits){
+    case "gem":   return u(`fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"`) + u(`fill="url(#gemShine)"`);
+    case "neon":  return u(`fill="none" stroke="${col}" stroke-width="9" filter="url(#neonGlow)"`) + u(`fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"`);
+    case "comic": return u(`fill="${col}" stroke="#111" stroke-width="11" paint-order="stroke" stroke-linejoin="round"`);
+    default:      return u(`fill="${col}"`);
+  }
+}
+// carta, cornice e decorazioni (sotto) + riflessi (sopra)
+function paperS(st, col){
+  const P = "pg-" + st.id;
+  let defs = `<linearGradient id="${P}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.paper[0]}"/><stop offset="1" stop-color="${st.paper[1]}"/></linearGradient>`;
+  let under = "", over = "";
+  const rx = st.frame === "pixel" ? 4 : 18;
+  switch(st.frame){
+    case "vintage": {
+      defs += `<radialGradient id="${P}v"><stop offset=".55" stop-color="#5a3a10" stop-opacity="0"/><stop offset="1" stop-color="#5a3a10" stop-opacity=".38"/></radialGradient>`;
+      const curl = `<path d="M228 22c-18 0-30 8-34 24m30-16c-10 2-16 8-18 18m26-22c2 12-4 22-16 26" fill="none" stroke="${st.edge}" stroke-width="1.6" stroke-linecap="round"/>`;
+      under = `<rect x="1" y="1" width="248" height="348" rx="18" fill="url(#${P}v)"/><rect x="10" y="10" width="230" height="330" rx="12" fill="none" stroke="${st.edge}" stroke-width="2"/><rect x="16" y="16" width="218" height="318" rx="9" fill="none" stroke="${st.edge}" stroke-width=".8"/>${curl}<g transform="rotate(180 125 175)">${curl}</g>`;
+      break;
+    }
+    case "deco": {
+      let fan = "";
+      for(let i=0;i<7;i++){ const a = Math.PI/2 * i/6; fan += `<path d="M234 16 L${(234 - 44*Math.sin(a)).toFixed(1)} ${(16 + 44*Math.cos(a)).toFixed(1)}" stroke="${st.edge}" stroke-width="1.2"/>`; }
+      fan += `<path d="M234 60 A44 44 0 0 1 190 16" fill="none" stroke="${st.edge}" stroke-width="1.5"/>`;
+      under = `<rect x="10" y="10" width="230" height="330" fill="none" stroke="${st.edge}" stroke-width="2"/><rect x="16" y="16" width="218" height="318" fill="none" stroke="${st.edge}" stroke-width=".8"/>${fan}<g transform="rotate(180 125 175)">${fan}</g>`;
+      break;
+    }
+    case "neon":
+      under = `<rect x="10" y="10" width="230" height="330" rx="14" fill="none" stroke="${st.edge}" stroke-width="3" filter="url(#neonGlow)"/><rect x="18" y="18" width="214" height="314" rx="10" fill="none" stroke="#ff2bd6" stroke-opacity=".5" stroke-width="1.2"/>`;
+      break;
+    case "pixel":
+      under = `<rect x="7" y="7" width="236" height="336" fill="none" stroke="${st.edge}" stroke-width="6"/><rect x="17" y="17" width="216" height="316" fill="none" stroke="${st.edge}" stroke-width="3" stroke-dasharray="10 6"/>`;
+      break;
+    case "comic":
+      defs += `<pattern id="${P}h" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.7" fill="#ff6a00" opacity=".22"/></pattern>`;
+      under = `<rect x="1" y="1" width="248" height="348" rx="18" fill="url(#${P}h)"/><rect x="5" y="5" width="240" height="340" rx="15" fill="none" stroke="#111" stroke-width="6"/>`;
+      break;
+    case "crystal":
+      under = `<rect x="10" y="10" width="230" height="330" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2"/>`;
+      over = `<path d="M20 330 L230 40 L230 92 L64 330z" fill="#fff" opacity=".16"/><path d="M30 118 L118 22 L140 22 L44 128z" fill="#fff" opacity=".24"/>`;
+      break;
+    case "gold": {
+      const gem = y => `<path d="M125 ${y-7} l7 7 -7 7 -7 -7z" fill="url(#goldG)"/>`;
+      under = `<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="url(#goldG)" stroke-width="3"/><rect x="16" y="16" width="218" height="318" rx="9" fill="none" stroke="#f2c14e" stroke-opacity=".5" stroke-width="1"/>${gem(9)}${gem(341)}`;
+      over = `<path d="M10 300 L210 10 L240 10 L40 300z" fill="#fff6c2" opacity=".06"/>`;
+      break;
+    }
+    default:
+      under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="2"/>`;
+  }
+  return {start: `<defs>${defs}</defs><rect x="1" y="1" width="248" height="348" rx="${rx}" fill="url(#${P})" stroke="${st.edge}" stroke-width="2"/>${under}`, over};
+}
+const rankText = (st, r, x, y, size, col, anchor = "middle", extra = "") =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${st.font.replace(/"/g, "'")}" font-weight="${st.fw}" font-size="${(size * st.rk).toFixed(1)}"${r === "10" ? ` letter-spacing="${st.suits === "pixel" ? -2 : -3}"` : ""} fill="${col}"${st.suits === "neon" ? ` filter="url(#neonGlow)"` : ""}${extra}>${r}</text>`;
+function crownS(r, col){
   const gem = `fill="url(#goldG)" stroke="#7a4a0c" stroke-width="3" stroke-linejoin="round"`;
-  const top = r === "K"
+  return r === "K"
     ? `<path d="M86 124 80 80l23 22 22-32 22 32 23-22-6 44z" ${gem}/><circle cx="80" cy="78" r="6" fill="${col}"/><circle cx="125" cy="68" r="6" fill="${col}"/><circle cx="170" cy="78" r="6" fill="${col}"/>`
     : r === "Q"
     ? `<path d="M90 124q-4-28 10-40 12 14 25-12 13 26 25 12 14 12 10 40z" ${gem}/><circle cx="125" cy="98" r="7" fill="${col}"/>`
     : `<path d="M92 124q4-36 33-40 29 4 33 40z" ${gem}/><path d="M150 92q26-18 22-44-8 24-30 34z" fill="${col}"/>`;
-  return `<rect x="52" y="40" width="146" height="270" rx="14" fill="${tint}" stroke="url(#goldG)" stroke-width="4"/>`+
-    `<rect x="60" y="48" width="130" height="254" rx="10" fill="none" stroke="#c9a14a" stroke-opacity=".55" stroke-width="1.5"/>`+
-    top + `<text x="125" y="230" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="112" fill="${col}">${r}</text>` + pip(s,125,270,40);
+}
+function facePanel(st, s){
+  if(st.dark) return {fill:"rgba(255,255,255,.07)", stroke: st.frame === "neon" ? st.ink[s] : "url(#goldG)"};
+  if(st.frame === "vintage") return {fill:"rgba(120,80,30,.12)", stroke:st.edge};
+  if(st.frame === "comic") return {fill:"#ffffff", stroke:"#111"};
+  if(st.frame === "pixel") return {fill:"rgba(38,54,26,.08)", stroke:st.edge};
+  return {fill: isRed(s) ? "url(#tintR)" : "url(#tintB)", stroke:"url(#goldG)"};
+}
+function faceArtS(st, r, s, col){
+  const p = facePanel(st, s);
+  return `<rect x="52" y="40" width="146" height="270" rx="${st.frame === "pixel" ? 2 : 14}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="4"${st.frame === "neon" ? ` filter="url(#neonGlow)"` : ""}/>` +
+    `<rect x="60" y="48" width="130" height="254" rx="${st.frame === "pixel" ? 2 : 10}" fill="none" stroke="${st.dark ? st.edge : "#c9a14a"}" stroke-opacity=".55" stroke-width="1.5"/>` +
+    crownS(r, col) + rankText(st, r, 125, 230, 112, col) + pipS(st, s, 125, 270, 40);
 }
 const svgCache = {};
-// Carta "a numeri grandi": per gli schermi piccoli (telefono, storico)
-function bigCardSVG(name){
-  const key = name + "|big";
+// carta "a numeri grandi": per gli schermi piccoli (telefono, storico)
+function bigCardSVG(name, st = DSTYLE){
+  const key = st.id + "|" + name + "|big";
   if(svgCache[key]) return svgCache[key];
-  const {s,r} = parse(name), col = isRed(s) ? RED : BLK, face = "JQK".includes(r);
-  const ten = r === "10";
-  const frame = face ? `<rect x="12" y="12" width="226" height="326" rx="12" fill="url(#${isRed(s) ? "tintR" : "tintB"})" stroke="url(#goldG)" stroke-width="5"/>`+
+  const {s,r} = parse(name), col = st.ink[s], face = "JQK".includes(r);
+  const ten = r === "10", pp = paperS(st, col), p = facePanel(st, s);
+  const frame = face ? `<rect x="12" y="12" width="226" height="326" rx="12" fill="${p.fill}" stroke="${p.stroke}" stroke-width="5"/>` +
     `<path d="M160 96 154 50l24 20 22-34 22 34 24-20-6 46z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="4" stroke-linejoin="round" transform="translate(-14 0) scale(.95)"/>` : "";
-  return svgCache[key] = `<svg viewBox="0 0 250 350" fill="${col}" aria-hidden="true"><rect x="1" y="1" width="248" height="348" rx="18" fill="url(#paper)" stroke="#d9d2c2" stroke-width="2"/>${frame}`+
-    `<text x="${ten ? 14 : 24}" y="132" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="${ten ? 108 : 132}"${ten ? ` letter-spacing="-8"` : ""} fill="${col}">${r}</text>`+
-    pip(s,68,186,84) + pip(s,166,268,124) + `</svg>`;
+  return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${frame}` +
+    rankText(st, r, ten ? 14 : 24, 132, ten ? 108 : 132, col, "start") +
+    pipS(st, s, 68, 186, 84) + pipS(st, s, 166, 268, 124) + pp.over + `</svg>`;
 }
-function cardSVG(name, big){
-  if(big) return bigCardSVG(name);
-  if(svgCache[name]) return svgCache[name];
-  const {s,r} = parse(name), col = isRed(s) ? RED : BLK;
+function cardSVG(name, big, st = DSTYLE){
+  if(big) return bigCardSVG(name, st);
+  const key = st.id + "|" + name;
+  if(svgCache[key]) return svgCache[key];
+  const {s,r} = parse(name), col = st.ink[s], pp = paperS(st, col);
   let body;
-  if(r === "A") body = `<circle cx="125" cy="175" r="74" fill="none" stroke="${col}" stroke-opacity=".12" stroke-width="10"/><circle cx="125" cy="175" r="90" fill="none" stroke="${col}" stroke-opacity=".08" stroke-width="2"/>` + pip(s,125,175,120);
-  else if("JQK".includes(r)) body = faceArt(r,s,col);
-  else body = PIPS[r].map(([x,y]) => pip(s,x,y,r === "10" ? 46 : 50, y > 175)).join("");
-  const fs = r === "10" ? 40 : 48, ls = r === "10" ? ` letter-spacing="-3"` : "";
-  const corner = `<text x="31" y="60" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="${fs}"${ls} fill="${col}">${r}</text>${pip(s,31,88,28)}`;
-  return svgCache[name] = `<svg viewBox="0 0 250 350" fill="${col}" aria-hidden="true"><rect x="1" y="1" width="248" height="348" rx="18" fill="url(#paper)" stroke="#d9d2c2" stroke-width="2"/>`+
-    `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="2"/>${body}<g>${corner}</g><g transform="rotate(180 125 175)">${corner}</g></svg>`;
+  if(r === "A") body = `<circle cx="125" cy="175" r="74" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="10"/><circle cx="125" cy="175" r="90" fill="none" stroke="${col}" stroke-opacity=".09" stroke-width="2"/>` + pipS(st, s, 125, 175, 120);
+  else if("JQK".includes(r)) body = faceArtS(st, r, s, col);
+  else body = PIPS[r].map(([x,y]) => pipS(st, s, x, y, r === "10" ? 46 : 50, y > 175)).join("");
+  const corner = rankText(st, r, 31, 60, r === "10" ? 40 : 48, col) + pipS(st, s, 31, 88, 28);
+  return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${body}<g>${corner}</g><g transform="rotate(180 125 175)">${corner}</g>${pp.over}</svg>`;
 }
+// cambia il mazzo in uso e ridisegna tutte le carte visibili
+function setDeck(st){
+  if(DSTYLE.id === st.id) return;
+  DSTYLE = st;
+  for(const k in svgCache) delete svgCache[k];
+  if(cardEls.length){ cardEls.forEach(el => el.dataset.n = ""); syncCards(); }
+  if(typeof renderHistory === "function") renderHistory();
+  const hf = $("homeFan"); if(hf) hf.innerHTML = ["card_spades_A","card_hearts_K","card_diamonds_Q","card_clubs_J"].map((n,i) => `<div style="transform:rotate(${-27 + i*18}deg)">${cardSVG(n)}</div>`).join("");
+}
+
+// simboli in pixel art (mazzo Pixel)
+(function(){
+  const art = {
+    hearts:  [".XX...XX.","XXXX.XXXX","XXXXXXXXX","XXXXXXXXX",".XXXXXXX.","..XXXXX..","...XXX...","....X....","........."],
+    diamonds:["....X....","...XXX...","..XXXXX..",".XXXXXXX.","XXXXXXXXX",".XXXXXXX.","..XXXXX..","...XXX...","....X...."],
+    spades:  ["....X....","...XXX...","..XXXXX..",".XXXXXXX.","XXXXXXXXX","XXXXXXXXX",".XX.X.XX.","....X....","..XXXXX.."],
+    clubs:   ["...XXX...","...XXX...",".X.XXX.X.","XXXXXXXXX","XXXXXXXXX",".X..X..X.","....X....","...XXX...","........."]
+  };
+  const defs = document.querySelector("svg defs");
+  let h = `<linearGradient id="gemShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  for(const [s, rows] of Object.entries(art)){
+    let rects = "";
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { if(ch === "X") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; }));
+    h += `<symbol id="px-${s}" viewBox="0 0 9 9" shape-rendering="crispEdges">${rects}</symbol>`;
+  }
+  defs.insertAdjacentHTML("beforeend", h);
+})();
 const BACK = `<svg viewBox="0 0 250 350" aria-hidden="true"><use href="#cardback" width="250" height="350"/></svg>`;
 
 /* ============ SUONI (sintetizzati) ============ */
@@ -818,10 +976,16 @@ const HEART = new Path2D("M0 .9C-.55 .45-1 .1-1-.35-1-.75-.7-1-.38-1-.18-1 0-.85
 function burst(x,y,n=90,cols=CONF){
   if(RM.matches) return;
   if(cols === CONF && FXSTYLE.colors) cols = FXSTYLE.colors;
-  const sh = FXSTYLE.shape;
+  const sh = FXSTYLE.shape, soft = FXSTYLE.soft, small = FXSTYLE.small;
+  // fuochi d'artificio: razzi che salgono e scoppiano
+  if(FXSTYLE.mode === "fw" && !small){
+    const k = Math.max(3, Math.min(7, Math.round(n / 25)));
+    for(let i=0;i<k;i++) P.push({k:3, sh, x: x + (Math.random()-.5)*Math.min(W*.7, 520), y: H + 10, vx:(Math.random()-.5)*1.5, vy: -(11 + Math.random()*5), c: cols[i % cols.length], cols, t:0});
+    runFx(); return;
+  }
   for(let i=0;i<n && P.length<900;i++){
-    const a = Math.random()*Math.PI*2, s = 4 + Math.random()*10;
-    P.push({k:0,sh,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:(sh === "r" ? 7 : 9)+Math.random()*7,h:4+Math.random()*4,c:cols[i%cols.length],ph:Math.random()*6.3});
+    const a = Math.random()*Math.PI*2, s = small ? 2 + Math.random()*6 : soft ? 2 + Math.random()*6 : 4 + Math.random()*10;
+    P.push({k:0,sh,x,y,g: soft ? .09 : small ? .18 : .3, vx:Math.cos(a)*s,vy:Math.sin(a)*s-(soft ? 2 : 5),r:Math.random()*6.3,vr:(Math.random()-.5)*(soft ? .12 : .4),w:(sh === "r" ? 7 : 9)+Math.random()*(small ? 4 : 7),h:4+Math.random()*4,c:cols[i%cols.length],ph:Math.random()*6.3});
   }
   runFx();
 }
@@ -829,6 +993,8 @@ function drawBit(p){
   fc.fillStyle = p.c;
   if(p.sh === "s" || p.sh === "h"){ fc.scale(p.w/2, p.w/2); fc.fill(p.sh === "s" ? STAR : HEART); }
   else if(p.sh === "c"){ fc.beginPath(); fc.arc(0,0,p.w/2,0,7); fc.fill(); fc.strokeStyle = "rgba(120,70,0,.6)"; fc.lineWidth = 1.5; fc.stroke(); }
+  else if(p.sh === "p"){ fc.beginPath(); fc.ellipse(0,0,p.w/2,p.w/3.4,0,0,7); fc.fill(); }
+  else if(p.sh === "f"){ fc.strokeStyle = p.c; fc.lineWidth = 2; fc.lineCap = "round"; fc.beginPath(); for(let i=0;i<3;i++){ const a = i*Math.PI/3, r = p.w/2; fc.moveTo(-Math.cos(a)*r,-Math.sin(a)*r); fc.lineTo(Math.cos(a)*r,Math.sin(a)*r); } fc.stroke(); }
   else fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);
 }
 function chip(){ P.push({k:1,x:Math.random()*W,y:-40,vx:(Math.random()-.5)*1.6,vy:3+Math.random()*5,r:Math.random()*6.3,vr:(Math.random()-.5)*.15,s:16+Math.random()*12,c:CHIPS[Math.floor(Math.random()*CHIPS.length)]}); }
@@ -836,10 +1002,30 @@ function runFx(){ if(!fxRaf) fxRaf = requestAnimationFrame(stepFx); }
 function stepFx(){
   fxRaf = 0; fc.clearRect(0,0,W,H);
   if(zubbioOn && !RM.matches){ if(Math.random() < .4) chip(); if(Math.random() < .04) burst(Math.random()*W, Math.random()*H*.5, 40); }
+  const born = [];
   for(const p of P){
     if(p.k === 0){
-      p.vx *= .985; p.vy = p.vy*.985 + .3; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.ph += .2;
+      p.vx *= .985; p.vy = p.vy*.985 + (p.g ?? .3); p.x += p.vx; p.y += p.vy; p.r += p.vr; p.ph += .2;
+      if(p.sh === "p" || p.sh === "f") p.vx += Math.sin(p.ph*.5)*.15;
       fc.save(); fc.translate(p.x,p.y); fc.rotate(p.r); fc.scale(1,Math.cos(p.ph)); drawBit(p); fc.restore();
+    } else if(p.k === 3){
+      // razzo
+      p.x += p.vx; p.y += p.vy; p.vy += .22; p.t++;
+      fc.globalAlpha = .9; fc.strokeStyle = p.c; fc.lineWidth = 2.5; fc.beginPath(); fc.moveTo(p.x, p.y); fc.lineTo(p.x - p.vx*3, p.y - p.vy*3); fc.stroke(); fc.globalAlpha = 1;
+      if(p.vy > -1.5){
+        p.dead = true;
+        for(let i=0;i<46;i++){ const a = i/46*Math.PI*2, s = 2.5 + Math.random()*4.5; born.push({k:4, sh:p.sh, x:p.x, y:p.y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, c: Math.random() < .7 ? p.c : p.cols[(Math.random()*p.cols.length)|0], life:1, w:5 + Math.random()*4}); }
+        play("chips", 4);
+      }
+    } else if(p.k === 4){
+      // scintilla del fuoco d'artificio
+      p.vx *= .965; p.vy = p.vy*.965 + .06; p.x += p.vx; p.y += p.vy; p.life -= .014;
+      if(p.life <= 0){ p.dead = true; continue; }
+      fc.globalAlpha = Math.max(0, p.life);
+      fc.save(); fc.translate(p.x,p.y);
+      if(p.sh === "s"){ fc.scale(p.w/2, p.w/2); fc.fillStyle = p.c; fc.fill(STAR); }
+      else { fc.fillStyle = p.c; fc.beginPath(); fc.arc(0,0,2.2,0,7); fc.fill(); fc.strokeStyle = p.c; fc.lineWidth = 1.2; fc.beginPath(); fc.moveTo(0,0); fc.lineTo(-p.vx*3,-p.vy*3); fc.stroke(); }
+      fc.restore(); fc.globalAlpha = 1;
     } else {
       p.x += p.vx; p.y += p.vy; p.r += p.vr;
       fc.save(); fc.translate(p.x,p.y); fc.rotate(p.r);
@@ -853,7 +1039,7 @@ function stepFx(){
       fc.restore();
     }
   }
-  P = P.filter(p => p.y < H+60 && p.x > -80 && p.x < W+80);
+  P = P.filter(p => !p.dead && p.y < H+60 && p.x > -80 && p.x < W+80).concat(born);
   if(P.length || zubbioOn) fxRaf = requestAnimationFrame(stepFx);
 }
 
@@ -953,7 +1139,7 @@ function flip(i){
   el.classList.toggle("down", !c.up);
   el.classList.remove("lift","deal"); void el.offsetWidth; el.classList.add("lift");
   el.setAttribute("aria-label", cardName(c.name) + (c.up ? "" : ", girata"));
-  if(!c.up){ play("flip"); handleFlip(c); } else play("unflip");
+  if(!c.up){ play("flip"); flipFX(el); handleFlip(c); } else play("unflip");
   save();
 }
 $("board").addEventListener("click", e => { const el = e.target.closest(".card"); if(el) flip(+el.dataset.i); });
@@ -1051,7 +1237,7 @@ $("zubbio").addEventListener("click", () => { if(zubbioReady){ laps = 3; newRoun
 function enqueue(k){ queue.push(k); if(!bannerBusy) nextBanner(); }
 function nextBanner(){
   const item = queue.shift();
-  const k = item && (item.k || item), sub = item && item.sub;
+  const k = item && (typeof item === "object" ? item.k : item), sub = item && typeof item === "object" ? item.sub : null;
   const bn = $("banner");
   if(!k || zubbioOn || !COMBO[k]){ bannerBusy = false; bn.className = ""; bn.innerHTML = ""; return; }
   bannerBusy = true;
@@ -1566,7 +1752,7 @@ function mpFlip(i){
   c.up = false;
   el.classList.add("down"); el.classList.remove("glow","lift","deal"); void el.offsetWidth; el.classList.add("lift");
   el.setAttribute("aria-label", cardName(c.name) + ", girata");
-  play("flip");
+  play("flip"); flipFX(el);
   // salvo subito anche nella copia locale, così i controlli vedono la carta girata
   g.flips = g.flips || {}; g.flips[PID] = {...(g.flips[PID] || {}), ["c" + i]: true};
   MP.db.set(`rooms/${MP.code}/game/flips/${PID}/c${i}`, true);
@@ -1969,61 +2155,114 @@ $("homeFan").innerHTML = ["card_spades_A","card_hearts_K","card_diamonds_Q","car
   `<div style="transform:rotate(${-27 + i*18}deg);animation-delay:${i*.08}s">${cardSVG(n)}</div>`).join("");
 
 /* ============ NEGOZIO ============ */
+// texture dei tavoli disegnate in SVG
+const svgURI = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const MARBLE = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .96 0 0 0 0 .98 0 0 0 -2.2 1.35"/></filter><rect width="700" height="700" fill="#2b3038"/><rect width="700" height="700" filter="url(#f)" opacity=".5"/></svg>`);
+const ROYAL = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96"><g fill="none" stroke="#c9a14a" stroke-width="1.4" opacity=".45"><path d="M40 8c7 10 15 15 15 26 0 9-7 14-15 18-8-4-15-9-15-18 0-11 8-16 15-26z"/><path d="M40 52v22M30 66c6 0 10 3 10 8M50 66c-6 0-10 3-10 8"/><circle cx="0" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="40" cy="92" r="4"/></g></svg>`);
+const RAR = {c:"Comune", r:"Raro", e:"Epico", l:"Leggendario"};
+const rarOf = it => it.rar || (it.price <= 50 ? "c" : it.price <= 250 ? "r" : it.price <= 800 ? "e" : "l");
+
 const SHOP_ITEMS = {
-  tavolo: {title:"Tavolo", items:[
+  fronte: {title:"Mazzi", items:[
+    {id:"f-classico", name:"Classico", price:0, deck:"classic", desc:"Il mazzo di sempre"},
+    {id:"f-avorio", name:"Classico avorio", price:10, deck:"classic", paper:["#f8eed6","#e4cf9f"], desc:"Carta color avorio"},
+    {id:"f-ghiaccio", name:"Classico ghiaccio", price:10, deck:"classic", paper:["#f8fcff","#d4e6f7"], desc:"Carta azzurrina"},
+    {id:"f-rosa", name:"Classico cipria", price:15, deck:"classic", paper:["#fff7f9","#f4d3dd"], desc:"Carta rosa"},
+    {id:"f-menta", name:"Classico menta", price:15, deck:"classic", paper:["#f6fff9","#cdeedb"], desc:"Carta verde menta"},
+    {id:"f-oro", name:"Classico dorato", price:40, deck:"classic", paper:["#fff8dc","#f0cf6e"], desc:"Carta dorata"},
+    {id:"f-quattro", name:"Quattro colori", price:80, deck:"quattro", desc:"Ogni seme ha il suo colore: si legge al volo"},
+    {id:"f-vintage", name:"Vintage 1890", price:180, deck:"vintage", desc:"Carta ingiallita, scrittura antica e ghirigori"},
+    {id:"f-fumetto", name:"Fumetto", price:260, deck:"fumetto", desc:"Contorni neri, retinato e scritte da fumetto"},
+    {id:"f-pixel", name:"Pixel 8-bit", price:400, deck:"pixel", desc:"Come un videogioco anni '80"},
+    {id:"f-deco", name:"Art Déco", price:550, deck:"deco", desc:"Nero e oro, ventagli e linee anni '20"},
+    {id:"f-neon", name:"Neon", price:700, deck:"neon", desc:"Simboli luminosi che brillano al buio"},
+    {id:"f-cristallo", name:"Cristallo", price:1300, deck:"cristallo", desc:"Carta di vetro con semi preziosi"},
+    {id:"f-reale", name:"Mazzo Reale", price:2500, deck:"reale", desc:"Il mazzo dei re: nero, oro e rubini"}
+  ]},
+  dorso: {title:"Dorsi", items:[
+    {id:"b-rosso", name:"Rosso classico", price:0, kind:"lattice", base:"#650d1d", pat:"#8e1b2f", line:"#f2c14e"},
+    {id:"b-blu", name:"Blu reale", price:10, kind:"lattice", base:"#0c2459", pat:"#173a85", line:"#f2c14e"},
+    {id:"b-verde", name:"Verde bosco", price:10, kind:"lattice", base:"#0b3f24", pat:"#16623a", line:"#f2c14e"},
+    {id:"b-viola", name:"Ametista", price:20, kind:"lattice", base:"#36104f", pat:"#561c7d", line:"#f0d2ff"},
+    {id:"b-argento", name:"Argento", price:25, kind:"lattice", base:"#3d434c", pat:"#68717d", line:"#ffffff"},
+    {id:"b-nero", name:"Nero e oro", price:40, kind:"lattice", base:"#0b0b0b", pat:"#1c1c1c", line:"#ffd54a"},
+    {id:"b-scacchi", name:"Scacchiera", price:90, kind:"scacchi", base:"#141414", pat:"#1f1f1f", line:"#7a1020"},
+    {id:"b-damasco", name:"Damasco", price:160, kind:"damasco", base:"#4a0c19", pat:"#6a1426", line:"#f2c14e"},
+    {id:"b-onde", name:"Onde giapponesi", price:220, kind:"onde", base:"#0b2a5c", pat:"#123c80", line:"#e8f1ff"},
+    {id:"b-fiamme", name:"Fiamme", price:380, kind:"fiamme", base:"#3a0505"},
+    {id:"b-mandala", name:"Mandala", price:520, kind:"mandala", base:"#24093f", pat:"#3b0f66", line:"#f2c14e"},
+    {id:"b-galassia", name:"Galassia", price:700, kind:"galassia", base:"#090418"},
+    {id:"b-olografico", name:"Olografico", price:1500, kind:"olo", base:"#1b1b2b", desc:"Cambia colore mentre lo guardi"}
+  ]},
+  tavolo: {title:"Tavoli", items:[
     {id:"t-verde", name:"Panno verde", price:0, bg:["#1e8a5a","#106040","#06301f"], felt:["#24a06a","#13734a","#0c5234"]},
     {id:"t-blu", name:"Blu notte", price:15, bg:["#2259a8","#123370","#06142f"], felt:["#2f6cc4","#1d4c94","#113266"]},
-    {id:"t-laguna", name:"Laguna", price:20, bg:["#1a9aa0","#0d6b73","#033338"], felt:["#22b3b8","#138890","#0a5c63"]},
-    {id:"t-rosso", name:"Rosso casinò", price:30, bg:["#b0283a","#741225","#30050d"], felt:["#c93347","#951d30","#64111f"]},
-    {id:"t-viola", name:"Viola reale", price:40, bg:["#7536b0","#4a1b78","#1d0835"], felt:["#8645c6","#5f2a99","#40186b"]},
-    {id:"t-nero", name:"Nero e oro", price:60, bg:["#3a3328","#1a1712","#060504"], felt:["#3b3b3b","#252525","#141414"]}
-  ]},
-  dorso: {title:"Dorso carte", items:[
-    {id:"b-rosso", name:"Rosso classico", price:0, base:"#650d1d", pat:"#8e1b2f", line:"#f2c14e"},
-    {id:"b-blu", name:"Blu reale", price:15, base:"#0c2459", pat:"#173a85", line:"#f2c14e"},
-    {id:"b-verde", name:"Verde bosco", price:15, base:"#0b3f24", pat:"#16623a", line:"#f2c14e"},
-    {id:"b-viola", name:"Ametista", price:30, base:"#36104f", pat:"#561c7d", line:"#f0d2ff"},
-    {id:"b-argento", name:"Argento", price:40, base:"#3d434c", pat:"#68717d", line:"#ffffff"},
-    {id:"b-nero", name:"Nero e oro", price:60, base:"#0b0b0b", pat:"#1c1c1c", line:"#ffd54a"}
-  ]},
-  fronte: {title:"Fronte carte", items:[
-    {id:"f-classico", name:"Classico", price:0, paper:["#fffefb","#f3ecdc"]},
-    {id:"f-avorio", name:"Avorio antico", price:15, paper:["#f8eed6","#e4cf9f"]},
-    {id:"f-ghiaccio", name:"Ghiaccio", price:15, paper:["#f8fcff","#d4e6f7"]},
-    {id:"f-rosa", name:"Rosa cipria", price:25, paper:["#fff7f9","#f4d3dd"]},
-    {id:"f-menta", name:"Menta", price:25, paper:["#f6fff9","#cdeedb"]},
-    {id:"f-oro", name:"Oro", price:80, paper:["#fff8dc","#f0cf6e"]}
+    {id:"t-laguna", name:"Laguna", price:15, bg:["#1a9aa0","#0d6b73","#033338"], felt:["#22b3b8","#138890","#0a5c63"]},
+    {id:"t-rosso", name:"Rosso casinò", price:20, bg:["#b0283a","#741225","#30050d"], felt:["#c93347","#951d30","#64111f"]},
+    {id:"t-viola", name:"Viola reale", price:25, bg:["#7536b0","#4a1b78","#1d0835"], felt:["#8645c6","#5f2a99","#40186b"]},
+    {id:"t-nero", name:"Nero e oro", price:40, bg:["#3a3328","#1a1712","#060504"], felt:["#3b3b3b","#252525","#141414"]},
+    {id:"t-legno", name:"Osteria in legno", price:150, bg:["#7d4c2b","#5f381f","#3e2212"], felt:["#24a06a","#13734a","#0c5234"],
+      tableBg:"repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 140px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 7px),linear-gradient(90deg,#6e4226,#7d4c2b 30%,#5f381f 60%,#74462a)"},
+    {id:"t-marmo", name:"Marmo", price:350, bg:["#3a414b","#2b3038","#15181c"], felt:["#1d7f7a","#125e5a","#0a3f3c"], tableBg:`${MARBLE} center/700px 700px,#2b3038`},
+    {id:"t-stelle", name:"Notte stellata", price:450, bg:["#2a3b8f","#0a0f2e","#03040f"], felt:["#22306e","#151f4d","#0b1130"],
+      tableBg:"radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 55%) 0 0/260px 260px,radial-gradient(1.2px 1.2px at 63% 42%,#cfe3ff 50%,transparent 55%) 0 0/190px 190px,radial-gradient(1px 1px at 37% 76%,#fff 50%,transparent 55%) 0 0/140px 140px,radial-gradient(2.2px 2.2px at 84% 66%,#ffe9a8 50%,transparent 55%) 0 0/330px 330px,radial-gradient(ellipse at 50% 115%,#2a3b8f,#0a0f2e 60%,#03040f)", anim:"twinkle"},
+    {id:"t-vegas", name:"Las Vegas", price:600, bg:["#6a0c36","#40071f","#1d020c"], felt:["#c93347","#951d30","#64111f"],
+      tableBg:"radial-gradient(circle at 30px 30px,#f2c14e 3px,transparent 4px) 0 0/60px 60px,repeating-conic-gradient(from 45deg,#6a0c36 0 25%,#40071f 0 50%) 0 0/60px 60px"},
+    {id:"t-aurora", name:"Aurora boreale", price:1200, bg:["#0b6e6e","#062a3a","#03121c"], felt:["#106a6a","#0b4b55","#06303a"],
+      tableBg:"linear-gradient(120deg,#04172b,#0b6e6e,#3a1d7a,#0b7a52,#04172b)", anim:"aurora"},
+    {id:"t-reale", name:"Sala del trono", price:2000, bg:["#2a2010","#120e06","#050403"], felt:["#2a2a2a","#171717","#0b0b0b"], tableBg:`${ROYAL} 0 0/80px 96px,radial-gradient(ellipse at 50% 40%,#2a2010,#0b0905)`}
   ]},
   effetti: {title:"Effetti", items:[
     {id:"x-coriandoli", name:"Coriandoli", price:0, shape:"r", colors:null},
-    {id:"x-stelle", name:"Stelle dorate", price:25, shape:"s", colors:["#ffd700","#fff2a8","#ffb300","#ffffff"]},
-    {id:"x-cuori", name:"Pioggia di cuori", price:25, shape:"h", colors:["#ff2a55","#ff6b8b","#ffb3c4","#d7263d"]},
-    {id:"x-arcobaleno", name:"Stelle arcobaleno", price:40, shape:"s", colors:["#ff5252","#ffb84d","#fff04d","#5dff8f","#4dc3ff","#b84dff"]},
-    {id:"x-oro", name:"Pioggia d'oro", price:70, shape:"c", colors:["#ffd700","#ffcf33","#f2b705","#fff1a8"]}
+    {id:"x-stelle", name:"Stelle dorate", price:40, shape:"s", colors:["#ffd700","#fff2a8","#ffb300","#ffffff"]},
+    {id:"x-cuori", name:"Pioggia di cuori", price:40, shape:"h", colors:["#ff2a55","#ff6b8b","#ffb3c4","#d7263d"]},
+    {id:"x-neve", name:"Nevicata", price:90, shape:"f", colors:["#ffffff","#dff3ff","#bfe6ff"], soft:true},
+    {id:"x-petali", name:"Petali di ciliegio", price:120, shape:"p", colors:["#ffc0d9","#ff9cc2","#ffe0ec","#ffffff"], soft:true},
+    {id:"x-arcobaleno", name:"Stelle arcobaleno", price:180, shape:"s", colors:["#ff5252","#ffb84d","#fff04d","#5dff8f","#4dc3ff","#b84dff"]},
+    {id:"x-oro", name:"Pioggia d'oro", price:450, shape:"c", colors:["#ffd700","#ffcf33","#f2b705","#fff1a8"]},
+    {id:"x-fuochi", name:"Fuochi d'artificio", price:650, shape:"c", mode:"fw", colors:["#ff5252","#ffd23f","#4dc3ff","#5dff8f","#ff8fd1"]},
+    {id:"x-galassia", name:"Supernova", price:1600, shape:"s", mode:"fw", colors:["#b84dff","#4dc3ff","#ffffff","#ff8fd1","#ffd700"]}
+  ]},
+  girata: {title:"Girata carte", items:[
+    {id:"g-classica", name:"Classica", price:0},
+    {id:"g-turbine", name:"Turbine", price:120, spin:true},
+    {id:"g-scintille", name:"Scintille", price:220, burst:{shape:"s", colors:["#ffd700","#fff2a8","#ffffff"], n:22}},
+    {id:"g-fiamma", name:"Fiammata", price:480, glow:"#ff7a00", burst:{shape:"c", colors:["#ff3d00","#ff9f1c","#ffd23f","#ff6a00"], n:30}},
+    {id:"g-magia", name:"Magia arcobaleno", price:1100, spin:true, glow:"#b84dff", burst:{shape:"s", colors:["#ff5252","#ffb84d","#fff04d","#5dff8f","#4dc3ff","#b84dff"], n:36}}
   ]},
   nome: {title:"Nome", seen:true, items:[
     {id:"n-bianco", name:"Bianco", price:0, color:"#ffffff"},
-    {id:"n-oro", name:"Giallo oro", price:15, color:"#ffd23f"},
-    {id:"n-azzurro", name:"Azzurro", price:15, color:"#5cc8ff"},
-    {id:"n-verde", name:"Verde smeraldo", price:20, color:"#4cf08a"},
-    {id:"n-rosso", name:"Rosso fuoco", price:20, color:"#ff6b5b"},
-    {id:"n-rosa", name:"Rosa", price:25, color:"#ff8fd1"},
-    {id:"n-arcobaleno", name:"Arcobaleno", price:60, cls:"nm-rainbow"},
-    {id:"n-orobrillante", name:"Oro brillante", price:90, cls:"nm-gold"}
+    {id:"n-oro", name:"Giallo oro", price:10, color:"#ffd23f"},
+    {id:"n-azzurro", name:"Azzurro", price:10, color:"#5cc8ff"},
+    {id:"n-verde", name:"Verde smeraldo", price:15, color:"#4cf08a"},
+    {id:"n-rosso", name:"Rosso fuoco", price:15, color:"#ff6b5b"},
+    {id:"n-rosa", name:"Rosa", price:20, color:"#ff8fd1"},
+    {id:"n-arcobaleno", name:"Arcobaleno", price:150, cls:"nm-rainbow"},
+    {id:"n-ghiaccio", name:"Ghiaccio", price:250, cls:"nm-ice"},
+    {id:"n-orobrillante", name:"Oro brillante", price:300, cls:"nm-gold"},
+    {id:"n-neon", name:"Insegna al neon", price:450, cls:"nm-neon"},
+    {id:"n-fuoco", name:"Fuoco vivo", price:650, cls:"nm-fire"},
+    {id:"n-galassia", name:"Galassia", price:1400, cls:"nm-galaxy"}
   ]},
   distintivo: {title:"Distintivo", seen:true, items:[
     {id:"d-nessuno", name:"Nessuno", price:0, svg:""},
     {id:"d-quadrifoglio", name:"Quadrifoglio", price:20, svg:`<g fill="#2ecc71" stroke="#0d5c2e" stroke-width="1"><circle cx="8" cy="8" r="4.3"/><circle cx="16" cy="8" r="4.3"/><circle cx="8" cy="16" r="4.3"/><circle cx="16" cy="16" r="4.3"/></g><path d="M13 13l5 9" stroke="#0d5c2e" stroke-width="2" stroke-linecap="round"/>`},
     {id:"d-ferro", name:"Ferro di cavallo", price:20, svg:`<path d="M5 3v8a7 7 0 0 0 14 0V3" fill="none" stroke="#c2cad6" stroke-width="4.5" stroke-linecap="round"/><g fill="#5a6270"><circle cx="5" cy="6.5" r="1"/><circle cx="19" cy="6.5" r="1"/><circle cx="5.6" cy="11.5" r="1"/><circle cx="18.4" cy="11.5" r="1"/></g>`},
-    {id:"d-stella", name:"Stella", price:30, svg:`<path d="${starPathStr()}" fill="#ffd23f" stroke="#8a5a0c" stroke-width="1.2" stroke-linejoin="round"/>`},
-    {id:"d-cuore", name:"Cuore", price:30, svg:`<path d="M12 21C5 15.6 1 11.8 1 7.6 1 4.4 3.4 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2 20.6 2 23 4.4 23 7.6c0 4.2-4 8-11 13.4z" fill="#ff2a55" stroke="#8a0a24" stroke-width="1"/>`},
-    {id:"d-diamante", name:"Diamante", price:50, svg:`<path d="M6 3h12l4 6-10 12L2 9z" fill="#4de8ff" stroke="#00708a" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#00708a" stroke-width=".9"/>`},
-    {id:"d-corona", name:"Corona", price:80, svg:`<path d="M3 19 2 7l5 4 5-7 5 7 5-4-1 12z" fill="#ffd23f" stroke="#7a4a0c" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2" fill="#d7263d"/>`}
+    {id:"d-stella", name:"Stella", price:40, svg:`<path d="${starPathStr()}" fill="#ffd23f" stroke="#8a5a0c" stroke-width="1.2" stroke-linejoin="round"/>`},
+    {id:"d-cuore", name:"Cuore", price:40, svg:`<path d="M12 21C5 15.6 1 11.8 1 7.6 1 4.4 3.4 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2 20.6 2 23 4.4 23 7.6c0 4.2-4 8-11 13.4z" fill="#ff2a55" stroke="#8a0a24" stroke-width="1"/>`},
+    {id:"d-dado", name:"Dado", price:60, svg:`<rect x="3" y="3" width="18" height="18" rx="4" fill="#fff" stroke="#333" stroke-width="1.4"/><g fill="#d7263d"><circle cx="8" cy="8" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="16" cy="16" r="1.8"/></g>`},
+    {id:"d-asso", name:"Asso di picche", price:90, svg:`<rect x="4" y="1.5" width="16" height="21" rx="2.5" fill="#fff" stroke="#333" stroke-width="1.2"/><use href="#s-spades" x="6.5" y="6" width="11" height="11" fill="#111"/>`},
+    {id:"d-diamante", name:"Diamante", price:120, svg:`<path d="M6 3h12l4 6-10 12L2 9z" fill="#4de8ff" stroke="#00708a" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#00708a" stroke-width=".9"/>`},
+    {id:"d-fulmine", name:"Fulmine", price:150, svg:`<path d="M14 1 4 14h7l-2 9 11-14h-7z" fill="#ffe14d" stroke="#9a6b00" stroke-width="1.2" stroke-linejoin="round"/>`},
+    {id:"d-trofeo", name:"Trofeo", price:300, svg:`<path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="#ffd23f" stroke="#7a4a0c" stroke-width="1.2"/><path d="M7 5H3c0 4 2 6 4 6M17 5h4c0 4-2 6-4 6" fill="none" stroke="#7a4a0c" stroke-width="1.4"/><path d="M10 14h4v4h3v3H7v-3h3z" fill="#e0a800" stroke="#7a4a0c" stroke-width="1"/>`},
+    {id:"d-corona", name:"Corona", price:400, svg:`<path d="M3 19 2 7l5 4 5-7 5 7 5-4-1 12z" fill="#ffd23f" stroke="#7a4a0c" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2" fill="#d7263d"/>`},
+    {id:"d-fiamma", name:"Fiamma viva", price:550, cls:"bd-flame", svg:`<path d="M12 23c-5 0-8-3.5-8-8 0-5 4-7 5-12 2 2 3 4 3 6 1-1 2-3 2-5 4 3 6 7 6 11 0 4.5-3 8-8 8z" fill="#ff7a00"/><path d="M12 23c-2.5 0-4-2-4-4.5 0-3 2.5-4 3-7 2 2 5 4 5 7.5 0 2.5-1.5 4-4 4z" fill="#ffd23f"/>`},
+    {id:"d-corona-l", name:"Corona leggendaria", price:1600, cls:"bd-shine", svg:`<path d="M3 19 2 7l5 4 5-7 5 7 5-4-1 12z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.2" fill="#4de8ff"/><circle cx="6.5" cy="15" r="1.4" fill="#ff2a55"/><circle cx="17.5" cy="15" r="1.4" fill="#2ecc71"/><path d="M3 19h18v2.5H3z" fill="#c98a00"/>`}
   ]}
 };
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
-const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", nome:"n-bianco", distintivo:"d-nessuno"};
+const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
@@ -2033,7 +2272,7 @@ try{
 const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 const owns = it => it.price === 0 || shop.owned.includes(it.id);
-let shopTab = "tavolo";
+let shopTab = "fronte";
 
 const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="4" fill="#f2b705"/></svg>`;
 function renderWallets(){
@@ -2044,7 +2283,7 @@ function renderWallets(){
 const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo});
 function nameHTML(name, look){
   const c = ALL_ITEMS[look?.c], b = ALL_ITEMS[look?.b];
-  const badge = b && b.svg ? `<svg class="badge" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
+  const badge = b && b.svg ? `<svg class="badge ${b.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
   const style = c && c.color && c.id !== "n-bianco" ? ` style="color:${c.color}"` : "";
   return `<span class="pn2">${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span></span>`;
 }
@@ -2053,51 +2292,136 @@ function updateLook(){
   if(MP.db && MP.code && MP.room?.players?.[PID]) MP.db.update(`rooms/${MP.code}/players/${PID}`, {look: lookOf()}).catch(() => {});
 }
 
+// dorsi decorati: ogni stile disegna il suo motivo
+function lcg(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function backInner(b, P){
+  let defs = "", fill = "", inner = "";
+  const base = b.base || "#650d1d";
+  switch(b.kind){
+    case "scacchi":
+      defs = `<pattern id="${P}p" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="${b.pat}"/><rect width="14" height="14" fill="${b.line}"/><rect x="14" y="14" width="14" height="14" fill="${b.line}"/></pattern>`;
+      fill = `url(#${P}p)`; break;
+    case "damasco":
+      defs = `<pattern id="${P}p" width="56" height="64" patternUnits="userSpaceOnUse"><rect width="56" height="64" fill="${b.pat}"/><g fill="${b.line}" fill-opacity=".22" stroke="${b.line}" stroke-opacity=".6" stroke-width="1.1"><path d="M28 6c5 8 12 12 12 21 0 7-5 11-12 14-7-3-12-7-12-14 0-9 7-13 12-21z"/><path d="M28 41v14M20 50c4 0 8 2 8 5M36 50c-4 0-8 2-8 5" fill="none"/><circle cx="0" cy="32" r="4"/><circle cx="56" cy="32" r="4"/><circle cx="28" cy="62" r="2.5"/><circle cx="28" cy="2" r="2.5"/></g></pattern>`;
+      fill = `url(#${P}p)`; break;
+    case "onde": {
+      const sc = (cx, cy) => [19.5, 14, 8.5].map(r => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.pat}" stroke="${b.line}" stroke-width="1.4"/>`).join("");
+      defs = `<pattern id="${P}p" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="${b.pat}"/>${sc(0,10)}${sc(40,10)}${sc(20,20)}</pattern>`;
+      fill = `url(#${P}p)`; break;
+    }
+    case "fiamme": {
+      defs = `<linearGradient id="${P}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffcf33"/><stop offset=".35" stop-color="#ff6a00"/><stop offset=".75" stop-color="#b3120b"/><stop offset="1" stop-color="#3a0505"/></linearGradient>`;
+      fill = `url(#${P}f)`;
+      for(let i=0;i<8;i++){
+        const x = 22 + i*28, h = 140 + (i % 3) * 45;
+        inner += `<path d="M${x} 336C${x-18} ${336-h*.4} ${x+12} ${336-h*.7} ${x+4} ${336-h}C${x+30} ${336-h*.6} ${x+34} ${336-h*.3} ${x+22} 336Z" fill="#ffe07a" opacity=".35"><animate attributeName="opacity" values=".2;.45;.2" dur="${1.2 + (i % 3) * .4}s" repeatCount="indefinite"/></path>`;
+      }
+      break;
+    }
+    case "mandala": {
+      defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="${b.pat}"/><stop offset="1" stop-color="${base}"/></radialGradient><clipPath id="${P}c"><rect x="14" y="14" width="222" height="322" rx="11"/></clipPath>`;
+      fill = `url(#${P}r)`;
+      let g = "";
+      [[64,12,8,20],[96,16,9,24],[130,20,10,28],[166,24,10,30]].forEach(([R,n,rx,ry]) => {
+        for(let k=0;k<n;k++) g += `<ellipse cx="125" cy="${175-R}" rx="${rx}" ry="${ry}" transform="rotate(${(360/n*k).toFixed(1)} 125 175)"/>`;
+        g += `<circle cx="125" cy="175" r="${R+ry+4}"/>`;
+      });
+      inner = `<g clip-path="url(#${P}c)" fill="none" stroke="${b.line}" stroke-opacity=".6" stroke-width="1.3">${g}</g>`;
+      break;
+    }
+    case "galassia": {
+      defs = `<radialGradient id="${P}r" cx=".45" cy=".4"><stop offset="0" stop-color="#6b34c4"/><stop offset=".45" stop-color="#22095a"/><stop offset="1" stop-color="#05020f"/></radialGradient><radialGradient id="${P}n"><stop offset="0" stop-color="#ff7ad9" stop-opacity=".55"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></radialGradient><radialGradient id="${P}m"><stop offset="0" stop-color="#4dc3ff" stop-opacity=".5"/><stop offset="1" stop-color="#4dc3ff" stop-opacity="0"/></radialGradient>`;
+      fill = `url(#${P}r)`;
+      const rnd = lcg(42);
+      inner = `<ellipse cx="90" cy="110" rx="90" ry="50" fill="url(#${P}n)" transform="rotate(-25 90 110)"/><ellipse cx="170" cy="250" rx="80" ry="45" fill="url(#${P}m)" transform="rotate(20 170 250)"/>`;
+      for(let i=0;i<70;i++) inner += `<circle cx="${(16 + rnd()*218).toFixed(1)}" cy="${(16 + rnd()*318).toFixed(1)}" r="${(.5 + rnd()*1.7).toFixed(2)}" fill="#fff" opacity="${(.4 + rnd()*.6).toFixed(2)}"/>`;
+      break;
+    }
+    case "olo":
+      defs = `<linearGradient id="${P}o" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect"><stop offset="0" stop-color="#ff6ec7"/><stop offset=".2" stop-color="#ffd36e"/><stop offset=".4" stop-color="#7dffb0"/><stop offset=".6" stop-color="#6ed2ff"/><stop offset=".8" stop-color="#b07dff"/><stop offset="1" stop-color="#ff6ec7"/><animateTransform attributeName="gradientTransform" type="translate" values="-.5 -.5;.5 .5;-.5 -.5" dur="5s" repeatCount="indefinite"/></linearGradient>` +
+        `<pattern id="${P}s" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="#fff" opacity=".28"/></pattern>`;
+      fill = `url(#${P}o)`;
+      inner = `<rect x="14" y="14" width="222" height="322" rx="11" fill="url(#${P}s)"/>`;
+      break;
+    default:
+      defs = `<pattern id="${P}p" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${b.pat}"/><path d="M11 0 22 11 11 22 0 11z" fill="none" stroke="${b.line}" stroke-opacity=".38" stroke-width="1.5"/><circle cx="11" cy="11" r="2.2" fill="${b.line}" fill-opacity=".5"/></pattern><radialGradient id="${P}g"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".4"/><stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/></radialGradient>`;
+      fill = `url(#${P}p)`;
+      inner = `<rect x="14" y="14" width="222" height="322" rx="11" fill="url(#${P}g)"/>`;
+  }
+  return `<defs>${defs}</defs><rect x="1" y="1" width="248" height="348" rx="18" fill="${base}" stroke="rgba(0,0,0,.5)" stroke-width="2"/>` +
+    `<rect x="14" y="14" width="222" height="322" rx="11" fill="${fill}"/>${inner}<rect x="14" y="14" width="222" height="322" rx="11" fill="none" stroke="url(#goldG)" stroke-width="4"/>` +
+    `<circle cx="125" cy="175" r="52" fill="${base}" stroke="url(#goldG)" stroke-width="5"/><circle cx="125" cy="175" r="42" fill="none" stroke="#f2c14e" stroke-opacity=".55" stroke-width="1.5"/>` +
+    `<text x="125" y="199" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" font-size="68" fill="url(#goldG)">Z</text>`;
+}
+const backSVG = (b, P) => `<svg viewBox="0 0 250 350" aria-hidden="true">${backInner(b, P)}</svg>`;
+
 function applyTheme(){
   const eq = shop.equipped, root = document.documentElement.style;
   const t = ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
   ["bg1","bg2","bg3"].forEach((k,i) => root.setProperty("--" + k, t.bg[i]));
   ["f1","f2","f3"].forEach((k,i) => root.setProperty("--" + k, t.felt[i]));
+  if(t.tableBg) root.setProperty("--tableBg", t.tableBg); else root.removeProperty("--tableBg");
+  document.body.classList.toggle("anim-aurora", t.anim === "aurora");
+  document.body.classList.toggle("anim-twinkle", t.anim === "twinkle");
   const b = ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
-  $("cbBase").setAttribute("fill", b.base); $("cbCircle").setAttribute("fill", b.base); $("latBg").setAttribute("fill", b.pat);
-  $("latLine").setAttribute("stroke", b.line); $("latDot").setAttribute("fill", b.line);
-  const f = ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"];
-  $("paper0").setAttribute("stop-color", f.paper[0]); $("paper1").setAttribute("stop-color", f.paper[1]);
+  if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
+  setDeck(deckOf(ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"]));
   const x = ALL_ITEMS[eq.effetti] || ALL_ITEMS["x-coriandoli"];
-  FXSTYLE = {shape: x.shape, colors: x.colors};
+  FXSTYLE = {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
   renderWallets();
   renderAccount();
 }
 
+// effetto quando giri una carta (dal negozio, categoria "Girata carte")
+function flipFX(el, it){
+  it = it || ALL_ITEMS[shop.equipped.girata];
+  if(!el || !it || it.id === "g-classica" || RM.matches) return;
+  if(it.spin){ el.classList.remove("lift","spin"); void el.offsetWidth; el.classList.add("spin"); setTimeout(() => el.classList.remove("spin"), 800); }
+  if(it.glow){ el.style.setProperty("--gl", it.glow); el.classList.remove("glowfx"); void el.offsetWidth; el.classList.add("glowfx"); setTimeout(() => el.classList.remove("glowfx"), 900); }
+  if(it.burst){
+    const r = el.getBoundingClientRect(), keep = FXSTYLE;
+    FXSTYLE = {shape: it.burst.shape, colors: it.burst.colors, small: true};
+    burst(r.left + r.width/2, r.top + r.height/2, it.burst.n);
+    FXSTYLE = keep;
+  }
+}
+
 // anteprime degli oggetti, disegnate con i loro colori
 function preview(cat, it){
-  if(cat === "tavolo") return `<div class="sw" style="background:radial-gradient(ellipse at 50% 35%,${it.felt[0]},${it.felt[1]} 55%,${it.felt[2]})"></div>`;
-  if(cat === "dorso") return `<svg viewBox="0 0 250 350" aria-hidden="true"><defs><pattern id="pv-${it.id}" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${it.pat}"/><path d="M11 0 22 11 11 22 0 11z" fill="none" stroke="${it.line}" stroke-opacity=".4" stroke-width="1.5"/><circle cx="11" cy="11" r="2.2" fill="${it.line}" fill-opacity=".55"/></pattern></defs>` +
-    `<rect x="1" y="1" width="248" height="348" rx="18" fill="${it.base}"/><rect x="14" y="14" width="222" height="322" rx="11" fill="url(#pv-${it.id})" stroke="url(#goldG)" stroke-width="4"/>` +
-    `<circle cx="125" cy="175" r="52" fill="${it.base}" stroke="url(#goldG)" stroke-width="5"/><text x="125" y="199" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" font-size="68" fill="url(#goldG)">Z</text></svg>`;
-  if(cat === "fronte") return `<svg viewBox="0 0 250 350" aria-hidden="true"><defs><linearGradient id="pp-${it.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${it.paper[0]}"/><stop offset="1" stop-color="${it.paper[1]}"/></linearGradient></defs>` +
-    `<rect x="1" y="1" width="248" height="348" rx="18" fill="url(#pp-${it.id})" stroke="#d9d2c2" stroke-width="2"/>` +
-    `<text x="24" y="132" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="132" fill="${RED}">A</text>` +
-    `<use href="#s-hearts" x="26" y="144" width="84" height="84" fill="${RED}"/><use href="#s-hearts" x="104" y="206" width="124" height="124" fill="${RED}"/></svg>`;
+  if(cat === "tavolo"){
+    const bg = it.tableBg || `radial-gradient(ellipse at 50% 40%,${it.bg[0]},${it.bg[1]} 55%,${it.bg[2]})`;
+    return `<div class="tpv ${it.anim === "aurora" ? "anim-aurora-pv" : ""}" style="background:${bg.replace(/"/g, "'")}"><div class="tfelt" style="background:radial-gradient(ellipse at 50% 35%,${it.felt[0]},${it.felt[1]} 55%,${it.felt[2]})"></div></div>`;
+  }
+  if(cat === "dorso") return backSVG(it, "pv" + it.id.replace(/\W/g, ""));
+  if(cat === "fronte"){
+    const st = deckOf(it);
+    return `<div class="decks">${cardSVG("card_hearts_A", false, st)}${cardSVG("card_spades_K", false, st)}</div>`;
+  }
+  if(cat === "girata") return `<div class="gdemo" data-g="${it.id}"><div class="inner"><div class="face front">${cardSVG("card_hearts_A")}</div><div class="face back">${BACK}</div></div></div>`;
   if(cat === "nome") return `<div class="namepv">${nameHTML(myName(), {c: it.id, b: shop.equipped.distintivo})}</div>`;
   if(cat === "distintivo") return it.svg
-    ? `<div class="badgepv"><svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>${nameHTML(myName(), {c: shop.equipped.nome, b: it.id})}</div>`
+    ? `<div class="badgepv"><svg class="${it.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>${nameHTML(myName(), {c: shop.equipped.nome, b: it.id})}</div>`
     : `<div class="badgepv">${nameHTML(myName(), {c: shop.equipped.nome})}</div>`;
-  const shapes = it.shape === "s" ? `<path d="${starPathStr()}"/>` : it.shape === "h" ? `<path d="M12 21C5 15.6 1 11.8 1 7.6 1 4.4 3.4 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2 20.6 2 23 4.4 23 7.6c0 4.2-4 8-11 13.4z"/>` : it.shape === "c" ? `<circle cx="12" cy="12" r="9"/>` : `<rect x="4" y="8" width="16" height="8" rx="1" transform="rotate(-25 12 12)"/>`;
+  const shapes = it.shape === "s" ? `<path d="${starPathStr()}"/>` : it.shape === "h" ? `<path d="M12 21C5 15.6 1 11.8 1 7.6 1 4.4 3.4 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2 20.6 2 23 4.4 23 7.6c0 4.2-4 8-11 13.4z"/>`
+    : it.shape === "c" ? `<circle cx="12" cy="12" r="9"/>` : it.shape === "p" ? `<ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-30 12 12)"/>`
+    : it.shape === "f" ? `<g stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" stroke="currentColor"/></g>` : `<rect x="4" y="8" width="16" height="8" rx="1" transform="rotate(-25 12 12)"/>`;
   const cols = it.colors || CONF;
-  return `<div class="fxpv">${cols.slice(0,6).map(c => `<svg viewBox="0 0 24 24" fill="${c}">${shapes}</svg>`).join("")}</div>`;
+  return `<div class="fxpv">${it.mode === "fw" ? `<span class="fwtag">esplodono in cielo</span>` : ""}${cols.slice(0,6).map(c => `<svg viewBox="0 0 24 24" fill="${c}" style="color:${c}">${shapes}</svg>`).join("")}</div>`;
 }
 function starPathStr(){ let d = ""; for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i%2 ? 4.6 : 11; d += (i ? "L" : "M") + (12 + Math.cos(a)*r).toFixed(1) + " " + (12 + Math.sin(a)*r).toFixed(1); } return d + "z"; }
 
 function renderShop(){
+  const total = Object.keys(ALL_ITEMS).length, have = Object.values(ALL_ITEMS).filter(owns).length;
   $("shopTabs").innerHTML = Object.entries(SHOP_ITEMS).map(([k,c]) => `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${c.title}</button>`).join("");
   const seen = SHOP_ITEMS[shopTab].seen ? `<p class="seenby">Questo lo vedono anche gli altri giocatori nelle partite online.</p>` : "";
+  $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.map(it => {
-    const eq = shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price;
+    const eq = shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const action = eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} fiche</span>` : ""}`;
-    return `<div class="item ${eq ? "eq" : ""}" data-id="${it.id}"><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${action}${shopTab === "effetti" ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : ""}</div>`;
+    const tryBtn = (shopTab === "effetti" || shopTab === "girata") ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
+    return `<div class="item r-${rar} ${eq ? "eq" : ""} ${own ? "own" : ""}" data-id="${it.id}"><span class="rar">${RAR[rar]}</span><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${it.desc ? `<small class="desc">${it.desc}</small>` : ""}${action}${tryBtn}</div>`;
   }).join("");
   renderWallets(); renderAccount();
 }
@@ -2143,9 +2467,13 @@ $("shop").addEventListener("click", e => {
   if(!t || t.disabled) return;
   if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); }
   else if(t.dataset.use){ play("lock"); equip(t.dataset.use); }
+  else if(t.dataset.try && CAT_OF[t.dataset.try] === "girata"){
+    const it = ALL_ITEMS[t.dataset.try], card = t.closest(".item").querySelector(".gdemo");
+    if(card){ const down = !card.classList.contains("down"); card.classList.toggle("down", down); play(down ? "flip" : "unflip"); if(down) flipFX(card, it); }
+  }
   else if(t.dataset.try){
     const it = ALL_ITEMS[t.dataset.try], keep = FXSTYLE;
-    FXSTYLE = {shape: it.shape, colors: it.colors};
+    FXSTYLE = {shape: it.shape, colors: it.colors, mode: it.mode, soft: it.soft};
     const r = t.getBoundingClientRect(); burst(r.left + r.width/2, r.top, 70); play("point", 1);
     FXSTYLE = keep;
   }
