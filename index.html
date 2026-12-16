@@ -350,6 +350,21 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
 .pkprize{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,224,102,.45);font-size:clamp(16px,2.3vw,22px);text-align:left;animation:dlgIn .4s cubic-bezier(.3,1.5,.5,1)}
 .pkprize:empty{display:none}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes button{display:grid;gap:4px;padding:12px 10px;border-radius:14px;background:#ffffff12;border:2px solid var(--line);text-align:center;min-height:72px}
+.modes button b{font:400 21px/1 'Lilita One',sans-serif;color:#fff}
+.modes button small{font-size:12px;color:#cfe9dc;font-weight:700}
+.modes button.on{border-color:var(--gold);background:rgba(242,193,78,.18);box-shadow:0 0 14px rgba(242,193,78,.35)}
+.modes button.on b{color:var(--gold)}
+.modes button:disabled{cursor:default}
+.modes button:disabled:not(.on){opacity:.45}
+.ptab{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.ptab span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#0003;font-size:14px}
+.ptab i{font-style:normal;color:#e6f5ec}
+.ptab b{font:400 19px/1 'Lilita One',sans-serif;color:#ffe066}
+.po .amt small{font-size:.55em;opacity:.85}
+.po.done::after{content:"\2713";position:absolute;top:-.45em;right:-.45em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#2ecc71;color:#fff;font:900 1em/1 Nunito,sans-serif;box-shadow:0 .15em .3em rgba(0,0,0,.4)}
+.po.done{border-color:#2ecc71}
 .pkprize em{font:400 1.5em/1.1 'Lilita One',sans-serif;color:#ffe066;font-style:normal}
 .pkprize b{color:#fff}
 .pkpile{font-size:15px;display:grid;place-items:end center;min-width:2.8em}
@@ -1356,7 +1371,15 @@ function onRoom(room){
 }
 
 // --- stanza d'attesa ---
-const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp: Math.min(10, Math.max(1, +(room.settings?.cpp) || 1)), locked: !!room.settings?.locked});
+const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp: Math.min(10, Math.max(1, +(room.settings?.cpp) || 1)), locked: !!room.settings?.locked, mode: room.settings?.mode === "punti" ? "punti" : "fiche"});
+// modalità "A punti": ogni combinazione vale punti in base a quanto è difficile, e li prende chiunque la faccia
+const PUNTI = {centro:1, coppia:2, tris:3, doppia:4, poker:4, angoli:4, pokeno:4, colore:5, scala:5, full:6, diagonali:6, reale:8, zubbio:15};
+const isPunti = room => (room.game?.mode || room.settings?.mode) === "punti";
+const unitOf = room => isPunti(room) ? "punti" : "fiche";
+function puntiTable(){
+  const order = ["centro","coppia","tris","doppia","poker","angoli","pokeno","colore","scala","full","diagonali","reale","zubbio"];
+  return `<div class="ptab">${order.map(k => `<span><i>${POSTA_NAME[k] === "ZUBBIO" ? "ZUBBIO" : POSTA_NAME[k]}</i><b>${PUNTI[k]}</b></span>`).join("")}</div>`;
+}
 function renderLobby(room){
   const ps = playersSorted(room), host = hostOf(room), isHost = host === PID, folders = room.folders || {};
   const owner = n => { const p = folders[n]; return p && room.players[p] && room.players[p].name ? p : null; };
@@ -1373,11 +1396,18 @@ function renderLobby(room){
          <b>${val}</b>
          <button class="stepb" data-act="${act}Up" ${st.locked ? "disabled" : ""} aria-label="${label}: più">+</button></div>`
     : `<div class="lapsbox"><span>${label}</span><b>${val}</b></div>`;
-  const lapsBox = stepper("Giri", st.laps, "laps", 1) + stepper("Fiche su ogni posta, a testa", st.cpp, "cpp", 1) +
-    `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} fiche: ${st.cpp} su ciascuna delle 13 poste.</p>` +
+  const punti = st.mode === "punti";
+  const modeBox = `<div class="modes">
+      <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono le fiche delle poste</small></button>
+      <button data-act="modePunti" class="${punti ? "on" : ""}" ${!isHost || st.locked ? "disabled" : ""}><b>A punti</b><small>Ogni combinazione vale punti, a chiunque la faccia</small></button>
+    </div>`;
+  const lapsBox = modeBox + stepper("Giri", st.laps, "laps", 1) +
+    (punti
+      ? `<p class="note">Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:</p>${puntiTable()}`
+      : stepper("Fiche su ogni posta, a testa", st.cpp, "cpp", 1) + `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} fiche: ${st.cpp} su ciascuna delle 13 poste.</p>`) +
     (isHost
-      ? `<button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati: nessuno può cambiarli" : "Blocca giri e puntata"}</button>`
-      : `<p class="note">${st.locked ? "Giri e puntata bloccati" : `${hostName} li sta scegliendo`}</p>`);
+      ? `<button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati: nessuno può cambiarli" : (punti ? "Blocca modalità e giri" : "Blocca giri e puntata")}</button>`
+      : `<p class="note">${st.locked ? "Impostazioni bloccate" : `${hostName} sta scegliendo le impostazioni`}</p>`);
   mpRender(`
     <h2>Partita</h2>
     <div class="codebig">${esc(MP.code)}</div>
@@ -1387,14 +1417,14 @@ function renderLobby(room){
       <button class="big ghost" data-act="share">Copia il link</button>
     </div>
     <p class="note" id="shareMsg"></p>
-    <h4>Giri e puntata</h4>
+    <h4>Modalità e giri</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
     <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${nameHTML(p.name, p.look)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
-    <p class="note">Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.</p>
+    <p class="note">${punti ? "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti." : "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine."}</p>
     ${isHost
       ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">${st.locked ? "Tutti devono scegliere una cartella" : "Scegli i giri e bloccali per iniziare"}</p>`}`
       : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
@@ -1438,7 +1468,13 @@ function changeCpp(delta){
 function toggleLapsLock(){
   const st = settingsOf(MP.room);
   play("lock");
-  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, locked: !st.locked});
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode: st.mode, locked: !st.locked});
+}
+function setMode(mode){
+  const st = settingsOf(MP.room);
+  if(st.locked || st.mode === mode) return;
+  play("click");
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode, locked: false});
 }
 
 async function startGame(){
@@ -1447,8 +1483,8 @@ async function startGame(){
   const order = playersSorted(room).filter(([,p]) => p.folder && p.online !== false).map(([id]) => id);
   if(!order.length) return;
   play("deal");
-  await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, pots:null, startedAt:MP.db.now(),
-    game:{round:1, laps:st.laps, cpp:st.cpp, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
+  await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, pots:null, pts:null, startedAt:MP.db.now(),
+    game:{round:1, laps:st.laps, cpp:st.cpp, mode:st.mode, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
 }
 
 // --- partita ---
@@ -1479,7 +1515,7 @@ function renderGame(room){
   if(newRound){
     const first = MP.round == null;
     MP.round = g.round; MP.lastN = -1; done = {};
-    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. Si punta di nuovo!`); }
+    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. ${isPunti(room) ? "Si ricomincia!" : "Si punta di nuovo!"}`); }
     requestAnimationFrame(() => deal());
     if(room.status === "playing" && (!first || (g.round === 1 && !g.n))) MP.seedNext = true;
   }
@@ -1504,7 +1540,7 @@ function renderGame(room){
   renderTabs(room, L);
   creditCoins(room, L);
   announcePots(room, L);
-  if(MP.seedNext){ MP.seedNext = false; seedAnim(room); }
+  if(MP.seedNext){ MP.seedNext = false; if(!L.punti) seedAnim(room); }
   showPokeno(room);
   pokenoPrize(room, L);
   if(room.status === "ended") showEnd(room);
@@ -1552,6 +1588,17 @@ function checkMine(room){
   }
   // "contemporaneamente" = completata con la stessa carta estratta (prima che ne esca un'altra)
   const n = Math.min(g.n || 0, (g.deck || []).length);
+  // modalità a punti: ognuno segna le sue combinazioni, senza togliere niente agli altri
+  if(g.mode === "punti"){
+    const pts = room.pts || {};
+    for(const key of got){
+      const pk = `r${r}_${key}`;
+      if(pts[pk]?.[PID] || MP.claiming[pk]) continue;
+      MP.claiming[pk] = true;
+      MP.db.set(`rooms/${MP.code}/pts/${pk}/${PID}`, {name: ident.name, at: n}).catch(() => { delete MP.claiming[pk]; });
+    }
+    got.clear();
+  }
   for(const key of got){
     const pk = `r${r}_${key}`, cur = pots[pk];
     if(cur && (cur.by?.[PID] || cur.at !== n)) continue;
@@ -1594,7 +1641,7 @@ function showPokeno(room){
 function pokenoPrize(room, L){
   const g = gameOf(room), pk = g.pokeno, box = $("pkPrize");
   if(!pk || pk.round !== g.round || room.status !== "playing") return;
-  const w = L.wins[`r${g.round}_pokeno`];
+  const w = L.punti ? Object.entries(L.wins).find(([k]) => k.startsWith(`r${g.round}_pokeno:`))?.[1] : L.wins[`r${g.round}_pokeno`];
   if(!w){ if(MP.pkSig !== "wait:" + g.round){ MP.pkSig = "wait:" + g.round; box.innerHTML = `<span class="pkwait">Si contano le fiche…</span>`; } return; }
   const sig = g.round + ":" + w.ids.slice().sort().join(",");
   if(MP.pkSig === sig) return;
@@ -1602,8 +1649,8 @@ function pokenoPrize(room, L){
   const shared = w.ids.length > 1, h = Math.min(w.amt, 10);
   const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR.pokeno};bottom:${j * .34}em"></i>`).join("");
   box.innerHTML = `<div class="pkpile" id="pkPile"><div class="stk" style="--h:${h}">${chips}</div></div>` +
-    `<div><b id="pkWho">${w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ")}</b> ${shared ? "si dividono" : "vince"} la posta del Pokeno<br>` +
-    `<em>+${w.each} fiche${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
+    `<div><b id="pkWho">${w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ")}</b> ${L.punti ? "fa POKENO" : shared ? "si dividono la posta del Pokeno" : "vince la posta del Pokeno"}<br>` +
+    `<em>+${w.each} ${L.punti ? "punti" : "fiche"}${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
   requestAnimationFrame(() => { flyChips($("pkPile"), $("pkWho"), w.amt, POSTA_COLOR.pokeno, 250); play("chips", w.amt); });
 }
 
@@ -1611,12 +1658,13 @@ function nextRound(r){
   if(!MP.room) return;
   MP.db.tx(`rooms/${MP.code}/game`, cur => {
     if(!cur || cur.round !== r || !cur.pokeno) return undefined;
-    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), cpp: cur.cpp || 1, n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
+    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), cpp: cur.cpp || 1, mode: cur.mode || "fiche", n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
   }).catch(() => {});
 }
 
 // --- fiche: tutto si ricava dalle puntate e da chi ha preso le poste ---
 function ledger(room){
+  if(isPunti(room)) return ledgerPunti(room);
   const g = gameOf(room), players = (room.order || []).length, cpp = g.cpp || 1;
   const board = Object.fromEntries(POSTA_KEYS.map(k => [k, 0])), won = {}, wins = {};
   const pots = Object.entries(room.pots || {}).map(([pk, v]) => {
@@ -1638,6 +1686,22 @@ function ledger(room){
   return {board, won, wins};
 }
 
+// a punti: il tabellone mostra quanto vale ogni combinazione; i punti vanno a ognuno che la fa
+function ledgerPunti(room){
+  const g = gameOf(room), board = {...PUNTI}, won = {}, wins = {}, mine = new Set();
+  for(const [pk, by] of Object.entries(room.pts || {})){
+    const m = /^r(\d+)_(\w+)$/.exec(pk);
+    if(!m || !by || !PUNTI[m[2]]) continue;
+    const key = m[2], pts = PUNTI[key];
+    for(const [id, v] of Object.entries(by)){
+      won[id] = (won[id] || 0) + pts;
+      wins[`${pk}:${id}`] = {key, ids: [id], names: {[id]: v?.name || "?"}, each: pts, rem: 0, amt: pts};
+      if(id === PID && +m[1] === g.round) mine.add(key);
+    }
+  }
+  return {board, won, wins, mine, punti: true};
+}
+
 function announcePots(room, L){
   const laps = gameOf(room).laps;
   for(const [pk, w] of Object.entries(L.wins)){
@@ -1652,8 +1716,9 @@ function announcePots(room, L){
     const shared = w.ids.length > 1, mine = w.ids.includes(PID);
     const who = w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ");
     const extra = w.rem ? ` · ${w.rem} allo ZUBBIO` : "";
-    if(mine && !before) enqueue({k: w.key, sub: `+${w.each} fiche per te!${shared ? " (divisa)" : ""}`});
-    else mpToast(`<b>${who}</b> ${shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
+    const unit = L.punti ? "punti" : "fiche";
+    if(mine && !before) enqueue({k: w.key, sub: `+${w.each} ${unit} per te!${shared ? " (divisa)" : ""}`});
+    else mpToast(`<b>${who}</b> ${L.punti ? "fa" : shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
   }
   MP.primed = true;
 }
@@ -1664,18 +1729,20 @@ function tabHTML(L, room){
   const cell = (key, name, i, r, c) => {
     const amt = L.board[key], h = Math.min(amt, 10);
     const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR[key]};bottom:${j * .34}em"></i>`).join("");
-    return `<div class="po ${amt ? "" : "zero"}" data-k="${key}" style="grid-row:${r};grid-column:${c};--i:${i}"><span class="pn">${name}</span><div class="stk" style="--h:${h}">${chips}</div><b class="amt">${amt}</b></div>`;
+    const done = L.punti && L.mine.has(key) ? " done" : "";
+    return `<div class="po ${amt ? "" : "zero"}${done}" data-k="${key}" style="grid-row:${r};grid-column:${c};--i:${i}"><span class="pn">${name}</span><div class="stk" style="--h:${h}">${chips}</div><b class="amt">${amt}${L.punti ? "<small> pt</small>" : ""}</b></div>`;
   };
-  const z = L.board.zubbio, zh = Math.min(z, 16);
+  const z = L.board.zubbio, zh = Math.min(z, 16), zdone = L.punti && L.mine.has("zubbio") ? " done" : "";
   const zchips = Array.from({length: zh}, (_, j) => `<i style="background-color:${POSTA_COLOR.zubbio};bottom:${j * .34}em"></i>`).join("");
   return POSTE.map(([k, nm], i) => cell(k, k === "diagonali" ? "Trasver&shy;sale" : nm, i, RING[i][0], RING[i][1])).join("") +
-    `<div class="po pz ${zLocked ? "" : "glowz"}" data-k="zubbio" style="--i:12"><span class="zt">ZUBBIO</span><div class="stk" style="--h:${zh}">${zchips}</div><b class="amt">${z}</b>${zLocked ? `<span class="lockz">si vince all'ultimo giro</span>` : ""}</div>`;
+    `<div class="po pz ${zLocked ? "" : "glowz"}${zdone}" data-k="zubbio" style="--i:12"><span class="zt">ZUBBIO</span><div class="stk" style="--h:${zh}">${zchips}</div><b class="amt">${z}${L.punti ? "<small> pt</small>" : ""}</b>${zLocked ? `<span class="lockz">${L.punti ? "si fa all'ultimo giro" : "si vince all'ultimo giro"}</span>` : ""}</div>`;
 }
 function renderTabs(room, L){
   const g = gameOf(room), html = tabHTML(L, room);
   $("tabMini").innerHTML = html;
-  $("tabMiniNote").textContent = `giro ${g.round}`;
-  $("tabBtnZ").textContent = L.board.zubbio;
+  $("tabMiniNote").textContent = L.punti ? `giro ${g.round} · punti` : `giro ${g.round}`;
+  $("tabBtnZ").textContent = L.punti ? "punti" : L.board.zubbio;
+  const sh = document.querySelector("#mpSide .score h4"); if(sh) sh.textContent = L.punti ? "Punti" : "Fiche vinte";
   if($("tabSheet").classList.contains("on")) renderTabBig(room, L, html);
 }
 function renderTabBig(room, L, html){
@@ -1683,7 +1750,9 @@ function renderTabBig(room, L, html){
   $("tabTitle").textContent = `Tabellone · giro ${g.round}`;
   $("tabBig").innerHTML = html || tabHTML(L, room);
   $("tabPlayers").innerHTML = rankList(room, L).map(r => `<span class="${r.id === PID ? "me" : ""}" data-pid="${esc(r.id)}">${nameHTML(r.p.name, r.p.look)} <b>${r.pts}</b></span>`).join("");
-  $("tabNote").textContent = `A ogni giocata ognuno mette ${g.cpp || 1} ${(g.cpp || 1) > 1 ? "fiche" : "fiche"} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
+  $("tabNote").textContent = L.punti
+    ? `Modalità a punti: ogni combinazione vale i punti scritti, a chiunque la faccia (una volta per giro). Quelle con la spunta le hai già fatte in questo giro. Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`
+    : `A ogni giocata ognuno mette ${g.cpp || 1} ${(g.cpp || 1) > 1 ? "fiche" : "fiche"} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
 }
 function openTab(){
   if(!MP.room) return;
@@ -1822,10 +1891,17 @@ function renderScores(room, L){
 function showEnd(room){
   const L = ledger(room), list = rankList(room, L);
   const zw = Object.values(L.wins).find(w => w.key === "zubbio");
-  $("endWho").innerHTML = zw
-    ? `<b>${esc(zw.ids.map(id => zw.names[id]).join(" e "))}</b> ha fatto ZUBBIO!<br><span class="win">+${zw.each} fiche${zw.ids.length > 1 ? " a testa" : ""}</span>`
-    : "Partita finita!";
-  $("endWho").innerHTML += `<br><small class="saved">Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio: spendile nel negozio!</small>`;
+  const top = list.length ? list.filter(r => r.pts === list[0].pts) : [];
+  if(L.punti){
+    $("endWho").innerHTML = (zw ? `${nameHTML(zw.names[zw.ids[0]], room.players?.[zw.ids[0]]?.look)} ha fatto ZUBBIO! (+${zw.each})<br>` : "") +
+      (top.length ? `<span class="win">${top.length > 1 ? "Pareggio tra " + top.map(r => nameHTML(r.p.name, r.p.look)).join(" e ") : "Vince " + nameHTML(top[0].p.name, top[0].p.look)} con ${top[0].pts} punti</span>` : "Partita finita!");
+  } else {
+    $("endWho").innerHTML = zw
+      ? `<b>${esc(zw.ids.map(id => zw.names[id]).join(" e "))}</b> ha fatto ZUBBIO!<br><span class="win">+${zw.each} fiche${zw.ids.length > 1 ? " a testa" : ""}</span>`
+      : "Partita finita!";
+  }
+  document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Fiche vinte";
+  $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano fiche nel salvadanaio` : `Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio`}: spendile nel negozio!</small>`;
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
@@ -1862,6 +1938,8 @@ const ACT = {
   lapsLock: () => toggleLapsLock(),
   cppUp: () => changeCpp(1),
   cppDown: () => changeCpp(-1),
+  modeFiche: () => setMode("fiche"),
+  modePunti: () => setMode("punti"),
   share: () => shareLink(),
   shop: () => openShop(),
   account: () => openAccount("login"),
@@ -1877,7 +1955,7 @@ $("goSingle").onclick = startSingle;
 $("goMulti").onclick = () => startMulti(null);
 $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
-$("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null}); };
+$("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null, pts:null}); };
 $("allBtn").onclick = openDrawnGrid;
 $("tabBtn").onclick = openTab;
 $("tabMiniBox").onclick = openTab;
