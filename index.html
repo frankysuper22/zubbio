@@ -1403,7 +1403,8 @@ function renderLobby(room){
   renderWallets();
 }
 
-function shareURL(){ return location.origin + location.pathname + (MOCK ? "?mock=1" : "") + "#" + MP.code; }
+// gli inviti usano sempre l'indirizzo bello del gioco (tranne nelle prove locali)
+function shareURL(){ return (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#" + MP.code; }
 function shareLink(){
   const url = shareURL(), out = t => { const m = $("shareMsg"); if(m) m.textContent = t; };
   if(navigator.share){ navigator.share({title:"Zubbio", text:"Gioca a Zubbio con me!", url}).catch(() => {}); return; }
