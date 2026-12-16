@@ -279,8 +279,37 @@ a.big{text-decoration:none}
 body:not(.mp) #roomPill,body:not(.mp) #mpSide,body:not(.mp) #leave{display:none}
 body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 #roomPill{justify-self:start;display:flex;align-items:center;gap:8px;padding:8px 14px}
-#roomPill b{font:400 26px/1 'Lilita One',sans-serif;letter-spacing:.12em;color:var(--gold)}
+#roomPill b{font:400 30px/1 'Lilita One',sans-serif;color:var(--gold);text-shadow:0 3px 0 #5a2a00}
 #roomPill span{font-size:13px;color:#cfe9dc}
+#roomPill .rc{margin-left:6px}
+#roomPill .rc i{font-style:normal;font-weight:900;letter-spacing:.12em;color:#fff}
+.lapsbox{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px;border-radius:14px;background:#0003}
+.lapsbox span{font-size:15px;color:#cfe9dc}
+.lapsbox b{font:400 38px/1 'Lilita One',sans-serif;color:var(--gold);min-width:40px;text-align:center;text-shadow:0 3px 0 #5a2a00}
+.lapsbox em{font-style:normal;font-size:14px;color:#cfe9dc}
+.stepb{width:46px;height:46px;border-radius:50%;background:#ffffff1c;border:1px solid var(--line);font-size:26px;line-height:1}
+.stepb:disabled{opacity:.3;cursor:default}
+.lockb{min-height:46px;padding:0 18px;border-radius:12px;background:#ffffff1c;border:1px solid var(--line);font-weight:900}
+.lockb.on{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00;border:0;box-shadow:0 0 14px rgba(242,193,78,.6)}
+.linkbtn{justify-self:start;min-height:34px;font-size:13px;font-weight:800;color:#ffe066;text-decoration:underline;text-underline-offset:3px}
+.drawn{cursor:pointer}
+.card.glow .front{animation:glowp 1.1s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 0 0 3px #ffe066,0 0 24px 7px rgba(255,214,64,.95)}}
+.card.nope{animation:nope .4s}
+@keyframes nope{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#dgrid{overflow:auto;padding:4px 2px 14px}
+.dgrid{display:grid;gap:5px}
+.dgrid.wide{grid-template-columns:30px repeat(13,minmax(0,1fr))}
+.dgrid.narrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.dh{display:grid;place-items:center}
+.dh svg{width:24px;height:24px}
+.dc{aspect-ratio:5/7;border-radius:6px;border:2px dashed rgba(255,255,255,.18);display:grid;place-items:center;align-content:center;gap:2px;color:rgba(255,255,255,.28);font:400 15px/1 'Lilita One',sans-serif}
+.dgrid.narrow .dc{aspect-ratio:auto;height:32px;display:flex;justify-content:center;gap:6px}
+.dc.on{background:linear-gradient(#fffefb,#f3ecdc);border:0;box-shadow:0 2px 5px rgba(0,0,0,.35);font:900 17px/1 'Playfair Display',Georgia,serif}
+.dc svg{width:55%;max-width:20px;aspect-ratio:1}
+.dgrid.narrow .dc svg{width:15px}
+.dc.mine{box-shadow:0 0 0 3px #2ecc71}
+.dc.last{outline:3px solid #ffe066;outline-offset:1px}
 .mpside{width:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .mpside .panel{padding:12px}
 .draw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
@@ -334,7 +363,8 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
   #scoreList li{padding:3px 6px;font-size:13px;grid-template-columns:16px minmax(0,1fr) auto;gap:5px}
   #scoreList .pt{font-size:16px}
   #scoreList .nm small{display:none}
-  #roomPill{padding:4px 10px}#roomPill span{display:none}#roomPill b{font-size:20px}
+  #roomPill{padding:4px 10px;gap:6px}#roomPill .rc{display:none}#roomPill b{font-size:24px}
+  .linkbtn{min-height:26px;font-size:11px}
   #scoreList .dl{display:none}
   .drawn.empty{font-size:9px}
 }
@@ -375,7 +405,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
       <button class="step" id="up" aria-label="Aumenta giri">+</button>
       <button id="lock" aria-label="Blocca giri"></button>
     </div>
-    <div class="panel" id="roomPill"><span>Partita</span><b id="roomCode"></b></div>
+    <div class="panel" id="roomPill"><span>Giri</span><b id="mpLaps"></b><svg viewBox="0 0 24 24" width="18" height="18" aria-label="bloccati"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#f2c14e"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#f2c14e" stroke-width="2.6"/></svg><span class="rc">Partita <i id="roomCode"></i></span></div>
     <div class="brand">
       <svg viewBox="0 0 100 100"><use href="#s-hearts" fill="#e0233a"/></svg>
       <h1 class="logo lay" aria-label="Zubbio"><span class="s" aria-hidden="true">ZUBBIO</span><span class="f" aria-hidden="true">ZUBBIO</span></h1>
@@ -413,6 +443,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
           <small id="drawCount">Nessuna carta estratta</small>
           <b id="dealerName"></b>
           <button class="big gold" id="drawBtn" disabled>Estrai carta</button>
+          <button class="linkbtn" id="allBtn">Vedi tutte le carte uscite</button>
         </div>
       </div>
       <div class="panel score"><h4>Classifica</h4><ol id="scoreList"></ol></div>
@@ -432,6 +463,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 <div id="mpScreen" class="screen"><div class="mpbox" id="mpBox"></div></div>
 <div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Classifica finale</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div></div></div>
 <div id="mpToast" role="status"></div>
+<div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
 
 <canvas id="fx"></canvas>
 <div id="banner"></div>
@@ -733,7 +765,7 @@ $("board").addEventListener("animationend", e => {
 });
 
 function flip(i){
-  if(MODE !== "single"){ if(MODE === "mp") mpToast("Nel multigiocatore le carte si girano da sole quando escono"); return; }
+  if(MODE !== "single"){ if(MODE === "mp") mpFlip(i); return; }
   if(pokenoOn || zubbioOn) return;
   const c = cards[i], el = cardEls[i];
   c.up = !c.up;
@@ -1144,13 +1176,24 @@ function onRoom(room){
 }
 
 // --- stanza d'attesa ---
+const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), locked: !!room.settings?.locked});
 function renderLobby(room){
   const ps = playersSorted(room), host = hostOf(room), isHost = host === PID, folders = room.folders || {};
   const owner = n => { const p = folders[n]; return p && room.players[p] && room.players[p].name ? p : null; };
   const online = ps.filter(([,p]) => p.online !== false);
-  const ready = online.length > 0 && online.every(([,p]) => p.folder);
+  const st = settingsOf(room);
+  const allFolders = online.length > 0 && online.every(([,p]) => p.folder);
+  const ready = allFolders && st.locked;
+  const hostName = esc(room.players[host]?.name || "");
   const url = shareURL();
   const msg = `Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ${url}`;
+  const lapsBox = isHost
+    ? `<div class="lapsbox"><span>Giri</span>
+         <button class="stepb" data-act="lapsDown" ${st.locked || st.laps <= 1 ? "disabled" : ""} aria-label="Meno giri">&minus;</button>
+         <b>${st.laps}</b>
+         <button class="stepb" data-act="lapsUp" ${st.locked ? "disabled" : ""} aria-label="Più giri">+</button>
+         <button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati" : "Blocca"}</button></div>`
+    : `<div class="lapsbox"><span>Giri</span><b>${st.laps}</b><em>${st.locked ? "bloccati" : `${hostName} li sta scegliendo`}</em></div>`;
   mpRender(`
     <h2>Partita</h2>
     <div class="codebig">${esc(MP.code)}</div>
@@ -1160,15 +1203,17 @@ function renderLobby(room){
       <button class="big ghost" data-act="share">Copia il link</button>
     </div>
     <p class="note" id="shareMsg"></p>
+    <h4>Quanti giri?</h4>
+    ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
     <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${esc(p.name)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:10}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
-    <p class="note">A turno ognuno fa il mazziere ed estrae una carta per tutti. Le carte uguali nella tua cartella si girano da sole. Chi completa per primo una combinazione prende i punti; lo ZUBBIO chiude la partita.</p>
+    <p class="note">Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa POKENO fa ripartire il giro per tutti; all'ultimo giro si continua fino allo ZUBBIO. Chi completa per primo una combinazione prende i punti.</p>
     ${isHost
-      ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">Tutti devono scegliere una cartella</p>`}`
-      : `<p>Aspetta che ${esc(room.players[host]?.name || "")} inizi la partita…</p>`}
+      ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">${st.locked ? "Tutti devono scegliere una cartella" : "Scegli i giri e bloccali per iniziare"}</p>`}`
+      : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
     <button class="big ghost" data-act="leave">Esci</button>`);
 }
 
@@ -1191,105 +1236,170 @@ async function chooseFolder(n){
   play("click");
 }
 
+function changeLaps(delta){
+  const st = settingsOf(MP.room);
+  if(st.locked || st.laps + delta < 1) return;
+  play("click");
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps + delta, locked: false});
+}
+function toggleLapsLock(){
+  const st = settingsOf(MP.room);
+  play("lock");
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, locked: !st.locked});
+}
+
 async function startGame(){
-  const room = MP.room;
+  const room = MP.room, st = settingsOf(room);
+  if(!st.locked) return;
   const order = playersSorted(room).filter(([,p]) => p.folder && p.online !== false).map(([id]) => id);
   if(!order.length) return;
   play("deal");
-  await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, deck:shuffle([...DECK]), turn:{n:0, dealer:0}, pots:null, startedAt:MP.db.now()});
+  await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, pots:null, startedAt:MP.db.now(),
+    game:{round:1, laps:st.laps, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
 }
 
 // --- partita ---
+const gameOf = room => room.game || {round:1, laps:1, n:0, deck:[]};
+const drawnOf = g => (g.deck || []).slice(0, Math.min(g.n || 0, (g.deck || []).length));
+const myFlips = g => new Set(Object.keys(g.flips?.[PID] || {}).map(k => +k.slice(1)));
+const dealerIdOf = room => { const o = room.order || []; return o.length ? o[((gameOf(room).round || 1) - 1) % o.length] : null; };
+
 function enterGameUI(room){
   if(room.startedAt !== MP.startedAt){
-    MP.startedAt = room.startedAt; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false; MP.claiming = {}; MP.myFolder = null;
-    zubbioOn = false; $("mpEnd").classList.remove("on"); done = {}; queue = [];
+    MP.startedAt = room.startedAt; MP.round = null; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false;
+    MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
+    zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
   }
   if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
   const f = room.players[PID].folder;
-  if(f !== MP.myFolder){
-    MP.myFolder = f; loadFolder(f); syncCards(); renderTags(); requestAnimationFrame(() => deal());
-  }
+  if(f !== MP.myFolder){ MP.myFolder = f; MP.round = null; loadFolder(f); syncCards(); renderTags(); }
 }
 function exitGameUI(){
   if(MODE === "mp"){ document.body.classList.remove("mp"); requestAnimationFrame(sizeBoard); }
-  MODE = "lobby"; zubbioOn = false; $("mpEnd").classList.remove("on"); MP.startedAt = null;
+  MODE = "lobby"; zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); MP.startedAt = null;
 }
 
-function setDrawn(deck, k){ const s = new Set(deck.slice(0,k)); cards.forEach(c => c.up = !s.has(c.name)); }
-
 function renderGame(room){
-  const deck = room.deck || [], turn = room.turn || {n:0, dealer:0};
-  const n = Math.min(turn.n || 0, deck.length);
-  // carte girate nella mia cartella
-  const before = cards.map(c => c.up);
-  setDrawn(deck, n);
-  let mine = 0;
-  cards.forEach((c,i) => {
-    if(before[i] && !c.up){
-      mine++;
-      if(MP.lastN >= 0){ const el = cardEls[i]; el.classList.remove("lift","deal"); void el.offsetWidth; el.classList.add("lift"); }
-    }
-  });
-  syncCards();
-  if(n !== MP.lastN){
-    if(MP.lastN >= 0 && n > MP.lastN){ if(mine){ play("flip"); } else play("click"); }
-    renderDrawn(deck[n-1], MP.lastN >= 0 && n > MP.lastN);
-    MP.lastN = n;
+  const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length);
+  const newRound = g.round !== MP.round;
+  if(newRound){
+    const first = MP.round == null;
+    MP.round = g.round; MP.lastN = -1; done = {};
+    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>`); }
+    requestAnimationFrame(() => deal());
   }
-  // i miei traguardi (si colorano anche se un altro ha preso i punti)
-  const mineDone = {};
-  for(const [id,,test] of RULES) if(test()) mineDone[id] = true;
-  const fresh = Object.keys(mineDone).filter(k => !done[k]);
-  done = mineDone; renderTags(MP.primed ? fresh : []);
-  if(room.status === "playing") claimPots(room, n);
+  // le mie carte: si girano solo quando le tocco
+  const flips = myFlips(g), drawn = new Set(drawnOf(g));
+  cards.forEach((c,i) => c.up = !flips.has(i));
+  syncCards();
+  // le carte già uscite che ho in cartella brillano finché non le tocco
+  cardEls.forEach((el,i) => el.classList.toggle("glow", room.status === "playing" && !g.pokeno && cards[i].up && drawn.has(cards[i].name)));
+  if(n !== MP.lastN){
+    const fresh = MP.lastN >= 0 && n > MP.lastN;
+    if(fresh) play(cards.some(c => c.name === deck[n-1]) ? "lock" : "click");
+    renderDrawn(deck[n-1], fresh);
+    MP.lastN = n;
+    if($("drawnSheet").classList.contains("on")) renderDrawnGrid();
+  }
+  updateMyTags(!newRound);
+  $("mpLaps").textContent = g.laps;
+  if(room.status === "playing" && !g.pokeno) checkMine(room);
   announcePots(room);
+  showPokeno(room);
   renderDrawPanel(room);
   renderScores(room);
   if(room.status === "ended") showEnd(room);
-  else if(room.pots?.zubbio || (deck.length && n >= deck.length)) MP.db.tx(`rooms/${MP.code}/status`, v => v === "playing" ? "ended" : undefined);
 }
 
-function claimPots(room, n){
-  const deck = room.deck || [], pots = room.pots || {};
-  const tests = RULES.map(([id,,test]) => [POT_OF[id], test])
-    .concat([["pokeno", () => [0,1,2,3,4].some(r => allDown(row(r)))], ["zubbio", () => cards.every(c => !c.up)]]);
-  const want = {};
-  for(const [key, test] of tests){
-    if(!test()) continue;
-    let k = n;
-    for(let j=1;j<=n;j++){ setDrawn(deck, j); if(test()){ k = j; break; } }
-    setDrawn(deck, n);
-    want[key] = Math.min(want[key] ?? Infinity, k);
+function updateMyTags(animate){
+  const mineDone = {};
+  for(const [id,,test] of RULES) if(test()) mineDone[id] = true;
+  const fresh = Object.keys(mineDone).filter(k => !done[k]);
+  done = mineDone; renderTags(MP.primed && animate ? fresh : []);
+}
+
+function mpFlip(i){
+  const room = MP.room; if(!room || room.status !== "playing") return;
+  const g = gameOf(room); if(g.pokeno) return;
+  const c = cards[i], el = cardEls[i];
+  if(!c.up) return;
+  if(!drawnOf(g).includes(c.name)){
+    el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope");
+    play("unflip"); mpToast("Questa carta non è ancora uscita");
+    return;
   }
-  for(const key in want){
-    const k = want[key], pot = pots[key];
-    if(pot && pot.by && pot.by[PID]) continue;
-    if(pot && pot.at < k) continue;
-    const sig = key + ":" + k;
-    if(MP.claiming[sig]) continue;
-    MP.claiming[sig] = true;
-    MP.db.tx(`rooms/${MP.code}/pots/${key}`, cur => {
-      if(!cur || cur.at > k) return {at:k, by:{[PID]: ident.name}};
-      if(cur.at === k){ cur.by = cur.by || {}; if(cur.by[PID]) return undefined; cur.by[PID] = ident.name; return cur; }
-      return undefined;
-    }).catch(() => { delete MP.claiming[sig]; });
+  c.up = false;
+  el.classList.add("down"); el.classList.remove("glow","lift","deal"); void el.offsetWidth; el.classList.add("lift");
+  el.setAttribute("aria-label", cardName(c.name) + ", girata");
+  play("flip");
+  // salvo subito anche nella copia locale, così i controlli vedono la carta girata
+  g.flips = g.flips || {}; g.flips[PID] = {...(g.flips[PID] || {}), ["c" + i]: true};
+  MP.db.set(`rooms/${MP.code}/game/flips/${PID}/c${i}`, true);
+  updateMyTags(true);
+  checkMine(room);
+}
+
+function checkMine(room){
+  const g = gameOf(room), r = g.round, pots = room.pots || {};
+  const got = new Set();
+  for(const [id,,test] of RULES) if(test()) got.add(POT_OF[id]);
+  const pokeno = [0,1,2,3,4].some(rr => allDown(row(rr)));
+  const zubbio = cards.every(c => !c.up);
+  if(pokeno) got.add("pokeno");
+  if(zubbio && g.laps === 1) got.add("zubbio");
+  for(const key of got){
+    const pk = `r${r}_${key}`;
+    if(pots[pk] || MP.claiming[pk]) continue;
+    MP.claiming[pk] = true;
+    MP.db.tx(`rooms/${MP.code}/pots/${pk}`, cur => cur ? undefined : {[PID]: ident.name}).catch(() => { delete MP.claiming[pk]; });
   }
+  if(zubbio && g.laps === 1){
+    MP.db.tx(`rooms/${MP.code}/status`, v => v === "playing" ? "ended" : undefined).catch(() => {});
+    return;
+  }
+  if(pokeno && g.laps > 1){
+    MP.db.tx(`rooms/${MP.code}/game/pokeno`, cur => cur ? undefined : {pid: PID, name: ident.name, round: r}).catch(() => {});
+  } else if(pokeno && g.laps === 1 && MP.lastLapWarned !== r){
+    MP.lastLapWarned = r;
+    $("toast").classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 3500);
+  }
+}
+
+function showPokeno(room){
+  const g = gameOf(room), pk = g.pokeno, ov = $("pokeno");
+  if(!pk || pk.round !== g.round || room.status !== "playing"){ ov.classList.remove("on"); return; }
+  if(MP.pokenoRound === g.round) return;
+  MP.pokenoRound = g.round;
+  ov.querySelector("p").innerHTML = `<b>${esc(pk.name)}</b> ha completato una riga: si passa al giro successivo`;
+  ov.querySelector("small").textContent = g.laps - 1 === 1 ? "Il prossimo è l'ultimo giro" : `Restano ${g.laps - 1} giri`;
+  ov.classList.remove("on"); void ov.offsetWidth; ov.classList.add("on");
+  $("app").classList.remove("shake"); void $("app").offsetWidth; $("app").classList.add("shake");
+  play("pokeno");
+  burst(innerWidth/2, innerHeight/2, 120, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]);
+  const r = g.round;
+  setTimeout(() => nextRound(r), 5000);
+}
+
+function nextRound(r){
+  if(!MP.room) return;
+  MP.db.tx(`rooms/${MP.code}/game`, cur => {
+    if(!cur || cur.round !== r || !cur.pokeno) return undefined;
+    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
+  }).catch(() => {});
 }
 
 function announcePots(room){
-  const pots = room.pots || {};
-  for(const key of POT_ORDER){
-    const p = pots[key];
-    if(!p || !p.by) continue;
-    const ids = Object.keys(p.by).sort();
-    const sig = p.at + ":" + ids.join(",");
-    if(MP.seen[key] === sig) continue;
-    MP.seen[key] = sig;
-    if(!MP.primed || key === "zubbio") continue;
-    const pts = MP_POINTS[key];
+  const pots = room.pots || {}, laps = gameOf(room).laps;
+  for(const [pk, by] of Object.entries(pots)){
+    if(!by || MP.seen[pk]) continue;
+    MP.seen[pk] = true;
+    const key = pk.split("_")[1];
+    if(!MP.primed || key === "zubbio" || !MP_POINTS[key]) continue;
+    if(key === "pokeno" && laps > 1) continue;   // ci pensa la schermata POKENO
+    const pts = MP_POINTS[key], ids = Object.keys(by);
     if(ids.includes(PID)) enqueue({k:key, sub:`+${pts} punti per te!`});
-    else mpToast(`<b>${esc(ids.map(id => p.by[id]).join(" e "))}</b> ha fatto ${potTitle(key)} <span>+${pts}</span>`);
+    else mpToast(`<b>${esc(ids.map(id => by[id]).join(" e "))}</b> ha fatto ${potTitle(key)} <span>+${pts}</span>`);
   }
   MP.primed = true;
 }
@@ -1301,36 +1411,58 @@ function renderDrawn(name, animate){
   if(animate && !RM.matches){ void d.offsetWidth; d.classList.add("new"); }
 }
 
-const scoreOf = (room, id) => POT_ORDER.reduce((s,k) => s + (room.pots?.[k]?.by?.[id] ? MP_POINTS[k] : 0), 0);
-const dealerIdOf = room => { const o = room.order || []; return o.length ? o[(room.turn?.dealer || 0) % o.length] : null; };
-function nextDealer(room, d){
-  const o = room.order || [];
-  for(let i=1;i<=o.length;i++){ const j = (d+i) % o.length; if(room.players?.[o[j]]?.online !== false) return j; }
-  return (d+1) % (o.length || 1);
-}
+const scoreOf = (room, id) => Object.entries(room.pots || {}).reduce((s,[k,v]) => s + (v && v[id] ? (MP_POINTS[k.split("_")[1]] || 0) : 0), 0);
 
 function renderDrawPanel(room){
-  const deck = room.deck || [], n = Math.min(room.turn?.n || 0, deck.length);
-  $("drawCount").textContent = n ? `Carta ${n} di ${deck.length}: ${cardName(deck[n-1])}` : "Nessuna carta estratta";
+  const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length);
+  $("drawCount").textContent = `Giro ${g.round} · ` + (n ? `carta ${n}: ${cardName(deck[n-1])}` : "nessuna carta");
   const did = dealerIdOf(room), dp = room.players?.[did], dname = dp?.name || "?", off = dp?.online === false;
   const btn = $("drawBtn"), who = $("dealerName");
   btn.classList.remove("mine");
-  if(room.status !== "playing" || n >= deck.length){ btn.disabled = true; btn.textContent = "Partita finita"; who.textContent = ""; }
-  else if(did === PID){ btn.disabled = false; btn.textContent = "Estrai carta"; btn.classList.add("mine"); who.textContent = "Tocca a te fare il mazziere!"; }
+  if(room.status !== "playing"){ btn.disabled = true; btn.textContent = "Partita finita"; who.textContent = ""; }
+  else if(g.pokeno){ btn.disabled = true; btn.textContent = "POKENO!"; who.textContent = "Nuovo giro tra poco…"; }
+  else if(n >= deck.length){ btn.disabled = true; btn.textContent = "Mazzo finito"; who.textContent = "Gira le carte che ti mancano"; }
+  else if(did === PID){ btn.disabled = false; btn.textContent = "Estrai carta"; btn.classList.add("mine"); who.textContent = `Giro ${g.round}: sei tu il mazziere!`; }
   else if(off){ btn.disabled = false; btn.textContent = `Estrai al posto di ${dname}`; who.textContent = `${dname} non è collegato`; }
   else { btn.disabled = true; btn.textContent = "Estrai carta"; who.textContent = `Mazziere: ${dname}`; }
 }
 
 async function drawCard(){
   const room = MP.room; if(!room || room.status !== "playing") return;
-  const expect = room.turn?.n || 0, total = (room.deck || []).length;
+  const g = gameOf(room), expect = g.n || 0, r = g.round, total = (g.deck || []).length;
+  if(g.pokeno) return;
   $("drawBtn").disabled = true;
   try{
-    await MP.db.tx(`rooms/${MP.code}/turn`, cur => {
-      if(!cur || cur.n !== expect || cur.n >= total) return undefined;
-      return {n: cur.n + 1, dealer: nextDealer(MP.room, cur.dealer)};
+    await MP.db.tx(`rooms/${MP.code}/game/n`, cur => {
+      const now = MP.room?.game;
+      return (cur === expect && cur < total && now && now.round === r && !now.pokeno) ? cur + 1 : undefined;
     });
   }catch(e){ renderDrawPanel(MP.room); }
+}
+
+// griglia con tutte le carte uscite nel giro, ordinate per seme
+const SUITS = ["hearts","diamonds","clubs","spades"];
+const RANKS = ["A","02","03","04","05","06","07","08","09","10","J","Q","K"];
+function renderDrawnGrid(){
+  if(!MP.room) return;
+  const g = gameOf(MP.room), drawn = drawnOf(g), set = new Set(drawn), last = drawn[drawn.length - 1];
+  const mine = new Set(cards.map(c => c.name));
+  $("dsTitle").textContent = `Carte uscite nel giro ${g.round}: ${drawn.length} su 52`;
+  const head = s => `<div class="dh"><svg viewBox="0 0 100 100" aria-label="${SUIT_IT[s]}"><use href="#s-${s}" fill="${isRed(s) ? "#ff4d5e" : "#ffffff"}"/></svg></div>`;
+  const cell = (s,r) => {
+    const nm = `card_${s}_${r}`, rr = r === "A" ? "A" : r.replace(/^0/, ""), col = isRed(s) ? RED : BLK;
+    return set.has(nm)
+      ? `<div class="dc on${nm === last ? " last" : ""}${mine.has(nm) ? " mine" : ""}" style="color:${col}" title="${cardName(nm)}"><b>${rr}</b><svg viewBox="0 0 100 100"><use href="#s-${s}" fill="${col}"/></svg></div>`
+      : `<div class="dc" title="${cardName(nm)}: non ancora uscita"><b>${rr}</b></div>`;
+  };
+  $("dgrid").innerHTML = innerWidth < 600
+    ? `<div class="dgrid narrow">${SUITS.map(head).join("")}${RANKS.map(r => SUITS.map(s => cell(s,r)).join("")).join("")}</div>`
+    : `<div class="dgrid wide">${SUITS.map(s => head(s) + RANKS.map(r => cell(s,r)).join("")).join("")}</div>`;
+}
+function openDrawnGrid(){
+  if(!MP.room) return;
+  play("click"); renderDrawnGrid();
+  $("drawnSheet").classList.add("on"); $("closeD").focus();
 }
 
 function rankList(room){
@@ -1344,14 +1476,16 @@ function renderScores(room){
 
 function showEnd(room){
   const list = rankList(room);
-  const z = room.pots?.zubbio?.by;
+  const zEntry = Object.entries(room.pots || {}).find(([k]) => k.endsWith("_zubbio"));
+  const z = zEntry && zEntry[1];
   const top = list.length ? list.filter(r => r.pts === list[0].pts) : [];
-  $("endWho").innerHTML = (z ? `<b>${esc(Object.values(z).join(" e "))}</b> ha fatto ZUBBIO!` : "Il mazzo è finito!") +
+  $("endWho").innerHTML = (z ? `<b>${esc(Object.values(z).join(" e "))}</b> ha fatto ZUBBIO!` : "Partita finita!") +
     (top.length ? `<br><span class="win">${top.length > 1 ? "Pareggio tra " + esc(top.map(r => r.p.name).join(" e ")) : "Vince " + esc(top[0].p.name)} con ${top[0].pts} punti</span>` : "");
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${esc(r.p.name || "?")}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
+  $("pokeno").classList.remove("on"); $("drawnSheet").classList.remove("on");
   $("endZw").innerHTML = [..."ZUBBIO"].map((ch,i) => `<span class="lay" style="--i:${i}"><span class="s">${ch}</span><span class="f">${ch}</span></span>`).join("");
   $("mpEnd").classList.add("on");
   zubbioOn = true; play("zubbio"); burst(innerWidth/2, innerHeight/2, 160); runFx();
@@ -1377,6 +1511,9 @@ const ACT = {
   joinCode: () => joinRoom($("codeIn")?.value.trim()),
   folder: b => chooseFolder(+b.dataset.n),
   start: () => startGame(),
+  lapsUp: () => changeLaps(1),
+  lapsDown: () => changeLaps(-1),
+  lapsLock: () => toggleLapsLock(),
   share: () => shareLink(),
   leave: () => leaveRoom()
 };
@@ -1390,7 +1527,11 @@ $("goSingle").onclick = startSingle;
 $("goMulti").onclick = () => startMulti(null);
 $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
-$("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, deck:null, turn:null, pots:null}); };
+$("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null}); };
+$("allBtn").onclick = openDrawnGrid;
+$("drawnCard").onclick = openDrawnGrid;
+$("closeD").onclick = () => $("drawnSheet").classList.remove("on");
+$("drawnSheet").onclick = e => { if(e.target.id === "drawnSheet") $("drawnSheet").classList.remove("on"); };
 $("endExit").onclick = () => leaveRoom();
 $("homeFan").innerHTML = ["card_spades_A","card_hearts_K","card_diamonds_Q","card_clubs_J"].map((n,i) =>
   `<div style="transform:rotate(${-27 + i*18}deg);animation-delay:${i*.08}s">${cardSVG(n)}</div>`).join("");
