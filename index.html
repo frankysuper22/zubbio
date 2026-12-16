@@ -230,6 +230,10 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 .screen.on{display:grid}
 .home{display:grid;justify-items:center;gap:20px;text-align:center;width:min(440px,100%)}
 .home .logo{font-size:clamp(58px,17vw,100px)}
+.langsw{justify-self:end;display:flex;gap:2px;padding:3px;border-radius:99px;background:#0005;border:1px solid var(--line)}
+.langsw button{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font:900 13px Nunito,sans-serif;color:#cfe9dc}
+.langsw button.on{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00}
+.langsw svg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #0005}
 .home small{color:#cfe9dc;font-size:15px;max-width:34ch}
 .homefan{position:relative;width:240px;height:150px}
 .homefan div{position:absolute;left:50%;bottom:0;width:88px;height:123px;margin-left:-44px;transform-origin:50% 115%;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);animation:fanin .8s cubic-bezier(.2,1.4,.4,1) both}
@@ -349,6 +353,91 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
 .pkprize{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,224,102,.45);font-size:clamp(16px,2.3vw,22px);text-align:left;animation:dlgIn .4s cubic-bezier(.3,1.5,.5,1)}
 .pkprize:empty{display:none}
+/* ---------- 1 contro 1 ---------- */
+.big.blue{background:linear-gradient(#5cc8ff,#1f5fd1);color:#fff}
+#duel{position:fixed;inset:0;z-index:79;display:none;background:var(--tableBg);background-color:var(--bg3)}
+#duel.on{display:block}
+#duSetup{position:absolute;inset:0;overflow:auto;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+#duel.play #duSetup{display:none}
+#duGame{display:none;position:absolute;inset:0;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));gap:8px;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"top" "mid" "me" "board"}
+#duel.play #duGame{display:grid}
+.dutop{grid-area:top;display:flex;gap:8px;align-items:stretch}
+.duopp{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px 10px;align-items:center}
+.duopp .dumini{grid-row:1/3;grid-column:2}
+.duname{font:400 18px/1.1 'Lilita One',sans-serif;color:#fff;display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
+.duname small{font:800 12px Nunito,sans-serif;color:#cfe9dc;flex:none}
+.duname .dun{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hp{position:relative;height:20px;border-radius:99px;background:#0008;overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+.hp i{position:absolute;inset:0 auto 0 0;width:100%;border-radius:99px;background:linear-gradient(#7dff8a,#1fae3b);transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.hp.mid i{background:linear-gradient(#ffe27a,#e0a800)}
+.hp.low i{background:linear-gradient(#ff7a7a,#c8102e);animation:hpblink .8s infinite}
+@keyframes hpblink{50%{filter:brightness(1.6)}}
+.hp span{position:absolute;inset:0;display:grid;place-items:center;font:900 12px Nunito,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.hp.hitme{animation:hphit .55s}
+@keyframes hphit{30%{transform:scale(1.07);box-shadow:0 0 0 3px #ff3b3b,0 0 22px #ff3b3b}}
+.dumini{display:grid;grid-template-columns:repeat(5,11px);gap:2px}
+.dumini i{width:11px;height:15px;border-radius:2px;background:#fff4;transition:background .3s}
+.dumini i.d{background:linear-gradient(#ffe066,#c98a00)}
+.dumini i.b{background:#3a0a0a;box-shadow:inset 0 0 0 1px #ff3b3b66}
+.dumini i.g{background:#fff;animation:minig .6s ease-in-out infinite alternate}
+@keyframes minig{to{background:#7fe0ff;box-shadow:0 0 8px #7fe0ff}}
+.dumid{grid-area:mid;display:flex;align-items:center;gap:12px;padding:8px 12px}
+.ducur{width:64px;aspect-ratio:5/7;flex:none;border-radius:7px;overflow:hidden;box-shadow:0 6px 14px #0008;background:#0004}
+.ducur svg{width:100%;height:100%;display:block}
+.ducur.new{animation:curin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes curin{from{transform:translateY(-30px) rotate(-12deg) scale(.6);opacity:0}}
+.duinfo{flex:1;display:grid;gap:6px;min-width:0}
+.duinfo b{font-size:15px;color:#fff}
+.duinfo small{font-size:13px;color:#cfe9dc;font-weight:800}
+.duinfo small.yes{color:#7fe0ff}
+.dutimer{height:10px;border-radius:9px;background:#0007;overflow:hidden}
+.dutimer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5e5b,#ffd23f,#7dff8a);transition:width .1s linear}
+.dume{grid-area:me;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:6px 12px}
+.duwrap{grid-area:board;min-height:0;display:grid;place-items:center}
+.duboard{display:grid;grid-template-columns:repeat(5,var(--cw));gap:var(--gap);padding:8px;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,var(--f1),var(--f2) 55%,var(--f3));box-shadow:inset 0 0 0 2px rgba(242,193,78,.6),0 18px 40px #0008}
+.duboard.hurt{animation:shake .45s}
+.duboard.hurt::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(transparent 40%,#ff000055);animation:hurtfl .5s forwards}
+@keyframes hurtfl{to{opacity:0}}
+.card.burn .front{filter:grayscale(1) brightness(.4)}
+.card.burn::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#ff4d4d;font:900 calc(var(--cw) * .6)/1 Nunito,sans-serif;text-shadow:0 2px 6px #000;pointer-events:none}
+.dudmg{position:fixed;z-index:82;pointer-events:none;font:400 26px/1 'Lilita One',sans-serif;color:#ffe066;text-shadow:0 3px 0 #7a2a00,0 0 12px #000;white-space:nowrap;margin:-13px 0 0 -40px;min-width:80px;text-align:center}
+.dudmg.bad{color:#ff6b6b;text-shadow:0 3px 0 #4a0010,0 0 12px #000}
+#duCd{position:absolute;inset:0;z-index:6;display:none;place-items:center;pointer-events:none;font:400 clamp(90px,30vw,200px)/1 'Lilita One',sans-serif;color:#ffe066;text-shadow:0 8px 0 #7a2a00,0 0 40px #000}
+#duCd.on{display:grid}
+#duCd span{animation:cdpop .95s ease-out both}
+@keyframes cdpop{from{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}to{transform:scale(.85);opacity:0}}
+.duend{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:#000b;text-align:center;padding:20px;overflow:hidden}
+.duend.on{display:grid}
+.duend .box{position:relative;display:grid;gap:14px;justify-items:center;width:min(420px,100%)}
+.duend h2{margin:0;font:400 clamp(52px,14vw,96px)/1 'Lilita One',sans-serif;color:#ffe066;text-shadow:0 6px 0 #7a2a00;animation:tagpop .7s cubic-bezier(.3,1.8,.5,1)}
+.duend.lose h2{color:#ff6b6b;text-shadow:0 6px 0 #4a0010}
+.duend.lose .rays,.duend.left .rays{display:none}
+.duend p{margin:0;font-size:19px;font-weight:800;line-height:1.5}
+.wonchips{display:inline-flex;align-items:center;gap:6px;color:#ffe066;font-size:22px}
+.ducpu{display:grid;gap:10px}
+.ducpu button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#ffffff14;border:1px solid var(--line);text-align:left;color:#fff}
+.ducpu button:hover{background:#ffffff22}
+.ducpu b{font:400 20px/1 'Lilita One',sans-serif}
+.ducpu small{display:block;font-size:12px;color:#cfe9dc;font-weight:700;margin-top:3px}
+.ducpu .lv{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#0003}
+.ducpu .rw{font-weight:900;color:#ffe066;display:flex;gap:4px;align-items:center;font-size:14px;white-space:nowrap}
+.duslots{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.duslot{padding:14px 8px;border-radius:14px;background:#0003;text-align:center;font-weight:800;min-height:56px;display:grid;place-items:center;overflow:hidden}
+.duslot.empty{color:#a9cdb9;border:2px dashed #ffffff33;background:none}
+.vs{font:400 34px/1 'Lilita One',sans-serif;color:#ff5e5b;text-shadow:0 3px 0 #4a0010}
+.duspeed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.duspeed button{padding:10px 4px;border-radius:12px;background:#ffffff14;border:1px solid var(--line);color:#fff;font-weight:800}
+.duspeed button.on{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00}
+.duspeed button:disabled{cursor:default}
+.joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.joinrow .big{width:auto;min-height:52px;font-size:20px}
+.joinrow input{text-transform:uppercase;letter-spacing:.2em}
+.mpbox .dupts{font-size:12px;color:#a9cdb9}
+@media (min-aspect-ratio:1/1){
+  #duGame{grid-template-columns:minmax(250px,330px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"top board" "mid board" "me board" ". board";column-gap:18px;padding:16px}
+  .ducur{width:96px}
+}
 /* ---------- amministratore ---------- */
 .giftable{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:1px 4px;margin:-1px -4px;outline:1px dashed #ffd23f88}
 .giftable:hover,.giftable:focus-visible{background:#ffd23f22}
@@ -630,16 +719,35 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 <div id="drawerBg"></div>
 <div id="home" class="screen">
   <div class="home">
+    <div class="langsw" id="langSw" role="group" aria-label="Lingua / Language">
+      <button data-lang="it" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</button>
+      <button data-lang="en" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+    </div>
     <div class="accbar" id="accBar"></div>
     <div class="homefan" id="homeFan"></div>
     <h1 class="logo lay" aria-label="Zubbio"><span class="s" aria-hidden="true">ZUBBIO</span><span class="f" aria-hidden="true">ZUBBIO</span></h1>
     <button class="big gold" id="goSingle">Giocatore singolo</button>
     <button class="big red" id="goMulti">Multigiocatore</button>
+    <button class="big blue" id="goDuel"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 3l9 9-2 2-9-9V3zM20 3v2l-9 9-2-2 9-9zM5 15l4 4-2 2-1-1-2 2-1-1 2-2-1-1zM19 15l-4 4 2 2 1-1 2 2 1-1-2-2 1-1z" fill="#fff"/></svg>1 contro 1</button>
     <button class="big ghost" id="goShop">Negozio <span class="wallet"></span></button>
-    <small>Gioca da solo con la tua cartella, oppure crea una partita e invita parenti e amici.</small>
+    <small>Gioca da solo con la tua cartella, sfida qualcuno 1 contro 1, oppure crea una partita e invita parenti e amici.</small>
   </div>
 </div>
 <div id="mpScreen" class="screen"><div class="mpbox" id="mpBox"></div></div>
+<div id="duel">
+  <div id="duSetup"><div class="mpbox" id="duBox"></div></div>
+  <div id="duGame">
+    <div class="dutop">
+      <button class="panel round" id="duExit" aria-label="Esci dalla sfida" title="Esci dalla sfida"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="panel duopp"><div class="duname" id="duOppName"></div><div class="hp" id="duOppHp"><i></i><span></span></div><div class="dumini" id="duOppGrid"></div></div>
+    </div>
+    <div class="panel dumid"><div class="ducur" id="duCur"></div><div class="duinfo"><b id="duCount"></b><div class="dutimer"><i id="duTimer"></i></div><small id="duHint"></small></div></div>
+    <div class="panel dume"><div class="duname" id="duMyName"></div><div class="hp" id="duMyHp"><i></i><span></span></div></div>
+    <div class="duwrap" id="duWrap"><div class="duboard" id="duBoard"></div></div>
+  </div>
+  <div class="duend" id="duEnd"><div class="rays"></div><div class="box"><h2 id="duEndT"></h2><p id="duEndP"></p><div class="row2"><button class="big gold" id="duAgain">Rivincita</button><button class="big ghost" id="duMenu">Menu</button></div></div></div>
+  <div id="duCd"></div>
+</div>
 <div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Fiche vinte</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
@@ -1404,6 +1512,7 @@ async function initBackend(){
   await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
   if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
   const d = firebase.database();
+  d.ref(".info/serverTimeOffset").on("value", s => { SRV_OFF = s.val() || 0; });
   return {
     watch(path, cb){ const r = d.ref(path), h = s => cb(s.val()); r.on("value", h); return () => r.off("value", h); },
     get: async path => (await d.ref(path).get()).val(),
@@ -1471,6 +1580,7 @@ async function startMulti(code){
     mpRender(`<h2>Ops!</h2><p>Non riesco a collegarmi. Controlla la connessione e riprova.</p><button class="big ghost" data-act="home">Torna al menu</button>`);
     return;
   }
+  if(code && (await MP.db.get(`rooms/${code}/kind`).catch(() => null)) === "duel"){ duelFromLink(code); return; }
   nameStep(code);
   // chi ricarica la pagina rientra da solo nella sua partita
   if(code && ident.room === code && ident.name) joinRoom(code);
@@ -2700,6 +2810,382 @@ async function initAccount(){
   else renderAccount();
 }
 
+/* ============ 1 CONTRO 1 ============ */
+// Due cartelle, un mazzo. Esce una carta alla volta a tempo: chi ce l'ha deve toccarla prima della carta dopo,
+// altrimenti è persa. Ogni combinazione completata toglie vita all'avversario: chi arriva a 0 perde.
+const DUEL_PTS = {coppia:2, doppia:3, tris:4, full:6, poker:6, colore:5, scala:5, reale:8, centro:1, angoli:4, diagonali:6};
+const DUEL_HP = 30, DUEL_CD = 3200, DUEL_WIN_ONLINE = 6;
+const SPEEDS = [{iv:5000, name:"Tranquilla"}, {iv:3500, name:"Normale"}, {iv:2500, name:"Fulmine"}];
+const CPUS = [
+  {name:"Nonno Pino", lv:"Facile", icon:"👴", p:.72, min:1500, max:4700, speed:0, reward:2},
+  {name:"Zia Carmela", lv:"Normale", icon:"👵", p:.87, min:900, max:3000, speed:1, reward:4},
+  {name:"Il Professore", lv:"Difficile", icon:"🧐", p:.96, min:450, max:1800, speed:2, reward:8}
+];
+const D = {on:false, timer:null, cpuT:[], unwatch:null, code:null, room:null, small:null};
+let SRV_OFF = 0;
+
+function duelCombos(cards, down){
+  const dn = i => !!down[i], all = idx => idx.every(dn) ? idx : null;
+  const rowM = (r,n,need) => { const g = {}; row(r).filter(dn).forEach(i => (g[rank(cards[i])] ||= []).push(i)); const m = Object.values(g).filter(a => a.length >= n); return m.length >= need ? m.flat() : null; };
+  const R = [["coppia","coppia",() => rowM(0,2,1)], ["doppia","doppia",() => rowM(1,2,2)], ["tris","tris",() => rowM(2,3,1)], ["full","full",() => all(row(3))], ["poker","poker",() => rowM(4,4,1)],
+    ["col0","colore",() => all(col(0))], ["col1","colore",() => all(col(1))], ["col2","reale",() => all(col(2))], ["col3","scala",() => all(col(3))], ["col4","scala",() => all(col(4))],
+    ["centro","centro",() => all([12])], ["angoli","angoli",() => all([0,4,20,24])], ["diag1","diagonali",() => all([0,6,12,18,24])], ["diag2","diagonali",() => all([4,8,12,16,20])]];
+  const out = {};
+  for(const [id,key,t] of R){ const hit = t(); if(hit) out[id] = {key, hit}; }
+  return out;
+}
+const mkP = (name, look, folder, down) => { const cards = FOLDERS[folder].slice(), dn = {...(down || {})}; return {name, look, folder, cards, down: dn, done: duelCombos(cards, dn)}; };
+const dmgOf = p => Object.values(p.done).reduce((s,c) => s + DUEL_PTS[c.key], 0);
+const hpOf = p => DUEL_HP - dmgOf(p === D.me ? D.opp : D.me);
+const DUEL_FAST = MOCK && new URLSearchParams(location.search).has("fast");   // solo per le prove: carte velocissime
+const duelNow = () => Date.now() + (D.mode === "online" ? SRV_OFF : 0);
+
+function openDuel(){
+  play("click"); MODE = "duel"; showScreen(null);
+  $("duel").classList.add("on"); $("duel").classList.remove("play"); $("duEnd").className = "duend";
+  duelSetup();
+}
+function duelSetup(err, invite){
+  const acc = ACC.u && ACC.user;
+  const nameField = acc ? `<p class="note">Giochi come ${nameHTML(ACC.user.name, lookOf())}</p><input type="hidden" id="duName" value="${esc(ACC.user.name)}">`
+    : `<label>Il tuo nome<input id="duName" maxlength="16" autocomplete="nickname" value="${esc(ident.name || "")}" placeholder="Es. Nonna Rosa"></label>`;
+  if(invite){
+    $("duBox").innerHTML = `<h2>Sei stato sfidato!</h2><p>Sfida 1 contro 1</p><div class="codebig">${esc(invite)}</div>${nameField}
+      <input type="hidden" id="duCode" value="${esc(invite)}"><button class="big blue" data-du="join">Accetta la sfida</button>
+      <p class="err" id="duErr">${err ? esc(err) : ""}</p><button class="big ghost" data-du="home">Torna al menu</button>`;
+    return;
+  }
+  $("duBox").innerHTML = `<h2>1 contro 1</h2>
+    <p class="note">Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.</p>
+    <h4>Contro il computer</h4>
+    <div class="ducpu">${CPUS.map((c,i) => `<button data-du="cpu" data-lv="${i}"><span class="lv">${c.icon}</span><span><b>${c.name}</b><small>${c.lv} · una carta ogni ${String(SPEEDS[c.speed].iv/1000).replace(".", ",")} secondi</small></span><span class="rw">${chipIcon(16)} +${c.reward}</span></button>`).join("")}</div>
+    <h4>Contro un amico</h4>
+    ${nameField}
+    <button class="big blue" data-du="create">Crea una sfida</button>
+    <div class="or">oppure entra con il codice</div>
+    <div class="joinrow"><input id="duCode" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" aria-label="Codice della sfida"><button class="big gold" data-du="join">Entra</button></div>
+    <p class="err" id="duErr">${err ? esc(err) : ""}</p>
+    <p class="note dupts">Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ognuno parte con 30 di vita.</p>
+    <button class="big ghost" data-du="home">Torna al menu</button>`;
+}
+const duErr = m => { const e = $("duErr"); if(e) e.textContent = m; play("unflip"); };
+function duName(){
+  const v = ($("duName")?.value || "").trim().replace(/\s+/g, " ").slice(0, 16);
+  if(v){ ident.name = v; saveIdent(); }
+  return v;
+}
+
+// --- partita (uguale contro il computer e online) ---
+function duelBegin(cfg){
+  D.cpuT.forEach(clearTimeout);
+  Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false});
+  if(DUEL_FAST) D.iv = 400;
+  D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i]));
+  const tag = p => `<span class="dun">${nameHTML(p.name, p.look)}</span><small>Cartella ${p.folder}</small>`;
+  $("duOppName").innerHTML = (D.cpu ? D.cpu.icon + " " : "") + tag(D.opp);
+  $("duMyName").innerHTML = tag(D.me);
+  $("duCur").innerHTML = ""; $("duCount").textContent = "Si comincia…"; $("duHint").textContent = ""; $("duHint").className = "";
+  $("duel").classList.add("on", "play"); $("duEnd").className = "duend";
+  D.small = null; sizeDuel();
+  if(D.small === null){ D.small = false; buildDuelBoard(); }
+  renderDuel();
+  clearInterval(D.timer); D.timer = setInterval(duelTick, 100); duelTick();
+}
+function buildDuelBoard(){
+  $("duBoard").innerHTML = D.me.cards.map((n,i) => `<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${cardName(n)}"><div class="inner"><div class="face front">${cardSVG(n, D.small)}</div><div class="face back">${BACK}</div></div></div>`).join("");
+  D.els = [...$("duBoard").querySelectorAll(".card")];
+}
+function sizeDuel(){
+  const w = $("duWrap").getBoundingClientRect();
+  if(!w.width || !D.me) return;
+  const gap = Math.max(4, Math.min(10, w.width/90)), pad = 18;
+  const cw = Math.max(30, Math.min((w.width - pad - 4*gap)/5, ((w.height - pad - 4*gap)/5)/1.4, 150));
+  const b = $("duBoard").style;
+  b.setProperty("--cw", cw + "px"); b.setProperty("--ch", cw*1.4 + "px"); b.setProperty("--gap", gap + "px");
+  const small = cw < 72;
+  if(small !== D.small){ D.small = small; buildDuelBoard(); renderDuel(); }
+}
+new ResizeObserver(sizeDuel).observe($("duWrap"));
+
+function duelTick(){
+  if(!D.on) return;
+  const t = duelNow() - D.start;
+  if(t < 0){
+    const s = Math.ceil(-t/1000);
+    if(s !== D.cd && s <= 3){ D.cd = s; cdShow(s); play("click"); }
+    $("duTimer").style.width = "100%";
+    return;
+  }
+  if(D.cd !== 0){ D.cd = 0; if(t < 1500){ cdShow("VIA!"); play("point", 1); } setTimeout(() => $("duCd").classList.remove("on"), 850); }
+  const n = Math.min(53, Math.floor(t / D.iv) + 1);
+  if(n !== D.n && !D.over){ D.n = n; duelNewCard(); }
+  $("duTimer").style.width = (n > 52 ? 0 : (1 - (t % D.iv) / D.iv) * 100).toFixed(1) + "%";
+  duelCheckEnd();
+}
+function cdShow(x){ const e = $("duCd"); e.innerHTML = `<span>${x}</span>`; e.classList.add("on"); }
+function duelNewCard(){
+  const cur = D.n <= 52 ? D.deck[D.n-1] : null, el = $("duCur");
+  el.innerHTML = cur ? cardSVG(cur, true) : "";
+  el.classList.remove("new"); void el.offsetWidth; if(cur) el.classList.add("new");
+  $("duCount").textContent = cur ? `Carta ${D.n} di 52: ${cardName(cur)}` : "Mazzo finito";
+  const mine = cur && D.me.cards.some((c,i) => c === cur && !D.me.down[i]);
+  $("duHint").textContent = !cur ? "" : mine ? "Ce l'hai! Toccala sulla tua cartella" : "Non è nella tua cartella";
+  $("duHint").className = mine ? "yes" : "";
+  if(cur) play(mine ? "lock" : "click");
+  if(cur && D.mode === "cpu") cpuPlan(D.n, cur);
+  renderDuel();
+}
+function renderDuel(){
+  if(!D.me || !D.els) return;
+  const cur = D.n >= 1 && D.n <= 52 ? D.deck[D.n-1] : null;
+  const st = (p,i) => p.down[i] ? "d" : (D.n > 52 || D.pos[p.cards[i]] < D.n - 1) ? "b" : p.cards[i] === cur ? "g" : "";
+  D.els.forEach((el,i) => { const s = st(D.me, i); el.classList.toggle("down", s === "d"); el.classList.toggle("burn", s === "b"); el.classList.toggle("glow", s === "g"); });
+  $("duOppGrid").innerHTML = D.opp.cards.map((_,i) => `<i class="${st(D.opp, i)}"></i>`).join("");
+  hpBar("duOppHp", hpOf(D.opp)); hpBar("duMyHp", hpOf(D.me));
+}
+function hpBar(id, hp){
+  const el = $(id), pct = Math.max(0, hp) / DUEL_HP;
+  el.querySelector("i").style.width = (pct*100) + "%";
+  el.querySelector("span").textContent = `${Math.max(0, hp)} / ${DUEL_HP}`;
+  el.classList.toggle("mid", pct <= .5 && pct > .25); el.classList.toggle("low", pct <= .25);
+}
+function duelTap(i){
+  if(!D.on || D.over || D.n < 1 || D.n > 52 || D.me.down[i]) return;
+  const cur = D.deck[D.n-1], el = D.els[i];
+  if(D.me.cards[i] !== cur){ el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); play("unflip"); return; }
+  const idx = D.me.cards.map((c,k) => c === cur && !D.me.down[k] ? k : -1).filter(k => k >= 0);
+  idx.forEach(k => D.me.down[k] = true);
+  play("flip"); flipFX(el);
+  // si rimanda tutta la cartella: se una scrittura va persa, la mossa dopo la ripara
+  if(D.mode === "online") MP.db.set(`rooms/${D.code}/players/${PID}/down`, {...D.me.down}).catch(() => {});
+  duelScore(D.me); renderDuel();
+}
+$("duBoard").addEventListener("click", e => { const el = e.target.closest(".card"); if(el) duelTap(+el.dataset.i); });
+$("duBoard").addEventListener("keydown", e => { const el = e.target.closest(".card"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); duelTap(+el.dataset.i); } });
+
+function duelScore(p){
+  const all = duelCombos(p.cards, p.down), fresh = Object.keys(all).filter(id => !p.done[id]);
+  if(!fresh.length) return;
+  fresh.forEach(id => p.done[id] = all[id]);
+  const pts = fresh.reduce((s,id) => s + DUEL_PTS[all[id].key], 0);
+  const label = `${fresh.map(id => potTitle(all[id].key)).join(" + ")} −${pts}`;
+  if(p === D.me){
+    fresh.forEach(id => all[id].hit.forEach(i => { const el = D.els[i]; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }));
+    flyDmg(label, D.els[12], $("duOppHp"));
+    play("point", Math.min(3, Math.ceil(pts/3)));
+    setTimeout(() => { bumpEl($("duOppHp")); play("chips", 4); }, 750);
+  } else {
+    flyDmg(label, $("duOppGrid"), $("duMyHp"), true);
+    setTimeout(() => { bumpEl($("duMyHp")); bumpEl($("duBoard"), "hurt"); play("unflip"); }, 750);
+  }
+}
+const bumpEl = (el, c = "hitme") => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+function flyDmg(txt, from, to, bad){
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), d = document.createElement("div");
+  const ax = a.left + a.width/2, ay = a.top + a.height/2;
+  d.className = "dudmg" + (bad ? " bad" : ""); d.textContent = txt; d.style.left = ax + "px"; d.style.top = ay + "px";
+  document.body.append(d);
+  const dx = b.left + b.width/2 - ax, dy = b.top + b.height/2 - ay;
+  d.animate([{transform:"scale(.4)", opacity:0}, {transform:"scale(1.3)", opacity:1, offset:.2}, {transform:"scale(1)", opacity:1, offset:.55}, {transform:`translate(${dx}px,${dy}px) scale(.6)`, opacity:.15}],
+    {duration:1100, easing:"cubic-bezier(.4,0,.6,1)"}).onfinish = () => d.remove();
+}
+function cpuPlan(n, cur){
+  const c = D.cpu, idx = D.opp.cards.map((x,k) => x === cur && !D.opp.down[k] ? k : -1).filter(k => k >= 0);
+  if(!idx.length || Math.random() > c.p) return;
+  const delay = (c.min + Math.random() * (c.max - c.min)) * D.iv / SPEEDS[c.speed].iv;
+  D.cpuT.push(setTimeout(() => {
+    if(!D.on || D.over || D.n !== n) return;
+    idx.forEach(k => D.opp.down[k] = true);
+    duelScore(D.opp); renderDuel();
+  }, delay));
+}
+function duelCheckEnd(){
+  if(D.over) return;
+  if(hpOf(D.me) > 0 && hpOf(D.opp) > 0 && D.n <= 52) return;
+  D.over = true; D.cpuT.forEach(clearTimeout);
+  setTimeout(duelFinish, D.mode === "online" ? 1300 : 700);
+}
+function duelRewarded(key){
+  let l = []; try{ l = JSON.parse(localStorage.getItem("zubbio-duelrw") || "[]"); }catch(e){}
+  if(l.includes(key)) return true;
+  l.push(key); try{ localStorage.setItem("zubbio-duelrw", JSON.stringify(l.slice(-30))); }catch(e){}
+  return false;
+}
+function addCoinsMine(n){
+  if(ACC.u && MP.db) MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; cur.coins = (cur.coins || 0) + n; return cur; }).catch(() => {});
+  else { shop.coins += n; saveShop(); renderWallets(); }
+}
+function duelFinish(again){
+  if(!D.on) return;
+  clearInterval(D.timer); renderDuel();
+  const a = hpOf(D.me), b = hpOf(D.opp), res = a === b ? "draw" : a > b ? "win" : "lose";
+  if(again && res === D.result) return;
+  D.result = res;
+  const reward = res === "win" ? (D.mode === "cpu" ? D.cpu.reward : DUEL_WIN_ONLINE) : 0;
+  const got = reward && !D.paid && !(D.mode === "online" && duelRewarded(D.code + ":" + D.t0));
+  if(got){ D.paid = true; addCoinsMine(reward); }
+  $("duEnd").className = "duend on " + res;
+  $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
+  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br><span class="wonchips">${chipIcon(22)} +${reward} fiche</span>` : "");
+  duelAgainBtn();
+  if(res === "win"){ play("zubbio"); burst(innerWidth/2, innerHeight*.4, 160); runFx(); }
+  else if(res === "lose") play("pokeno");
+  else play("point", 1);
+}
+function duelAgainBtn(){
+  const b = $("duAgain");
+  if(D.mode === "cpu"){ b.disabled = false; b.textContent = "Rivincita"; return; }
+  const host = duelIds(D.room)[0] === PID, two = duelIds(D.room).length === 2;
+  b.disabled = !host || !two; b.textContent = !two ? "L'avversario è uscito" : host ? "Rivincita" : "Aspetta la rivincita…";
+}
+function duelStop(){ D.on = false; clearInterval(D.timer); D.cpuT.forEach(clearTimeout); D.cpuT = []; $("duCd").classList.remove("on"); }
+async function duelQuit(){
+  duelStop();
+  if(D.mode === "online" && D.code){
+    const code = D.code;
+    if(D.unwatch){ D.unwatch(); D.unwatch = null; }
+    ident.duel = null; saveIdent();
+    try{ await MP.db.presenceOff(`rooms/${code}/players/${PID}/online`); await MP.db.update(`rooms/${code}/players`, {[PID]: null}); }catch(e){}
+    goHome(); return;
+  }
+  D.mode = null; $("duEnd").className = "duend";
+  $("duel").classList.remove("on", "play"); MODE = "menu"; showScreen("home");
+}
+function duelVsCpu(lv){
+  const c = CPUS[lv], fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
+  D.lv = lv;
+  duelBegin({mode:"cpu", cpu:c, iv:SPEEDS[c.speed].iv, deck:shuffle([...DECK]), start:Date.now() + DUEL_CD, t0:null,
+    me:mkP(ACC.user?.name || ident.name || (LANG.cur === "en" ? "You" : "Tu"), lookOf(), fs[0]), opp:mkP(LANG.cur === "en" ? EN[c.name] : c.name, null, fs[1])});
+}
+$("duAgain").onclick = () => { play("click"); if(D.mode === "cpu") duelVsCpu(D.lv); else duelStartOnline(); };
+$("duMenu").onclick = () => { play("click"); duelQuit(); };
+$("duExit").onclick = () => {
+  play("click");
+  if(!D.on || D.over) return duelQuit();
+  dialog("Abbandonare la sfida?", D.mode === "online" ? "Se esci, la sfida finisce anche per l'altro giocatore." : "La partita contro il computer andrà persa.", [["Resta"], ["Esci", duelQuit, 1]]);
+};
+
+// --- online contro un amico ---
+const duelIds = room => Object.entries(room?.players || {}).filter(([,p]) => p && p.name).sort((a,b) => (a[1].joined || 0) - (b[1].joined || 0)).map(([id]) => id);
+const duelURL = () => (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#" + D.code;
+async function duelDb(){
+  try{ return MP.db = MP.db || await initBackend(); }
+  catch(e){ duErr("Non riesco a collegarmi. Controlla la connessione e riprova."); return null; }
+}
+async function duelCreate(){
+  const name = duName();
+  if(!name){ duErr("Scrivi il tuo nome"); return; }
+  play("click");
+  const db = await duelDb(); if(!db) return;
+  const L = "ABCDEFGHJKLMNPQRSTUVWXYZ"; let code;
+  for(let k=0;k<20;k++){ code = Array.from({length:4}, () => L[Math.floor(Math.random()*L.length)]).join(""); if(!(await db.get(`rooms/${code}/status`))) break; }
+  await db.set(`rooms/${code}`, {kind:"duel", status:"lobby", speed:1, created:db.now(), players:{[PID]:{name, look:lookOf(), joined:db.now(), online:true}}});
+  duelEnter(code);
+}
+async function duelJoin(code){
+  code = String(code || "").trim().toUpperCase();
+  if(!/^[A-Z]{4}$/.test(code)){ duErr("Il codice è fatto di 4 lettere"); return; }
+  const name = duName();
+  if(!name){ duErr("Scrivi il tuo nome"); return; }
+  play("click");
+  const db = await duelDb(); if(!db) return;
+  let room;
+  try{ room = await db.get(`rooms/${code}`); }catch(e){ duErr("Non riesco a collegarmi, riprova"); return; }
+  if(!room){ duErr(`Non trovo nessuna sfida con il codice ${code}`); return; }
+  if(room.kind !== "duel"){ $("duel").classList.remove("on"); startMulti(code); return; }
+  const me = room.players?.[PID]?.name, count = duelIds(room).length;
+  if(!me && count >= 2){ duErr("Questa sfida ha già due giocatori"); return; }
+  if(!me && room.status !== "lobby"){ duErr("Questa sfida è già iniziata"); return; }
+  const upd = {[`players/${PID}/name`]: name, [`players/${PID}/look`]: lookOf(), [`players/${PID}/online`]: true};
+  if(!me) upd[`players/${PID}/joined`] = db.now();
+  await db.update(`rooms/${code}`, upd);
+  duelEnter(code);
+}
+function duelEnter(code){
+  D.code = code; D.mode = "online"; MODE = "duel"; ident.duel = code; saveIdent();
+  if(location.hash !== "#" + code) window.history.replaceState(null, "", "#" + code);
+  showScreen(null); $("duel").classList.add("on");
+  MP.db.presence(`rooms/${code}/players/${PID}/online`);
+  if(D.unwatch) D.unwatch();
+  D.unwatch = MP.db.watch(`rooms/${code}`, onDuelRoom);
+}
+function onDuelRoom(room){
+  D.room = room;
+  const ids = duelIds(room);
+  if(!room || !room.players?.[PID]?.name){
+    duelStop(); $("duel").classList.remove("play");
+    $("duBox").innerHTML = `<h2>Sfida chiusa</h2><p>${room ? "Non fai più parte di questa sfida." : "Questa sfida non esiste più."}</p><button class="big ghost" data-du="home">Torna al menu</button>`;
+    return;
+  }
+  if(room.status !== "playing" || !room.t0){ duelStop(); $("duel").classList.remove("play"); $("duEnd").className = "duend"; renderDuelLobby(room, ids); return; }
+  const me = room.players[PID], oppId = ids.find(id => id !== PID), op = oppId && room.players[oppId];
+  if(!me.folder){ duelStop(); $("duel").classList.remove("play"); $("duBox").innerHTML = `<h2>Sfida in corso</h2><p>Questi due stanno già giocando.</p><button class="big ghost" data-du="home">Torna al menu</button>`; return; }
+  if(!op){
+    if(D.on && !D.over){ duelStop(); $("duEnd").className = "duend on left"; $("duEndT").textContent = "FINE"; $("duEndP").textContent = "L'avversario ha lasciato la sfida."; duelAgainBtn(); }
+    return;
+  }
+  if(room.t0 !== D.t0 || D.mode !== "online" || !D.me){
+    duelBegin({mode:"online", cpu:null, t0:room.t0, iv:SPEEDS[room.speed ?? 1].iv, deck:room.deck, start:room.t0 + DUEL_CD,
+      me:mkP(me.name, me.look, me.folder, me.down), opp:mkP(op.name, op.look, op.folder, op.down)});
+    return;
+  }
+  // mosse dell'avversario
+  let changed = false;
+  for(const k in (op.down || {})) if(!D.opp.down[k]){ D.opp.down[k] = true; changed = true; }
+  if(changed){ duelScore(D.opp); renderDuel(); if(D.result) duelFinish(true); }
+  // se la mia cartella sul server è rimasta indietro, la rimando
+  if(Object.keys(D.me.down).some(k => !(me.down || {})[k])) MP.db.set(`rooms/${D.code}/players/${PID}/down`, {...D.me.down}).catch(() => {});
+  if($("duEnd").classList.contains("on")) duelAgainBtn();
+}
+function renderDuelLobby(room, ids){
+  const host = ids[0] === PID, ps = ids.map(id => room.players[id]), sp = room.speed ?? 1, url = duelURL();
+  $("duBox").innerHTML = `<h2>Sfida 1 contro 1</h2><p>Codice della sfida</p><div class="codebig">${esc(D.code)}</div>
+    ${ps.length < 2 ? `<a class="wa" href="https://wa.me/?text=${encodeURIComponent("Ti sfido a Zubbio, 1 contro 1! Entra qui: " + url)}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+    <button class="big ghost" data-du="share">Copia il link</button><p class="note" id="duShareMsg"></p>` : ""}
+    <div class="duslots"><div class="duslot">${nameHTML(ps[0].name, ps[0].look, 1)}</div><span class="vs">VS</span><div class="duslot ${ps[1] ? "" : "empty"}">${ps[1] ? nameHTML(ps[1].name, ps[1].look, 1) : "In attesa…"}</div></div>
+    <h4>Velocità delle carte</h4>
+    <div class="duspeed">${SPEEDS.map((s,i) => `<button data-du="speed" data-s="${i}" class="${sp === i ? "on" : ""}" ${host ? "" : "disabled"}>${s.name}<br><small>ogni ${String(s.iv/1000).replace(".", ",")} s</small></button>`).join("")}</div>
+    ${host ? `<button class="big gold" data-du="start" ${ps.length < 2 ? "disabled" : ""}>${ps.length < 2 ? "Aspetta l'avversario…" : "Inizia la sfida!"}</button>` : `<p class="note">Aspetta che ${esc(ps[0].name)} faccia iniziare la sfida.</p>`}
+    <button class="big ghost" data-du="home">Esci</button>`;
+}
+async function duelStartOnline(){
+  const ids = duelIds(D.room);
+  if(ids.length < 2 || ids[0] !== PID) return;
+  const fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
+  const upd = {status:"playing", deck:shuffle([...DECK]), t0:MP.db.now()};
+  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; });
+  await MP.db.update(`rooms/${D.code}`, upd);
+}
+function shareDuel(){
+  const url = duelURL(), out = t => { const m = $("duShareMsg"); if(m) m.textContent = t; };
+  if(navigator.share){ navigator.share({title:"Zubbio 1 contro 1", text:"Ti sfido a Zubbio!", url}).catch(() => {}); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => out("Link copiato! Incollalo nella chat."), () => out(url));
+  else out(url);
+}
+$("duBox").addEventListener("click", e => {
+  const b = e.target.closest("[data-du]");
+  if(!b || b.disabled) return;
+  const a = b.dataset.du;
+  if(a === "cpu"){ play("click"); duelVsCpu(+b.dataset.lv); }
+  else if(a === "home"){ play("click"); duelQuit(); }
+  else if(a === "create") duelCreate();
+  else if(a === "join") duelJoin($("duCode").value);
+  else if(a === "start"){ play("click"); duelStartOnline(); }
+  else if(a === "speed"){ play("click"); MP.db.update(`rooms/${D.code}`, {speed: +b.dataset.s}); }
+  else if(a === "share") shareDuel();
+});
+$("duBox").addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "duCode") duelJoin(e.target.value); });
+$("goDuel").onclick = openDuel;
+// un link #CODICE di una sfida apre la sfida
+async function duelFromLink(code){
+  MODE = "duel"; showScreen(null); $("duel").classList.add("on");
+  if(ident.duel === code){
+    const p = await MP.db.get(`rooms/${code}/players/${PID}/name`).catch(() => null);
+    if(p){ duelEnter(code); return; }
+  }
+  duelSetup(null, code);
+}
+
 /* ============ AMMINISTRATORE ============ */
 function renderAdmin(){
   const box = $("shopAdmin");
@@ -2767,6 +3253,212 @@ function showGift(g){
   mpToast(`🎁 <b>${esc(g.from)}</b> ti ha regalato ${esc(g.what)}!`);
 }
 
+/* ============ LINGUA (italiano / inglese) ============ */
+// Il gioco è scritto in italiano; in inglese ogni scritta viene tradotta mentre compare sullo schermo.
+const LANG = {cur: "it"};
+try{ LANG.cur = localStorage.getItem("zubbio-lang") || (/^it/i.test(navigator.language || "it") ? "it" : "en"); }catch(e){}
+const EN = {
+  // menu e generali
+  "Giocatore singolo":"Single player", "Multigiocatore":"Multiplayer", "1 contro 1":"1 vs 1", "Negozio":"Shop", "Negozio ·":"Shop ·", "Vai al negozio ·":"Go to the shop ·",
+  "Gioca da solo con la tua cartella, sfida qualcuno 1 contro 1, oppure crea una partita e invita parenti e amici.":"Play alone with your board, challenge someone 1 vs 1, or create a game and invite family and friends.",
+  "Accedi":"Log in", "Crea il tuo account":"Create your account", "Crea account":"Create account", "Crea un account":"Create an account", "Esci":"Leave", "Ciao":"Hi",
+  "Annulla":"Cancel", "Chiudi":"Close", "Ok":"OK", "Perfetto":"Great", "Resta":"Stay", "Indietro":"Back", "Menu":"Menu", "Torna al menu":"Back to menu", "Un attimo…":"One moment…", "Collegamento…":"Connecting…", "Ops!":"Oops!",
+  "Giri":"Rounds", "Giro":"Round", "Cartella":"Board", "Scegli cartella":"Choose board", "Nuovo giro":"New round", "Suoni":"Sounds", "Attiva suoni":"Sound on", "Disattiva suoni":"Sound off",
+  "Diminuisci giri":"Fewer rounds", "Aumenta giri":"More rounds", "Blocca giri":"Lock rounds", "Sblocca giri":"Unlock rounds", "Torna al menu":"Back to menu", "Mostra i dettagli":"Show details", "Dettagli":"Details",
+  "Esci dalla partita":"Leave the game", "Esci dalla sfida":"Leave the duel",
+  "Traguardi":"Goals", "Storico":"History", "Storico carte girate":"Flipped cards history", "Apri lo storico delle carte girate":"Open the flipped cards history", "Vuoto":"Empty",
+  "Giri bloccati":"Rounds locked", "Tutto pronto per giocare":"All set to play", "Giri non bloccati":"Rounds not locked", "Imposta i giri e chiudi il lucchetto":"Set the rounds and close the lock",
+  "Ottimo!":"Great!", "Tutto ok! I giri sono stati impostati e bloccati.":"All good! The rounds are set and locked.", "Attenzione":"Careful", "Non abbiamo impostato i giri: il lucchetto è aperto.":"The rounds are not set: the lock is open.",
+  "Nuovo giro?":"New round?", "Le carte tornano scoperte. Sei già all'ultimo giro.":"The cards turn face up again. This is already the last round.",
+  // combinazioni
+  "Coppia":"Pair", "Doppia coppia":"Two pair", "Tris":"Trips", "Full":"Full house", "Poker":"Quads", "Colore":"Flush", "Scala":"Straight", "Scala reale":"Royal flush", "Centro":"Center", "Angoli":"Corners", "Trasversale":"Diagonal", "Pokeno":"Pokeno",
+  "COPPIA":"PAIR", "DOPPIA COPPIA":"TWO PAIR", "TRIS":"TRIPS", "FULL":"FULL HOUSE", "POKER":"QUADS", "COLORE":"FLUSH", "SCALA":"STRAIGHT", "SCALA REALE":"ROYAL FLUSH", "CENTRO":"CENTER", "ANGOLI":"CORNERS", "DIAGONALE":"DIAGONAL", "TRASVERSALE":"DIAGONAL",
+  "Prima riga":"First row", "Seconda riga":"Second row", "Terza riga":"Third row", "Quarta riga":"Fourth row", "Quinta riga":"Fifth row", "Colonna completa":"Full column", "Colonna centrale":"Middle column",
+  "La carta di mezzo":"The middle card", "I quattro angoli":"The four corners", "Da angolo ad angolo":"Corner to corner", "Riga completa":"Full row", "Diag. ↘":"Diag. ↘", "Diag. ↙":"Diag. ↙",
+  "Riga completata: si passa al giro successivo":"Row completed: on to the next round", "Tocca per continuare subito":"Tap to continue now", "Hai fatto ZUBBIO!":"You made ZUBBIO!", "Tocca per una nuova partita":"Tap for a new game",
+  "Ultimo giro: continua per lo ZUBBIO":"Last round: keep going for the ZUBBIO", "Il prossimo è l'ultimo giro":"The next round is the last one",
+  // multigiocatore
+  "Il tuo nome":"Your name", "Es. Nonna Rosa":"E.g. Grandma Rose", "Hai un account?":"Have an account?", "per usare le tue fiche e il tuo nome.":"to use your chips and your name.", "Giochi come":"Playing as",
+  "Sei stato invitato alla partita":"You've been invited to the game", "Entra nella partita":"Join the game", "Crea una partita":"Create a game", "oppure entra in una partita":"or join a game", "Codice della partita":"Game code", "Entra":"Join",
+  "Il multigiocatore sta per arrivare: manca solo il collegamento al server.":"Multiplayer is coming soon: only the server connection is missing.",
+  "Non riesco a collegarmi. Controlla la connessione e riprova.":"I can't connect. Check your connection and try again.", "Non riesco a collegarmi, riprova":"I can't connect, try again", "Non riesco a collegarmi: riprova tra poco.":"I can't connect: try again in a moment.",
+  "Il codice è fatto di 4 lettere":"The code has 4 letters", "Questa partita è già iniziata: aspetta la prossima":"This game has already started: wait for the next one", "La partita è piena (massimo 30 giocatori)":"The game is full (30 players max)",
+  "Non riesco a creare la partita, riprova":"I couldn't create the game, try again", "Scrivi il tuo nome":"Type your name", "Scrivi il tuo nome per farti riconoscere dagli altri":"Type your name so the others know who you are",
+  "Partita chiusa":"Game closed", "Non fai più parte di questa partita.":"You're no longer part of this game.", "Questa partita non esiste più.":"This game no longer exists.",
+  "Partita in corso":"Game in progress", "Gli altri stanno già giocando. Resta qui: alla prossima partita entri anche tu.":"The others are already playing. Stay here: you'll join the next game.",
+  "Partita":"Game", "Manda il link agli altri giocatori: basta aprirlo e scrivere il proprio nome.":"Send the link to the other players: they just open it and type their name.",
+  "Invia su WhatsApp":"Send on WhatsApp", "Copia il link":"Copy the link", "Link copiato! Incollalo nella chat.":"Link copied! Paste it in the chat.", "Modalità e giri":"Mode and rounds",
+  "Classica":"Classic", "Si vincono le fiche delle poste":"You win the chips in the pots", "A punti":"Points", "Ogni combinazione vale punti, a chiunque la faccia":"Every combination is worth points, for anyone who makes it",
+  "Fiche su ogni posta, a testa":"Chips on each pot, per player", "Bloccati: nessuno può cambiarli":"Locked: nobody can change them", "Blocca modalità e giri":"Lock mode and rounds", "Blocca giri e puntata":"Lock rounds and bet",
+  "Impostazioni bloccate":"Settings locked", "Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:":"Whoever has the most points after the last round wins. Each combination counts once per round, for everyone who makes it:",
+  "Giocatori":"Players", "Scegli la tua cartella":"Choose your board", "· crea la partita":"· created the game", "sceglie…":"choosing…", "Inizia la partita":"Start the game", "Tutti devono scegliere una cartella":"Everyone must choose a board", "Scegli i giri e bloccali per iniziare":"Choose the rounds and lock them to start",
+  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Every combination you make gives you its points, even if someone else already made it (once per round). Whoever makes POKENO ends the round and everyone starts again with empty boards; the last round goes on until the ZUBBIO. Most points wins.",
+  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Whoever makes a combination takes all the chips in its pot; if two players make it with the same card they split it, and any leftover chip goes to the ZUBBIO. Whoever makes POKENO ends the round: boards are cleared and everyone bets again. Pots nobody takes keep growing. The ZUBBIO can only be won in the last round, which goes on to the end.",
+  "Estrai carta":"Draw a card", "Nessuna carta":"No card", "Nessuna carta estratta":"No card drawn yet", "nessuna carta":"no card", "Carte uscite":"Drawn cards", "Tabellone":"Pot board", "Classifica":"Ranking", "Fiche vinte":"Chips won", "Apri il tabellone":"Open the pot board",
+  "Mazzo finito":"Deck finished", "Gira le carte che ti mancano":"Flip the cards you still need", "Questa carta non è ancora uscita":"This card hasn't come out yet", "mazziere":"dealer", "Mazziere":"Dealer",
+  "Uscire dalla partita?":"Leave the game?", "Potrai rientrare aprendo di nuovo lo stesso link.":"You can come back by opening the same link again.", "Nuova partita":"New game", "Partita finita":"Game over", "Partita finita!":"Game over!",
+  "Si contano le fiche…":"Counting the chips…", "Nuovo giro tra poco…":"New round soon…", "Si ricomincia!":"Starting again!", "Si punta di nuovo!":"Bet again!", "ha completato una riga: si passa al giro successivo":"completed a row: on to the next round",
+  "fa POKENO":"makes POKENO", "si dividono la posta del Pokeno":"split the Pokeno pot", "vince la posta del Pokeno":"wins the Pokeno pot", "si vince all'ultimo giro":"won in the last round", "si fa all'ultimo giro":"made in the last round",
+  "e":"and", "ha fatto ZUBBIO!":"made ZUBBIO!", "a testa":"each", "fiche":"chips", "fiche:":"chips:", "punti":"points", "pt":"pt", "Punti":"Points", "Restano":"Left", "Vince":"Wins", "Pareggio tra":"Tie between",
+  // negozio
+  "Le fiche che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendile per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.":"The chips you win in multiplayer games and duels go into your piggy bank: spend them to change table, cards and effects (only you see these) and on a colored name and badge, which everyone sees.",
+  "Stai giocando senza account: le fiche restano solo su questo dispositivo.":"You're playing without an account: your chips stay only on this device.", "o":"or", "accedi":"log in", "Account:":"Account:", "· le tue fiche e i tuoi oggetti sono salvati su tutti i dispositivi.":"· your chips and items are saved on all your devices.",
+  "Collezione:":"Collection:", "Mazzi":"Decks", "Dorsi":"Backs", "Tavoli":"Tables", "Effetti":"Effects", "Girata carte":"Card flip", "Nome":"Name", "Distintivo":"Badge",
+  "Comune":"Common", "Raro":"Rare", "Epico":"Epic", "Leggendario":"Legendary", "In uso":"In use", "Usa":"Use", "Prova":"Try", "Compra":"Buy", "Comprare?":"Buy it?",
+  "Questo lo vedono anche gli altri giocatori nelle partite online.":"Other players see this too in online games.", "esplodono in cielo":"they burst in the sky",
+  "Acquisto non riuscito":"Purchase failed", "Controlla le fiche e riprova.":"Check your chips and try again.",
+  "Classico":"Classic", "Il mazzo di sempre":"The good old deck", "Classico avorio":"Classic ivory", "Carta color avorio":"Ivory paper", "Classico ghiaccio":"Classic ice", "Carta azzurrina":"Light blue paper", "Classico cipria":"Classic blush", "Carta rosa":"Pink paper",
+  "Classico menta":"Classic mint", "Carta verde menta":"Mint green paper", "Classico dorato":"Classic gold", "Carta dorata":"Golden paper", "Quattro colori":"Four colors", "Ogni seme ha il suo colore: si legge al volo":"Each suit has its own color: easy to read",
+  "Vintage 1890":"Vintage 1890", "Carta ingiallita, scrittura antica e ghirigori":"Yellowed paper, old lettering and flourishes", "Fumetto":"Comic", "Contorni neri, retinato e scritte da fumetto":"Black outlines, halftone dots and comic lettering",
+  "Pixel 8-bit":"Pixel 8-bit", "Come un videogioco anni '80":"Like an '80s video game", "Art Déco":"Art Deco", "Nero e oro, ventagli e linee anni '20":"Black and gold, fans and '20s lines", "Neon":"Neon", "Simboli luminosi che brillano al buio":"Bright symbols that glow in the dark",
+  "Cristallo":"Crystal", "Carta di vetro con semi preziosi":"Glass card with gemstone suits", "Mazzo Reale":"Royal Deck", "Il mazzo dei re: nero, oro e rubini":"The deck of kings: black, gold and rubies",
+  "Rosso classico":"Classic red", "Blu reale":"Royal blue", "Verde bosco":"Forest green", "Ametista":"Amethyst", "Argento":"Silver", "Nero e oro":"Black and gold", "Scacchiera":"Checkerboard", "Damasco":"Damask", "Onde giapponesi":"Japanese waves",
+  "Fiamme":"Flames", "Mandala":"Mandala", "Galassia":"Galaxy", "Olografico":"Holographic", "Cambia colore mentre lo guardi":"Changes color as you look at it",
+  "Panno verde":"Green felt", "Blu notte":"Midnight blue", "Laguna":"Lagoon", "Rosso casinò":"Casino red", "Viola reale":"Royal purple", "Osteria in legno":"Wooden tavern", "Marmo":"Marble", "Notte stellata":"Starry night", "Las Vegas":"Las Vegas", "Aurora boreale":"Northern lights", "Sala del trono":"Throne room",
+  "Coriandoli":"Confetti", "Stelle dorate":"Golden stars", "Pioggia di cuori":"Rain of hearts", "Nevicata":"Snowfall", "Petali di ciliegio":"Cherry petals", "Stelle arcobaleno":"Rainbow stars", "Pioggia d'oro":"Golden rain", "Fuochi d'artificio":"Fireworks", "Supernova":"Supernova",
+  "Turbine":"Whirlwind", "Scintille":"Sparks", "Fiammata":"Blaze", "Magia arcobaleno":"Rainbow magic",
+  "Bianco":"White", "Giallo oro":"Gold yellow", "Azzurro":"Sky blue", "Verde smeraldo":"Emerald green", "Rosso fuoco":"Fire red", "Rosa":"Pink", "Arcobaleno":"Rainbow", "Ghiaccio":"Ice", "Oro brillante":"Shiny gold", "Insegna al neon":"Neon sign", "Fuoco vivo":"Living fire",
+  "Nessuno":"None", "Quadrifoglio":"Four-leaf clover", "Ferro di cavallo":"Horseshoe", "Stella":"Star", "Cuore":"Heart", "Dado":"Die", "Asso di picche":"Ace of spades", "Diamante":"Diamond", "Fulmine":"Lightning", "Trofeo":"Trophy", "Corona":"Crown", "Fiamma viva":"Living flame", "Corona leggendaria":"Legendary crown",
+  // account
+  "Il tuo account":"Your account", "Codice segreto (4 cifre)":"Secret code (4 digits)", "Ripeti il codice":"Repeat the code", "Codice sbagliato":"Wrong code", "I due codici non sono uguali":"The two codes don't match",
+  "Il codice deve essere di 4 cifre":"The code must have 4 digits", "Il nome deve avere almeno 2 lettere":"The name must have at least 2 letters", "Non esiste un account con questo nome":"There's no account with this name",
+  "Questo nome è già usato: scegline un altro, oppure accedi":"This name is taken: choose another one, or log in", "Scrivi il nome del tuo account":"Type your account name", "Troppi tentativi sbagliati: aspetta un minuto":"Too many wrong tries: wait a minute",
+  "Il server non accetta ancora gli account: va aggiornata una regola su Firebase.":"The server doesn't accept accounts yet: a Firebase rule needs updating.", "Qualcosa non ha funzionato, riprova.":"Something went wrong, try again.", "Server non disponibile":"Server unavailable",
+  "Scrivi il nome e il codice del tuo account.":"Type your account name and code.", "Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi fiche e personalizzazioni su telefono, tablet e computer.":"Choose a name and a 4-digit code to remember: with them you'll find your chips and items on phone, tablet and computer.",
+  "Uscire dall'account?":"Log out?", "Le tue fiche restano salvate: rientri con nome e codice.":"Your chips stay saved: log back in with name and code.", "Account creato: benvenuto":"Account created: welcome", "Bentornato":"Welcome back",
+  // amministratore
+  "Pannello admin":"Admin panel", "Aggiungi fiche":"Add chips", "Fiche da aggiungere":"Chips to add", "Aggiunte":"Added", "Fai un regalo":"Give a gift", "Regalo":"Gift",
+  "Sei l'amministratore: quello che regali arriva subito nell'account di questo giocatore.":"You're the admin: what you give goes straight into this player's account.", "Fiche da regalare":"Chips to give", "Regala le fiche":"Give the chips",
+  "Oggetto da regalare":"Item to give", "Regala l'oggetto":"Give the item", "Regala tutta la collezione":"Give the whole collection", "tutta la collezione":"the whole collection", "Hai regalato":"You gave", "Scrivi quante fiche":"Type how many chips",
+  "Questo account non esiste più":"This account no longer exists", "Non riuscito":"Failed", "Non riuscito, riprova":"Failed, try again",
+  // 1 contro 1
+  "Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.":"Two boards and one deck. One card comes out at a time: if you have it, tap it before the next one comes out, or it's lost! Every combination you complete takes life from your opponent: knock them out to win.",
+  "Contro il computer":"Against the computer", "Contro un amico":"Against a friend", "Crea una sfida":"Create a duel", "oppure entra con il codice":"or join with a code", "Codice della sfida":"Duel code",
+  "Nonno Pino":"Grandpa Pino", "Zia Carmela":"Aunt Carmela", "Il Professore":"The Professor", "Facile":"Easy", "Normale":"Normal", "Difficile":"Hard", "Tranquilla":"Relaxed",
+  "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Trips 4 · Full house 6 · Quads 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Everyone starts with 30 life.",
+  "Sei stato sfidato!":"You've been challenged!", "Sfida 1 contro 1":"1 vs 1 duel", "Accetta la sfida":"Accept the duel", "Si comincia…":"Here we go…", "Ce l'hai! Toccala sulla tua cartella":"You have it! Tap it on your board", "Non è nella tua cartella":"Not on your board",
+  "HAI VINTO!":"YOU WIN!", "HAI PERSO":"YOU LOSE", "PAREGGIO":"DRAW", "FINE":"OVER", "VIA!":"GO!", "Rivincita":"Rematch", "Aspetta la rivincita…":"Waiting for the rematch…", "L'avversario è uscito":"Your opponent left", "L'avversario ha lasciato la sfida.":"Your opponent left the duel.",
+  "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore.":"If you leave, the duel ends for the other player too.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
+  "In attesa…":"Waiting…", "Velocità delle carte":"Card speed", "Aspetta l'avversario…":"Waiting for your opponent…", "Inizia la sfida!":"Start the duel!", "Sfida chiusa":"Duel closed", "Non fai più parte di questa sfida.":"You're no longer part of this duel.",
+  "Questa sfida non esiste più.":"This duel no longer exists.", "Sfida in corso":"Duel in progress", "Questi due stanno già giocando.":"These two are already playing.", "Questa sfida ha già due giocatori":"This duel already has two players", "Questa sfida è già iniziata":"This duel has already started", "Tu":"You"
+};
+const RK_EN = {Asso:"Ace", Jack:"Jack", Donna:"Queen", Re:"King"}, SU_EN = {cuori:"hearts", quadri:"diamonds", fiori:"clubs", picche:"spades"};
+const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|picche)$/, (m,r,su) => `${RK_EN[r] || r} of ${SU_EN[su]}`);
+const enW = s => EN[s] ?? enCard(s);
+const plural = (n, one, many) => +n === 1 ? one : many;
+const EN_RX = [
+  [/^Cartella (\d+)$/, (m,n) => `Board ${n}`],
+  [/^Cartella (\d+), di (.+)$/, (m,n,w) => `Board ${n}, ${w}'s`],
+  [/^Carta (\d+) di 52: (.+)$/, (m,n,c) => `Card ${n} of 52: ${enCard(c)}`],
+  [/^(.+): non ancora uscita$/, (m,c) => `${enCard(c)}: not out yet`],
+  [/^Giro (\d+) · carta (\d+): (.+)$/, (m,g,n,c) => `Round ${g} · card ${n}: ${enCard(c)}`],
+  [/^Giro (\d+): sei tu il mazziere!$/, (m,g) => `Round ${g}: you're the dealer!`],
+  [/^Giro (\d+): fa il mazziere$/, (m,g) => `Round ${g}: the dealer is`],
+  [/^Giro (\d+)$/i, (m,g) => `Round ${g}`],
+  [/^Giro (\d+) ·$/, (m,g) => `Round ${g} ·`],
+  [/^Giro (\d+) · (.+)$/, (m,g,r) => `Round ${g} · ${trEN(r)}`],
+  [/^(.+): (meno|più)$/, (m,w,d) => `${EN[w] || w}: ${d === "meno" ? "less" : "more"}`],
+  [/^carta (\d+): (.+)$/, (m,n,c) => `card ${n}: ${enCard(c)}`],
+  [/^(.+) \((\d+)\)$/, (m,w,n) => EN[w] ? `${EN[w]} (${n})` : m],
+  [/^giro (\d+) · punti$/, (m,g) => `round ${g} · points`],
+  [/^Tabellone · giro (\d+)$/, (m,g) => `Pot board · round ${g}`],
+  [/^Estrai al posto di (.+)$/, (m,w) => `Draw instead of ${w}`],
+  [/^(.+) non è collegato$/, (m,w) => `${w} is offline`],
+  [/^Mazziere: (.+)$/, (m,w) => `Dealer: ${w}`],
+  [/^Carte uscite nel giro (\d+): (\d+) su 52$/, (m,g,n) => `Cards drawn in round ${g}: ${n} of 52`],
+  [/^Le carte tornano scoperte e i giri scendono a (\d+)\.$/, (m,n) => `The cards turn face up again and the rounds go down to ${n}.`],
+  [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
+  [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
+  [/^A ogni giocata ognuno punta (\d+) fiche: (\d+) su ciascuna delle 13 poste\.$/, (m,a,b) => `Each play everyone bets ${a} chips: ${b} on each of the 13 pots.`],
+  [/^A ogni giocata ognuno mette (\d+) fiche su ogni posta \((\d+) a testa\)\. Restano (\d+) gir[oi]\.$/, (m,a,b,c) => `Each play everyone puts ${a} ${plural(a,"chip","chips")} on each pot (${b} each). ${c} ${plural(c,"round","rounds")} left.`],
+  [/^Modalità a punti: .* Restano (\d+) gir[oi]\.$/, (m,c) => `Points mode: each combination is worth the points shown, for anyone who makes it (once per round). The ticked ones you've already made this round. ${c} ${plural(c,"round","rounds")} left.`],
+  [/^(.+) sta scegliendo le impostazioni$/, (m,w) => `${w} is choosing the settings`],
+  [/^Aspetta che (.+) inizi la partita…$/, (m,w) => `Wait for ${w} to start the game…`],
+  [/^Aspetta che (.+) faccia iniziare la sfida\.$/, (m,w) => `Wait for ${w} to start the duel.`],
+  [/^Giocatori \((\d+)\)$/, (m,n) => `Players (${n})`],
+  [/^\. (Si ricomincia!|Si punta di nuovo!)$/, (m,s) => `. ${EN[s]}`],
+  [/^\+(\d+) (fiche|punti)( a testa)?$/, (m,n,u,e) => `+${n} ${u === "fiche" ? "chips" : "points"}${e ? " each" : ""}`],
+  [/^\+(\d+) (fiche|punti) per te!( \(divisa\))?$/, (m,n,u,d) => `+${n} ${u === "fiche" ? "chips" : "points"} for you!${d ? " (split)" : ""}`],
+  [/^(fa|si dividono|prende) (.+)$/, (m,v,t) => `${({fa:"makes", "si dividono":"split", prende:"takes"})[v]} ${EN[t] || t}`],
+  [/^con (\d+) punti$/, (m,n) => `with ${n} points`],
+  [/^ha fatto ZUBBIO! \(\+(\d+)\)$/, (m,n) => `made ZUBBIO! (+${n})`],
+  [/^I tuoi (\d+) punti diventano fiche nel salvadanaio: spendile nel negozio!$/, (m,n) => `Your ${n} points become chips in your piggy bank: spend them in the shop!`],
+  [/^Le tue (\d+) fiche sono nel salvadanaio: spendile nel negozio!$/, (m,n) => `Your ${n} chips are in your piggy bank: spend them in the shop!`],
+  [/^Restano (\d+) gir[oi]$/, (m,n) => `${n} ${plural(n,"round","rounds")} left`],
+  [/^(.+) costa (\d+) fiche\. Te ne resteranno (\d+)\.$/, (m,it,p,r) => `${enW(it)} costs ${p} chips. You'll have ${r} left.`],
+  [/^Ti mancano (\d+) fiche$/, (m,n) => `You need ${n} more chips`],
+  [/^su (\d+)$/, (m,n) => `of ${n}`],
+  [/^Le (\d+) fiche e gli oggetti di questo dispositivo passano nel nuovo account\.$/, (m,n) => `The ${n} chips and items on this device move into the new account.`],
+  [/^Le (\d+) fiche di questo dispositivo si aggiungeranno al tuo account\.$/, (m,n) => `The ${n} chips on this device will be added to your account.`],
+  [/^Regalo per (.+)$/, (m,w) => `Gift for ${w}`],
+  [/^(\d+) fiche$/, (m,n) => `${n} chips`],
+  [/^a (.+)$/, (m,w) => `to ${w}`],
+  [/^ti ha regalato (.+)!$/, (m,w) => `gave you ${enW(w).replace(/^(\d+) fiche$/, "$1 chips")}!`],
+  [/^(Facile|Normale|Difficile) · una carta ogni ([\d,]+) secondi$/, (m,l,s) => `${EN[l]} · a card every ${s.replace(",", ".")} seconds`],
+  [/^ogni ([\d,]+) s$/, (m,s) => `every ${s.replace(",", ".")} s`],
+  [/^(.+) −(\d+)$/, (m,t,n) => `${t.split(" + ").map(x => EN[x] || x).join(" + ")} −${n}`],
+  [/^Ti sfido a Zubbio!$/, () => "I challenge you to Zubbio!"]
+];
+function trEN(s){
+  const k0 = s.trim(), k = k0.replace(/­/g, "");
+  if(!k || !/[a-zà-ù]/i.test(k)) return s;
+  let v = EN[k];
+  if(v === undefined){ const c = enCard(k); if(c !== k) v = c; }
+  if(v === undefined) for(const [rx,f] of EN_RX){ const m = k.match(rx); if(m){ v = f(...m); break; } }
+  if(v === undefined && /[.!?]\s/.test(k)){
+    const parts = k.split(/(?<=[.!?])\s+/), tp = parts.map(p => trEN(p));
+    if(tp.some((x,i) => x !== parts[i])) v = tp.join(" ");
+  }
+  return v === undefined ? s : s.replace(k0, () => v);
+}
+// traduzione dello schermo: ogni testo ricorda l'originale italiano, così si torna indietro
+const TX = new WeakMap(), AX = new WeakMap(), ATTRS = ["aria-label", "title", "placeholder", "label"];
+const NOTR = ".pn2,.codebig,#roomCode,.dun,[translate=no]";
+const WA = [["Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ", "Play Zubbio with me! Open the link and type your name: "], ["Ti sfido a Zubbio, 1 contro 1! Entra qui: ", "I challenge you to Zubbio, 1 vs 1! Join here: "]];
+const trWa = h => WA.reduce((s,[a,b]) => s.replace(encodeURIComponent(a), encodeURIComponent(b)), h);
+function txText(n){
+  const p = n.parentElement;
+  if(!p || p.closest("svg,script,style," + NOTR)) return;
+  const cur = n.nodeValue, rec = TX.get(n), orig = rec && cur === rec[1] ? rec[0] : cur;
+  if(LANG.cur === "en"){ const t = trEN(orig); if(t !== orig){ TX.set(n, [orig, t]); if(cur !== t) n.nodeValue = t; } else TX.delete(n); }
+  else if(cur !== orig){ n.nodeValue = orig; TX.delete(n); }
+}
+function txAttr(el, a){
+  const cur = el.getAttribute(a);
+  if(cur == null || el.closest(NOTR)) return;
+  const m = AX.get(el) || {}, rec = m[a], orig = rec && cur === rec[1] ? rec[0] : cur;
+  const t = LANG.cur === "en" ? (a === "href" ? trWa(orig) : trEN(orig)) : orig;
+  if(t !== orig){ m[a] = [orig, t]; AX.set(el, m); } else delete m[a];
+  if(cur !== t) el.setAttribute(a, t);
+}
+function txTree(root){
+  if(root.nodeType === 3){ txText(root); return; }
+  if(root.nodeType !== 1 || root instanceof SVGElement || root.nodeName === "SCRIPT" || root.nodeName === "STYLE") return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+    {acceptNode: n => n.nodeType === 1 && (n instanceof SVGElement || n.nodeName === "SCRIPT" || n.nodeName === "STYLE") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  let n = root;
+  do{
+    if(n.nodeType === 3) txText(n);
+    else { for(const a of ATTRS) if(n.hasAttribute(a)) txAttr(n, a); if(n.matches("a.wa")) txAttr(n, "href"); }
+  } while((n = w.nextNode()));
+}
+new MutationObserver(recs => {
+  if(LANG.cur !== "en") return;
+  for(const r of recs){
+    if(r.type === "childList") r.addedNodes.forEach(txTree);
+    else if(r.type === "characterData") txText(r.target);
+    else if(r.type === "attributes" && (r.attributeName !== "href" || r.target.matches("a.wa"))) txAttr(r.target, r.attributeName);
+  }
+}).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:[...ATTRS, "href"]});
+function setLang(l){
+  LANG.cur = l === "en" ? "en" : "it";
+  try{ localStorage.setItem("zubbio-lang", LANG.cur); }catch(e){}
+  document.documentElement.lang = LANG.cur;
+  document.querySelectorAll("#langSw [data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG.cur));
+  txTree(document.body);
+}
+$("langSw").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if(b && b.dataset.lang !== LANG.cur){ play("click"); setLang(b.dataset.lang); } });
+
 /* ============ AVVIO ============ */
 applyTheme();
 initAccount();
@@ -2776,6 +3468,7 @@ buildBoard(); sizeBoard(); syncCards(); renderTags(); renderHistory(); renderLap
 const startCode = location.hash.slice(1).toUpperCase();
 if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
 else showScreen("home");
+setLang(LANG.cur);
 }
 </script>
 </body>
