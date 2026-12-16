@@ -310,6 +310,54 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .dgrid.narrow .dc svg{width:15px}
 .dc.mine{box-shadow:0 0 0 3px #2ecc71}
 .dc.last{outline:3px solid #ffe066;outline-offset:1px}
+
+/* ---------- tabellone e fiche ---------- */
+.links{display:flex;gap:12px;flex-wrap:wrap}
+#tabBtn{display:none}
+#tabBtnZ{font:400 14px/1 'Lilita One',sans-serif;color:#fff;background:#0006;border-radius:8px;padding:2px 6px;text-decoration:none;display:inline-block}
+.tabmini{width:100%;text-align:left;cursor:pointer}
+.tabmini h4{margin:0 0 8px;font-size:14px;color:#e6f5ec;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tabmini h4 small{font-size:11px;color:#cfe9dc;font-weight:700}
+.tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:.4em;font-size:8.5px}
+.tbl.big{font-size:clamp(9px,1.45vmin + 2px,19px);gap:.6em;width:min(100%,82vmin);margin:0 auto}
+.po{position:relative;display:grid;justify-items:center;align-content:center;gap:.25em;padding:.55em .25em .5em;min-height:8.6em;border-radius:1.3em;
+  background:radial-gradient(ellipse at 50% 30%,#4fd877,#1f9a49 70%,#137535);border:.18em solid #f2c14e;box-shadow:0 .3em .6em rgba(0,0,0,.35),inset 0 .15em 0 rgba(255,255,255,.35)}
+.po .pn{font:900 1.1em/1.05 Nunito,sans-serif;color:#06331a;text-align:center;max-width:100%;hyphens:manual}
+.tbl:not(.big) .lockz{display:none}
+.po .amt{font:400 1.9em/1 'Lilita One',sans-serif;color:#fff;text-shadow:0 .12em 0 rgba(0,0,0,.45)}
+.po.zero .amt{opacity:.55}
+.po.won{animation:powin .9s ease}
+@keyframes powin{30%{transform:scale(1.15);box-shadow:0 0 0 .3em #ffe066,0 0 2em .6em rgba(255,214,64,.9)}}
+.po.bump .amt{animation:bump .4s}
+.pz{grid-column:2/4;grid-row:2/4;border-radius:50%;min-height:0;aspect-ratio:1.25;align-self:center;
+  background:radial-gradient(ellipse at 50% 35%,#7dff9e,#27b356 55%,#11722f);border-width:.25em}
+.pz .zt{font:400 2.6em/1 'Lilita One',sans-serif;background:linear-gradient(#fff,#d7d7d7 50%,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .1em 0 #222) drop-shadow(0 .25em .3em rgba(0,0,0,.5));letter-spacing:.02em}
+.pz .amt{font-size:2.6em}
+.pz .lockz{font:800 .95em/1.1 Nunito,sans-serif;color:#06331a;text-align:center}
+.pz.glowz{animation:zglow 2.4s ease-in-out infinite}
+@keyframes zglow{50%{box-shadow:0 0 0 .3em rgba(255,224,102,.6),0 0 2.6em .8em rgba(255,214,64,.55)}}
+.stk{position:relative;width:2.6em;height:calc(var(--h) * .34em + .9em)}
+.stk i{position:absolute;left:0;width:2.6em;height:.9em;border-radius:50%;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 .28em,transparent .28em .62em);background-size:100% .22em;background-position:center;background-repeat:no-repeat;
+  box-shadow:inset 0 -.18em 0 rgba(0,0,0,.35),0 0 0 .06em rgba(0,0,0,.35)}
+.tbl.intro .po{animation:poin .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes poin{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+.tabsheet{width:min(860px,100%);max-height:94dvh;overflow:auto;background:radial-gradient(ellipse at 50% 40%,#1e7a52,#0c3423)}
+.tplayers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.tplayers span{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#0005;font-size:15px}
+.tplayers span.me{outline:2px solid var(--gold)}
+.tplayers b{font:400 20px/1 'Lilita One',sans-serif;color:#ffe066}
+.tnote{margin:6px 0 10px;text-align:center;font-size:13px;color:#cfe9dc}
+.flychip{position:fixed;left:0;top:0;width:20px;height:20px;border-radius:50%;z-index:95;pointer-events:none;border:3px dashed rgba(255,255,255,.9);
+  box-shadow:0 3px 7px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.15)}
+#scoreList li.got,.tplayers span.got{animation:got .9s ease}
+@keyframes got{30%{transform:scale(1.08);box-shadow:0 0 0 3px #ffe066,0 0 18px 4px rgba(255,214,64,.8)}}
+@media (max-width:599px) and (orientation:portrait){
+  .tabmini{display:none}
+  #tabBtn{display:inline-block}
+  .tbl.big{font-size:clamp(8px,2.3vw,11px)}
+  .tabsheet{padding:12px 10px}
+}
 .mpside{width:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .mpside .panel{padding:12px}
 .draw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
@@ -443,10 +491,11 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
           <small id="drawCount">Nessuna carta estratta</small>
           <b id="dealerName"></b>
           <button class="big gold" id="drawBtn" disabled>Estrai carta</button>
-          <button class="linkbtn" id="allBtn">Vedi tutte le carte uscite</button>
+          <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button></div>
         </div>
       </div>
-      <div class="panel score"><h4>Classifica</h4><ol id="scoreList"></ol></div>
+      <button class="panel tabmini" id="tabMiniBox" aria-label="Apri il tabellone"><h4>Tabellone <small id="tabMiniNote"></small></h4><div class="tbl" id="tabMini"></div></button>
+      <div class="panel score"><h4>Fiche vinte</h4><ol id="scoreList"></ol></div>
     </aside>
   </div>
 </div>
@@ -461,8 +510,9 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
   </div>
 </div>
 <div id="mpScreen" class="screen"><div class="mpbox" id="mpBox"></div></div>
-<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Classifica finale</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div></div></div>
+<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Fiche vinte</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div></div></div>
 <div id="mpToast" role="status"></div>
+<div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
 
 <canvas id="fx"></canvas>
@@ -620,6 +670,14 @@ const SFX = {
       tone(f,t+k*.2,k ? 1 : .16,{type:"sawtooth",vol:.09,lp:2600,rev:1});
       tone(f/2,t+k*.2,k ? 1 : .16,{type:"square",vol:.04,lp:900});
     }));
+  },
+  chips(t,count){
+    const k = Math.max(3, Math.min(count || 6, 14));
+    for(let i=0;i<k;i++){
+      const d = t + .35 + i*.055 + Math.random()*.02;
+      tone(2400 + Math.random()*2200, d, .09, {vol:.055, rev:1});
+      noise(d, .03, {f:6500, q:2, vol:.14});
+    }
   },
   zubbio(t){
     [[392,0,.14],[523.25,.15,.14],[659.25,.3,.14],[783.99,.45,.32],[659.25,.8,.12],[783.99,.93,1.3]].forEach(([f,d,l]) => {
@@ -978,10 +1036,19 @@ const MOCK = new URLSearchParams(location.search).has("mock");   // prova locale
 let MODE = "menu";   // menu | single | lobby | mp
 
 const DECK = ["hearts","diamonds","clubs","spades"].flatMap(s => ["A","02","03","04","05","06","07","08","09","10","J","Q","K"].map(r => `card_${s}_${r}`));
-const MP_POINTS = {coppia:1, doppia:2, tris:3, full:4, poker:5, colore:3, scala:4, reale:6, centro:1, angoli:3, diagonali:4, pokeno:5, zubbio:10};
-const POT_ORDER = Object.keys(MP_POINTS);
+// le 13 poste del tabellone, nell'ordine del tabellone di carta (in senso orario), poi lo ZUBBIO al centro
+const POSTE = [
+  ["coppia","Coppia","#ffd23f"], ["doppia","Doppia coppia","#ff8a1c"], ["tris","Tris","#2f6bff"], ["full","Full","#16a34a"],
+  ["poker","Poker","#d7263d"], ["pokeno","Pokeno","#7b2cff"], ["centro","Centro","#ff5e3a"], ["angoli","Angoli","#00a6c8"],
+  ["diagonali","Trasversale","#222222"], ["colore","Colore","#b84dff"], ["scala","Scala","#f4f4f4"], ["reale","Scala reale","#c98a00"]
+];
+const RING = [[1,1],[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1]];   // [riga, colonna]
+const POSTA_KEYS = POSTE.map(p => p[0]).concat("zubbio");
+const POSTA_NAME = Object.fromEntries(POSTE.map(p => [p[0], p[1]]).concat([["zubbio","ZUBBIO"]]));
+const POSTA_COLOR = Object.fromEntries(POSTE.map(p => [p[0], p[2]]).concat([["zubbio","#ffd700"]]));
+const POT_ORDER = POSTA_KEYS;
 const POT_OF = {coppia:"coppia", doppia:"doppia", tris:"tris", full:"full", poker:"poker", col0:"colore", col1:"colore", col2:"reale", col3:"scala", col4:"scala", centro:"centro", angoli:"angoli", diag1:"diagonali", diag2:"diagonali"};
-const potTitle = k => k === "zubbio" ? "ZUBBIO" : COMBO[k].t;
+const potTitle = k => (POSTA_NAME[k] || k).toUpperCase();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
@@ -1176,7 +1243,7 @@ function onRoom(room){
 }
 
 // --- stanza d'attesa ---
-const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), locked: !!room.settings?.locked});
+const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp: Math.min(10, Math.max(1, +(room.settings?.cpp) || 1)), locked: !!room.settings?.locked});
 function renderLobby(room){
   const ps = playersSorted(room), host = hostOf(room), isHost = host === PID, folders = room.folders || {};
   const owner = n => { const p = folders[n]; return p && room.players[p] && room.players[p].name ? p : null; };
@@ -1187,13 +1254,17 @@ function renderLobby(room){
   const hostName = esc(room.players[host]?.name || "");
   const url = shareURL();
   const msg = `Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ${url}`;
-  const lapsBox = isHost
-    ? `<div class="lapsbox"><span>Giri</span>
-         <button class="stepb" data-act="lapsDown" ${st.locked || st.laps <= 1 ? "disabled" : ""} aria-label="Meno giri">&minus;</button>
-         <b>${st.laps}</b>
-         <button class="stepb" data-act="lapsUp" ${st.locked ? "disabled" : ""} aria-label="Più giri">+</button>
-         <button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati" : "Blocca"}</button></div>`
-    : `<div class="lapsbox"><span>Giri</span><b>${st.laps}</b><em>${st.locked ? "bloccati" : `${hostName} li sta scegliendo`}</em></div>`;
+  const stepper = (label, val, act, min) => isHost
+    ? `<div class="lapsbox"><span>${label}</span>
+         <button class="stepb" data-act="${act}Down" ${st.locked || val <= min ? "disabled" : ""} aria-label="${label}: meno">&minus;</button>
+         <b>${val}</b>
+         <button class="stepb" data-act="${act}Up" ${st.locked ? "disabled" : ""} aria-label="${label}: più">+</button></div>`
+    : `<div class="lapsbox"><span>${label}</span><b>${val}</b></div>`;
+  const lapsBox = stepper("Giri", st.laps, "laps", 1) + stepper("Fiche su ogni posta, a testa", st.cpp, "cpp", 1) +
+    `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} fiche: ${st.cpp} su ciascuna delle 13 poste.</p>` +
+    (isHost
+      ? `<button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati: nessuno può cambiarli" : "Blocca giri e puntata"}</button>`
+      : `<p class="note">${st.locked ? "Giri e puntata bloccati" : `${hostName} li sta scegliendo`}</p>`);
   mpRender(`
     <h2>Partita</h2>
     <div class="codebig">${esc(MP.code)}</div>
@@ -1203,14 +1274,14 @@ function renderLobby(room){
       <button class="big ghost" data-act="share">Copia il link</button>
     </div>
     <p class="note" id="shareMsg"></p>
-    <h4>Quanti giri?</h4>
+    <h4>Giri e puntata</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
     <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${esc(p.name)}${id === host ? " · crea la partita" : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:10}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
-    <p class="note">Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa POKENO fa ripartire il giro per tutti; all'ultimo giro si continua fino allo ZUBBIO. Chi completa per primo una combinazione prende i punti.</p>
+    <p class="note">Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.</p>
     ${isHost
       ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">${st.locked ? "Tutti devono scegliere una cartella" : "Scegli i giri e bloccali per iniziare"}</p>`}`
       : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
@@ -1240,12 +1311,18 @@ function changeLaps(delta){
   const st = settingsOf(MP.room);
   if(st.locked || st.laps + delta < 1) return;
   play("click");
-  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps + delta, locked: false});
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps + delta, cpp: st.cpp, locked: false});
+}
+function changeCpp(delta){
+  const st = settingsOf(MP.room);
+  if(st.locked || st.cpp + delta < 1 || st.cpp + delta > 10) return;
+  play("click");
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp + delta, locked: false});
 }
 function toggleLapsLock(){
   const st = settingsOf(MP.room);
   play("lock");
-  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, locked: !st.locked});
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, locked: !st.locked});
 }
 
 async function startGame(){
@@ -1255,7 +1332,7 @@ async function startGame(){
   if(!order.length) return;
   play("deal");
   await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, pots:null, startedAt:MP.db.now(),
-    game:{round:1, laps:st.laps, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
+    game:{round:1, laps:st.laps, cpp:st.cpp, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
 }
 
 // --- partita ---
@@ -1282,11 +1359,13 @@ function exitGameUI(){
 function renderGame(room){
   const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length);
   const newRound = g.round !== MP.round;
+  const L = ledger(room);
   if(newRound){
     const first = MP.round == null;
     MP.round = g.round; MP.lastN = -1; done = {};
-    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>`); }
+    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. Si punta di nuovo!`); }
     requestAnimationFrame(() => deal());
+    if(room.status === "playing" && (!first || (g.round === 1 && !g.n))) MP.seedNext = true;
   }
   // le mie carte: si girano solo quando le tocco
   const flips = myFlips(g), drawn = new Set(drawnOf(g));
@@ -1304,10 +1383,12 @@ function renderGame(room){
   updateMyTags(!newRound);
   $("mpLaps").textContent = g.laps;
   if(room.status === "playing" && !g.pokeno) checkMine(room);
-  announcePots(room);
-  showPokeno(room);
   renderDrawPanel(room);
-  renderScores(room);
+  renderScores(room, L);
+  renderTabs(room, L);
+  announcePots(room, L);
+  if(MP.seedNext){ MP.seedNext = false; seedAnim(room); }
+  showPokeno(room);
   if(room.status === "ended") showEnd(room);
 }
 
@@ -1347,11 +1428,19 @@ function checkMine(room){
   const zubbio = cards.every(c => !c.up);
   if(pokeno) got.add("pokeno");
   if(zubbio && g.laps === 1) got.add("zubbio");
+  // "contemporaneamente" = completata con la stessa carta estratta (prima che ne esca un'altra)
+  const n = Math.min(g.n || 0, (g.deck || []).length);
   for(const key of got){
-    const pk = `r${r}_${key}`;
-    if(pots[pk] || MP.claiming[pk]) continue;
-    MP.claiming[pk] = true;
-    MP.db.tx(`rooms/${MP.code}/pots/${pk}`, cur => cur ? undefined : {[PID]: ident.name}).catch(() => { delete MP.claiming[pk]; });
+    const pk = `r${r}_${key}`, cur = pots[pk];
+    if(cur && (cur.by?.[PID] || cur.at !== n)) continue;
+    const sig = pk + "@" + n;
+    if(MP.claiming[sig]) continue;
+    MP.claiming[sig] = true;
+    MP.db.tx(`rooms/${MP.code}/pots/${pk}`, c => {
+      if(!c) return {at: n, by: {[PID]: ident.name}};
+      if(c.at === n && !(c.by && c.by[PID])){ c.by = {...(c.by || {}), [PID]: ident.name}; return c; }
+      return undefined;
+    }).catch(() => { delete MP.claiming[sig]; });
   }
   if(zubbio && g.laps === 1){
     MP.db.tx(`rooms/${MP.code}/status`, v => v === "playing" ? "ended" : undefined).catch(() => {});
@@ -1385,23 +1474,142 @@ function nextRound(r){
   if(!MP.room) return;
   MP.db.tx(`rooms/${MP.code}/game`, cur => {
     if(!cur || cur.round !== r || !cur.pokeno) return undefined;
-    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
+    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), cpp: cur.cpp || 1, n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
   }).catch(() => {});
 }
 
-function announcePots(room){
-  const pots = room.pots || {}, laps = gameOf(room).laps;
-  for(const [pk, by] of Object.entries(pots)){
-    if(!by || MP.seen[pk]) continue;
-    MP.seen[pk] = true;
-    const key = pk.split("_")[1];
-    if(!MP.primed || key === "zubbio" || !MP_POINTS[key]) continue;
-    if(key === "pokeno" && laps > 1) continue;   // ci pensa la schermata POKENO
-    const pts = MP_POINTS[key], ids = Object.keys(by);
-    if(ids.includes(PID)) enqueue({k:key, sub:`+${pts} punti per te!`});
-    else mpToast(`<b>${esc(ids.map(id => by[id]).join(" e "))}</b> ha fatto ${potTitle(key)} <span>+${pts}</span>`);
+// --- fiche: tutto si ricava dalle puntate e da chi ha preso le poste ---
+function ledger(room){
+  const g = gameOf(room), players = (room.order || []).length, cpp = g.cpp || 1;
+  const board = Object.fromEntries(POSTA_KEYS.map(k => [k, 0])), won = {}, wins = {};
+  const pots = Object.entries(room.pots || {}).map(([pk, v]) => {
+    const m = /^r(\d+)_(\w+)$/.exec(pk);
+    return m && v ? {pk, r: +m[1], key: m[2], at: +v.at || 0, by: v.by || {}} : null;
+  }).filter(Boolean);
+  for(let r = 1; r <= (g.round || 1); r++){
+    POSTA_KEYS.forEach(k => board[k] += cpp * players);      // ognuno punta su ogni posta
+    pots.filter(p => p.r === r).sort((a,b) => a.at - b.at || POSTA_KEYS.indexOf(a.key) - POSTA_KEYS.indexOf(b.key)).forEach(p => {
+      const ids = Object.keys(p.by);
+      if(!ids.length || board[p.key] == null) return;
+      const amt = board[p.key], each = Math.floor(amt / ids.length), rem = amt - each * ids.length;
+      board[p.key] = 0;
+      board.zubbio += rem;                                     // la fiche che non si divide va allo ZUBBIO
+      ids.forEach(id => won[id] = (won[id] || 0) + each);
+      wins[p.pk] = {key: p.key, ids, names: p.by, each, rem, amt};
+    });
+  }
+  return {board, won, wins};
+}
+
+function announcePots(room, L){
+  const laps = gameOf(room).laps;
+  for(const [pk, w] of Object.entries(L.wins)){
+    const sig = w.ids.slice().sort().join(",");
+    if(MP.seen[pk] === sig) continue;
+    const before = MP.seen[pk];
+    MP.seen[pk] = sig;
+    if(!MP.primed) continue;
+    flyWin(w);
+    if(w.key === "zubbio") continue;
+    const shared = w.ids.length > 1, mine = w.ids.includes(PID);
+    const who = esc(w.ids.map(id => w.names[id]).join(" e "));
+    const extra = w.rem ? ` · ${w.rem} allo ZUBBIO` : "";
+    if(w.key === "pokeno" && laps > 1 && !before) continue;   // ci pensa la schermata POKENO
+    if(mine && !before) enqueue({k: w.key, sub: `+${w.each} fiche per te!${shared ? " (divisa)" : ""}`});
+    else mpToast(`<b>${who}</b> ${shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
   }
   MP.primed = true;
+}
+
+// --- tabellone ---
+function tabHTML(L, room){
+  const g = gameOf(room), zLocked = g.laps > 1;
+  const cell = (key, name, i, r, c) => {
+    const amt = L.board[key], h = Math.min(amt, 10);
+    const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR[key]};bottom:${j * .34}em"></i>`).join("");
+    return `<div class="po ${amt ? "" : "zero"}" data-k="${key}" style="grid-row:${r};grid-column:${c};--i:${i}"><span class="pn">${name}</span><div class="stk" style="--h:${h}">${chips}</div><b class="amt">${amt}</b></div>`;
+  };
+  const z = L.board.zubbio, zh = Math.min(z, 16);
+  const zchips = Array.from({length: zh}, (_, j) => `<i style="background-color:${POSTA_COLOR.zubbio};bottom:${j * .34}em"></i>`).join("");
+  return POSTE.map(([k, nm], i) => cell(k, k === "diagonali" ? "Trasver&shy;sale" : nm, i, RING[i][0], RING[i][1])).join("") +
+    `<div class="po pz ${zLocked ? "" : "glowz"}" data-k="zubbio" style="--i:12"><span class="zt">ZUBBIO</span><div class="stk" style="--h:${zh}">${zchips}</div><b class="amt">${z}</b>${zLocked ? `<span class="lockz">si vince all'ultimo giro</span>` : ""}</div>`;
+}
+function renderTabs(room, L){
+  const g = gameOf(room), html = tabHTML(L, room);
+  $("tabMini").innerHTML = html;
+  $("tabMiniNote").textContent = `giro ${g.round}`;
+  $("tabBtnZ").textContent = L.board.zubbio;
+  if($("tabSheet").classList.contains("on")) renderTabBig(room, L, html);
+}
+function renderTabBig(room, L, html){
+  const g = gameOf(room);
+  $("tabTitle").textContent = `Tabellone · giro ${g.round}`;
+  $("tabBig").innerHTML = html || tabHTML(L, room);
+  $("tabPlayers").innerHTML = rankList(room, L).map(r => `<span class="${r.id === PID ? "me" : ""}" data-pid="${esc(r.id)}">${esc(r.p.name || "?")} <b>${r.pts}</b></span>`).join("");
+  $("tabNote").textContent = `A ogni giocata ognuno mette ${g.cpp || 1} ${(g.cpp || 1) > 1 ? "fiche" : "fiche"} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
+}
+function openTab(){
+  if(!MP.room) return;
+  play("click");
+  const L = ledger(MP.room);
+  renderTabBig(MP.room, L);
+  const t = $("tabBig"); t.classList.remove("intro"); void t.offsetWidth; t.classList.add("intro");
+  setTimeout(() => t.classList.remove("intro"), 1200);
+  $("tabSheet").classList.add("on"); $("closeT").focus();
+}
+
+// --- fiche che volano ---
+const visible = sel => [...document.querySelectorAll(sel)].find(e => e.getClientRects().length && e.closest(".modal:not(.on)") === null);
+function postaEl(key){
+  if($("tabSheet").classList.contains("on")) return $("tabBig").querySelector(`[data-k="${key}"]`);
+  return visible(`#tabMini [data-k="${key}"]`) || visible("#tabBtn");
+}
+function playerEl(id){
+  if($("tabSheet").classList.contains("on")) return $("tabPlayers").querySelector(`[data-pid="${id}"]`);
+  return visible(`#scoreList [data-pid="${id}"]`);
+}
+function flyChips(fromEl, toEl, count, color, delay = 0){
+  if(!fromEl || !toEl || RM.matches) return;
+  const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const k = Math.max(1, Math.min(count, 10));
+  for(let i=0;i<k;i++){
+    const c = document.createElement("i");
+    c.className = "flychip"; c.style.background = color;
+    document.body.append(c);
+    const x0 = a.left + a.width/2 - 10 + (Math.random()-.5)*12, y0 = a.top + a.height/2 - 10 + (Math.random()-.5)*8;
+    const x1 = b.left + b.width/2 - 10 + (Math.random()-.5)*16, y1 = b.top + b.height/2 - 10 + (Math.random()-.5)*6;
+    const mx = (x0 + x1)/2 + (Math.random()-.5)*90, my = Math.min(y0, y1) - 50 - Math.random()*70;
+    c.animate([
+      {transform:`translate(${x0}px,${y0}px) scale(.4)`, opacity:0},
+      {transform:`translate(${x0}px,${y0}px) scale(1.1)`, opacity:1, offset:.1},
+      {transform:`translate(${mx}px,${my}px) scale(1.3) rotate(200deg)`, opacity:1, offset:.55},
+      {transform:`translate(${x1}px,${y1}px) scale(.7) rotate(380deg)`, opacity:.9}
+    ], {duration: 850 + Math.random()*250, delay: delay + i*75, easing:"cubic-bezier(.45,.05,.35,1)", fill:"both"}).onfinish = () => c.remove();
+  }
+}
+function flyWin(w){
+  const src = postaEl(w.key);
+  if(src){ src.classList.remove("won"); void src.offsetWidth; src.classList.add("won"); }
+  w.ids.forEach((id, j) => {
+    const dst = playerEl(id);
+    flyChips(src, dst, w.each, POSTA_COLOR[w.key], j * 150);
+    if(dst) setTimeout(() => { dst.classList.remove("got"); void dst.offsetWidth; dst.classList.add("got"); }, 900 + j*150);
+  });
+  if(w.rem && w.key !== "zubbio") flyChips(src, postaEl("zubbio"), w.rem, POSTA_COLOR.zubbio, 500);
+  play("chips", w.amt);
+}
+function seedAnim(room){
+  // all'inizio di ogni giocata ognuno mette le sue fiche sulle poste
+  setTimeout(() => {
+    const ids = room.order || [];
+    POSTA_KEYS.forEach((k, i) => {
+      const id = ids[i % (ids.length || 1)];
+      const src = playerEl(id) || visible("#drawBtn");
+      flyChips(src, postaEl(k), 2, POSTA_COLOR[k], i * 70);
+    });
+    play("chips", 13);
+    setTimeout(() => document.querySelectorAll("#tabMini .po, #tabBig .po").forEach(e => { e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); }), 1100);
+  }, 700);
 }
 
 function renderDrawn(name, animate){
@@ -1411,7 +1619,6 @@ function renderDrawn(name, animate){
   if(animate && !RM.matches){ void d.offsetWidth; d.classList.add("new"); }
 }
 
-const scoreOf = (room, id) => Object.entries(room.pots || {}).reduce((s,[k,v]) => s + (v && v[id] ? (MP_POINTS[k.split("_")[1]] || 0) : 0), 0);
 
 function renderDrawPanel(room){
   const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length);
@@ -1465,22 +1672,22 @@ function openDrawnGrid(){
   $("drawnSheet").classList.add("on"); $("closeD").focus();
 }
 
-function rankList(room){
-  return (room.order || []).map(id => ({id, p: room.players?.[id] || {}, pts: scoreOf(room, id)})).sort((a,b) => b.pts - a.pts);
+function rankList(room, L){
+  L = L || ledger(room);
+  return (room.order || []).map(id => ({id, p: room.players?.[id] || {}, pts: L.won[id] || 0})).sort((a,b) => b.pts - a.pts);
 }
-function renderScores(room){
+function renderScores(room, L){
   const did = dealerIdOf(room);
-  $("scoreList").innerHTML = rankList(room).map((r,i) =>
-    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}"><span class="pos">${i+1}</span><span class="nm">${esc(r.p.name || "?")}${r.id === did && room.status === "playing" ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+  $("scoreList").innerHTML = rankList(room, L).map((r,i) =>
+    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${esc(r.p.name || "?")}${r.id === did && room.status === "playing" ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
 }
 
 function showEnd(room){
-  const list = rankList(room);
-  const zEntry = Object.entries(room.pots || {}).find(([k]) => k.endsWith("_zubbio"));
-  const z = zEntry && zEntry[1];
-  const top = list.length ? list.filter(r => r.pts === list[0].pts) : [];
-  $("endWho").innerHTML = (z ? `<b>${esc(Object.values(z).join(" e "))}</b> ha fatto ZUBBIO!` : "Partita finita!") +
-    (top.length ? `<br><span class="win">${top.length > 1 ? "Pareggio tra " + esc(top.map(r => r.p.name).join(" e ")) : "Vince " + esc(top[0].p.name)} con ${top[0].pts} punti</span>` : "");
+  const L = ledger(room), list = rankList(room, L);
+  const zw = Object.values(L.wins).find(w => w.key === "zubbio");
+  $("endWho").innerHTML = zw
+    ? `<b>${esc(zw.ids.map(id => zw.names[id]).join(" e "))}</b> ha fatto ZUBBIO!<br><span class="win">+${zw.each} fiche${zw.ids.length > 1 ? " a testa" : ""}</span>`
+    : "Partita finita!";
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${esc(r.p.name || "?")}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
@@ -1514,6 +1721,8 @@ const ACT = {
   lapsUp: () => changeLaps(1),
   lapsDown: () => changeLaps(-1),
   lapsLock: () => toggleLapsLock(),
+  cppUp: () => changeCpp(1),
+  cppDown: () => changeCpp(-1),
   share: () => shareLink(),
   leave: () => leaveRoom()
 };
@@ -1529,6 +1738,10 @@ $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
 $("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null}); };
 $("allBtn").onclick = openDrawnGrid;
+$("tabBtn").onclick = openTab;
+$("tabMiniBox").onclick = openTab;
+$("closeT").onclick = () => $("tabSheet").classList.remove("on");
+$("tabSheet").onclick = e => { if(e.target.id === "tabSheet") $("tabSheet").classList.remove("on"); };
 $("drawnCard").onclick = openDrawnGrid;
 $("closeD").onclick = () => $("drawnSheet").classList.remove("on");
 $("drawnSheet").onclick = e => { if(e.target.id === "drawnSheet") $("drawnSheet").classList.remove("on"); };
