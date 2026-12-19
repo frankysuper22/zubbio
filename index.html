@@ -1370,6 +1370,20 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
 @keyframes hitcosmo{50%{box-shadow:0 0 0 4px #d9c8ff,0 0 34px 12px #8f6bffe6}}@keyframes hitzeus{50%{box-shadow:0 0 0 4px #d6ebff,0 0 34px 12px #3aa0ffe6}}
 @media (pointer:coarse){.sup-zeus #supFx .l2{display:none}.sup-zeus .card .front::after,.carte-zeus .card .front::after{animation:none}}
 @media (max-width:599px) and (orientation:portrait){.sup-zeus .side .panel,body.sup-zeus.drawer .mpside .score{background:linear-gradient(#1c3a80,#070f2c)}}
+/* ================= TOCCO DI MIDA ================= */
+.state.arrivo{border-radius:17px;background:#0006;border:2px dashed #ffffff66;color:#fff}
+.pv-mida{background:radial-gradient(circle at 50% 40%,#8a5a08,#2a1702 70%)}
+.card.oro .back::after{content:attr(data-k);position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(125deg,#fff3b0,#f0b429 30%,#b8740a 52%,#ffd75a 70%,#a96505);box-shadow:inset 0 0 0 2px #fff3b0,inset 0 0 0 5px #8a5200;color:#6b3a00;font:900 calc(var(--cw,60px)*.36)/1 Cinzel,Georgia,serif;text-shadow:0 1px 0 #ffeaa0}
+.colata{position:fixed;z-index:83;pointer-events:none;overflow:hidden;border-radius:8%;animation:colfine 1.1s both}.colata::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(105deg,#ffd75a,#fff6c8 45%,#e29a12 60%,#ffd75a);animation:cola .7s cubic-bezier(.5,.05,.6,1) both;transform-origin:top}
+.colata i{position:absolute;top:-34%;width:27%;height:36%;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#f0b429,#fff6c8,#e29a12);animation:goccia .78s cubic-bezier(.5,.05,.6,1) both}.colata i:nth-child(1){left:0}.colata i:nth-child(2){left:25%;animation-duration:.64s}.colata i:nth-child(3){left:50%;animation-duration:.86s}.colata i:nth-child(4){left:74%;animation-duration:.7s}
+@keyframes cola{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes goccia{from{transform:translateY(0)}to{transform:translateY(400%)}}@keyframes colfine{70%{opacity:1}100%{opacity:0}}
+.midadlg{display:grid;gap:12px;width:min(900px,100%);max-height:92dvh;overflow:auto}.mbar{height:14px;border-radius:99px;background:#0006;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#b8740a,#ffe27a)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.mgrid button{padding:0;border-radius:7px}.mgrid svg{width:100%;height:auto}.mgrid .no{opacity:.28;filter:grayscale(1)}
+.grande{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:#000c;cursor:pointer}.grande svg{height:min(78vh,122vw);width:auto;filter:drop-shadow(0 0 40px #ffb62e99);animation:prize .9s cubic-bezier(.16,.9,.3,1)}
+#eterno{position:fixed;inset:0;z-index:98;overflow:hidden;background:radial-gradient(circle,#6b4304,#120900 75%)}#eterno .rays{position:absolute;left:50%;top:40%;width:70vmax;aspect-ratio:1;translate:-50% -50%;scale:2.8;background:repeating-conic-gradient(#ffe08a00 0 5deg,#ffe08a44 9deg 12deg,#ffe08a00 18deg);animation:spin 26s linear infinite;z-index:0}
+#eterno .giro{position:absolute;left:50%;top:38%;animation:spin 40s linear infinite}#eterno .giro span{position:absolute;width:var(--w);margin:calc(var(--w)*-.7) 0 0 calc(var(--w)*-.5);transform:rotate(var(--a)) translateY(calc(var(--r)*-1));animation:arriva .8s var(--d) cubic-bezier(.2,1.2,.4,1) both}#eterno .giro svg{width:100%;height:auto}
+@keyframes arriva{from{opacity:0;transform:rotate(calc(var(--a) - 260deg)) translateY(-90vmax) scale(3)}}
+#eterno .tit{position:absolute;left:16px;right:16px;bottom:max(26px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;text-align:center;font-size:20px;font-weight:900;animation:pagein .8s 2.6s both}#eterno .tit b{font:400 clamp(44px,12vw,96px)/1 'Lilita One',sans-serif;color:#ffe27a;text-shadow:0 4px 0 #6b3a00,0 0 40px #ffb62e}#eterno em{font-style:normal;color:#ffe27a}#eterno .big{width:min(340px,100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1391,6 +1405,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
   <clipPath id="cpN"><rect x="53" y="38" width="144" height="274" rx="13"/></clipPath><clipPath id="cpB"><rect x="11" y="11" width="228" height="328" rx="13"/></clipPath>
   <filter id="f-vintage" color-interpolation-filters="sRGB"><feColorMatrix values=".42 .5 .14 0 .02 .34 .46 .12 0 0 .22 .34 .1 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-comic" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.5"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncG type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncB type="discrete" tableValues="0 .3 .55 .8 1"/></feComponentTransfer></filter>
+  <filter id="f-mida" color-interpolation-filters="sRGB"><feColorMatrix values=".52 .62 .18 0 .02 .36 .47 .13 0 -.05 .08 .14 .06 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-deco" color-interpolation-filters="sRGB"><feColorMatrix values=".46 .6 .15 0 -.02 .33 .46 .11 0 -.06 .1 .16 .05 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-neon" color-interpolation-filters="sRGB"><feColorMatrix values=".6 .7 .2 0 -.28 .1 .9 .5 0 -.24 .8 .5 .9 0 -.1 0 0 0 1 0"/></filter>
   <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop id="paper0" offset="0" stop-color="#fffefb"/><stop id="paper1" offset="1" stop-color="#f3ecdc"/></linearGradient>
@@ -1495,6 +1510,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
   <div id="conSug"></div>
   <div class="conrow"><input id="conIn" maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="scrivi un comando, per esempio: parente rosa" aria-label="Comando"><button class="big gold" id="conGo">Invia</button></div>
 </div></div>
+<div id="midaSheet" class="modal" role="dialog" aria-modal="true" aria-label="Le mie carte d'oro"><div class="dlg midadlg" id="midaBox"></div></div>
 <div id="avaSheet" class="modal" role="dialog" aria-modal="true" aria-label="La tua immagine"><div class="dlg avdlg" id="avaBox"></div></div>
 <div id="setSheet" class="modal" role="dialog" aria-modal="true" aria-label="Impostazioni"><div class="dlg setdlg">
   <h3>Impostazioni</h3>
@@ -1720,10 +1736,11 @@ const DECKS = {
   reale:    {fig:1, paper:["#17120a","#2b2010"], edge:"#f2c14e", ink:{hearts:"#ff5577", diamonds:"#ff5577", clubs:"#ffd54a", spades:"#ffd54a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"gold", dark:true},
   cosmo:    {fig:1, paper:["#24115e","#070318"], edge:"#a08cff", ink:{hearts:"#ff7ad0", diamonds:"#ffc27a", clubs:"#74ecff", spades:"#d6c8ff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"cosmo", dark:true},
   palazzo:  {fig:1, paper:["#fff6cf","#dcae45"], edge:"#7a4a0c", ink:{hearts:"#8e0b1f", diamonds:"#8e0b1f", clubs:"#2a1506", spades:"#2a1506"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"palazzo"},
+  mida:     {fig:1, paper:["#fff0a6","#d8940f"], edge:"#8a5200", ink:{hearts:"#a50f24", diamonds:"#a50f24", clubs:"#3a1c02", spades:"#3a1c02"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"mida"},
   zeus:     {fig:1, paper:["#24478f","#070f2c"], edge:"#8fc4ff", ink:{hearts:"#ff7f92", diamonds:"#ffbd63", clubs:"#7df0c8", spades:"#dcebff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"zeus", dark:true}
 };
 // figure dipinte (art/): ogni mazzo le mostra a modo suo
-const FIG_F = {vintage:"f-vintage", comic:"f-comic", deco:"f-deco", neon:"f-neon"};
+const FIG_F = {vintage:"f-vintage", comic:"f-comic", deco:"f-deco", neon:"f-neon", mida:"f-mida"};
 const figId = (r, s) => r + s[0].toUpperCase();
 function figImg(st, r, s, x, y, w, clip){
   const px = st.frame === "pixel", f = FIG_F[st.frame];
@@ -1800,6 +1817,12 @@ function paperS(st, col){
       under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="#7a4a0c" stroke-width="4"/><rect x="15" y="15" width="220" height="320" rx="9" fill="none" stroke="#fffbe0" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${q}</g><g transform="translate(0 350) scale(1 -1)">${q}</g>`;
       break;
     }
+    case "mida": {
+      const g = (x, y) => `<path d="M${x} ${y-9}l8 9-8 9-8-9z" fill="${st.id === "mida-e" ? "#dff6ff" : "#fff6c8"}" stroke="#8a5200" stroke-width="1.500"/>`;
+      under = `<rect x="7" y="7" width="236" height="336" rx="14" fill="none" stroke="#8a5200" stroke-width="5"/><rect x="11" y="11" width="228" height="328" rx="11" fill="none" stroke="#fff6c8" stroke-width="2"/>`;
+      over = (st.id === "mida-e" ? [[24,24],[226,24],[24,326],[226,326],[125,10],[125,340],[10,120],[240,120],[10,230],[240,230]] : [[226,24],[24,326]]).map(p => g(...p)).join("") + `<path d="M8 250 L190 8 L232 8 L8 318z" fill="#fff" opacity=".24"/><path d="M60 342 L242 100 L242 128 L92 342z" fill="#fff" opacity=".13"/>`;
+      break;
+    }
     case "gold": {
       const gem = y => `<path d="M125 ${y-7} l7 7 -7 7 -7 -7z" fill="url(#goldG)"/>`;
       under = `<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="url(#goldG)" stroke-width="3"/><rect x="16" y="16" width="218" height="318" rx="9" fill="none" stroke="#f2c14e" stroke-opacity=".5" stroke-width="1"/>${gem(9)}${gem(341)}`;
@@ -1849,7 +1872,17 @@ function bigCardSVG(name, st = DSTYLE){
     rankText(st, r, ten ? 14 : 24, 132, ten ? 108 : 132, col, "start") +
     pipS(st, s, 68, 186, 84) + pipS(st, s, 166, 268, 124) + pp.over + `</svg>`;
 }
+// Tocco di Mida: MIDA.map tiene le carte d'oro conquistate (carta -> quando)
+var MIDA = {map:{}, sig:""};
+function midaN(){ return Object.keys(MIDA.map).filter(k => k.startsWith("card_")).length; }
+function midaHas(name){ return !!(MIDA && MIDA.map[name] && supOn("s-mida")); }
+function goldCard(name, big, demo){
+  const t = demo ? Date.now() : MIDA.map[name], st = {...DECKS.mida, id: midaN() >= 52 ? "mida-e" : "mida"}, who = ACC.user?.name || ident.name || "Zubbio", d = new Date(t || Date.now());
+  const txt = `${esc(who)} · ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  return cardSVG(name, big, st).replace(/<\/svg>$/, `<g><rect x="40" y="314" width="170" height="20" rx="10" fill="#5a3200" opacity=".86"/><text x="125" y="328.500" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12.500" fill="#ffe9a0">${txt}</text></g></svg>`);
+}
 function cardSVG(name, big, st = DSTYLE){
+  if(st === DSTYLE && midaHas(name)) return goldCard(name, big);
   if(big) return bigCardSVG(name, st);
   const key = st.id + "|" + name;
   if(svgCache[key]) return svgCache[key];
@@ -2122,7 +2155,7 @@ function syncCards(){
     const c = cards[i];
     const key = c.name + (bigCards ? "|big" : "");
     if(el.dataset.n !== key){ el.dataset.n = key; el.querySelector(".front").innerHTML = cardSVG(c.name, bigCards); }
-    el.classList.toggle("down", !c.up);
+    el.classList.toggle("down", !c.up); midaMark(el, c.name);
     el.setAttribute("aria-label", cardName(c.name) + (c.up ? "" : ", girata"));
   });
 }
@@ -2381,7 +2414,7 @@ function dialog(title,msg,btns){
   });
   $("dialog").classList.add("on"); $("dB").lastElementChild.focus();
 }
-addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet","chatSheet","setSheet","avaSheet","conSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
+addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet","chatSheet","setSheet","avaSheet","conSheet","midaSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
 
 /* ============ MULTIGIOCATORE ============ */
 // Dati del progetto Firebase (non sono segreti: identificano solo il database del gioco)
@@ -3493,7 +3526,8 @@ SHOP_ITEMS.super = {title:"Super leggendari", items:[
   {id:"s-cosmo", name:"Dimensione Cosmica", price:30000, rar:"s", all:true, desc:"Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione."},
   {id:"s-drago", name:"Drago compagno", price:40000, rar:"s", all:true, need:"s-cosmo", desc:"Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!"},
   {id:"s-palazzo", name:"Palazzo d'Oro", price:50000, rar:"s", all:true, need:"s-drago", desc:"Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci."},
-  {id:"s-vivo", name:"Ira di Zeus", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO."}
+  {id:"s-vivo", name:"Ira di Zeus", price:60000, rar:"s", all:true, soon:1, need:"s-palazzo", desc:"Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO."},
+  {id:"s-mida", name:"Tocco di Mida", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"A ogni combinazione, nelle partite e nelle sfide, una carta diventa d'oro per sempre, con inciso il tuo nome e il giorno: al massimo 3 a partita. Conquistale tutte e 52: nascerà il tuo Mazzo Eterno, unico al mondo."}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><image href="art/i-p-auto.webp" width="24" height="24"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
@@ -3510,7 +3544,9 @@ const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 // gli oggetti di famiglia li ha solo chi ha il ruolo Parente (e il capo)
 const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
-const owns = it => it.fam ? famOk() : it.price === 0 || shop.owned.includes(it.id);
+// chi aveva già pagato l'ultimo super leggendario di prima ha anche il Tocco di Mida
+const supHas = id => shop.owned.includes(id) || (id === "s-mida" && shop.owned.includes("s-vivo"));
+const owns = it => it.fam ? famOk() : it.price === 0 || supHas(it.id);
 const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
 // equipaggia o toglie un super leggendario: Cosmica e Palazzo cambiano tutta la scena, quindi uno alla volta
 const SCENE = ["s-cosmo","s-palazzo","s-vivo"], supSet = (eq, id, on) => { if(on && SCENE.includes(id)) SCENE.forEach(k => { eq[k] = null; }); eq[id] = on ? 1 : null; return eq; };
@@ -3673,7 +3709,7 @@ function applyTheme(){
   const x = ALL_ITEMS[eq.effetti] || ALL_ITEMS["x-coriandoli"];
   FXSTYLE = sd ? {...SUP_S[sd].fx} : {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
   renderWallets();
-  renderAccount();
+  renderAccount(); midaRefresh();
 }
 
 // effetto quando giri una carta (dal negozio, categoria "Girata carte")
@@ -3695,6 +3731,7 @@ function flipFX(el, it){
 function preview(cat, it){
   if(cat === "poteri") return `<div class="robotpv"><svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg><span class="${it.duel ? "sm" : ""}">${it.tag}</span></div>`;
   if(cat === "super"){
+    if(it.id === "s-mida") return `<div class="suppv pv-mida"><div class="decks">${["card_spades_A","card_hearts_K","card_diamonds_Q"].map(n => `<div class="pvcard">${goldCard(n, true, true)}</div>`).join("")}</div></div>`;
     if(it.id === "s-drago") return `<div class="suppv pv-drago">${dragoSVG(2)}</div>`;
     const st = deckOf({deck: SC_OF[it.id], id: "sup" + it.id});
     return `<div class="suppv pv-${SC_OF[it.id]}"><div class="decks">${["card_hearts_K","card_spades_Q","card_clubs_J"].map(n => `<div class="pvcard">${cardSVG(n, false, st)}</div>`).join("")}</div></div>`;
@@ -3760,12 +3797,12 @@ function renderShop(){
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(it => !it.fam || famOk()).map(it => {
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
-    const action = miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
-      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${shop.equipped[it.id] && SC_OF[it.id] ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(SC_OF[it.id])}" data-sfondo="${SC_OF[it.id]}"><span>Sfondo</span><span class="tog ${sfondoOn(SC_OF[it.id]) ? "on" : ""}"><i></i></span></button>` : ""}`
+    const action = it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${it.id === "s-mida" ? `<button class="big blue" data-mida>Le mie carte d'oro · ${midaN()}/52</button>` : ""}${shop.equipped[it.id] && SC_OF[it.id] ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(SC_OF[it.id])}" data-sfondo="${SC_OF[it.id]}"><span>Sfondo</span><span class="tog ${sfondoOn(SC_OF[it.id]) ? "on" : ""}"><i></i></span></button>` : ""}`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
-    const tryBtn = (shopTab === "effetti" || shopTab === "girata" || it.all) ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
+    const tryBtn = (shopTab === "effetti" || shopTab === "girata" || (it.all && !it.soon)) ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
     return `<div class="item r-${rar} ${eq ? "eq" : ""} ${own ? "own" : ""}" data-id="${it.id}"><span class="rar">${RAR[rar]}</span><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${it.desc ? `<small class="desc">${it.desc}</small>` : ""}${action}${tryBtn}</div>`;
   }).join("");
   renderWallets(); renderAccount(); renderAdmin();
@@ -3785,7 +3822,7 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 60); shock(r.left + r.width/2, r.top + r.height/2, 220); sparks(r.left + r.width/2, r.top + r.height/2, 40, 9, 50); }
 }
 function buy(it){
-  if(shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
+  if(it.soon || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
@@ -3884,9 +3921,9 @@ const accError = e => /permission/i.test(String(e && (e.code || e.message)))
 
 function onProfile(p){
   if(!p || p.pinHash !== ACC.h){ logout(); return; }
-  ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par};
+  ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par}; MIDA.map = {...(p.mida || {})};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, dragoW: +p.dragoW || 0};
-  applyTheme(); refundKing(p);
+  applyTheme(); refundKing(p); midaCheck();
   if($("shop").classList.contains("on")) renderShop();
   updateLook(); showGift(p.gift); showMsg(p.msg); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
@@ -4151,7 +4188,7 @@ function duelBegin(cfg){
 }
 function buildDuelBoard(){
   $("duBoard").innerHTML = D.me.cards.map((n,i) => `<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${cardName(n)}"><div class="inner"><div class="face front">${cardSVG(n, D.small)}</div><div class="face back">${BACK}</div></div></div>`).join("");
-  D.els = [...$("duBoard").querySelectorAll(".card")];
+  D.els = [...$("duBoard").querySelectorAll(".card")]; D.els.forEach((e, i) => midaMark(e, D.me.cards[i]));
 }
 function sizeDuel(){
   const w = $("duWrap").getBoundingClientRect();
@@ -4969,7 +5006,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19m";
+const BUILD = "2026-12-19n";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5363,6 +5400,7 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Le mie carte d'oro · (.+)$/, (m,n) => "My gold cards · " + n], [/^(\d+) su 52\. Fai combinazioni.*$/, (m,n) => n + " of 52. Make combinations in games and duels to win the others."],
   [/^Messaggio da (.+)$/, (m,n) => "Message from " + n],
   [/^Siete in (\d+)!$/, (m,n) => "You are " + n + "!"], [/^Giro (\d+): si punta di nuovo!$/, (m,n) => "Round " + n + ": everyone bets again!"],
   [/^Ancora (\d+) vittorie per crescere$/, (m,n) => `${n} more wins to grow`],
@@ -5605,7 +5643,7 @@ matchMedia("(min-aspect-ratio:1/1)").addEventListener("change", () => applyTheme
 /* ============ SUPER LEGGENDARI ============ */
 const SUP = {try:null, t:null};
 // durante "Prova" vale solo quello provato
-const supOn = id => SUP.try ? SUP.try === id : !!(shop.equipped[id] && shop.owned.includes(id));
+const supOn = id => SUP.try ? SUP.try === id : !!(shop.equipped[id] && supHas(id) && !ALL_ITEMS[id]?.soon);
 const supScene = () => supOn("s-cosmo") ? "cosmo" : supOn("s-palazzo") ? "palazzo" : supOn("s-vivo") ? "zeus" : null;
 const SC_OF = {"s-cosmo":"cosmo", "s-palazzo":"palazzo", "s-vivo":"zeus"};
 // ogni scena ha i suoi coriandoli, il suo bagliore e il suo anello: niente si mescola con gli effetti scelti nel negozio
@@ -5626,7 +5664,7 @@ const SUP_T = {
     tableBg:`${ROYAL} 0 0/80px 96px,radial-gradient(ellipse at 50% 35%,#7a1428,#3a0812 60%,#160206)`}
 };
 function toggleSup(id){
-  if(!shop.owned.includes(id)) return;
+  if(!supHas(id) || ALL_ITEMS[id].soon) return;
   supSet(shop.equipped, id, !shop.equipped[id]); P = []; play("lock");   // via gli effetti della scena di prima
   if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, Object.fromEntries([id, ...SCENE].map(k => [k, shop.equipped[k] || null]))).catch(() => {}); else saveShop();
   applyTheme(); renderShop();
@@ -5635,7 +5673,7 @@ function toggleSup(id){
 function supTry(id){
   clearTimeout(SUP.t); SUP.try = id; document.body.classList.add("suptry"); applyTheme(); play("click");
   const pv = [...$("shopGrid").querySelectorAll(".pv")];
-  setTimeout(() => { if(SUP.try !== id) return; supFlip(pv[0]); setTimeout(() => { if(SUP.try === id) supCombo(pv); }, 900); }, 500);
+  setTimeout(() => { if(SUP.try !== id) return; if(id === "s-mida"){ pv[pv.length - 1].querySelectorAll(".pvcard").forEach((c, i) => setTimeout(() => midaPour(c), i*350)); return; } supFlip(pv[0]); setTimeout(() => { if(SUP.try === id) supCombo(pv); }, 900); }, 500);
   setTimeout(() => { if(SUP.try === id) supEvent("zubbio"); }, 2400);
   SUP.t = setTimeout(() => { SUP.try = null; document.body.classList.remove("suptry"); applyTheme(); }, 6500);
 }
@@ -5656,7 +5694,46 @@ function supFlip(el){
 function zap(a, w = 1){ bolt(a.x, a.y, w); shock(a.x, a.y, Math.max(70, a.w*1.5)); sparks(a.x, a.y, 16, Math.max(3, a.w*.075), Math.max(24, a.w*.42)); }
 const zeusFlash = () => addFx("zflash", "", 620);
 // una combinazione fatta: els sono le carte che la formano
+const inGame = () => $("duel").classList.contains("play") || MODE === "mp";
+// dorso d'oro con inciso il valore: si riconosce anche girata
+function midaMark(el, name){ const g = midaHas(name); el.classList.toggle("oro", g); if(g){ const {s, r} = parse(name); el.querySelector(".back").dataset.k = r + {hearts:"♥",diamonds:"♦",clubs:"♣",spades:"♠"}[s] + "\uFE0E"; } }
+function midaRefresh(){
+  const sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || ""); if(MIDA.sig === sig) return; MIDA.sig = sig;
+  if(cardEls.length){ cardEls.forEach(e => { e.dataset.n = ""; }); syncCards(); }
+}
+function midaSave(m){ Object.assign(MIDA.map, m); if(ACC.u) MP.db.update(`users/${ACC.u}/mida`, m).catch(() => {}); else try{ localStorage.setItem("zubbio-mida", JSON.stringify(MIDA.map)); }catch(e){} }
+// colata d'oro sopra una carta
+function midaPour(el, done){
+  const r = el.getBoundingClientRect(); if(!r.width || RM.matches){ done?.(); return; }
+  addFx("colata", "<i></i><i></i><i></i><i></i>", 1150, `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`);
+  setTimeout(() => { done?.(); sparks(r.left + r.width/2, r.top + r.height/2, 22, Math.max(4, r.width*.09), Math.max(26, r.width*.5), .07, glowIm); }, 720);
+}
+function midaCombo(els){
+  if(!supOn("s-mida") || SUP.try || !inGame()) return;
+  const du = $("duel").classList.contains("play"), m = {}, hit = [], gk = String(du ? (D.deck || []).slice(0, 12) : MP.startedAt); if(MIDA.gk !== gk){ MIDA.gk = gk; MIDA.q = 0; }
+  for(const e of shuffle([...els])){ if(hit.length || MIDA.q >= 3) break; const i = du ? D.els.indexOf(e) : cardEls.indexOf(e), n = i < 0 ? null : du ? D.me.cards[i] : cards[i].name; if(n && !MIDA.map[n] && !m[n]){ m[n] = Date.now(); hit.push([e, n, i]); } }
+  const k = hit.length; if(!k) return; MIDA.q += k; midaSave(m); MIDA.sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || "");
+  hit.forEach(([e, n, i], j) => setTimeout(() => midaPour(e, () => { midaMark(e, n); const f = e.querySelector(".front"); if(f) f.innerHTML = cardSVG(n, du ? D.small : bigCards); }), 250 + j*110));
+  try{ ac(); [1318,1568,2093,2637].forEach((f, i) => tone(f, AC.currentTime + .5 + i*.08, .9, {vol:.05, rev:1})); }catch(e){}
+  setTimeout(() => mpToast(`<b>${k === 1 ? "Una carta d'oro" : k + " carte d'oro"}</b> in più: ora sono ${midaN()} su 52`), 1300); setTimeout(midaCheck, 4200);
+}
+// le ha conquistate tutte: il Mazzo Eterno si mostra una volta sola
+function midaCheck(){
+  if(!supOn("s-mida") || SUP.try || midaN() < 52 || MIDA.map._e || MIDA.show) return; if(inGame()){ clearTimeout(MIDA.t); MIDA.t = setTimeout(midaCheck, 4000); return; }
+  MIDA.show = true; midaSave({_e: Date.now()}); const o = document.createElement("div"); o.id = "eterno"; const R = Math.min(innerWidth*.40, innerHeight*.30), cw = Math.max(26, R*.24);
+  o.innerHTML = `<div class="rays"></div><div class="giro">${Object.keys(MIDA.map).filter(x => x !== "_e").map((n, i) => `<span style="--a:${((i >> 1)*360/26 + (i % 2)*6.9).toFixed(1)}deg;--r:${(i % 2 ? R*.66 : R).toFixed(0)}px;--w:${cw.toFixed(0)}px;--d:${(i*45)}ms">${goldCard(n, true)}</span>`).join("")}</div><div class="tit"><b>MAZZO ETERNO</b><span>52 carte d'oro di <em translate="no">${esc(ACC.user?.name || ident.name || "Zubbio")}</em></span><button class="big gold">Che meraviglia!</button></div>`;
+  document.body.append(o); play("zubbio"); setTimeout(() => { bigWin(); }, 2500); o.querySelector("button").onclick = () => { o.remove(); MIDA.show = false; MIDA.sig = ""; for(const k in svgCache) delete svgCache[k]; midaRefresh(); };
+}
+function openMida(){
+  const L = ["spades","hearts","clubs","diamonds"], Rk = ["A","02","03","04","05","06","07","08","09","10","J","Q","K"], n = midaN();
+  $("midaBox").innerHTML = `<h3>Le mie carte d'oro</h3><p class="note">${n >= 52 ? "Il tuo Mazzo Eterno è completo!" : `${n} su 52. Fai combinazioni nelle partite e nelle sfide: fino a 3 carte nuove ogni volta.`}</p><div class="mbar"><i style="width:${(n/52*100).toFixed(1)}%"></i></div><div class="mgrid">${L.flatMap(s => Rk.map(r => { const c = `card_${s}_${r}`, g = MIDA.map[c]; return `<button class="${g ? "" : "no"}" data-mc="${c}" aria-label="${cardName(c)}" ${g ? "" : "disabled"}>${g ? goldCard(c, true) : cardSVG(c, true, DECKS.classic.id ? DECKS.classic : {...DECKS.classic, id:"f-classico"})}</button>`; })).join("")}</div><button class="big gold" data-mok>Fatto</button>`;
+  $("midaSheet").classList.add("on"); $("midaBox").scrollTop = 0; play("click");
+}
+document.addEventListener("click", e => { if(e.target.closest("[data-mida]")) openMida(); });
+$("midaSheet").onclick = e => { const c = e.target.closest("[data-mc]"); if(e.target.id === "midaSheet" || e.target.closest("[data-mok]")) $("midaSheet").classList.remove("on"); else if(c && !c.disabled){ play("flip"); const v = addFx("grande", goldCard(c.dataset.mc, false), 60000); v.onclick = () => v.remove(); } };
+try{ if(!ACC.u) MIDA.map = JSON.parse(localStorage.getItem("zubbio-mida") || "{}") || {}; }catch(e){}
 function supCombo(els){
+  midaCombo(els);
   els = [...new Set(els)].filter(Boolean); if(!els.length || RM.matches) return;
   const sc = supScene();
   if(sc === "cosmo"){
@@ -5900,6 +5977,8 @@ const HOW = {
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
+  "In arrivo":"Coming soon", "Tocco di Mida":"Midas Touch", "Le mie carte d'oro":"My gold cards", "Il tuo Mazzo Eterno è completo!":"Your Eternal Deck is complete!", "MAZZO ETERNO":"ETERNAL DECK", "52 carte d'oro di":"52 gold cards by", "Che meraviglia!":"Wonderful!",
+  "A ogni combinazione, nelle partite e nelle sfide, una carta diventa d'oro per sempre, con inciso il tuo nome e il giorno: al massimo 3 a partita. Conquistale tutte e 52: nascerà il tuo Mazzo Eterno, unico al mondo.":"With every combination, in games and duels, one card turns to gold forever, engraved with your name and the day: 3 per game at most. Win all 52 to create your Eternal Deck, the only one in the world.",
   "Che ridere!":"So funny!", "Che stile":"Stylish", "Aiuto!":"Help!", "Che rabbia!":"So angry!", "Bravo!":"Well done!", "Sono carico!":"I'm on fire!",
   "Sfondo":"Background",
   "PARENTE":"FAMILY", "Famiglia":"Family", "Casa nostra":"Our home", "Di famiglia":"Family name", "Solo per i parenti":"Only for family",
