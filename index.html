@@ -336,7 +336,7 @@ body.mp .laps,body.mp #reset,body.mp .side,body.mp .folder{display:none}
 .dc.mine{box-shadow:0 0 0 3px #2ecc71}
 .dc.last{outline:3px solid #ffe066;outline-offset:1px}
 
-/* ---------- tabellone e fiche ---------- */
+/* ---------- tabellone e zubbini ---------- */
 .links{display:flex;gap:12px;flex-wrap:wrap}
 #tabBtn{display:none}
 #tabBtnZ{font:400 14px/1 'Lilita One',sans-serif;color:#fff;background:#0006;border-radius:8px;padding:2px 6px;text-decoration:none;display:inline-block}
@@ -494,6 +494,26 @@ body.isadmin #dbgBtn{display:grid}
 .dbgdlg{width:min(720px,100%);display:grid;gap:10px}
 #dbgOut{margin:0;max-height:62vh;overflow:auto;text-align:left;font:12px/1.45 ui-monospace,Consolas,monospace;background:#000a;color:#b8ffcc;padding:12px;border-radius:12px;white-space:pre-wrap;word-break:break-all}
 #giftSheet .admrow{display:grid;gap:8px;padding:10px;border-radius:12px;background:#ffffff10}
+/* ---------- classifiche ---------- */
+.friendbtn.rankbtn{margin-right:auto}
+.tabs.rktabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tabs.rktabs button{min-height:48px;font-size:15px;line-height:1.15;padding:4px 6px}
+#rankBox .note{text-align:center}
+.rklist{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-height:0}
+.rklist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#0003;font-weight:800;font-size:17px}
+.rklist li.me{outline:2px solid var(--gold);outline-offset:-2px}
+.rklist li.far{margin-top:8px}
+.rklist .pos{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;font:400 17px/1 'Lilita One',sans-serif}
+.rklist .m1 .pos{background:linear-gradient(#fff0a8,#f2b705);color:#4a2a00}
+.rklist .m2 .pos{background:linear-gradient(#fff,#aab4bf);color:#22303c}
+.rklist .m3 .pos{background:linear-gradient(#f3b98a,#b06a34);color:#3a1a00}
+.rklist .nm{display:grid;gap:2px;min-width:0;overflow:hidden}
+.rklist .nm small{font-size:13px;color:#a9cdb9;font-weight:700}
+.rklist .nm small.hot{color:#ffb04d}
+.rklist .val{display:flex;align-items:center;gap:5px;font:400 21px/1 'Lilita One',sans-serif;color:#ffe066;white-space:nowrap}
+.rkline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-weight:900;font-size:16px;color:#7fe0ff;margin-top:6px}
+.rkline .st{color:#ffb04d}
+.rkline:empty{display:none}
 /* ---------- gioco automatico ---------- */
 .autobtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 12px;border-radius:12px;background:#0005;border:1px solid #7fe0ff66;color:#cfe9dc;font-weight:900;font-size:14px}
 body.hasauto.mp .autobtn{display:flex}
@@ -850,7 +870,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
         </div>
       </div>
       <button class="panel tabmini" id="tabMiniBox" aria-label="Apri il tabellone"><h4>Tabellone <small id="tabMiniNote"></small></h4><div class="tbl" id="tabMini"></div></button>
-      <div class="panel score"><h4>Fiche vinte</h4><ol id="scoreList"></ol></div>
+      <div class="panel score"><h4>Zubbini vinti</h4><ol id="scoreList"></ol></div>
     </aside>
   </div>
 </div>
@@ -860,6 +880,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <div class="home">
     <div class="hometop">
     <button class="friendbtn" id="goFriends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6" fill="#7fe0ff"/><path d="M2 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5z" fill="#7fe0ff"/><circle cx="17" cy="9" r="2.8" fill="#ffd23f"/><path d="M14.5 13.6c.8-.3 1.6-.4 2.5-.4 3 0 5 2 5 5.3h-4.5" fill="#ffd23f"/></svg><span>Amici</span><b class="hcount" id="friendN"></b></button>
+    <button class="friendbtn rankbtn" id="goRank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H3c0 4 2 6 4.5 6M17 5h4c0 4-2 6-4.5 6" fill="none" stroke="#f2b705" stroke-width="1.8"/><path d="M6.5 3h11v6.5a5.5 5.5 0 0 1-11 0z" fill="#ffd23f"/><path d="M10.5 14h3v4H17v3H7v-3h3.5z" fill="#e0a800"/></svg><span>Classifiche</span></button>
     <div class="langsw" id="langSw" role="group" aria-label="Lingua / Language">
       <button data-lang="it" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</button>
       <button data-lang="en" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
@@ -894,13 +915,13 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <div class="duend" id="duEnd"><div class="rays"></div><div class="box"><h2 id="duEndT"></h2><p id="duEndP"></p><div class="row2"><button class="big gold" id="duAgain">Rivincita</button><button class="big ghost" id="duMenu">Menu</button></div></div></div>
   <div id="duCd"></div>
 </div>
-<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Fiche vinte</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
+<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
   <p class="shopacc" id="shopAcc"></p>
   <div class="adminbox" id="shopAdmin"></div>
   <p class="shopcoll" id="shopColl"></p>
-  <p class="note">Le fiche che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendile per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.</p>
+  <p class="note">Gli zubbini che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendili per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.</p>
   <div class="tabs" id="shopTabs"></div>
   <div class="items" id="shopGrid"></div>
   <button class="big ghost" id="shopClose">Indietro</button>
@@ -919,8 +940,8 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 <div id="giftSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="dlg accdlg">
   <h3 id="giftTitle">Regalo</h3>
   <p class="note">Sei l'amministratore: quello che regali arriva subito nell'account di questo giocatore.</p>
-  <label>Fiche da regalare<input id="giftAmt" type="number" inputmode="numeric" min="1" value="100"></label>
-  <div class="btns"><button class="pri" id="giftCoins">Regala le fiche</button></div>
+  <label>Zubbini da regalare<input id="giftAmt" type="number" inputmode="numeric" min="1" value="100"></label>
+  <div class="btns"><button class="pri" id="giftCoins">Regala gli zubbini</button></div>
   <label>Oggetto da regalare<select id="giftItem"></select></label>
   <div class="btns"><button class="pri" id="giftObj">Regala l'oggetto</button><button id="giftAll">Regala tutta la collezione</button></div>
   <div class="admrow" id="giftAdm" hidden></div>
@@ -942,6 +963,14 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 </div></div>
 <div id="chestOpen"><div class="rays"></div><div class="cobox"><div class="cochest" id="coChest"></div><div class="coreveal" id="coReveal"></div><div class="cobtns" id="coBtns"></div></div></div>
 <div id="friendSheet" class="modal" role="dialog" aria-modal="true" aria-label="Amici"><div class="dlg friendsdlg" id="friendBox"></div></div>
+<div id="rankSheet" class="modal" role="dialog" aria-modal="true" aria-label="Classifiche"><div class="dlg friendsdlg" id="rankBox">
+  <h3>Classifiche</h3>
+  <div class="tabs rktabs" id="rankTabs"></div>
+  <p class="note" id="rankNote"></p>
+  <ol class="rklist" id="rankList"></ol>
+  <p class="note" id="rankGuest"></p>
+  <button class="big ghost" id="rankClose">Chiudi</button>
+</div></div>
 <div id="dbgSheet" class="modal" role="dialog" aria-modal="true" aria-label="Debug"><div class="dlg dbgdlg"><h3>Debug</h3><pre id="dbgOut"></pre><div class="row2"><button class="big gold" id="dbgCopy">Copia tutto</button><button class="big ghost" id="dbgClear">Cancella errori</button></div><button class="big ghost" id="dbgClose">Chiudi</button></div></div>
 <button id="dbgBtn" aria-label="Debug" title="Debug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="6" ry="7" fill="#ff5e5b" stroke="#4a0010" stroke-width="1.4"/><circle cx="12" cy="6.5" r="3.2" fill="#222"/><path d="M12 8v13M6 11H2M6 15H2M6 19l-3 2M18 11h4M18 15h4M18 19l3 2M10 4 8 1M14 4l2-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
@@ -1257,7 +1286,7 @@ const unlock = () => { if(unlocked) return; unlocked = true; try{ ac(); }catch(e
 addEventListener("pointerdown", unlock, {capture:true});
 addEventListener("keydown", unlock, {capture:true});
 
-/* ============ EFFETTI (coriandoli, fiches) ============ */
+/* ============ EFFETTI (coriandoli, zubbini) ============ */
 const fx = $("fx"), fc = fx.getContext("2d");
 let P = [], fxRaf = 0, W = 0, H = 0;
 function fxSize(){ const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; fx.width = W*d; fx.height = H*d; fc.setTransform(d,0,0,d,0,0); }
@@ -1623,7 +1652,7 @@ function dialog(title,msg,btns){
   });
   $("dialog").classList.add("on"); $("dB").lastElementChild.focus();
 }
-addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
+addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
 
 /* ============ MULTIGIOCATORE ============ */
 // Dati del progetto Firebase (non sono segreti: identificano solo il database del gioco)
@@ -1654,6 +1683,8 @@ const POT_ORDER = POSTA_KEYS;
 const POT_OF = {coppia:"coppia", doppia:"doppia", tris:"tris", full:"full", poker:"poker", col0:"colore", col1:"colore", col2:"reale", col3:"scala", col4:"scala", centro:"centro", angoli:"angoli", diag1:"diagonali", diag2:"diagonali"};
 const potTitle = k => (POSTA_NAME[k] || k).toUpperCase();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// la moneta del gioco
+const ZUB = n => +n === 1 ? "zubbino" : "zubbini";
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
 // identità del giocatore su questo dispositivo
@@ -1756,7 +1787,7 @@ function nameStep(code){
   const field = acc
     ? `<p class="note">Giochi come ${nameHTML(ACC.user.name, lookOf())}</p><input type="hidden" id="nameIn" value="${name}">`
     : `<label>Il tuo nome<input id="nameIn" maxlength="16" autocomplete="nickname" value="${name}" placeholder="Es. Nonna Rosa"></label>
-       <p class="note">Hai un account? <button class="linkbtn" data-act="account">Accedi</button> per usare le tue fiche e il tuo nome.</p>`;
+       <p class="note">Hai un account? <button class="linkbtn" data-act="account">Accedi</button> per usare i tuoi zubbini e il tuo nome.</p>`;
   mpRender(code
     ? `<h2>Multigiocatore</h2><p>Sei stato invitato alla partita</p><div class="codebig">${esc(code)}</div>
        ${field}
@@ -1860,7 +1891,6 @@ const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp
 // modalità "A punti": ogni combinazione vale punti in base a quanto è difficile, e li prende chiunque la faccia
 const PUNTI = {centro:1, coppia:2, tris:3, doppia:4, poker:4, angoli:4, pokeno:4, colore:5, scala:5, full:6, diagonali:6, reale:8, zubbio:15};
 const isPunti = room => (room.game?.mode || room.settings?.mode) === "punti";
-const unitOf = room => isPunti(room) ? "punti" : "fiche";
 function puntiTable(){
   const order = ["centro","coppia","tris","doppia","poker","angoli","pokeno","colore","scala","full","diagonali","reale","zubbio"];
   return `<div class="ptab">${order.map(k => `<span><i>${POSTA_NAME[k] === "ZUBBIO" ? "ZUBBIO" : POSTA_NAME[k]}</i><b>${PUNTI[k]}</b></span>`).join("")}</div>`;
@@ -1883,13 +1913,13 @@ function renderLobby(room){
     : `<div class="lapsbox"><span>${label}</span><b>${val}</b></div>`;
   const punti = st.mode === "punti";
   const modeBox = `<div class="modes">
-      <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono le fiche delle poste</small></button>
+      <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono gli zubbini delle poste</small></button>
       <button data-act="modePunti" class="${punti ? "on" : ""}" ${!isHost || st.locked ? "disabled" : ""}><b>A punti</b><small>Ogni combinazione vale punti, a chiunque la faccia</small></button>
     </div>`;
   const lapsBox = modeBox + stepper("Giri", st.laps, "laps", 1) +
     (punti
       ? `<p class="note">Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:</p>${puntiTable()}`
-      : stepper("Fiche su ogni posta, a testa", st.cpp, "cpp", 1) + `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} fiche: ${st.cpp} su ciascuna delle 13 poste.</p>`) +
+      : stepper("Zubbini su ogni posta, a testa", st.cpp, "cpp", 1) + `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} ${ZUB(st.cpp * 13)}: ${st.cpp} su ciascuna delle 13 poste.</p>`) +
     (isHost
       ? `<button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati: nessuno può cambiarli" : (punti ? "Blocca modalità e giri" : "Blocca giri e puntata")}</button>`
       : `<p class="note">${st.locked ? "Impostazioni bloccate" : `${hostName} sta scegliendo le impostazioni`}</p>`);
@@ -1909,7 +1939,7 @@ function renderLobby(room){
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
-    <p class="note">${punti ? "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti." : "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine."}</p>
+    <p class="note">${punti ? "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti." : "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutti gli zubbini della sua posta; se la fanno in due con la stessa carta si dividono, e lo zubbino che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine."}</p>
     ${isHost
       ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">${st.locked ? "Tutti devono scegliere una cartella" : "Scegli i giri e bloccali per iniziare"}</p>`}`
       : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
@@ -2123,12 +2153,12 @@ function showPokeno(room){
   setTimeout(() => nextRound(r), 5000);
 }
 
-// nella schermata POKENO si vede chi vince la posta e le fiche gli volano sul nome
+// nella schermata POKENO si vede chi vince la posta e gli zubbini gli volano sul nome
 function pokenoPrize(room, L){
   const g = gameOf(room), pk = g.pokeno, box = $("pkPrize");
   if(!pk || pk.round !== g.round || room.status !== "playing") return;
   const w = L.punti ? Object.entries(L.wins).find(([k]) => k.startsWith(`r${g.round}_pokeno:`))?.[1] : L.wins[`r${g.round}_pokeno`];
-  if(!w){ if(MP.pkSig !== "wait:" + g.round){ MP.pkSig = "wait:" + g.round; box.innerHTML = `<span class="pkwait">Si contano le fiche…</span>`; } return; }
+  if(!w){ if(MP.pkSig !== "wait:" + g.round){ MP.pkSig = "wait:" + g.round; box.innerHTML = `<span class="pkwait">Si contano gli zubbini…</span>`; } return; }
   const sig = g.round + ":" + w.ids.slice().sort().join(",");
   if(MP.pkSig === sig) return;
   MP.pkSig = sig;
@@ -2136,7 +2166,7 @@ function pokenoPrize(room, L){
   const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR.pokeno};bottom:${j * .34}em"></i>`).join("");
   box.innerHTML = `<div class="pkpile" id="pkPile"><div class="stk" style="--h:${h}">${chips}</div></div>` +
     `<div><b id="pkWho">${w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ")}</b> ${L.punti ? "fa POKENO" : shared ? "si dividono la posta del Pokeno" : "vince la posta del Pokeno"}<br>` +
-    `<em>+${w.each} ${L.punti ? "punti" : "fiche"}${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
+    `<em>+${w.each} ${L.punti ? "punti" : ZUB(w.each)}${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
   requestAnimationFrame(() => { flyChips($("pkPile"), $("pkWho"), w.amt, POSTA_COLOR.pokeno, 250); play("chips", w.amt); });
 }
 
@@ -2148,7 +2178,7 @@ function nextRound(r){
   }).catch(() => {});
 }
 
-// --- fiche: tutto si ricava dalle puntate e da chi ha preso le poste ---
+// --- zubbini: tutto si ricava dalle puntate e da chi ha preso le poste ---
 function ledger(room){
   if(isPunti(room)) return ledgerPunti(room);
   const g = gameOf(room), players = (room.order || []).length, cpp = g.cpp || 1;
@@ -2164,7 +2194,7 @@ function ledger(room){
       if(!ids.length || board[p.key] == null) return;
       const amt = board[p.key], each = Math.floor(amt / ids.length), rem = amt - each * ids.length;
       board[p.key] = 0;
-      board.zubbio += rem;                                     // la fiche che non si divide va allo ZUBBIO
+      board.zubbio += rem;                                     // lo zubbino che non si divide va allo ZUBBIO
       ids.forEach(id => won[id] = (won[id] || 0) + each);
       wins[p.pk] = {key: p.key, ids, names: p.by, each, rem, amt};
     });
@@ -2202,7 +2232,7 @@ function announcePots(room, L){
     const shared = w.ids.length > 1, mine = w.ids.includes(PID);
     const who = w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ");
     const extra = w.rem ? ` · ${w.rem} allo ZUBBIO` : "";
-    const unit = L.punti ? "punti" : "fiche";
+    const unit = L.punti ? "punti" : ZUB(w.each);
     if(mine && !before) enqueue({k: w.key, sub: `+${w.each} ${unit} per te!${shared ? " (divisa)" : ""}`});
     else mpToast(`<b>${who}</b> ${L.punti ? "fa" : shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
   }
@@ -2228,7 +2258,7 @@ function renderTabs(room, L){
   $("tabMini").innerHTML = html;
   $("tabMiniNote").textContent = L.punti ? `giro ${g.round} · punti` : `giro ${g.round}`;
   $("tabBtnZ").textContent = L.punti ? "punti" : L.board.zubbio;
-  const sh = document.querySelector("#mpSide .score h4"); if(sh) sh.textContent = L.punti ? "Punti" : "Fiche vinte";
+  const sh = document.querySelector("#mpSide .score h4"); if(sh) sh.textContent = L.punti ? "Punti" : "Zubbini vinti";
   if($("tabSheet").classList.contains("on")) renderTabBig(room, L, html);
 }
 function renderTabBig(room, L, html){
@@ -2238,7 +2268,7 @@ function renderTabBig(room, L, html){
   $("tabPlayers").innerHTML = rankList(room, L).map(r => `<span class="${r.id === PID ? "me" : ""}" data-pid="${esc(r.id)}">${nameHTML(r.p.name, r.p.look)} <b>${r.pts}</b></span>`).join("");
   $("tabNote").textContent = L.punti
     ? `Modalità a punti: ogni combinazione vale i punti scritti, a chiunque la faccia (una volta per giro). Quelle con la spunta le hai già fatte in questo giro. Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`
-    : `A ogni giocata ognuno mette ${g.cpp || 1} ${(g.cpp || 1) > 1 ? "fiche" : "fiche"} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
+    : `A ogni giocata ognuno mette ${g.cpp || 1} ${ZUB(g.cpp || 1)} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
 }
 function openTab(){
   if(!MP.room) return;
@@ -2250,7 +2280,7 @@ function openTab(){
   $("tabSheet").classList.add("on"); $("closeT").focus();
 }
 
-// --- fiche che volano ---
+// --- zubbini che volano ---
 const visible = sel => [...document.querySelectorAll(sel)].find(e => e.getClientRects().length && e.closest(".modal:not(.on)") === null);
 function postaEl(key){
   if($("tabSheet").classList.contains("on")) return $("tabBig").querySelector(`[data-k="${key}"]`);
@@ -2291,7 +2321,7 @@ function flyWin(w){
   play("chips", w.amt);
 }
 function seedAnim(room){
-  // all'inizio di ogni giocata ognuno mette le sue fiche sulle poste
+  // all'inizio di ogni giocata ognuno mette i suoi zubbini sulle poste
   setTimeout(() => {
     const ids = room.order || [];
     POSTA_KEYS.forEach((k, i) => {
@@ -2383,17 +2413,23 @@ function showEnd(room){
       (top.length ? `<span class="win">${top.length > 1 ? "Pareggio tra " + top.map(r => nameHTML(r.p.name, r.p.look)).join(" e ") : "Vince " + nameHTML(top[0].p.name, top[0].p.look)} con ${top[0].pts} punti</span>` : "Partita finita!");
   } else {
     $("endWho").innerHTML = zw
-      ? `<b>${esc(zw.ids.map(id => zw.names[id]).join(" e "))}</b> ha fatto ZUBBIO!<br><span class="win">+${zw.each} fiche${zw.ids.length > 1 ? " a testa" : ""}</span>`
+      ? `<b>${esc(zw.ids.map(id => zw.names[id]).join(" e "))}</b> ha fatto ZUBBIO!<br><span class="win">+${zw.each} ${ZUB(zw.each)}${zw.ids.length > 1 ? " a testa" : ""}</span>`
       : "Partita finita!";
   }
-  document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Fiche vinte";
+  document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Zubbini vinti";
   const mineE = list.some(r => r.id === PID), manyE = (room.order || []).length >= 2 && typeof room.startedAt === "number";
   const wonE = mineE && manyE && top.some(r => r.id === PID) && top[0].pts > 0, rwE = wonE ? MP_WIN : MP_PLAY;
   if(mineE && manyE){
     $("endWho").innerHTML += `<span class="endrw"><b>${wonE ? "Hai vinto la partita!" : "Grazie per aver giocato!"}</b>${rewardHTML(rwE)}<button class="big gold" data-openchests>Apri la cassa</button></span>`;
+    const rk = MP.code + ":" + room.startedAt;
+    if(MP.rk?.key !== rk){
+      MP.rk = {key: rk, html: ""};
+      recordGame("mp", wonE ? "win" : "lose", "mp:" + rk).then(h => { if(MP.rk?.key === rk){ MP.rk.html = h; if($("endRk")) $("endRk").innerHTML = h; } });
+    }
+    $("endWho").innerHTML += `<span class="rkline" id="endRk">${MP.rk.html}</span>`;
     if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt);
   }
-  $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano fiche nel salvadanaio` : `Le tue ${L.won[PID] || 0} fiche sono nel salvadanaio`}: spendile nel negozio!</small>`;
+  $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano zubbini nel salvadanaio` : `Hai vinto ${L.won[PID] || 0} ${ZUB(L.won[PID] || 0)}`}: spendili nel negozio!</small>`;
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
@@ -2576,7 +2612,7 @@ const SHOP_ITEMS = {
   ]}
 };
 SHOP_ITEMS.poteri = {title:"Poteri", items:[
-  {id:"p-auto", name:"Gioco automatico", price:10000, rar:"l", desc:"Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie le fiche al posto tuo. Si accende e spegne quando vuoi.", svg:`<rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/>`}
+  {id:"p-auto", name:"Gioco automatico", price:10000, rar:"l", desc:"Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/>`}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
@@ -2593,10 +2629,10 @@ const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-sho
 const owns = it => it.price === 0 || shop.owned.includes(it.id);
 let shopTab = "fronte";
 
-const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="4" fill="#f2b705"/></svg>`;
+const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#fff3b8" stroke-width="1.2"/><path d="M8.6 8.2h6.8l-6.8 7.6h6.8" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function renderWallets(){
   try{ renderHomeBadges(); }catch(e){}
-  document.querySelectorAll(".wallet").forEach(e => e.innerHTML = `${chipIcon(e.classList.contains("big") ? 22 : 16)}<b>${shop.coins}</b> fiche`);
+  document.querySelectorAll(".wallet").forEach(e => e.innerHTML = `${chipIcon(e.classList.contains("big") ? 22 : 16)}<b>${shop.coins}</b> ${ZUB(shop.coins)}`);
 }
 
 // nome con colore e distintivo, come lo vedono tutti
@@ -2750,7 +2786,7 @@ function renderShop(){
     const eq = shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const action = shopTab === "poteri" && own ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
-      : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} fiche</span>` : ""}`;
+      : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
     const tryBtn = (shopTab === "effetti" || shopTab === "girata") ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
     return `<div class="item r-${rar} ${eq ? "eq" : ""} ${own ? "own" : ""}" data-id="${it.id}"><span class="rar">${RAR[rar]}</span><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${it.desc ? `<small class="desc">${it.desc}</small>` : ""}${action}${tryBtn}</div>`;
   }).join("");
@@ -2782,7 +2818,7 @@ function buy(it){
       return cur;
     }).then(r => {
       if(r.committed){ shop.coins = r.value.coins; shop.owned = Object.keys(r.value.owned || {}); shop.equipped = {...DEF_EQ, ...(r.value.equipped || {})}; applyTheme(); renderShop(); updateLook(); celebrateBuy(it.id); }
-      else dialog("Acquisto non riuscito", "Controlla le fiche e riprova.", [["Ok", null, 1]]);
+      else dialog("Acquisto non riuscito", "Controlla gli zubbini e riprova.", [["Ok", null, 1]]);
     }).catch(() => dialog("Acquisto non riuscito", "Non riesco a collegarmi: riprova tra poco.", [["Ok", null, 1]]));
     return;
   }
@@ -2813,14 +2849,14 @@ $("shop").addEventListener("click", e => {
     const it = ALL_ITEMS[t.dataset.buy];
     if(!it || shop.coins < it.price) return;
     play("click");
-    dialog("Comprare?", `${it.name} costa ${it.price} fiche. Te ne resteranno ${shop.coins - it.price}.`, [["Annulla"], ["Compra", () => buy(it), 1]]);
+    dialog("Comprare?", `${it.name} costa ${it.price} ${ZUB(it.price)}. Te ne resteranno ${shop.coins - it.price}.`, [["Annulla"], ["Compra", () => buy(it), 1]]);
   }
 });
 $("shopClose").onclick = () => { play("click"); $("shop").classList.remove("on"); };
 $("goShop").onclick = openShop;
 $("endShop").onclick = openShop;
 
-// le fiche vinte nel multigiocatore vanno nel salvadanaio (una volta sola per partita)
+// gli zubbini vinte nel multigiocatore vanno nel salvadanaio (una volta sola per partita)
 function creditCoins(room, L){
   if(typeof room.startedAt !== "number") return;
   const key = MP.code + ":" + room.startedAt, won = L.won[PID] || 0;
@@ -2869,7 +2905,7 @@ function onProfile(p){
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null};
   applyTheme();
   if($("shop").classList.contains("on")) renderShop();
-  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p);
+  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p); pushRank(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -2913,7 +2949,7 @@ async function login(name, pin){
   if(!p) throw new Error("Non esiste un account con questo nome");
   const h = await sha256(u + ":" + pin + ":" + p.salt);
   if(h !== p.pinHash){ ACC.failed++; setTimeout(() => { ACC.failed = 0; }, 60000); throw new Error("Codice sbagliato"); }
-  // le fiche e gli oggetti di questo dispositivo si aggiungono all'account
+  // gli zubbini e gli oggetti di questo dispositivo si aggiungono all'account
   const g = (shop.coins || shop.owned.length || Object.values(shop.chests || {}).some(n => n > 0)) ? takeGuestShop() : null;
   if(g){
     await db.tx(`users/${u}`, cur => {
@@ -2943,8 +2979,8 @@ function renderAccSheet(){
   $("accGo").textContent = accMode === "new" ? "Crea account" : "Accedi";
   const has = shop.coins || shop.owned.length;
   $("accNote").textContent = accMode === "new"
-    ? `Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi fiche e personalizzazioni su telefono, tablet e computer.${has ? ` Le ${shop.coins} fiche e gli oggetti di questo dispositivo passano nel nuovo account.` : ""}`
-    : `Scrivi il nome e il codice del tuo account.${has ? ` Le ${shop.coins} fiche di questo dispositivo si aggiungeranno al tuo account.` : ""}`;
+    ? `Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi zubbini e personalizzazioni su telefono, tablet e computer.${has ? ` I ${shop.coins} zubbini e gli oggetti di questo dispositivo passano nel nuovo account.` : ""}`
+    : `Scrivi il nome e il codice del tuo account.${has ? ` I ${shop.coins} zubbini di questo dispositivo si aggiungeranno al tuo account.` : ""}`;
   $("accErr").textContent = "";
 }
 async function submitAccount(){
@@ -2969,17 +3005,17 @@ function renderAccount(){
   if(ACC.u){
     const nm = nameHTML(ACC.user?.name || "…", lookOf());
     if(bar) bar.innerHTML = `<span>Ciao ${nm}</span><span class="wallet"></span><button class="linkbtn" data-accout>Esci</button>`;
-    if(sa) sa.innerHTML = `Account: ${nm} · le tue fiche e i tuoi oggetti sono salvati su tutti i dispositivi.`;
+    if(sa) sa.innerHTML = `Account: ${nm} · i tuoi zubbini e i tuoi oggetti sono salvati su tutti i dispositivi.`;
   } else {
     if(bar) bar.innerHTML = `<button class="accbtn" data-accopen="login">Accedi</button><button class="accbtn gold" data-accopen="new">Crea il tuo account</button>`;
-    if(sa) sa.innerHTML = `Stai giocando senza account: le fiche restano solo su questo dispositivo. <button class="linkbtn" data-accopen="new">Crea un account</button> o <button class="linkbtn" data-accopen="login">accedi</button>.`;
+    if(sa) sa.innerHTML = `Stai giocando senza account: gli zubbini restano solo su questo dispositivo. <button class="linkbtn" data-accopen="new">Crea un account</button> o <button class="linkbtn" data-accopen="login">accedi</button>.`;
   }
-  document.querySelectorAll("#accBar .wallet").forEach(e => e.innerHTML = `${chipIcon(16)}<b>${shop.coins}</b> fiche`);
+  document.querySelectorAll("#accBar .wallet").forEach(e => e.innerHTML = `${chipIcon(16)}<b>${shop.coins}</b> ${ZUB(shop.coins)}`);
 }
 $("accBar").addEventListener("click", e => {
   const o = e.target.closest("[data-accopen]");
   if(o){ play("click"); openAccount(o.dataset.accopen); return; }
-  if(e.target.closest("[data-accout]")){ play("click"); dialog("Uscire dall'account?", "Le tue fiche restano salvate: rientri con nome e codice.", [["Annulla"], ["Esci", logout, 1]]); }
+  if(e.target.closest("[data-accout]")){ play("click"); dialog("Uscire dall'account?", "I tuoi zubbini restano salvati: rientri con nome e codice.", [["Annulla"], ["Esci", logout, 1]]); }
 });
 $("accTabs").addEventListener("click", e => { const b = e.target.closest("[data-acc]"); if(b){ accMode = b.dataset.acc; play("click"); renderAccSheet(); } });
 $("accGo").onclick = submitAccount;
@@ -3198,10 +3234,11 @@ function addCoinsMine(n){
   if(ACC.u && MP.db) MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; cur.coins = (cur.coins || 0) + n; return cur; }).catch(() => {});
   else { shop.coins += n; saveShop(); renderWallets(); }
 }
+const duelRes = () => { const a = hpOf(D.me), b = hpOf(D.opp); return a === b ? "draw" : a > b ? "win" : "lose"; };
 function duelFinish(again){
   if(!D.on) return;
   clearInterval(D.timer); renderDuel();
-  const a = hpOf(D.me), b = hpOf(D.opp), res = a === b ? "draw" : a > b ? "win" : "lose";
+  const a = hpOf(D.me), b = hpOf(D.opp), res = duelRes();
   if(again && res === D.result) return;
   D.result = res;
   const rw = res !== "win" ? null : D.mode === "cpu" ? {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}} : {coins: DUEL_WIN_ONLINE, chests: {epica: 1}};
@@ -3210,6 +3247,11 @@ function duelFinish(again){
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
   $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "");
+  if(D.mode === "online"){
+    const t0 = D.t0;
+    $("duEndP").insertAdjacentHTML("beforeend", `<span class="rkline" id="duRk"></span>`);
+    recordGame("du", res, "du:" + D.code + ":" + t0).then(h => { if(D.t0 === t0 && D.result === res && $("duRk")) $("duRk").innerHTML = h; });
+  }
   duelAgainBtn();
   if(res === "win"){ play("zubbio"); burst(innerWidth/2, innerHeight*.4, 160); runFx(); }
   else if(res === "lose") play("pokeno");
@@ -3223,7 +3265,9 @@ function duelAgainBtn(){
 }
 function duelStop(){ D.on = false; clearInterval(D.timer); D.cpuT.forEach(clearTimeout); D.cpuT = []; $("duCd").classList.remove("on"); }
 async function duelQuit(){
+  const left = D.mode === "online" && D.on && !D.result && D.n > 0 ? (D.over ? duelRes() : "quit") : null;
   duelStop();
+  if(left) await recordGame("du", left, "du:" + D.code + ":" + D.t0);
   if(D.mode === "online" && D.code){
     const code = D.code;
     if(D.unwatch){ D.unwatch(); D.unwatch = null; }
@@ -3245,7 +3289,7 @@ $("duMenu").onclick = () => { play("click"); duelQuit(); };
 $("duExit").onclick = () => {
   play("click");
   if(!D.on || D.over) return duelQuit();
-  dialog("Abbandonare la sfida?", D.mode === "online" ? "Se esci, la sfida finisce anche per l'altro giocatore." : "La partita contro il computer andrà persa.", [["Resta"], ["Esci", duelQuit, 1]]);
+  dialog("Abbandonare la sfida?", D.mode === "online" ? "Se esci, la sfida finisce anche per l'altro giocatore e la tua serie di vittorie si azzera." : "La partita contro il computer andrà persa.", [["Resta"], ["Esci", duelQuit, 1]]);
 };
 
 // --- online contro un amico ---
@@ -3375,7 +3419,7 @@ async function duelFromLink(code){
 /* ============ AMMINISTRATORE ============ */
 function renderAdmin(){
   const box = $("shopAdmin");
-  box.innerHTML = isAdmin() ? `<b>Pannello admin</b><input id="admAmt" type="number" inputmode="numeric" min="1" value="1000" aria-label="Fiche da aggiungere"><button class="big gold" data-adm="add">Aggiungi fiche</button>` : "";
+  box.innerHTML = isAdmin() ? `<b>Pannello admin</b><input id="admAmt" type="number" inputmode="numeric" min="1" value="1000" aria-label="Zubbini da aggiungere"><button class="big gold" data-adm="add">Aggiungi zubbini</button>` : "";
 }
 // se i dati non sono ancora scaricati Firebase passa prima "null": si risponde null e lui riprova con i dati veri
 const giveCoins = (u, n) => MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.coins = (cur.coins || 0) + n; return cur; });
@@ -3383,7 +3427,7 @@ async function adminAddSelf(){
   if(!isAdmin()) return;
   const n = Math.floor(+$("admAmt").value || 0);
   if(n < 1) return;
-  try{ await giveCoins(ACC.u, n); play("chips", 10); burst(innerWidth/2, innerHeight*.3, 80); mpToast(`Aggiunte <b>${n}</b> fiche`); }
+  try{ await giveCoins(ACC.u, n); play("chips", 10); burst(innerWidth/2, innerHeight*.3, 80); mpToast(`Aggiunti <b>${n}</b> ${ZUB(n)}`); }
   catch(e){ dialog("Non riuscito", "Non riesco a collegarmi: riprova tra poco.", [["Ok", null, 1]]); }
 }
 let giftTo = null;
@@ -3407,10 +3451,10 @@ async function sendGift(kind){
   try{
     if(kind === "coins"){
       const n = Math.floor(+$("giftAmt").value || 0);
-      if(n < 1) throw new Error("Scrivi quante fiche");
+      if(n < 1) throw new Error("Scrivi quanti zubbini");
       const r = await giveCoins(u, n);
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
-      what = `${n} fiche`;
+      what = `${n} ${ZUB(n)}`;
     } else if(kind === "item" && $("giftItem").value.startsWith("chest:")){
       const k = $("giftItem").value.slice(6);
       const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; applyReward(cur, {chests: {[k]: 1}}); return cur; });
@@ -3598,6 +3642,87 @@ function handleFriendLink(){
   dialog("Nuovo amico", `Vuoi aggiungere ${u.toUpperCase()} ai tuoi amici?`, [["No"], ["Aggiungi", () => sendFriendReq(u), 1]]);
 }
 
+/* ============ CLASSIFICHE ============ */
+// Contano solo le partite online. In users/<io>/stats ci sono punti e vittorie di fila (s = in corso, b = record);
+// in lb/<io> ognuno pubblica la sua riga, così la classifica non tocca mai i dati degli account.
+const RK_PTS = {mp: {win:50, lose:10}, du: {win:25, draw:5, lose:5, quit:0}};
+function applyGame(cur, kind, res, key){
+  const st = cur || {}, done = {...(st.done || {})}, last = st.last;
+  let g = {p:0, w:0, s:0, b:0, ...(st[kind] || {})}, pts = st.pts || 0;
+  if(done[key]){
+    // già contata; nel duello però una mossa arrivata in ritardo può cambiare il risultato: si annulla e si rifà
+    if(!last || last.key !== key || last.res === res) return undefined;
+    g = {...last.g}; pts -= RK_PTS[kind][last.res];
+  }
+  const before = {...g};
+  g.p++;
+  if(res === "win"){ g.w++; g.s++; g.b = Math.max(g.b, g.s); }
+  else if(res !== "draw") g.s = 0;
+  done[key] = Date.now();
+  const ks = Object.keys(done).sort((a,b) => done[a] - done[b]);
+  while(ks.length > 40) delete done[ks.shift()];
+  return {...st, [kind]: g, pts: pts + RK_PTS[kind][res], done, last: {key, res, g: before}};
+}
+// segna la partita e restituisce la scritta per la schermata finale
+async function recordGame(kind, res, key){
+  if(!ACC.u || !MP.db) return "";
+  try{
+    const r = await MP.db.tx(`users/${ACC.u}/stats`, cur => applyGame(cur, kind, res, key));
+    if(!r.committed || !r.value) return "";
+    const s = r.value[kind].s, p = RK_PTS[kind][res];
+    return `<span>+${p} punti in classifica</span>` + (res === "win" && s > 1 ? `<span class="st">${s} vittorie di fila!</span>` : "");
+  }catch(e){ return ""; }
+}
+function pushRank(p){
+  const st = p.stats || {}, eq = p.equipped || {};
+  const row = {name: p.name, c: eq.nome || null, b: eq.distintivo || null, a: p.admin || ACC.u === ADMIN ? 1 : null, coins: Math.max(0, +p.coins || 0), pts: st.pts || 0,
+    mpS: st.mp?.s || 0, mpB: st.mp?.b || 0, duS: st.du?.s || 0, duB: st.du?.b || 0};
+  const sig = JSON.stringify(row);
+  if(RK.sig === sig) return;
+  RK.sig = sig;
+  MP.db.set(`lb/${ACC.u}`, row).catch(() => { RK.sig = null; });
+}
+const RK = {tab:"pts", rows:null, unwatch:null, sig:null, err:false};
+const RK_TABS = {
+  pts: {t:"Punti totali", k:"pts", note:"Multigiocatore: 50 punti se vinci, 10 se partecipi. 1 contro 1 online: 25 se vinci, 5 se partecipi."},
+  coins: {t:"Zubbini", k:"coins", note:"Chi ha più zubbini nel salvadanaio in questo momento."},
+  mp: {t:"Serie multigiocatore", k:"mpB", cur:"mpS", note:"Il record di vittorie di fila nelle partite multigiocatore."},
+  du: {t:"Serie 1 contro 1", k:"duB", cur:"duS", note:"Il record di vittorie di fila nelle sfide online. Contro il computer non vale."}
+};
+function renderRank(){
+  const T = RK_TABS[RK.tab], num = n => (+n || 0).toLocaleString("it-IT", {useGrouping: "always"});
+  $("rankTabs").innerHTML = Object.entries(RK_TABS).map(([k,t]) => `<button class="${k === RK.tab ? "on" : ""}" data-rk="${k}">${t.t}</button>`).join("");
+  $("rankNote").textContent = T.note;
+  $("rankGuest").innerHTML = ACC.u ? "" : `Per entrare in classifica serve un account. <button class="linkbtn" data-rkacc="new">Crea un account</button> o <button class="linkbtn" data-rkacc="login">accedi</button>`;
+  const list = $("rankList");
+  if(RK.err || !RK.rows){ list.innerHTML = `<p class="note">${RK.err ? "Non riesco a collegarmi: riprova tra poco." : "Un attimo…"}</p>`; return; }
+  const rows = Object.entries(RK.rows).map(([u,r]) => ({u, r, v: +r[T.k] || 0, c: T.cur ? +r[T.cur] || 0 : 0})).filter(x => x.v > 0)
+    .sort((a,b) => b.v - a.v || b.c - a.c || String(a.r.name).localeCompare(String(b.r.name)));
+  rows.forEach((x,i) => { x.pos = i && rows[i-1].v === x.v ? rows[i-1].pos : i + 1; });
+  const li = (x, far) => `<li class="${x.u === ACC.u ? "me" : ""} ${x.pos < 4 ? "m" + x.pos : ""} ${far ? "far" : ""}"><span class="pos">${x.pos}</span><span class="nm">${nameHTML(x.r.name, {c: x.r.c, b: x.r.b, a: x.r.a})}${T.cur ? `<small class="${x.c ? "hot" : ""}">${x.c ? "In corso: " + x.c : "Serie interrotta"}</small>` : ""}</span><span class="val">${RK.tab === "coins" ? chipIcon(20) : ""}${num(x.v)}</span></li>`;
+  const mine = rows.findIndex(x => x.u === ACC.u);
+  list.innerHTML = rows.length ? rows.slice(0, 50).map(x => li(x)).join("") + (mine >= 50 ? li(rows[mine], true) : "")
+    : `<p class="note">Ancora nessuno: gioca una partita online e il primo posto è tuo!</p>`;
+}
+async function openRank(){
+  play("click"); RK.err = false; renderRank(); $("rankSheet").classList.add("on");
+  try{
+    const db = await ensureDb();
+    if(RK.unwatch) return;
+    // prima una lettura, per accorgersi se il server non risponde; poi si aggiorna da sola
+    RK.rows = (await db.get("lb")) || {}; renderRank();
+    RK.unwatch = db.watch("lb", v => { RK.rows = v || {}; if($("rankSheet").classList.contains("on")) renderRank(); });
+  }catch(e){ RK.err = true; renderRank(); }
+}
+$("goRank").onclick = openRank;
+$("rankClose").onclick = () => $("rankSheet").classList.remove("on");
+$("rankSheet").onclick = e => { if(e.target.id === "rankSheet") $("rankSheet").classList.remove("on"); };
+$("rankBox").addEventListener("click", e => {
+  const t = e.target.closest("[data-rk]"), ac = e.target.closest("[data-rkacc]");
+  if(t){ RK.tab = t.dataset.rk; play("click"); renderRank(); }
+  else if(ac){ $("rankSheet").classList.remove("on"); openAccount(ac.dataset.rkacc); }
+});
+
 /* ============ ADMIN: CACCIA E DEBUG ============ */
 function kickAsk(pid, where){
   if(!isAdmin() || !pid) return;
@@ -3626,7 +3751,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-16";
+const BUILD = "2026-12-19";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -3638,7 +3763,7 @@ function dbgText(){
     server_offset_ms: SRV_OFF, online: navigator.onLine, schermo: `${innerWidth}x${innerHeight} @${devicePixelRatio}x`, mock: MOCK,
     partita: MP.code ? {codice: MP.code, giro: MP.round, carta: MP.lastN, cartella: MP.myFolder, finita: MP.ended} : null,
     sfida: D.mode ? {modo: D.mode, codice: D.code, carta: D.n, finita: D.over, vita_mia: D.me ? hpOf(D.me) : null, vita_avversario: D.opp ? hpOf(D.opp) : null} : null,
-    automatico: AUTO.on, salvadanaio: {fiche: shop.coins, oggetti: shop.owned.length, casse: shop.chests, giornaliero: shop.daily, in_uso: shop.equipped},
+    automatico: AUTO.on, salvadanaio: {zubbini: shop.coins, oggetti: shop.owned.length, casse: shop.chests, giornaliero: shop.daily, in_uso: shop.equipped},
     amici: FR.me ? Object.keys(FR.me.friends || {}) : null, errori: DEBUG.log, browser: navigator.userAgent
   };
   let s = JSON.stringify(info, null, 2);
@@ -3668,7 +3793,7 @@ function setAuto(on){
 }
 $("autoBtn").onclick = () => {
   play(AUTO.on ? "click" : "lock"); setAuto(!AUTO.on);
-  if(AUTO.on) mpToast("Gioco automatico acceso: le carte si girano da sole e le fiche arrivano lo stesso");
+  if(AUTO.on) mpToast("Gioco automatico acceso: le carte si girano da sole e gli zubbini arrivano lo stesso");
 };
 setInterval(() => {
   if(!AUTO.on || MODE !== "mp") return;
@@ -3705,7 +3830,7 @@ function chestSVG(type){
       ${type === "leggendaria" ? `<path d="M50 30l5-8 5 6 5-6 5 8z" fill="#fff6c8" stroke="${c.dark}" stroke-width="1.5"/>` : type === "epica" ? `<path d="M60 20l4 6-4 6-4-6z" fill="#f0d7ff" stroke="${c.dark}" stroke-width="1.5"/>` : ""}</g>
     <rect x="51" y="40" width="18" height="20" rx="4" fill="${c.band}" stroke="${c.dark}" stroke-width="2.5"/><circle cx="60" cy="48" r="3" fill="${c.dark}"/><path d="M60 50v5" stroke="${c.dark}" stroke-width="2.5"/></svg>`;
 }
-// --- dare premi (fiche e casse), una volta sola per chiave ---
+// --- dare premi (zubbini e casse), una volta sola per chiave ---
 const today = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 function applyReward(cur, rw, key){
   if(key){
@@ -3739,7 +3864,7 @@ async function grant(rw, key){
 }
 function rewardHTML(rw){
   const parts = [];
-  if(rw.coins) parts.push(`<span class="wonchips">${chipIcon(22)} +${rw.coins} fiche</span>`);
+  if(rw.coins) parts.push(`<span class="wonchips">${chipIcon(22)} +${rw.coins} ${ZUB(rw.coins)}</span>`);
   for(const k in (rw.chests || {})) parts.push(`<span>${chestSVG(k)} ${rw.chests[k] > 1 ? rw.chests[k] + " × " : ""}${CHESTS[k].name}</span>`);
   return `<div class="rwl">${parts.join("")}</div>`;
 }
@@ -3780,7 +3905,7 @@ async function claimDaily(){
   renderDaily(day);
   const t = $("dailyGrid").children[day - 1].getBoundingClientRect();
   play("chips", 12); play("point", day === 7 ? 3 : 1); burst(t.left + t.width/2, t.top + t.height/2, day === 7 ? 160 : 90);
-  mpToast(`+${rw.coins} fiche${rw.chest ? " e una " + CHESTS[rw.chest].name : ""}!`);
+  mpToast(`+${rw.coins} ${ZUB(rw.coins)}${rw.chest ? " e una " + CHESTS[rw.chest].name : ""}!`);
 }
 $("goDaily").onclick = () => { play("click"); openDaily(); };
 $("dailyGo").onclick = claimDaily;
@@ -3808,7 +3933,7 @@ function rollChest(type, owned){
   for(const [k,v] of Object.entries(w)){ if((x -= v) < 0){ rar = k; break; } }
   rar = rar || Object.keys(w).pop();
   const ofR = POOL().filter(it => rarOf(it) === rar), fresh = ofR.filter(it => !owned.has(it.id));
-  // di solito esce qualcosa di nuovo, a volte un doppione (che diventa fiche)
+  // di solito esce qualcosa di nuovo, a volte un doppione (che diventa zubbini)
   return {id: (fresh.length && Math.random() < .8 ? pickR(fresh) : pickR(ofR)).id};
 }
 function renderChests(){
@@ -3865,8 +3990,8 @@ function revealChest(){
   $("chestOpen").classList.add("revealed");
   if(it){
     const rar = rarOf(it), cat = CAT_OF[it.id];
-    $("coReveal").innerHTML = `<div class="cocard r-${rar}"><span class="rar">${RAR[rar]}</span><div class="pv copv">${preview(cat, it)}</div><b>${it.name}</b><small>${SHOP_ITEMS[cat].title}</small>${dup ? `<em>Ce l'avevi già: +${dupCoins(it)} fiche</em>` : `<em class="new">NUOVO!</em>`}</div>`;
-  } else $("coReveal").innerHTML = `<div class="cocard r-l"><div class="cocoins">${chipIcon(56)} +${pick.coins}</div><b>Fiche</b><small>Hai già tutti gli oggetti!</small></div>`;
+    $("coReveal").innerHTML = `<div class="cocard r-${rar}"><span class="rar">${RAR[rar]}</span><div class="pv copv">${preview(cat, it)}</div><b>${it.name}</b><small>${SHOP_ITEMS[cat].title}</small>${dup ? `<em>Ce l'avevi già: +${dupCoins(it)} ${ZUB(dupCoins(it))}</em>` : `<em class="new">NUOVO!</em>`}</div>`;
+  } else $("coReveal").innerHTML = `<div class="cocard r-l"><div class="cocoins">${chipIcon(56)} +${pick.coins}</div><b>Zubbini</b><small>Hai già tutti gli oggetti!</small></div>`;
   const left = (shop.chests || {})[type] || 0;
   $("coBtns").innerHTML = (it && !dup ? `<button class="big gold" data-co="use">Usa subito</button>` : "") +
     (left > 0 ? `<button class="big blue" data-co="again">Apri un'altra ${CHESTS[type].name} (${left})</button>` : "") +
@@ -3917,7 +4042,7 @@ const EN = {
   "Riga completata: si passa al giro successivo":"Row completed: on to the next round", "Tocca per continuare subito":"Tap to continue now", "Hai fatto ZUBBIO!":"You made ZUBBIO!", "Tocca per una nuova partita":"Tap for a new game",
   "Ultimo giro: continua per lo ZUBBIO":"Last round: keep going for the ZUBBIO", "Il prossimo è l'ultimo giro":"The next round is the last one",
   // multigiocatore
-  "Il tuo nome":"Your name", "Es. Nonna Rosa":"E.g. Grandma Rose", "Hai un account?":"Have an account?", "per usare le tue fiche e il tuo nome.":"to use your chips and your name.", "Giochi come":"Playing as",
+  "Il tuo nome":"Your name", "Es. Nonna Rosa":"E.g. Grandma Rose", "Hai un account?":"Have an account?", "per usare i tuoi zubbini e il tuo nome.":"to use your zubbini and your name.", "Giochi come":"Playing as",
   "Sei stato invitato alla partita":"You've been invited to the game", "Entra nella partita":"Join the game", "Crea una partita":"Create a game", "oppure entra in una partita":"or join a game", "Codice della partita":"Game code", "Entra":"Join",
   "Il multigiocatore sta per arrivare: manca solo il collegamento al server.":"Multiplayer is coming soon: only the server connection is missing.",
   "Non riesco a collegarmi. Controlla la connessione e riprova.":"I can't connect. Check your connection and try again.", "Non riesco a collegarmi, riprova":"I can't connect, try again", "Non riesco a collegarmi: riprova tra poco.":"I can't connect: try again in a moment.",
@@ -3927,25 +4052,25 @@ const EN = {
   "Partita in corso":"Game in progress", "Gli altri stanno già giocando. Resta qui: alla prossima partita entri anche tu.":"The others are already playing. Stay here: you'll join the next game.",
   "Partita":"Game", "Manda il link agli altri giocatori: basta aprirlo e scrivere il proprio nome.":"Send the link to the other players: they just open it and type their name.",
   "Invia su WhatsApp":"Send on WhatsApp", "Copia il link":"Copy the link", "Link copiato! Incollalo nella chat.":"Link copied! Paste it in the chat.", "Modalità e giri":"Mode and rounds",
-  "Classica":"Classic", "Si vincono le fiche delle poste":"You win the chips in the pots", "A punti":"Points", "Ogni combinazione vale punti, a chiunque la faccia":"Every combination is worth points, for anyone who makes it",
-  "Fiche su ogni posta, a testa":"Chips on each pot, per player", "Bloccati: nessuno può cambiarli":"Locked: nobody can change them", "Blocca modalità e giri":"Lock mode and rounds", "Blocca giri e puntata":"Lock rounds and bet",
+  "Classica":"Classic", "Si vincono gli zubbini delle poste":"You win the zubbini in the pots", "A punti":"Points", "Ogni combinazione vale punti, a chiunque la faccia":"Every combination is worth points, for anyone who makes it",
+  "Zubbini su ogni posta, a testa":"Zubbini on each pot, per player", "Bloccati: nessuno può cambiarli":"Locked: nobody can change them", "Blocca modalità e giri":"Lock mode and rounds", "Blocca giri e puntata":"Lock rounds and bet",
   "Impostazioni bloccate":"Settings locked", "Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:":"Whoever has the most points after the last round wins. Each combination counts once per round, for everyone who makes it:",
   "Giocatori":"Players", "Scegli la tua cartella":"Choose your board", "· crea la partita":"· created the game", "sceglie…":"choosing…", "Inizia la partita":"Start the game", "Tutti devono scegliere una cartella":"Everyone must choose a board", "Scegli i giri e bloccali per iniziare":"Choose the rounds and lock them to start",
   "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Every combination you make gives you its points, even if someone else already made it (once per round). Whoever makes POKENO ends the round and everyone starts again with empty boards; the last round goes on until the ZUBBIO. Most points wins.",
-  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutte le fiche della sua posta; se la fanno in due con la stessa carta si dividono, e la fiche che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Whoever makes a combination takes all the chips in its pot; if two players make it with the same card they split it, and any leftover chip goes to the ZUBBIO. Whoever makes POKENO ends the round: boards are cleared and everyone bets again. Pots nobody takes keep growing. The ZUBBIO can only be won in the last round, which goes on to the end.",
-  "Estrai carta":"Draw a card", "Nessuna carta":"No card", "Nessuna carta estratta":"No card drawn yet", "nessuna carta":"no card", "Carte uscite":"Drawn cards", "Tabellone":"Pot board", "Classifica":"Ranking", "Fiche vinte":"Chips won", "Apri il tabellone":"Open the pot board",
+  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutti gli zubbini della sua posta; se la fanno in due con la stessa carta si dividono, e lo zubbino che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Whoever makes a combination takes all the zubbini in its pot; if two players make it with the same card they split it, and any leftover zubbino goes to the ZUBBIO. Whoever makes POKENO ends the round: boards are cleared and everyone bets again. Pots nobody takes keep growing. The ZUBBIO can only be won in the last round, which goes on to the end.",
+  "Estrai carta":"Draw a card", "Nessuna carta":"No card", "Nessuna carta estratta":"No card drawn yet", "nessuna carta":"no card", "Carte uscite":"Drawn cards", "Tabellone":"Pot board", "Classifica":"Ranking", "Zubbini vinti":"Zubbini won", "Apri il tabellone":"Open the pot board",
   "Mazzo finito":"Deck finished", "Gira le carte che ti mancano":"Flip the cards you still need", "Questa carta non è ancora uscita":"This card hasn't come out yet", "mazziere":"dealer", "Mazziere":"Dealer",
   "Uscire dalla partita?":"Leave the game?", "Potrai rientrare aprendo di nuovo lo stesso link.":"You can come back by opening the same link again.", "Nuova partita":"New game", "Partita finita":"Game over", "Partita finita!":"Game over!",
-  "Si contano le fiche…":"Counting the chips…", "Nuovo giro tra poco…":"New round soon…", "Si ricomincia!":"Starting again!", "Si punta di nuovo!":"Bet again!", "ha completato una riga: si passa al giro successivo":"completed a row: on to the next round",
+  "Si contano gli zubbini…":"Counting the zubbini…", "Nuovo giro tra poco…":"New round soon…", "Si ricomincia!":"Starting again!", "Si punta di nuovo!":"Bet again!", "ha completato una riga: si passa al giro successivo":"completed a row: on to the next round",
   "fa POKENO":"makes POKENO", "si dividono la posta del Pokeno":"split the Pokeno pot", "vince la posta del Pokeno":"wins the Pokeno pot", "si vince all'ultimo giro":"won in the last round", "si fa all'ultimo giro":"made in the last round",
-  "e":"and", "ha fatto ZUBBIO!":"made ZUBBIO!", "a testa":"each", "fiche":"chips", "fiche:":"chips:", "punti":"points", "pt":"pt", "Punti":"Points", "Restano":"Left", "Vince":"Wins", "Pareggio tra":"Tie between",
+  "e":"and", "ha fatto ZUBBIO!":"made ZUBBIO!", "a testa":"each", "punti":"points", "pt":"pt", "Punti":"Points", "Restano":"Left", "Vince":"Wins", "Pareggio tra":"Tie between",
   // negozio
-  "Le fiche che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendile per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.":"The chips you win in multiplayer games and duels go into your piggy bank: spend them to change table, cards and effects (only you see these) and on a colored name and badge, which everyone sees.",
-  "Stai giocando senza account: le fiche restano solo su questo dispositivo.":"You're playing without an account: your chips stay only on this device.", "o":"or", "accedi":"log in", "Account:":"Account:", "· le tue fiche e i tuoi oggetti sono salvati su tutti i dispositivi.":"· your chips and items are saved on all your devices.",
+  "Gli zubbini che vinci nelle partite multigiocatore finiscono nel tuo salvadanaio: spendili per cambiare tavolo, carte ed effetti (questi li vedi solo tu) e per il nome colorato e il distintivo, che vedono anche gli altri.":"The zubbini you win in multiplayer games and duels go into your piggy bank: spend them to change table, cards and effects (only you see these) and on a colored name and badge, which everyone sees.",
+  "Stai giocando senza account: gli zubbini restano solo su questo dispositivo.":"You're playing without an account: your zubbini stay only on this device.", "o":"or", "accedi":"log in", "Account:":"Account:", "· i tuoi zubbini e i tuoi oggetti sono salvati su tutti i dispositivi.":"· your zubbini and items are saved on all your devices.",
   "Collezione:":"Collection:", "Mazzi":"Decks", "Dorsi":"Backs", "Tavoli":"Tables", "Effetti":"Effects", "Girata carte":"Card flip", "Nome":"Name", "Distintivo":"Badge",
   "Comune":"Common", "Raro":"Rare", "Epico":"Epic", "Leggendario":"Legendary", "In uso":"In use", "Usa":"Use", "Prova":"Try", "Compra":"Buy", "Comprare?":"Buy it?",
   "Questo lo vedono anche gli altri giocatori nelle partite online.":"Other players see this too in online games.", "esplodono in cielo":"they burst in the sky",
-  "Acquisto non riuscito":"Purchase failed", "Controlla le fiche e riprova.":"Check your chips and try again.",
+  "Acquisto non riuscito":"Purchase failed", "Controlla gli zubbini e riprova.":"Check your zubbini and try again.",
   "Classico":"Classic", "Il mazzo di sempre":"The good old deck", "Classico avorio":"Classic ivory", "Carta color avorio":"Ivory paper", "Classico ghiaccio":"Classic ice", "Carta azzurrina":"Light blue paper", "Classico cipria":"Classic blush", "Carta rosa":"Pink paper",
   "Classico menta":"Classic mint", "Carta verde menta":"Mint green paper", "Classico dorato":"Classic gold", "Carta dorata":"Golden paper", "Quattro colori":"Four colors", "Ogni seme ha il suo colore: si legge al volo":"Each suit has its own color: easy to read",
   "Vintage 1890":"Vintage 1890", "Carta ingiallita, scrittura antica e ghirigori":"Yellowed paper, old lettering and flourishes", "Fumetto":"Comic", "Contorni neri, retinato e scritte da fumetto":"Black outlines, halftone dots and comic lettering",
@@ -3963,12 +4088,12 @@ const EN = {
   "Il codice deve essere di 4 cifre":"The code must have 4 digits", "Il nome deve avere almeno 2 lettere":"The name must have at least 2 letters", "Non esiste un account con questo nome":"There's no account with this name",
   "Questo nome è già usato: scegline un altro, oppure accedi":"This name is taken: choose another one, or log in", "Scrivi il nome del tuo account":"Type your account name", "Troppi tentativi sbagliati: aspetta un minuto":"Too many wrong tries: wait a minute",
   "Il server non accetta ancora gli account: va aggiornata una regola su Firebase.":"The server doesn't accept accounts yet: a Firebase rule needs updating.", "Qualcosa non ha funzionato, riprova.":"Something went wrong, try again.", "Server non disponibile":"Server unavailable",
-  "Scrivi il nome e il codice del tuo account.":"Type your account name and code.", "Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi fiche e personalizzazioni su telefono, tablet e computer.":"Choose a name and a 4-digit code to remember: with them you'll find your chips and items on phone, tablet and computer.",
-  "Uscire dall'account?":"Log out?", "Le tue fiche restano salvate: rientri con nome e codice.":"Your chips stay saved: log back in with name and code.", "Account creato: benvenuto":"Account created: welcome", "Bentornato":"Welcome back",
+  "Scrivi il nome e il codice del tuo account.":"Type your account name and code.", "Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi zubbini e personalizzazioni su telefono, tablet e computer.":"Choose a name and a 4-digit code to remember: with them you'll find your zubbini and items on phone, tablet and computer.",
+  "Uscire dall'account?":"Log out?", "I tuoi zubbini restano salvati: rientri con nome e codice.":"Your zubbini stay saved: log back in with name and code.", "Account creato: benvenuto":"Account created: welcome", "Bentornato":"Welcome back",
   // amministratore
-  "Pannello admin":"Admin panel", "Aggiungi fiche":"Add chips", "Fiche da aggiungere":"Chips to add", "Aggiunte":"Added", "Fai un regalo":"Give a gift", "Regalo":"Gift",
-  "Sei l'amministratore: quello che regali arriva subito nell'account di questo giocatore.":"You're the admin: what you give goes straight into this player's account.", "Fiche da regalare":"Chips to give", "Regala le fiche":"Give the chips",
-  "Oggetto da regalare":"Item to give", "Regala l'oggetto":"Give the item", "Regala tutta la collezione":"Give the whole collection", "tutta la collezione":"the whole collection", "Hai regalato":"You gave", "Scrivi quante fiche":"Type how many chips",
+  "Pannello admin":"Admin panel", "Aggiungi zubbini":"Add zubbini", "Zubbini da aggiungere":"Zubbini to add", "Aggiunti":"Added", "Fai un regalo":"Give a gift", "Regalo":"Gift",
+  "Sei l'amministratore: quello che regali arriva subito nell'account di questo giocatore.":"You're the admin: what you give goes straight into this player's account.", "Zubbini da regalare":"Zubbini to give", "Regala gli zubbini":"Give the zubbini",
+  "Oggetto da regalare":"Item to give", "Regala l'oggetto":"Give the item", "Regala tutta la collezione":"Give the whole collection", "tutta la collezione":"the whole collection", "Hai regalato":"You gave", "Scrivi quanti zubbini":"Type how many zubbini",
   "Questo account non esiste più":"This account no longer exists", "Non riuscito":"Failed", "Non riuscito, riprova":"Failed, try again",
   // 1 contro 1
   "Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.":"Two boards and one deck. One card comes out at a time: if you have it, tap it before the next one comes out, or it's lost! Every combination you complete takes life from your opponent: knock them out to win.",
@@ -3977,7 +4102,7 @@ const EN = {
   "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Trips 4 · Full house 6 · Quads 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Everyone starts with 30 life.",
   "Sei stato sfidato!":"You've been challenged!", "Sfida 1 contro 1":"1 vs 1 duel", "Accetta la sfida":"Accept the duel", "Si comincia…":"Here we go…", "Ce l'hai! Toccala sulla tua cartella":"You have it! Tap it on your board", "Non è nella tua cartella":"Not on your board",
   "HAI VINTO!":"YOU WIN!", "HAI PERSO":"YOU LOSE", "PAREGGIO":"DRAW", "FINE":"OVER", "VIA!":"GO!", "Rivincita":"Rematch", "Aspetta la rivincita…":"Waiting for the rematch…", "L'avversario è uscito":"Your opponent left", "L'avversario ha lasciato la sfida.":"Your opponent left the duel.",
-  "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore.":"If you leave, the duel ends for the other player too.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
+  "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore e la tua serie di vittorie si azzera.":"If you leave, the duel ends for the other player too and your winning streak goes back to zero.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
   "In attesa…":"Waiting…", "Velocità delle carte":"Card speed", "Aspetta l'avversario…":"Waiting for your opponent…", "Inizia la sfida!":"Start the duel!", "Sfida chiusa":"Duel closed", "Non fai più parte di questa sfida.":"You're no longer part of this duel.",
   "Questa sfida non esiste più.":"This duel no longer exists.", "Sfida in corso":"Duel in progress", "Questi due stanno già giocando.":"These two are already playing.", "Questa sfida ha già due giocatori":"This duel already has two players", "Questa sfida è già iniziata":"This duel has already started", "Tu":"You",
   // premi e casse
@@ -3986,9 +4111,15 @@ const EN = {
   "Un oggetto a caso del negozio":"A random item from the shop", "Almeno un oggetto raro, spesso epico":"At least a rare item, often epic", "Un oggetto leggendario assicurato":"A guaranteed legendary item", "Apri":"Open",
   "Come si ottengono: vinci contro Zia Carmela o il Professore (Cassa), finisci una partita multigiocatore (Cassa), vinci una sfida online o arriva al giorno 7 del premio del giorno (Cassa epica), vinci una partita multigiocatore (Cassa leggendaria).":"How to get them: beat Aunt Carmela or The Professor (Chest), finish a multiplayer game (Chest), win an online duel or reach day 7 of the daily reward (Epic chest), win a multiplayer game (Legendary chest).",
   "Torna ogni giorno per premi sempre più grandi: se salti un giorno si riparte dal giorno 1.":"Come back every day for bigger and bigger rewards: if you skip a day you start again from day 1.",
-  "Torna domani":"Come back tomorrow", "Usa subito":"Use it now", "NUOVO!":"NEW!", "Fiche":"Chips", "Hai già tutti gli oggetti!":"You already have every item!", "in uso!":"in use!", "Apri la cassa":"Open the chest",
+  "Torna domani":"Come back tomorrow", "Usa subito":"Use it now", "NUOVO!":"NEW!", "Zubbini":"Zubbini", "Hai già tutti gli oggetti!":"You already have every item!", "in uso!":"in use!", "Apri la cassa":"Open the chest",
   "Hai vinto la partita!":"You won the game!", "Grazie per aver giocato!":"Thanks for playing!", "Non riesco ad aprire la cassa: riprova tra poco.":"I couldn't open the chest: try again in a moment.", "Casse":"Chests",
-  // gioco automatico
+  // classifiche
+  "Classifiche":"Rankings", "Punti totali":"Total points", "Serie multigiocatore":"Multiplayer streak", "Serie 1 contro 1":"1 vs 1 streak", "Serie interrotta":"Streak over",
+  "Multigiocatore: 50 punti se vinci, 10 se partecipi. 1 contro 1 online: 25 se vinci, 5 se partecipi.":"Multiplayer: 50 points for a win, 10 for playing. Online 1 vs 1: 25 for a win, 5 for playing.",
+  "Chi ha più zubbini nel salvadanaio in questo momento.":"Who has the most zubbini in their piggy bank right now.",
+  "Il record di vittorie di fila nelle partite multigiocatore.":"The longest winning streak in multiplayer games.",
+  "Il record di vittorie di fila nelle sfide online. Contro il computer non vale.":"The longest winning streak in online duels. Games against the computer don't count.",
+  "Per entrare in classifica serve un account.":"You need an account to appear in the rankings.", "Ancora nessuno: gioca una partita online e il primo posto è tuo!":"Nobody yet: play an online game and first place is yours!",
   // amici e admin
   "Amici":"Friends", "+ amico":"+ friend", "Aggiungi agli amici":"Add as friend", "Caccia":"Kick", "Il tuo codice amico":"Your friend code", "Codice amico":"Friend code", "Aggiungi":"Add",
   "Richieste di amicizia":"Friend requests", "vuole essere tuo amico":"wants to be your friend", "vuole essere tuo amico!":"wants to be your friend!", "Accetta":"Accept", "Rifiuta":"Decline",
@@ -4002,14 +4133,17 @@ const EN = {
   "Un admin ti ha tolto da questa partita":"An admin removed you from this game", "Un admin ti ha tolto da questa sfida":"An admin removed you from this duel",
   "È un admin":"Is an admin", "Non è admin":"Not an admin", "Admin…":"Admin…", "Debug":"Debug", "Copia tutto":"Copy all", "Cancella errori":"Clear errors", "Copiato!":"Copied!",
   "Poteri":"Powers", "Gioco automatico":"Auto play", "Sbloccato":"Unlocked", "Automatico: spento":"Auto: off", "Automatico: acceso":"Auto: on",
-  "Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie le fiche al posto tuo. Si accende e spegne quando vuoi.":"In multiplayer games it flips your cards, draws when you're the dealer and collects the chips for you. Turn it on and off whenever you like.",
-  "Gioco automatico acceso: le carte si girano da sole e le fiche arrivano lo stesso":"Auto play on: your cards flip by themselves and the chips still come in"
+  "Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.":"In multiplayer games it flips your cards, draws when you're the dealer and collects the zubbini for you. Turn it on and off whenever you like.",
+  "Gioco automatico acceso: le carte si girano da sole e gli zubbini arrivano lo stesso":"Auto play on: your cards flip by themselves and the zubbini still come in"
 };
 const RK_EN = {Asso:"Ace", Jack:"Jack", Donna:"Queen", Re:"King"}, SU_EN = {cuori:"hearts", quadri:"diamonds", fiori:"clubs", picche:"spades"};
 const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|picche)$/, (m,r,su) => `${RK_EN[r] || r} of ${SU_EN[su]}`);
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^\+(\d+) punti in classifica$/, (m,n) => `+${n} ranking points`],
+  [/^(\d+) vittorie di fila!$/, (m,n) => `${n} wins in a row!`],
+  [/^In corso: (\d+)$/, (m,n) => `Current: ${n}`],
   [/^In (sfida|partita) (\w+)$/, (m,k,c) => `In ${k === "sfida" ? "duel" : "game"} ${c}`],
   [/^Visto (.+)$/, (m,a) => `Seen ${trEN(a)}`],
   [/^(\d+) min fa$/, (m,n) => `${n} min ago`], [/^(\d+) ore fa$/, (m,n) => `${n} h ago`], [/^(\d+) giorni fa$/, (m,n) => `${n} days ago`],
@@ -4022,9 +4156,9 @@ const EN_RX = [
   [/^Giorno (\d+)$/, (m,n) => `Day ${n}`],
   [/^(\d+) \+ (.+)$/, (m,n,w) => `${n} + ${EN[w] || w}`],
   [/^Già riscattato oggi\. Torna domani per il giorno (\d+)!$/, (m,n) => `Already claimed today. Come back tomorrow for day ${n}!`],
-  [/^\+(\d+) fiche( e una (.+))?!$/, (m,n,x,w) => `+${n} chips${w ? " and " + (EN["una " + w] || w) : ""}!`],
+  [/^\+(\d+) zubbin[io]( e una (.+))?!$/, (m,n,x,w) => `+${n} ${ZUB(n)}${w ? " and " + (EN["una " + w] || w) : ""}!`],
   [/^Apri un'altra (.+) \((\d+)\)$/, (m,w,n) => `Open another ${EN[w] || w} (${n})`],
-  [/^Ce l'avevi già: \+(\d+) fiche$/, (m,n) => `You already had it: +${n} chips`],
+  [/^Ce l'avevi già: \+(\d+) zubbin[io]$/, (m,n) => `You already had it: +${n} ${ZUB(n)}`],
   [/^(\d+) × (.+)$/, (m,n,w) => `${n} × ${EN[w] || w}`],
   [/^Cartella (\d+)$/, (m,n) => `Board ${n}`],
   [/^Cartella (\d+), di (.+)$/, (m,n,w) => `Board ${n}, ${w}'s`],
@@ -4048,31 +4182,31 @@ const EN_RX = [
   [/^Le carte tornano scoperte e i giri scendono a (\d+)\.$/, (m,n) => `The cards turn face up again and the rounds go down to ${n}.`],
   [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
   [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
-  [/^A ogni giocata ognuno punta (\d+) fiche: (\d+) su ciascuna delle 13 poste\.$/, (m,a,b) => `Each play everyone bets ${a} chips: ${b} on each of the 13 pots.`],
-  [/^A ogni giocata ognuno mette (\d+) fiche su ogni posta \((\d+) a testa\)\. Restano (\d+) gir[oi]\.$/, (m,a,b,c) => `Each play everyone puts ${a} ${plural(a,"chip","chips")} on each pot (${b} each). ${c} ${plural(c,"round","rounds")} left.`],
+  [/^A ogni giocata ognuno punta (\d+) zubbin[io]: (\d+) su ciascuna delle 13 poste\.$/, (m,a,b) => `Each play everyone bets ${a} ${ZUB(a)}: ${b} on each of the 13 pots.`],
+  [/^A ogni giocata ognuno mette (\d+) zubbin[io] su ogni posta \((\d+) a testa\)\. Restano (\d+) gir[oi]\.$/, (m,a,b,c) => `Each play everyone puts ${a} ${ZUB(a)} on each pot (${b} each). ${c} ${plural(c,"round","rounds")} left.`],
   [/^Modalità a punti: .* Restano (\d+) gir[oi]\.$/, (m,c) => `Points mode: each combination is worth the points shown, for anyone who makes it (once per round). The ticked ones you've already made this round. ${c} ${plural(c,"round","rounds")} left.`],
   [/^(.+) sta scegliendo le impostazioni$/, (m,w) => `${w} is choosing the settings`],
   [/^Aspetta che (.+) inizi la partita…$/, (m,w) => `Wait for ${w} to start the game…`],
   [/^Aspetta che (.+) faccia iniziare la sfida\.$/, (m,w) => `Wait for ${w} to start the duel.`],
   [/^Giocatori \((\d+)\)$/, (m,n) => `Players (${n})`],
   [/^\. (Si ricomincia!|Si punta di nuovo!)$/, (m,s) => `. ${EN[s]}`],
-  [/^\+(\d+) (fiche|punti)( a testa)?$/, (m,n,u,e) => `+${n} ${u === "fiche" ? "chips" : "points"}${e ? " each" : ""}`],
-  [/^\+(\d+) (fiche|punti) per te!( \(divisa\))?$/, (m,n,u,d) => `+${n} ${u === "fiche" ? "chips" : "points"} for you!${d ? " (split)" : ""}`],
+  [/^\+(\d+) (zubbin[io]|punti)( a testa)?$/, (m,n,u,e) => `+${n} ${u === "punti" ? "points" : u}${e ? " each" : ""}`],
+  [/^\+(\d+) (zubbin[io]|punti) per te!( \(divisa\))?$/, (m,n,u,d) => `+${n} ${u === "punti" ? "points" : u} for you!${d ? " (split)" : ""}`],
   [/^(fa|si dividono|prende) (.+)$/, (m,v,t) => `${({fa:"makes", "si dividono":"split", prende:"takes"})[v]} ${EN[t] || t}`],
   [/^con (\d+) punti$/, (m,n) => `with ${n} points`],
   [/^ha fatto ZUBBIO! \(\+(\d+)\)$/, (m,n) => `made ZUBBIO! (+${n})`],
-  [/^I tuoi (\d+) punti diventano fiche nel salvadanaio: spendile nel negozio!$/, (m,n) => `Your ${n} points become chips in your piggy bank: spend them in the shop!`],
-  [/^Le tue (\d+) fiche sono nel salvadanaio: spendile nel negozio!$/, (m,n) => `Your ${n} chips are in your piggy bank: spend them in the shop!`],
+  [/^I tuoi (\d+) punti diventano zubbini nel salvadanaio: spendili nel negozio!$/, (m,n) => `Your ${n} points become zubbini in your piggy bank: spend them in the shop!`],
+  [/^Hai vinto (\d+) zubbin[io]: spendili nel negozio!$/, (m,n) => `You won ${n} ${ZUB(n)}: spend them in the shop!`],
   [/^Restano (\d+) gir[oi]$/, (m,n) => `${n} ${plural(n,"round","rounds")} left`],
-  [/^(.+) costa (\d+) fiche\. Te ne resteranno (\d+)\.$/, (m,it,p,r) => `${enW(it)} costs ${p} chips. You'll have ${r} left.`],
-  [/^Ti mancano (\d+) fiche$/, (m,n) => `You need ${n} more chips`],
+  [/^(.+) costa (\d+) zubbin[io]\. Te ne resteranno (\d+)\.$/, (m,it,p,r) => `${enW(it)} costs ${p} ${ZUB(p)}. You'll have ${r} left.`],
+  [/^Ti mancano (\d+) zubbin[io]$/, (m,n) => `You need ${n} more ${ZUB(n)}`],
   [/^su (\d+)$/, (m,n) => `of ${n}`],
-  [/^Le (\d+) fiche e gli oggetti di questo dispositivo passano nel nuovo account\.$/, (m,n) => `The ${n} chips and items on this device move into the new account.`],
-  [/^Le (\d+) fiche di questo dispositivo si aggiungeranno al tuo account\.$/, (m,n) => `The ${n} chips on this device will be added to your account.`],
+  [/^I (\d+) zubbin[io] e gli oggetti di questo dispositivo passano nel nuovo account\.$/, (m,n) => `The ${n} ${ZUB(n)} and items on this device move into the new account.`],
+  [/^I (\d+) zubbin[io] di questo dispositivo si aggiungeranno al tuo account\.$/, (m,n) => `The ${n} ${ZUB(n)} on this device will be added to your account.`],
   [/^Regalo per (.+)$/, (m,w) => `Gift for ${w}`],
-  [/^(\d+) fiche$/, (m,n) => `${n} chips`],
+  [/^(\d+) zubbin[io]$/, (m,n) => `${n} ${ZUB(n)}`],
   [/^a (.+)$/, (m,w) => `to ${w}`],
-  [/^ti ha regalato (.+)!$/, (m,w) => `gave you ${enW(w).replace(/^(\d+) fiche$/, "$1 chips")}!`],
+  [/^ti ha regalato (.+)!$/, (m,w) => `gave you ${enW(w)}!`],
   [/^(Facile|Normale|Difficile) · una carta ogni ([\d,]+) secondi$/, (m,l,s) => `${EN[l]} · a card every ${s.replace(",", ".")} seconds`],
   [/^ogni ([\d,]+) s$/, (m,s) => `every ${s.replace(",", ".")} s`],
   [/^(.+) −(\d+)$/, (m,t,n) => `${t.split(" + ").map(x => EN[x] || x).join(" + ")} −${n}`],
