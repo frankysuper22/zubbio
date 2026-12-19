@@ -1345,6 +1345,26 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 .gratis button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:18px;text-align:left;background:linear-gradient(#ffffff26,#ffffff0d);border:2px solid #ffffff30;font-size:17px;font-weight:900;color:#fff}.gratis button b{margin-left:auto;color:#ffe07a;white-space:nowrap}
 @media (max-width:599px){.shopbox{gap:11px!important}.shophead h2{font-size:31px}.shophead .wallet.big{padding:5px 8px 5px 12px;font-size:18px}.shophead .wu{display:none}.presto{padding:9px 12px;font-size:16px}.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.pack.top{grid-column:1/-1}.pack{grid-template-rows:96px auto auto}.pack img{max-height:96px}.pack b{font-size:26px}#shopSec button{font-size:13px;min-height:66px}#shopSec svg{width:30px;height:30px}#shopTabs button{font-size:16px}.coinpill{padding-right:6px}.me .pn2{font-size:17px}}
 .seats{row-gap:12px;max-height:46dvh;overflow:auto}
+/* ================= PARENTI E CONSOLE ================= */
+.famtag{display:inline-block;margin-left:5px;font:900 11px/1.6 Nunito,sans-serif;padding:0 7px;border-radius:99px;background:linear-gradient(90deg,#ff5f7a,#e0861a);color:#fff;vertical-align:middle;letter-spacing:.04em;font-style:normal;-webkit-text-fill-color:#fff}
+.nm-fam{background-image:linear-gradient(90deg,#ff7d93,#ffe08a,#ff9f5a,#ffd1dc,#ff7d93);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 4s linear infinite}
+.ava.fam{overflow:visible;border-color:#ff6d86;box-shadow:0 0 0 2px #ffe08a,0 3px 8px #0008!important}
+.ava.fam .fg{border-radius:50%}
+.ava.fam::after{content:"";position:absolute;left:50%;top:-17%;width:38%;height:36%;translate:-50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C4 14.600 1 11 1 6.700 1 3.500 3.400 1 6.500 1 8.800 1 10.700 2.300 12 4.400 13.300 2.300 15.200 1 17.500 1 20.600 1 23 3.500 23 6.700c0 4.300-3 7.900-11 14.300z' fill='%23e0233a' stroke='%23fff' stroke-width='1.800'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}
+.item.r-f{background:linear-gradient(#5c1730,#24060f);border-color:#ff8aa0}.item.r-f .rar{background:linear-gradient(90deg,#ff5f7a,#e0861a);color:#fff}
+#setCon{display:none}.issuper #setCon{display:flex}.issuper #setDbg{display:none!important}
+.condlg{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:10px;width:min(820px,100%);height:min(760px,92dvh);background:#05100c;border:2px solid #5dff9d80}
+.condlg h3{display:flex;align-items:center;justify-content:space-between;font-size:25px;color:#7dffb0}
+#conLog{overflow:auto;padding:12px;border-radius:14px;background:#000a;font:700 15px/1.45 ui-monospace,Consolas,Menlo,monospace;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#conLog .in{color:#7dffb0}#conLog .ok{color:#fff}#conLog .no{color:#ff9d9d}#conLog .hint{color:#ffe08a}
+#conSug{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;min-height:42px}#conSug button{flex:none;min-height:40px;padding:0 13px;border-radius:12px;background:#ffffff1c;border:1px solid #7dffb066;font:800 15px/1 ui-monospace,Consolas,monospace;color:#dfffea}
+.conrow{display:flex;gap:8px}.conrow input{flex:1;min-width:0;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid #5dff9d80;background:#000a;color:#fff;font:700 17px/1 ui-monospace,Consolas,monospace}.conrow .big{min-height:52px;padding:0 18px}
+body.issuper:has(#duel.on) #dbgBtn{display:grid}
+@media (max-width:599px) and (orientation:portrait){.issuper.mp #dbgBtn{left:calc(50% + 84px);bottom:auto;top:max(10px,env(safe-area-inset-top))}}
+.conrow .big{width:auto;flex:none}
+body:has(#conSheet.on) #dbgBtn{display:none!important}
+.me .pn2,.rklist .nm .pn2{flex-wrap:wrap;row-gap:1px}.me .famtag,.me .admtag{margin-left:0}
+@media (max-width:599px){.me{gap:8px}.me .pn2{font-size:16px;line-height:1.15}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1464,6 +1484,12 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
   <button id="goRank" data-p="rankSheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 6H3c0 7 3 10 8 11M28 6h5c0 7-3 10-8 11" fill="none" stroke="url(#auG)" stroke-width="3"/><path d="M8 3h20v10a10 10 0 0 1-20 0z" fill="url(#auG)"/><path d="M16 22h4v5h5v5H11v-5h5z" fill="#d98a12"/><path d="M18 6.500l1.700 3.400 3.800.5-2.800 2.600.7 3.700-3.400-1.800-3.400 1.800.7-3.700-2.800-2.600 3.800-.5z" fill="#fff"/></svg><span>Classifiche</span></button>
   <button id="goFriends" data-p="friendSheet"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="25" cy="12" r="5.500" fill="url(#auG)"/><path d="M16 30c0-7 4-11 9-11s9 4 9 11z" fill="#f0a21a"/><circle cx="13" cy="11" r="6.800" fill="url(#blG)"/><path d="M2 32c0-8 5-12.500 11-12.500S24 24 24 32z" fill="url(#blG)"/></svg><span>Amici</span><b class="hcount" id="friendN"></b></button>
 </nav>
+<div id="conSheet" class="modal" role="dialog" aria-modal="true" aria-label="Console" translate="no"><div class="dlg condlg">
+  <h3><span>Console del capo</span><button class="mini x" id="conClose" aria-label="Chiudi">✕</button></h3>
+  <div id="conLog" role="log"></div>
+  <div id="conSug"></div>
+  <div class="conrow"><input id="conIn" maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="scrivi un comando, per esempio: parente rosa" aria-label="Comando"><button class="big gold" id="conGo">Invia</button></div>
+</div></div>
 <div id="avaSheet" class="modal" role="dialog" aria-modal="true" aria-label="La tua immagine"><div class="dlg avdlg" id="avaBox"></div></div>
 <div id="setSheet" class="modal" role="dialog" aria-modal="true" aria-label="Impostazioni"><div class="dlg setdlg">
   <h3>Impostazioni</h3>
@@ -1479,6 +1505,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
       <button class="friendbtn" id="goFb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H11l-5 4v-4H3z" fill="#ffd23f"/><path d="M12 7v4.5" stroke="#5a3200" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="14.3" r="1.3" fill="#5a3200"/></svg><span>Segnala</span></button>
       <button class="friendbtn" id="goInbox"><span>Segnalazioni</span><b class="hcount" id="fbN"></b></button>
     </div>
+  <button class="big ghost" id="setCon">Console</button>
   <button class="big ghost" id="setDbg">Debug</button>
   <button class="big gold" id="setClose">Fatto</button>
 </div></div>
@@ -2331,7 +2358,7 @@ function dialog(title,msg,btns){
   });
   $("dialog").classList.add("on"); $("dB").lastElementChild.focus();
 }
-addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet","chatSheet","setSheet","avaSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
+addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet","chatSheet","setSheet","avaSheet","conSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
 
 /* ============ MULTIGIOCATORE ============ */
 // Dati del progetto Firebase (non sono segreti: identificano solo il database del gioco)
@@ -3328,7 +3355,7 @@ $("homeFan").innerHTML = ["card_spades_A","card_hearts_K","card_diamonds_Q","car
 const svgURI = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 const MARBLE = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .96 0 0 0 0 .98 0 0 0 -2.2 1.35"/></filter><rect width="700" height="700" fill="#2b3038"/><rect width="700" height="700" filter="url(#f)" opacity=".5"/></svg>`);
 const ROYAL = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96"><g fill="none" stroke="#c9a14a" stroke-width="1.4" opacity=".45"><path d="M40 8c7 10 15 15 15 26 0 9-7 14-15 18-8-4-15-9-15-18 0-11 8-16 15-26z"/><path d="M40 52v22M30 66c6 0 10 3 10 8M50 66c-6 0-10 3-10 8"/><circle cx="0" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="40" cy="92" r="4"/></g></svg>`);
-const RAR = {c:"Comune", r:"Raro", e:"Epico", l:"Leggendario", s:"Super leggendario"};
+const RAR = {f:"Famiglia", c:"Comune", r:"Raro", e:"Epico", l:"Leggendario", s:"Super leggendario"};
 const rarOf = it => it.rar || (it.price <= 50 ? "c" : it.price <= 250 ? "r" : it.price <= 800 ? "e" : "l");
 
 const SHOP_ITEMS = {
@@ -3361,7 +3388,8 @@ const SHOP_ITEMS = {
     {id:"b-fiamme", name:"Fiamme", price:380, kind:"fiamme", base:"#3a0505"},
     {id:"b-mandala", name:"Mandala", price:520, kind:"mandala", base:"#24093f", pat:"#3b0f66", line:"#f2c14e"},
     {id:"b-galassia", name:"Galassia", price:700, kind:"galassia", base:"#090418"},
-    {id:"b-olografico", name:"Olografico", price:1500, kind:"olo", base:"#1b1b2b", desc:"Cambia colore mentre lo guardi"}
+    {id:"b-olografico", name:"Olografico", price:1500, kind:"olo", base:"#1b1b2b", desc:"Cambia colore mentre lo guardi"},
+    {id:"b-famiglia", name:"Casa nostra", price:0, fam:1, rar:"f", kind:"famiglia", base:"#4a0a1c", desc:"Solo per i parenti"}
   ]},
   tavolo: {title:"Tavoli", items:[
     {id:"t-verde", name:"Panno verde", price:0, bg:["#1e8a5a","#106040","#06301f"], felt:["#24a06a","#13734a","#0c5234"]},
@@ -3411,7 +3439,8 @@ const SHOP_ITEMS = {
     {id:"n-orobrillante", name:"Oro brillante", price:300, cls:"nm-gold"},
     {id:"n-neon", name:"Insegna al neon", price:450, cls:"nm-neon"},
     {id:"n-fuoco", name:"Fuoco vivo", price:650, cls:"nm-fire"},
-    {id:"n-galassia", name:"Galassia", price:1400, cls:"nm-galaxy"}
+    {id:"n-galassia", name:"Galassia", price:1400, cls:"nm-galaxy"},
+    {id:"n-famiglia", name:"Di famiglia", price:0, fam:1, rar:"f", cls:"nm-fam", desc:"Solo per i parenti"}
   ]},
   distintivo: {title:"Distintivo", seen:true, items:[
     {id:"d-nessuno", name:"Nessuno", price:0, svg:""},
@@ -3456,7 +3485,9 @@ try{
 // account: nome + codice di 4 cifre; i dati stanno sul server, così si ritrovano su ogni dispositivo
 const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
-const owns = it => it.price === 0 || shop.owned.includes(it.id);
+// gli oggetti di famiglia li ha solo chi ha il ruolo Parente (e il capo)
+const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
+const owns = it => it.fam ? famOk() : it.price === 0 || shop.owned.includes(it.id);
 const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
 // equipaggia o toglie un super leggendario: Cosmica e Palazzo cambiano tutta la scena, quindi uno alla volta
 const supSet = (eq, id, on) => { eq[id] = on ? 1 : null; if(on && id === "s-cosmo") eq["s-palazzo"] = null; if(on && id === "s-palazzo") eq["s-cosmo"] = null; return eq; };
@@ -3470,7 +3501,8 @@ function renderWallets(){
 }
 
 // nome con colore e distintivo, come lo vedono tutti
-const lookOf = () => ({v: shop.equipped.avatar || null, c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
+const myAva = () => isPar() ? `${shop.equipped.avatar || "l|"}|p` : shop.equipped.avatar;
+const lookOf = () => ({v: myAva() || null, p: isPar() ? 1 : null, c: ALL_ITEMS[shop.equipped.nome]?.fam && !famOk() ? null : shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
 // amministratore: solo l'account franky (dopo l'accesso con il suo codice)
 const ADMIN = "franky";
 // FRANKY è il capo: può nominare altri admin. Gli admin regalano, cacciano dalle stanze e vedono il debug.
@@ -3481,7 +3513,7 @@ function nameHTML(name, look, giftable){
   const c = ALL_ITEMS[look?.c], b = ALL_ITEMS[look?.b];
   const badge = b && b.svg ? `<svg class="badge ${b.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
   const style = c && c.color && c.id !== "n-bianco" ? ` style="color:${c.color}"` : "";
-  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>${look?.a ? `<i class="admtag">ADMIN</i>` : ""}${look?.pc ? `<i class="autotag">PC</i>` : ""}`;
+  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>${look?.a ? `<i class="admtag">ADMIN</i>` : ""}${look?.p ? `<i class="famtag">PARENTE</i>` : ""}${look?.pc ? `<i class="autotag">PC</i>` : ""}`;
   // l'amministratore tocca il nome di un altro giocatore con account per fargli un regalo
   if(giftable && isAdmin() && look?.u && look.u !== ACC.u)
     return `<button class="pn2 giftable" data-gift="${esc(look.u)}" data-gname="${esc(name || "")}" title="Fai un regalo">${inner}${GIFT_SVG}</button>`;
@@ -3492,7 +3524,7 @@ const AVC = [["#ff6a78","#a80f2e"],["#ffb347","#c2560a"],["#ffe06a","#b8860b"],[
 const AVS = ["l","s-hearts","s-diamonds","s-clubs","s-spades","d-corona","d-trofeo","d-stella","d-fulmine","d-diamante","d-quadrifoglio","d-ferro","d-dado","d-fiamma","g-0","g-1","g-2","g-3","c-comune","c-epica","c-leggendaria"], AVF = ["KH","QH","JH","KD","QD","JD","KC","QC","JC","KS","QS","JS"];
 const avaOf = (v, name) => { const [i, c] = String(v || "").split("|"); let h = 0; for(const ch of String(name || "")) h = (h*31 + ch.charCodeAt(0)) % 997; return [AVS.includes(i) || AVF.includes(i) ? i : "l", AVC[+c] && c ? +c : h % 7]; };
 function avaHTML(v, name, cls = ""){
-  const [i, c] = avaOf(v, name), k = i.slice(2); let inner;
+  const [i, c] = avaOf(v, name), k = i.slice(2); let inner; if(String(v || "").split("|")[2] === "p") cls += " fam";
   if(AVF.includes(i)){ const [ex, ey] = FIGS[i], z = 2.7, p = (e, m) => (Math.min(1, Math.max(0, (e*m - .5)/(m - 1)))*100).toFixed(1); inner = `<i class="fg" style="background-image:url(art/${i}.webp);background-size:${z*100}% ${z*125}%;background-position:${p(ex, z)}% ${p(ey + .015, z*1.25)}%"></i>`; }
   else inner = i[0] === "s" ? `<svg viewBox="0 0 100 100"><use href="#${i}" fill="#fff"/></svg>` : i[0] === "d" ? `<svg viewBox="0 0 24 24">${ALL_ITEMS[i].svg}</svg>` : i[0] === "g" ? `<img src="art/drago${k}.webp" alt="">` : i[0] === "c" ? `<img src="art/${k}0.webp" alt="">` : esc([...String(name || "?")][0].toUpperCase());
   return `<span class="ava ${cls}" translate="no" aria-hidden="true" style="--a1:${AVC[c][0]};--a2:${AVC[c][1]}">${inner}</span>`;
@@ -3504,7 +3536,7 @@ function setAva(i, c){
 }
 function renderAva(){
   const n = myName(), v = shop.equipped.avatar, [i, c] = avaOf(v, n), b = x => `<button class="${x === i ? "on" : ""}" data-avi="${x}" aria-label="Immagine ${x}">${avaHTML(x + "|" + c, n)}</button>`;
-  $("avaBox").innerHTML = `<h3>La tua immagine</h3>${avaHTML(i + "|" + c, n, "xl")}<h4>Sfondo</h4><div class="avcols">${AVC.map((x, k) => `<button class="${k === c ? "on" : ""}" data-avc="${k}" aria-label="Colore ${k + 1}" style="--a1:${x[0]};--a2:${x[1]}"></button>`).join("")}</div><h4>Simboli</h4><div class="avgrid">${AVS.map(b).join("")}</div><h4>Figure del mazzo</h4><div class="avgrid">${AVF.map(b).join("")}</div><button class="big gold" data-avok>Fatto</button>`;
+  $("avaBox").innerHTML = `<h3>La tua immagine</h3>${avaHTML(i + "|" + c + (isPar() ? "|p" : ""), n, "xl")}<h4>Sfondo</h4><div class="avcols">${AVC.map((x, k) => `<button class="${k === c ? "on" : ""}" data-avc="${k}" aria-label="Colore ${k + 1}" style="--a1:${x[0]};--a2:${x[1]}"></button>`).join("")}</div><h4>Simboli</h4><div class="avgrid">${AVS.map(b).join("")}</div><h4>Figure del mazzo</h4><div class="avgrid">${AVF.map(b).join("")}</div><button class="big gold" data-avok>Fatto</button>`;
 }
 function openAva(){ play("click"); renderAva(); $("setSheet").classList.remove("on"); $("avaSheet").classList.add("on"); $("avaBox").scrollTop = 0; }
 $("avaSheet").onclick = e => { const t = e.target.closest("[data-avi],[data-avc],[data-avok]"), [i, c] = avaOf(shop.equipped.avatar, myName());
@@ -3522,6 +3554,14 @@ function backInner(b, P){
   let defs = "", fill = "", inner = "";
   const base = b.base || "#650d1d";
   switch(b.kind){
+    case "famiglia": {
+      defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="#b3213f"/><stop offset="1" stop-color="${base}"/></radialGradient>`;
+      fill = `url(#${P}r)`; let h = "";
+      for(const [R,n,z] of [[78,10,24],[118,16,20]]) for(let k=0;k<n;k++) h += `<use href="#s-hearts" x="${125-z/2}" y="${175-R-z/2}" width="${z}" height="${z}" transform="rotate(${(360/n*k).toFixed(1)} 125 175)"/>`;
+      for(const [x,y] of [[34,36],[216,36],[34,314],[216,314]]) h += `<use href="#s-hearts" x="${x-13}" y="${y-13}" width="26" height="26"/>`;
+      inner = `<g fill="url(#auG)" opacity=".92">${h}</g>`;
+      break;
+    }
     case "scacchi":
       defs = `<pattern id="${P}p" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="${b.pat}"/><rect width="14" height="14" fill="${b.line}"/><rect x="14" y="14" width="14" height="14" fill="${b.line}"/></pattern>`;
       fill = `url(#${P}p)`; break;
@@ -3679,15 +3719,15 @@ document.addEventListener("click", e => {
   hubClose(); f.dataset.free === "duel" ? $("goDuel").click() : startMulti(null);
 });
 function renderShop(){
-  const total = Object.keys(ALL_ITEMS).length, have = Object.values(ALL_ITEMS).filter(owns).length;
+  const pub = Object.values(ALL_ITEMS).filter(it => !it.fam), total = pub.length, have = pub.filter(owns).length;
   const sec = secOf(shopTab); secLast[sec.k] = shopTab;
   $("shopSec").innerHTML = SHOP_SEC.map(x => `<button class="${x === sec ? "on" : ""}" data-tab="${secLast[x.k] || x.cats[0]}"><svg viewBox="0 0 36 36" aria-hidden="true">${x.i}</svg><span>${x.t}</span></button>`).join("");
-  $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items; return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
+  $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items.filter(it => !it.fam || famOk()); return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
   $("shopColl").style.display = shopTab === "super" ? "" : "none"; $("shopAcc").style.display = ACC.u ? "none" : "";
   if(shopTab === "zub"){ $("shopGrid").innerHTML = packsHTML(); renderWallets(); renderAccount(); renderAdmin(); return; }
   const seen = SHOP_ITEMS[shopTab].seen ? `<p class="seenby">Questo lo vedono anche gli altri giocatori nelle partite online.</p>` : "";
   $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
-  $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.map(it => {
+  $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(it => !it.fam || famOk()).map(it => {
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
     const action = miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
@@ -3813,11 +3853,11 @@ const accError = e => /permission/i.test(String(e && (e.code || e.message)))
 
 function onProfile(p){
   if(!p || p.pinHash !== ACC.h){ logout(); return; }
-  ACC.user = {name: p.name, admin: !!p.admin};
+  ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, dragoW: +p.dragoW || 0};
   applyTheme(); refundKing(p);
   if($("shop").classList.contains("on")) renderShop();
-  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
+  updateLook(); showGift(p.gift); showMsg(p.msg); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -4493,10 +4533,146 @@ function showGift(g){
   let seen = 0; try{ seen = +localStorage.getItem(k) || 0; }catch(e){}
   if(g.at <= seen) return;
   try{ localStorage.setItem(k, g.at); }catch(e){}
-  if(Date.now() - g.at > 864e5) return;
+  if(Date.now() - g.at > 7*864e5) return;
   play("chips", 10); play("point", 2); burst(innerWidth/2, innerHeight*.35, 120);
   mpToast(`🎁 <b>${esc(g.from)}</b> ti ha regalato ${esc(g.what)}!`);
 }
+
+/* ============ CONSOLE DEL CAPO ============ */
+// avviso personale mandato dalla console: chi lo riceve lo vede una volta sola, anche se era scollegato
+function showMsg(m){
+  if(!m || !m.at || !m.t) return;
+  const k = "zubbio-msg-" + ACC.u; if(m.at <= lsNum(k)) return;
+  try{ localStorage.setItem(k, m.at); }catch(e){}
+  if(Date.now() - m.at > 7*864e5) return;
+  play("point", 1); dialog("Messaggio da " + (m.from || "Zubbio"), m.t, [["Ok", null, 1]]);
+}
+const CON = {hist:[], at:0, names:null, wait:null, busy:false};
+const FAM_GIFT = 5000, conNum = n => Number(n).toLocaleString("it-IT", {useGrouping:"always"});
+const conSay = (t, c = "ok") => { const d = document.createElement("div"); d.className = c; d.textContent = t; $("conLog").append(d); $("conLog").scrollTop = 1e9; };
+const conErr = m => { throw new Error(m); };
+async function conAll(){ const r = await MP.db.get("lb") || {}; return CON.names = Object.entries(r).map(([u, x]) => ({u, name: x?.name || u, coins: +x?.coins || 0})).sort((a, b) => a.name.localeCompare(b.name)); }
+// trova l'account dal nome scritto; se non c'è, suggerisce quelli simili
+async function conUser(name){
+  if(!name) conErr("Manca il nome del giocatore.");
+  const u = unameOf(name), p = u && await MP.db.get(`users/${u}`);
+  if(p?.name) return {u, p};
+  const l = (CON.names || await conAll()).filter(x => u && (x.u.includes(u) || u.includes(x.u) || x.u[0] === u[0])).slice(0, 5);
+  conErr(`Non esiste un account "${name}".${l.length ? " Forse: " + l.map(x => x.name).join(", ") + "?" : ""}`);
+}
+// modifica sicura di un account: se nel frattempo cambia, riprova con i dati nuovi
+async function conEdit(u, fn){ const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; fn(cur); return cur; }); if(!r.committed || !r.value) conErr("Non riuscito, riprova."); return r.value; }
+const conGift = (cur, what) => { cur.gift = {from: ACC.user.name, what, at: Date.now()}; };
+const conLb = (u, o) => MP.db.get(`lb/${u}/name`).then(n => n ? MP.db.update(`lb/${u}`, o) : null).catch(() => {});
+const conItem = t => { const n = unameOf(t), l = Object.values(ALL_ITEMS).filter(it => !it.fam); return l.find(it => it.id === t.trim() || unameOf(it.name) === n) || (n.length > 2 && l.filter(it => unameOf(it.name).includes(n)).length === 1 ? l.find(it => unameOf(it.name).includes(n)) : null); };
+const conChest = t => ({comune:"comune", normale:"comune", cassa:"comune", epica:"epica", leggendaria:"leggendaria", leggenda:"leggendaria"})[unameOf(t || "")];
+// "nonna rosa 500" -> nome e ultima parola
+const conSplit = a => { const w = a.trim().split(/\s+/); return [w.slice(0, -1).join(" "), w[w.length - 1] || ""]; };
+async function conTargets(name){ return /^tutti$/i.test(name) ? (await conAll()).map(x => x.u) : [(await conUser(name)).u]; }
+async function conMany(name, what, fn){
+  const us = await conTargets(name);
+  if(us.length > 1){ CON.wait = async () => { let ok = 0; for(const u of us) try{ await fn(u); ok++; }catch(e){} conSay(`Fatto: ${what} a ${ok} account su ${us.length}.`); }; conSay(`Sto per dare ${what} a ${us.length} account. Scrivi "si" per confermare.`, "hint"); return; }
+  await fn(us[0]); conSay(`Fatto: ${what} a ${name}.`);
+}
+async function conRoom(code){
+  code = (code || MP.code || (D.mode === "online" && $("duel").classList.contains("on") ? D.code : "") || "").toUpperCase();
+  if(!code) conErr("Non sei in una partita: aggiungi il codice, per esempio: termina ABCD");
+  const room = /^[A-Z]{4}$/.test(code) && code !== "CODA" ? await MP.db.get(`rooms/${code}`) : null;
+  if(!room) conErr(`Non trovo la partita ${code}.`); return {code, room};
+}
+const CMD = {
+  aiuto: {h:"elenco dei comandi", f(){ conSay(Object.entries(CMD).filter(([, c]) => !c.x).map(([k, c]) => `${(k + " " + (c.a || "")).trim()}\n    ${c.h}`).join("\n")); conSay('Al posto del nome puoi scrivere "tutti" in zubbini, cassa, oggetto e messaggio.', "hint"); }},
+  lista: {a:"[testo]", h:"tutti gli account, o quelli che contengono il testo", async f(a){ const q = unameOf(a), l = (await conAll()).filter(x => !q || x.u.includes(q)); conSay(l.map(x => `${x.name} · ${conNum(x.coins)} zubbini`).join("\n") || "Nessuno."); conSay(`${l.length} account`, "hint"); }},
+  online: {h:"chi è collegato adesso e dove gioca", async f(){
+    const now = srvNow(), l = (await Promise.all((await conAll()).map(async x => ({...x, p: await MP.db.get(`users/${x.u}/pres`).catch(() => null)})))).filter(x => x.p && now - x.p.seen < 120000);
+    conSay(l.map(x => `${x.name} · ${x.p.room ? (x.p.kind === "duel" ? "sfida " : "partita ") + x.p.room : "nel menu"}`).join("\n") || "Nessuno collegato."); }},
+  info: {a:"<nome>", h:"tutto su un account", async f(a){ const {u, p} = await conUser(a), c = p.chests || {}, st = p.stats || {};
+    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
+  parente: {a:"<nome> [no]", h:"dà il ruolo Parente (con regalo di benvenuto), o lo toglie con no", async f(a){
+    const off = /\s(no|togli)$/i.test(a), name = a.replace(/\s(no|togli|si|sì)$/i, ""), {u, p} = await conUser(name); let first = false;
+    if(!off && p.par) conErr(`${p.name} è già un parente.`); if(off && !p.par) conErr(`${p.name} non è un parente.`);
+    await conEdit(u, cur => {
+      first = false;
+      if(off){ cur.par = null; const e = cur.equipped || {}; if(e.nome === "n-famiglia") e.nome = DEF_EQ.nome; if(e.dorso === "b-famiglia") e.dorso = DEF_EQ.dorso; return; }
+      cur.par = true; if(!cur.famGift){ cur.famGift = true; first = true; applyReward(cur, {coins: FAM_GIFT, chests: {leggendaria: 1}}); }
+      conGift(cur, first ? `il ruolo Parente, ${conNum(FAM_GIFT)} zubbini e una Cassa leggendaria` : "il ruolo Parente");
+    });
+    const d = (await MP.db.get(`users/${u}/equipped/distintivo`)) || "d-nessuno"; conLb(u, {b: d + (off ? "" : "|p")});
+    conSay(off ? `${p.name} non è più un parente. Zubbini e cassa ricevuti restano suoi.` : `${p.name} ora è un PARENTE.${first ? ` Regalo di benvenuto: ${conNum(FAM_GIFT)} zubbini e una Cassa leggendaria.` : " Il regalo di benvenuto l'aveva già avuto."}`); }},
+  parenti: {h:"elenco dei parenti", async f(){ const l = (await Promise.all((await conAll()).map(async x => (await MP.db.get(`users/${x.u}/par`).catch(() => 0)) ? x.name : null))).filter(Boolean); conSay(l.join("\n") || "Ancora nessun parente."); }},
+  admin: {a:"<nome> [no]", h:"rende admin, o lo toglie con no", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(u === ADMIN) conErr("Il capo resta sempre capo."); await conEdit(u, cur => { cur.admin = off ? null : true; }); conSay(`${p.name} ${off ? "non è più" : "ora è"} admin.`); }},
+  zubbini: {a:"<nome> <quanti>", h:"dà zubbini; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q.replace(/\./g, "")) ? +q.replace(/\./g, "") : NaN; if(!name || !n || Math.abs(n) > 1e7) conErr("Scrivi così: zubbini rosa 500 (al massimo 10.000.000)");
+    const what = n > 0 ? `${conNum(n)} ${ZUB(n)}` : `${conNum(n)} zubbini`; await conMany(name, what, async u => { const v = await conEdit(u, cur => { cur.coins = Math.max(0, (cur.coins || 0) + n); if(n > 0) conGift(cur, what); }); conLb(u, {coins: v.coins}); }); }},
+  cassa: {a:"<nome> <comune|epica|leggendaria> [quante]", h:"dà una o più casse", async f(a){ let w = a.trim().split(/\s+/), n = 1; if(/^\d+$/.test(w[w.length - 1])) n = +w.pop(); const k = conChest(w.pop()), name = w.join(" "); if(!name || !k || n < 1 || n > 100) conErr("Scrivi così: cassa rosa epica, oppure: cassa rosa leggendaria 3");
+    const what = n === 1 ? "una " + CHESTS[k].name : `${n} × ${CHESTS[k].name}`; await conMany(name, what, u => conEdit(u, cur => { applyReward(cur, {chests: {[k]: n}}); conGift(cur, what); })); }},
+  oggetto: {a:"<nome> <oggetto>", h:"dà un oggetto del negozio, per esempio: oggetto rosa mazzo reale", async f(a){ const r = await conNameItem(a); await conMany(r.name, `"${r.it.name}"`, u => conEdit(u, cur => { cur.owned = {...(cur.owned || {}), [r.it.id]: true}; conGift(cur, r.it.name); })); }},
+  togli: {a:"<nome> <oggetto>", h:"toglie un oggetto a un account", async f(a){ const r = await conNameItem(a); if(/^tutti$/i.test(r.name)) conErr("Togli gli oggetti a un account per volta."); const {u, p} = await conUser(r.name); if(!p.owned?.[r.it.id]) conErr(`${p.name} non ha "${r.it.name}".`); await conEdit(u, cur => { delete cur.owned[r.it.id]; const e = cur.equipped || {}, c = CAT_OF[r.it.id]; if(e[c] === r.it.id) e[c] = DEF_EQ[c] || null; if(e[r.it.id]) e[r.it.id] = null; }); conSay(`Tolto "${r.it.name}" a ${p.name}.`); }},
+  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
+  punti: {a:"<nome> <quanti>", h:"aggiunge punti in classifica; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q) ? +q : 0; if(!name || !n || Math.abs(n) > 1e6) conErr("Scrivi così: punti rosa 50"); const {u, p} = await conUser(name), v = await conEdit(u, cur => { cur.stats = {...(cur.stats || {}), pts: Math.max(0, (cur.stats?.pts || 0) + n)}; }); conLb(u, {pts: v.stats.pts}); conSay(`${p.name} ora ha ${v.stats.pts} punti.`); }},
+  messaggio: {a:"<nome> <testo>", h:"fa comparire un avviso sullo schermo di un giocatore, anche se lo leggerà dopo", async f(a){ const r = await conNameText(a); await conMany(r.name, "il messaggio", u => MP.db.update(`users/${u}`, {msg: {from: ACC.user.name, t: r.t.slice(0, 200), at: Date.now()}})); }},
+  termina: {a:"[codice]", h:"chiude subito la partita: vince chi è in testa; una sfida torna alla stanza d'attesa", async f(a){
+    if(!a && D.on && D.mode !== "online"){ closeConsole(); duelQuit(); return; }
+    const {code, room} = await conRoom(a); if(room.status !== "playing") conErr(`La partita ${code} non è in corso.`);
+    await MP.db.update(`rooms/${code}`, room.kind === "duel" ? {status:"lobby", t0:null} : {status:"ended"}); conSay(room.kind === "duel" ? `Sfida ${code} interrotta.` : `Partita ${code} terminata.`); }},
+  estrai: {a:"[quante]", h:"fa uscire una o più carte nella partita in cui sei", async f(a){ const {code, room} = await conRoom(""); if(room.kind === "duel" || room.status !== "playing") conErr("Funziona solo in una partita in corso."); const n = Math.min(52, Math.max(1, Math.floor(+a || 1))), r = await MP.db.tx(`rooms/${code}/game`, g => { if(!g) return null; if(g.pokeno) return undefined; return {...g, n: Math.min((g.deck || []).length, (g.n || 0) + n)}; }); if(!r.committed) conErr("Adesso non si può: aspetta il nuovo giro."); conSay(`Carte uscite: ${r.value.n} su ${r.value.deck.length}.`); }},
+  caccia: {a:"<nome>", h:"toglie un giocatore dalla stanza in cui sei", async f(a){ const du = D.mode === "online" && $("duel").classList.contains("on"), room = du ? D.room : MP.room; if(!room) conErr("Non sei in una stanza."); const q = unameOf(a), x = Object.entries(room.players || {}).find(([id, p]) => p && id !== PID && unameOf(p.name) === q); if(!q || !x) conErr("In questa stanza ci sono: " + Object.values(room.players || {}).map(p => p?.name).filter(Boolean).join(", ")); await kickPlayer(x[0], du ? "duel" : "mp"); conSay(`${x[1].name} è fuori dalla stanza.`); }},
+  segnalazioni: {h:"apre le segnalazioni ricevute", f(){ closeConsole(); $("goInbox").click(); }},
+  debug: {h:"apre i dati tecnici", f(){ closeConsole(); openDebug(); }},
+  pulisci: {h:"svuota la console", f(){ $("conLog").innerHTML = ""; }}
+};
+const CMD_ALT = {help:"aiuto", "?":"aiuto", chest:"cassa", casse:"cassa", famiglia:"parente", coins:"zubbini", zubbino:"zubbini", fine:"termina", chiudi:"termina", kick:"caccia", msg:"messaggio", clear:"pulisci", account:"lista", regala:"oggetto"};
+// il nome può avere spazi: si provano le parole finché nome e oggetto tornano
+async function conNameItem(a){
+  const w = a.trim().split(/\s+/); let it = null;
+  for(let i = 1; i < w.length; i++){ const name = w.slice(0, i).join(" "), x = conItem(w.slice(i).join(" ")); if(!x) continue; it = x; if(/^tutti$/i.test(name) || await MP.db.get(`users/${unameOf(name)}/name`)) return {name, it:x}; }
+  if(it) await conUser(w.slice(0, 1).join(" "));
+  conErr("Non trovo l'oggetto. Scrivi così: oggetto rosa mazzo reale");
+}
+async function conNameText(a){
+  const w = a.trim().split(/\s+/); if(w.length < 2) conErr("Scrivi così: messaggio rosa ci vediamo alle 9");
+  if(/^tutti$/i.test(w[0])) return {name:"tutti", t:w.slice(1).join(" ")};
+  for(let i = Math.min(4, w.length - 1); i > 0; i--){ const name = w.slice(0, i).join(" "); if(unameOf(name).length > 1 && await MP.db.get(`users/${unameOf(name)}/name`)) return {name, t:w.slice(i).join(" ")}; }
+  return conUser(w[0]);
+}
+async function conRun(line){
+  line = String(line || "").trim().replace(/^\//, "").replace(/\s+/g, " "); if(!line || CON.busy || !isSuper()) return;
+  CON.busy = true; conSay("> " + line, "in"); if(CON.hist[CON.hist.length - 1] !== line) CON.hist.push(line); CON.at = CON.hist.length;
+  try{
+    await ensureDb(); const w = CON.wait; CON.wait = null;
+    if(w && /^(si|sì|s)$/i.test(line)) await w();
+    else {
+      if(w) conSay("Annullato: non ho dato niente.", "hint");
+      const i = line.indexOf(" "), c0 = (i < 0 ? line : line.slice(0, i)).toLowerCase(), k = Object.hasOwn(CMD_ALT, c0) ? CMD_ALT[c0] : c0;
+      if(!Object.hasOwn(CMD, k)){ if(!(w && /^(no|n)$/i.test(line))) conErr(`Non conosco "${c0}". Scrivi aiuto per vedere i comandi.`); }
+      else await CMD[k].f(i < 0 ? "" : line.slice(i + 1).trim());
+    }
+  }catch(e){ conSay(e.message || "Non riuscito, riprova.", "no"); }
+  CON.busy = false; conSugg();
+}
+function conSugg(){
+  const v = $("conIn").value.replace(/^\//, ""), i = v.indexOf(" ");
+  const c = i < 0 ? null : CMD[CMD_ALT[v.slice(0, i).toLowerCase()] || v.slice(0, i).toLowerCase()]; let l = [];
+  if(i < 0) l = Object.keys(CMD).filter(k => k.startsWith(v.toLowerCase())).map(k => [k, k + (CMD[k].a ? " " : "")]);
+  else if(c?.a?.startsWith("<nome>")){ const q = unameOf(v.slice(i + 1)); l = (CON.names || []).filter(x => x.u.startsWith(q) && x.u !== q).slice(0, 12).map(x => [x.name, v.slice(0, i + 1) + x.name + " "]); if(!l.length && c === CMD.cassa) l = CHEST_ORDER.map(k => [k, v.trimEnd() + " " + k]); }
+  $("conSug").innerHTML = l.map(([t, x]) => `<button data-x="${esc(x)}">${esc(t)}</button>`).join("");
+}
+function openConsole(){
+  if(!isSuper()) return; play("click"); $("conSheet").classList.add("on");
+  if(!$("conLog").childElementCount) conSay('Ciao capo! Scrivi "aiuto" per vedere tutti i comandi, o tocca un suggerimento qui sotto.', "hint");
+  conSugg(); conAll().then(conSugg).catch(() => {}); $("conIn").focus();
+}
+const closeConsole = () => $("conSheet").classList.remove("on");
+$("conClose").onclick = closeConsole; $("conSheet").onclick = e => { if(e.target.id === "conSheet") closeConsole(); };
+$("conGo").onclick = () => { const v = $("conIn").value; $("conIn").value = ""; conRun(v); $("conIn").focus(); };
+$("conIn").addEventListener("input", conSugg);
+$("conIn").addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); $("conGo").click(); }
+  else if(e.key === "Tab"){ const b = $("conSug").firstElementChild; if(b){ e.preventDefault(); b.click(); } }
+  else if(e.key === "ArrowUp" || e.key === "ArrowDown"){ e.preventDefault(); CON.at = Math.min(CON.hist.length, Math.max(0, CON.at + (e.key === "ArrowUp" ? -1 : 1))); $("conIn").value = CON.hist[CON.at] || ""; conSugg(); }
+});
+$("conSug").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if(!b) return; $("conIn").value = b.dataset.x; $("conIn").focus(); conSugg(); });
+// sul computer si apre anche con il tasto \\ (in alto a sinistra)
+addEventListener("keydown", e => { if(e.key === "\\" && isSuper() && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")){ e.preventDefault(); $("conSheet").classList.contains("on") ? closeConsole() : openConsole(); } });
 
 /* ============ AMICI ============ */
 // Il codice amico è il nome dell'account. Le richieste stanno in users/<lui>/freq, gli amici in users/<io>/friends,
@@ -4684,7 +4860,7 @@ async function recordGame(kind, res, key){
 }
 function pushRank(p){
   const st = p.stats || {}, eq = p.equipped || {};
-  const row = {name: p.name, c: eq.nome || null, b: eq.distintivo || null, a: p.admin || ACC.u === ADMIN ? 1 : null, coins: Math.max(0, +p.coins || 0), pts: st.pts || 0,
+  const row = {name: p.name, c: eq.nome || null, b: (eq.distintivo || "d-nessuno") + (p.par ? "|p" : ""), a: p.admin || ACC.u === ADMIN ? 1 : null, coins: Math.max(0, +p.coins || 0), pts: st.pts || 0,
     mpS: st.mp?.s || 0, mpB: st.mp?.b || 0, duS: st.du?.s || 0, duB: st.du?.b || 0};
   const sig = JSON.stringify(row);
   if(RK.sig === sig) return;
@@ -4708,7 +4884,7 @@ function renderRank(){
   const rows = Object.entries(RK.rows).map(([u,r]) => ({u, r, v: +r[T.k] || 0, c: T.cur ? +r[T.cur] || 0 : 0})).filter(x => x.v > 0 && !(RK.tab === "coins" && x.u === ADMIN))   /* il capo ha zubbini infiniti: fuori gara */
     .sort((a,b) => b.v - a.v || b.c - a.c || String(a.r.name).localeCompare(String(b.r.name)));
   rows.forEach((x,i) => { x.pos = i && rows[i-1].v === x.v ? rows[i-1].pos : i + 1; });
-  const li = (x, far) => `<li class="${x.u === ACC.u ? "me" : ""} ${x.pos < 4 ? "m" + x.pos : ""} ${far ? "far" : ""}"><span class="pos">${x.pos}</span><span class="nm">${nameHTML(x.r.name, {c: x.r.c, b: x.r.b, a: x.r.a})}${T.cur ? `<small class="${x.c ? "hot" : ""}">${x.c ? "In corso: " + x.c : "Serie interrotta"}</small>` : ""}</span><span class="val">${RK.tab === "coins" ? chipIcon(20) : ""}${num(x.v)}</span></li>`;
+  const li = (x, far) => `<li class="${x.u === ACC.u ? "me" : ""} ${x.pos < 4 ? "m" + x.pos : ""} ${far ? "far" : ""}"><span class="pos">${x.pos}</span><span class="nm">${nameHTML(x.r.name, {c: x.r.c, b: String(x.r.b || "").split("|")[0], a: x.r.a, p: /\|p$/.test(x.r.b || "")})}${T.cur ? `<small class="${x.c ? "hot" : ""}">${x.c ? "In corso: " + x.c : "Serie interrotta"}</small>` : ""}</span><span class="val">${RK.tab === "coins" ? chipIcon(20) : ""}${num(x.v)}</span></li>`;
   const mine = rows.findIndex(x => x.u === ACC.u);
   list.innerHTML = rows.length ? rows.slice(0, 50).map(x => li(x)).join("") + (mine >= 50 ? li(rows[mine], true) : "")
     : `<p class="note">Ancora nessuno: gioca una partita online e il primo posto è tuo!</p>`;
@@ -4760,7 +4936,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19h";
+const BUILD = "2026-12-19i";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -4784,7 +4960,8 @@ function openDebug(){
   $("dbgOut").textContent = dbgText(); $("dbgSheet").classList.add("on");
   clearInterval(DEBUG.timer); DEBUG.timer = setInterval(() => { if(!$("dbgSheet").classList.contains("on")) return clearInterval(DEBUG.timer); $("dbgOut").textContent = dbgText(); }, 1000);
 }
-$("dbgBtn").onclick = () => { play("click"); openDebug(); };
+$("dbgBtn").onclick = () => { if(isSuper()){ openConsole(); return; } play("click"); openDebug(); };
+$("setCon").onclick = () => { $("setSheet").classList.remove("on"); openConsole(); };
 $("dbgClose").onclick = () => $("dbgSheet").classList.remove("on");
 $("dbgClear").onclick = () => { DEBUG.log = []; $("dbgOut").textContent = dbgText(); };
 $("dbgCopy").onclick = () => { if(navigator.clipboard) navigator.clipboard.writeText(dbgText()).then(() => mpToast("Copiato!")); };
@@ -5153,6 +5330,7 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Messaggio da (.+)$/, (m,n) => "Message from " + n],
   [/^Siete in (\d+)!$/, (m,n) => "You are " + n + "!"], [/^Giro (\d+): si punta di nuovo!$/, (m,n) => "Round " + n + ": everyone bets again!"],
   [/^Ancora (\d+) vittorie per crescere$/, (m,n) => `${n} more wins to grow`],
   [/^Prima compra: (.+)$/, (m,w) => `Buy first: ${EN[w] || w}`],
@@ -5395,7 +5573,7 @@ $("nav").addEventListener("click", e => { if(e.target.closest("button")) hubClos
 $("goPlay").onclick = () => play("click");
 // nelle pagine del menu toccare lo sfondo non chiude niente
 document.addEventListener("click", e => { if(document.body.classList.contains("hub") && PAGES.includes(e.target.id)){ e.stopPropagation(); } }, true);
-function renderMe(){ const b = $("meBtn"); b.innerHTML = `<span class="mewrap">${avaHTML(shop.equipped.avatar, ACC.u ? ACC.user?.name : "?")}</span>` + (ACC.u ? nameHTML(ACC.user?.name || "…", lookOf()) : `<span class="pn2"><span>Accedi</span></span>`); }
+function renderMe(){ const b = $("meBtn"); b.innerHTML = `<span class="mewrap">${avaHTML(myAva(), ACC.u ? ACC.user?.name : "?")}</span>` + (ACC.u ? nameHTML(ACC.user?.name || "…", lookOf()) : `<span class="pn2"><span>Accedi</span></span>`); }
 function renderSnd(){ $("setSnd").classList.toggle("on", !muted); $("setSnd").setAttribute("aria-checked", !muted); $("setSnd").setAttribute("aria-label", "Suoni"); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-set]"); if(!b) return; play("click"); if(b.id === "meBtn" && e.target.closest(".mewrap")){ openAva(); return; } if(b.id === "meBtn" && !ACC.u){ openAccount("login"); return; } renderSnd(); $("setSheet").classList.add("on"); });
 $("setSnd").onclick = () => { muted = !muted; renderLaps(); save(); renderSnd(); play("click"); };
@@ -5694,6 +5872,7 @@ const HOW = {
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
+  "PARENTE":"FAMILY", "Famiglia":"Family", "Casa nostra":"Our home", "Di famiglia":"Family name", "Solo per i parenti":"Only for family",
   "Trova una partita":"Find a game", "Si gioca con altre persone, da 5 in su. Se siete in meno, i posti che mancano li prende il computer.":"Play with other people, 5 or more. If there are fewer of you, the computer takes the missing seats.", "oppure gioca con chi conosci":"or play with people you know",
   "Cerco una partita…":"Looking for a game…", "Cerco giocatori…":"Looking for players…", "Si comincia!":"Here we go!", "Libero":"Free", "Si gioca da 5 in su. I posti che mancano li prende il computer.":"You need 5 or more players. The computer takes the missing seats.", "Siete al completo: buona fortuna!":"All seats are taken: good luck!", "Si parte tra poco, ma può entrare ancora qualcuno.":"Starting soon, but someone else can still join.", "Non aspetto: gioco con il computer":"Don't wait: play the computer", "Le carte escono da sole":"Cards come out by themselves", "Ultimo giro: chi fa ZUBBIO?":"Last round: who makes ZUBBIO?", "Hai battuto il computer!":"You beat the computer!", "Un'altra partita":"Another game",
   "Ciao!":"Hi!", "Buona fortuna!":"Good luck!", "Bella partita!":"Nice game!", "Grazie!":"Thanks!", "Carte":"Cards", "Tavolo":"Table", "Profilo":"Profile", "Speciali":"Special",
