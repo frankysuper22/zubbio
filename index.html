@@ -546,22 +546,128 @@ body.isadmin #dbgBtn{display:grid}
 .pwbox .on{border-color:var(--gold);background:rgba(242,193,78,.2)}
 .pwbox .lockd>svg,.pwbox .lockd>b{opacity:.5}
 .robotpv span.sm{font-size:13px;letter-spacing:.06em}
-.kingpv{display:grid;justify-items:center;gap:4px;min-width:0;max-width:100%}
-.kingpv svg{width:92px;filter:drop-shadow(0 0 12px #ffd700);animation:bshine 2s ease-in-out infinite}
-.kingpv span{font:400 24px/1.1 'Lilita One',sans-serif}
 .item.r-s{grid-column:1/-1;border:3px solid transparent;background:radial-gradient(circle at 50% 30%,#5a1040,#14041e) padding-box,linear-gradient(120deg,#ff2a55,#ffd700,#5dff8f,#4dc3ff,#b84dff,#ff2a55) border-box;background-size:100% 100%,300% 300%;animation:legend 3s linear infinite;box-shadow:0 0 26px #ffd70066}
 .item.r-s .rar{background:linear-gradient(90deg,#ff2a55,#ffd700,#b84dff);color:#1a0010}
-#king{position:fixed;inset:0;z-index:98;display:none;place-items:center;overflow:hidden;pointer-events:none;text-align:center;background:radial-gradient(circle,#4a2c00e6,#000000d9)}
-#king.on{display:grid;animation:kfade 2.5s both}
-#king .rays{width:170vmax;z-index:0;background:repeating-conic-gradient(rgba(255,214,90,.3) 0 6deg,transparent 6deg 15deg)}
-.kbox{position:relative;display:grid;justify-items:center;gap:10px;padding:0 14px;max-width:100vw}
-.kbox svg{width:min(250px,52vw);filter:drop-shadow(0 8px 0 #4a2000) drop-shadow(0 0 30px #ffd700);animation:kcrown .8s cubic-bezier(.3,1.5,.5,1) both}
-.kn{display:grid;justify-items:center;gap:2px;animation:tagpop .7s .5s both}
-.kn span{font:400 clamp(38px,12vw,96px)/1.1 'Lilita One',sans-serif;overflow-wrap:anywhere}
-.kn em{font-style:normal;font-weight:900;color:#fff}
-.ks{font:400 clamp(22px,6vw,40px)/1.1 'Lilita One',sans-serif;color:#fff;text-shadow:0 3px 0 #000}
-@keyframes kfade{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
-@keyframes kcrown{from{transform:translateY(-60vh) rotate(-25deg)}}
+/* ---------- super leggendari ---------- */
+.suppv{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;overflow:hidden}
+.suppv .decks{display:flex;gap:8px;justify-content:center;width:auto}
+.suppv .decks svg{height:100px;width:auto}
+.suppv>svg{height:112px;width:auto}
+.pv-cosmo{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent) 0 0/70px 60px,radial-gradient(circle at 25% 60%,#ff5ecb66,transparent 50%),radial-gradient(circle at 80% 30%,#37b6ff66,transparent 50%),#070318}
+.pv-palazzo{background:radial-gradient(circle at 50% 0,#ffcf6a88,transparent 60%),linear-gradient(#6a0f1e,#26060e)}
+.pv-vivo{background:radial-gradient(#2e7d55,#0c3423)}
+#supFx{position:fixed;inset:0;z-index:88;overflow:hidden;pointer-events:none;display:none}
+.sup-cosmo #supFx,.sup-palazzo #supFx{display:block}
+#supFx i{position:absolute;display:block}
+.sup-cosmo #supFx{mix-blend-mode:screen;opacity:.6}
+.sup-cosmo #supFx .l1,.sup-cosmo #supFx .l2{inset:0 -300px -300px 0;background:radial-gradient(1.6px 1.6px at 40px 60px,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 200px 140px,#cfe3ff 50%,transparent),radial-gradient(2px 2px at 130px 250px,#ffd9f5 50%,transparent);background-size:300px 300px;animation:drift 40s linear infinite}
+.sup-cosmo #supFx .l2{background-position:90px 120px;animation-duration:22s;opacity:.7}
+@keyframes drift{to{transform:translate(-300px,-300px)}}
+.sup-cosmo #supFx .l3{inset:-20%;background:radial-gradient(circle at 20% 30%,#7a2cff55,transparent 38%),radial-gradient(circle at 80% 70%,#0aa5ff44,transparent 40%),radial-gradient(circle at 60% 15%,#ff3fa433,transparent 34%);animation:nebula 26s ease-in-out infinite alternate}
+@keyframes nebula{to{transform:rotate(14deg) scale(1.18)}}
+.sup-cosmo #supFx .l4{left:105%;top:8%;width:150px;height:2px;border-radius:9px;background:linear-gradient(90deg,#fff,transparent);animation:shoot 9s linear infinite}
+@keyframes shoot{0%,86%{transform:rotate(-28deg) translateX(0);opacity:0}88%{opacity:1}100%{transform:rotate(-28deg) translateX(-140vmax);opacity:0}}
+.sup-cosmo .dlg,.sup-cosmo .mpbox,.sup-cosmo .shopbox,.sup-cosmo .sheet{background:linear-gradient(#2c1768,#0c0530);border-color:#a08cff88}
+.sup-cosmo .big{box-shadow:0 5px 0 rgba(0,0,0,.35),0 0 20px #8f6bff99}
+.sup-cosmo .rim{background:linear-gradient(150deg,#6a4be0,#25105e 45%,#0a0424);box-shadow:0 0 46px #7a4dff88,inset 0 2px 0 #ffffff44}
+.sup-cosmo .card .front::after,.sup-palazzo .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#ffffff3d 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
+.sup-palazzo .card .front::after{background:linear-gradient(115deg,transparent 43%,#fffbe0aa 50%,transparent 57%);animation-duration:5.5s}
+.card:nth-child(3n) .front::after{animation-delay:-2s!important}.card:nth-child(4n+1) .front::after{animation-delay:-4s!important}
+@keyframes glass{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.portal{position:fixed;z-index:83;border-radius:50%;pointer-events:none;translate:-50% -50%;background:conic-gradient(#ff5ecb,#8f6bff,#37b6ff,#fff,#ff5ecb);-webkit-mask:radial-gradient(transparent 46%,#000 50%,#000 60%,transparent 70%);mask:radial-gradient(transparent 46%,#000 50%,#000 60%,transparent 70%);animation:portal .85s ease-out both}
+@keyframes portal{from{transform:scale(.2) rotate(0);opacity:0}35%{opacity:1}to{transform:scale(1.5) rotate(300deg);opacity:0}}
+.constel{position:fixed;inset:0;width:100%;height:100%;z-index:83;pointer-events:none;animation:cofade 2.2s both}
+.constel path{fill:none;stroke:#d9ccff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #8f6bff);animation:codraw .9s ease-out forwards}
+.constel circle{fill:#fff;filter:drop-shadow(0 0 8px #74ecff)}
+@keyframes codraw{to{stroke-dashoffset:0}}
+@keyframes cofade{70%{opacity:1}to{opacity:0}}
+.sup-palazzo #supFx .l1,.sup-palazzo #supFx .l2{width:90vmin;height:90vmin;border-radius:50%;background:radial-gradient(#ffb54a55,#ff8a1c22 40%,transparent 68%);mix-blend-mode:screen;animation:candle 2.3s ease-in-out infinite}
+.sup-palazzo #supFx .l1{left:-45vmin;top:-30vmin}
+.sup-palazzo #supFx .l2{right:-45vmin;bottom:-30vmin;animation-duration:3.1s;animation-delay:-1s}
+@keyframes candle{0%,100%{opacity:.75;transform:scale(1)}18%{opacity:1;transform:scale(1.05)}33%{opacity:.6}52%{opacity:.95;transform:scale(1.03)}70%{opacity:.68}}
+.sup-palazzo #supFx .l3{inset:0 0 -300px 0;background:radial-gradient(1.6px 1.6px at 60px 80px,#ffe9a8 50%,transparent),radial-gradient(1.2px 1.2px at 210px 200px,#ffd23f 50%,transparent);background-size:300px 300px;opacity:.6;animation:dust 24s linear infinite}
+@keyframes dust{to{transform:translateY(-300px)}}
+.sup-palazzo .dlg,.sup-palazzo .mpbox,.sup-palazzo .shopbox,.sup-palazzo .sheet{background:linear-gradient(#6a1224,#26060e);border:2px solid #f2c14e}
+.sup-palazzo .panel{border-color:#f2c14e77}
+.sup-palazzo .rim{background:linear-gradient(150deg,#fff1b0,#d9a12f 30%,#8a5a12 60%,#f2c14e)}
+@media (max-width:599px) and (orientation:portrait){
+  .sup-cosmo .side .panel,body.sup-cosmo.drawer .mpside .score{background:linear-gradient(#2c1768,#0c0530)}
+  .sup-palazzo .side .panel,body.sup-palazzo.drawer .mpside .score{background:linear-gradient(#6a1224,#26060e)}
+}
+/* mazzo vivo */
+.aa{--n:infinite}.alive{--n:2}
+.vv-kiss{opacity:0}
+.aa .vv-hearts,.alive .vv-hearts{animation:vvbeat .7s ease-in-out var(--n)}
+.aa .vv-clubs,.alive .vv-clubs{animation:vvbloom 1s ease-in-out var(--n)}
+.aa .vv-diamonds,.alive .vv-diamonds{animation:vvgem .8s ease-in-out var(--n)}
+.aa .vv-spades,.alive .vv-spades{animation:vvsway .8s ease-in-out var(--n)}
+.aa .vv-sword,.alive .vv-sword{animation:vvsword 1s ease-in-out var(--n)}
+.aa .vv-wink,.alive .vv-wink{animation:vvwink 1s var(--n)}
+.aa .vv-kiss,.alive .vv-kiss{animation:vvkiss 1s ease-out var(--n)}
+.aa .vv-b1,.alive .vv-b1{animation:vvj1 .9s linear var(--n)}
+.aa .vv-b2,.alive .vv-b2{animation:vvj2 .9s linear var(--n)}
+.aa .vv-b3,.alive .vv-b3{animation:vvj3 .9s linear var(--n)}
+@keyframes vvbeat{25%{transform:scale(1.22)}45%{transform:scale(.94)}65%{transform:scale(1.14)}}
+@keyframes vvbloom{50%{transform:rotate(180deg) scale(1.2)}to{transform:rotate(360deg)}}
+@keyframes vvgem{50%{transform:scaleX(.15)}}
+@keyframes vvsway{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+@keyframes vvsword{30%{transform:rotate(38deg)}65%{transform:rotate(-62deg) translateY(-6px)}}
+@keyframes vvwink{30%,60%{transform:scaleY(.12)}40%{transform:scaleY(.12)}}
+@keyframes vvkiss{20%{opacity:1;transform:scale(.6)}to{opacity:0;transform:translate(14px,-38px) scale(1.5)}}
+@keyframes vvj1{50%{transform:translate(34px,-70px)}to{transform:translate(68px,0)}}
+@keyframes vvj2{50%{transform:translate(34px,70px)}to{transform:none}}
+@keyframes vvj3{50%{transform:translate(-34px,-70px)}to{transform:translate(-68px,0)}}
+.vvpop{position:fixed;z-index:83;pointer-events:none;translate:-50% -50%;animation:vvpop 1.25s cubic-bezier(.3,1.4,.5,1) both}
+.vvpop svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px #000a)}
+@keyframes vvpop{0%{transform:scale(.3);opacity:0}25%{transform:translateY(-45%) scale(1.25);opacity:1}75%{transform:translateY(-55%) scale(1.15);opacity:1}100%{transform:translateY(-95%) scale(.7);opacity:0}}
+/* drago */
+#drago{position:fixed;z-index:84;display:none;width:var(--dw,74px);translate:-50% -50%;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 6px #0009)}
+.sup-drago #drago{display:block}
+.sup-drago:has(#duel.on:not(.play)) #drago{display:none}
+body.suptry #drago{display:block;z-index:89}
+#drago svg{width:100%;height:auto;overflow:visible}
+#drago .dg-all{animation:dgbob 2.4s ease-in-out infinite}
+@keyframes dgbob{50%{transform:translateY(-4px)}}
+.dg-wing{transform-origin:60px 50px;animation:dgwing 1.3s ease-in-out infinite}
+@keyframes dgwing{50%{transform:rotate(16deg) scaleY(.8)}}
+.dg-tail{transform-origin:74px 74px;animation:dgtail 1.9s ease-in-out infinite}
+@keyframes dgtail{50%{transform:rotate(10deg)}}
+.dg-shut,.dg-z,.dg-fire{display:none}
+.sleep .dg-eye{display:none}.sleep .dg-shut,.sleep .dg-z{display:block}
+.sleep .dg-wing,.sleep .dg-tail{animation-play-state:paused}
+.sleep .dg-head{transform:translate(4px,12px) rotate(-8deg)}
+.dg-z{animation:dgz 2s ease-in-out infinite}
+@keyframes dgz{0%{opacity:0;transform:none}50%{opacity:1}to{opacity:0;transform:translate(-8px,-14px)}}
+.fire .dg-fire{display:block;transform-origin:14px 46px;animation:dgfire .16s linear infinite alternate}
+@keyframes dgfire{from{transform:scale(.8)}to{transform:scale(1.15)}}
+.dg-egg{transform-origin:50px 96px;animation:dgegg 2.6s ease-in-out infinite}
+@keyframes dgegg{0%,60%,100%{transform:none}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
+.dtip{position:absolute;left:50%;bottom:102%;translate:-50% 0;width:max-content;max-width:190px;padding:7px 11px;border-radius:12px;background:#000d;border:1px solid #ffd23f;font-size:13px;text-align:center;display:none}
+.dtip b{display:block;color:#ffe066}
+.tipon .dtip{display:block}
+.dflame{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;z-index:84;pointer-events:none;background:radial-gradient(#fff7c2,#ffb300 40%,#ff3d00 70%,transparent);box-shadow:0 0 22px #ff7a00}
+.dmega{position:fixed;inset:0;z-index:83;pointer-events:none;background:radial-gradient(60% 90% at 20% 110%,#ffd23fdd,#ff5a00aa 45%,transparent 72%),radial-gradient(60% 100% at 78% 112%,#ffb300dd,#ff3d00aa 45%,transparent 72%),radial-gradient(70% 70% at 50% 115%,#fff7c2,#ff7a00bb 50%,transparent 75%);animation:dmega 1.9s ease-out both}
+@keyframes dmega{0%{transform:translateY(70%);opacity:0}25%,60%{transform:none;opacity:1}40%{transform:scaleY(1.08)}100%{transform:translateY(50%);opacity:0}}
+/* chat e faccine */
+.chatb{justify-self:center;margin:0 auto;min-height:42px}
+.friendbtn.chatb .hcount{position:static;margin-left:2px}
+.chatl .hcount{display:inline-block;min-width:18px;height:18px;margin-left:4px;padding:0 5px;font-size:11px;line-height:18px;text-decoration:none}
+.chatl .hcount:empty{display:none}
+#chatList{height:min(46vh,380px);overflow:auto;display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:14px;background:#0004;user-select:text;-webkit-user-select:text}
+.cm{align-self:flex-start;max-width:84%;padding:7px 12px;border-radius:14px 14px 14px 4px;background:#ffffff1c;overflow-wrap:anywhere;font-size:17px}
+.cm b{display:block;font-size:13px}
+.cm.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:#1f7a4d}
+.cm button{float:right;margin:0 0 0 8px;color:#ffb3b3;font-weight:900}
+.chatq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chatq button{width:42px;height:42px;border-radius:12px;background:#ffffff18;font-size:22px}
+#chatPeek{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));translate:-50% 0;z-index:89;display:none;max-width:88vw;padding:10px 16px;border-radius:16px;background:linear-gradient(#173d66,#0b2340);border:1px solid #7fe0ff88;color:#fff;font-size:16px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 10px 26px #0009}
+#chatPeek.on{display:block;animation:dlgIn .3s}
+.duleft{display:grid;gap:6px;align-content:start;flex:none}
+#duEmoB{font-size:25px}
+#duEmo{position:absolute;left:10px;top:max(116px,calc(env(safe-area-inset-top) + 112px));z-index:8;display:none;grid-template-columns:repeat(4,52px);gap:8px;padding:10px;border-radius:18px;background:#0b2340f5;border:2px solid #7fe0ff88}
+#duEmo.on{display:grid}
+#duEmo button{height:52px;border-radius:14px;background:#ffffff18;font-size:30px}
+.emofly{position:fixed;z-index:84;font-size:60px;line-height:1;pointer-events:none;translate:-50% -50%;filter:drop-shadow(0 4px 6px #000a)}
 /* ---------- tutorial e segnalazioni ---------- */
 .homelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
 .homelinks .friendbtn{min-height:42px}
@@ -951,7 +1057,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
           <b id="dealerName"></b>
           <button class="big gold" id="drawBtn" disabled>Estrai carta</button>
           <button class="autobtn" id="autoBtn" aria-pressed="false"><span class="ai"></span><span id="autoTxt">Automatico: spento</span></button>
-          <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button><button class="linkbtn" id="scoreBtn">Classifica</button></div>
+          <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button><button class="linkbtn" id="scoreBtn">Classifica</button><button class="linkbtn chatl" data-chat>Chat<b class="hcount" data-chatn></b></button></div>
         </div>
       </div>
       <button class="panel tabmini" id="tabMiniBox" aria-label="Apri il tabellone"><h4>Tabellone <small id="tabMiniNote"></small></h4><div class="tbl" id="tabMini"></div></button>
@@ -994,18 +1100,22 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <div id="duSetup"><div class="mpbox" id="duBox"></div></div>
   <div id="duGame">
     <div class="dutop">
-      <button class="panel round" id="duExit" aria-label="Esci dalla sfida" title="Esci dalla sfida"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="duleft">
+        <button class="panel round" id="duExit" aria-label="Esci dalla sfida" title="Esci dalla sfida"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="panel round" id="duEmoB" aria-label="Manda una faccina" title="Manda una faccina">😀</button>
+      </div>
       <div class="panel duopp"><div class="duname" id="duOppName"></div><div class="hp" id="duOppHp"><i></i><span></span></div><div class="dumini" id="duOppGrid"></div></div>
     </div>
     <div class="panel dumid"><div class="ducur" id="duCur"></div><div class="duinfo"><b id="duCount"></b><div class="dutimer"><i id="duTimer"></i></div><small id="duHint"></small></div><div id="duNext"></div></div>
     <div class="panel dume"><div class="duname" id="duMyName"></div><div class="hp" id="duMyHp"><i></i><span></span></div><button id="duPw" hidden></button></div>
     <div class="duwrap" id="duWrap"><div class="duboard" id="duBoard"></div></div>
   </div>
-  <div class="duend" id="duEnd"><div class="rays"></div><div class="box"><h2 id="duEndT"></h2><p id="duEndP"></p><div class="row2"><button class="big gold" id="duAgain">Rivincita</button><button class="big ghost" id="duMenu">Menu</button></div></div></div>
+  <div class="duend" id="duEnd"><div class="rays"></div><div class="box"><h2 id="duEndT"></h2><p id="duEndP"></p><div class="row2"><button class="big gold" id="duAgain">Rivincita</button><button class="big ghost" id="duMenu">Menu</button></div><div id="duChatB"><button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button></div></div></div>
   <div id="duCd"></div>
   <div id="duPwB"></div>
+  <div id="duEmo" translate="no"></div>
 </div>
-<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
+<div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
   <p class="shopacc" id="shopAcc"></p>
@@ -1078,8 +1188,17 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <div class="row2"><button class="big ghost" id="fbClose">Chiudi</button><button class="big gold" id="fbSend">Invia</button></div>
 </div></div>
 <div id="inboxSheet" class="modal" role="dialog" aria-modal="true" aria-label="Segnalazioni"><div class="dlg friendsdlg"><h3>Segnalazioni</h3><div class="flist" id="inboxList"></div><button class="big ghost" id="inboxClose">Chiudi</button></div></div>
+<div id="chatSheet" class="modal" role="dialog" aria-modal="true" aria-label="Chat"><div class="dlg friendsdlg">
+  <h3>Chat</h3>
+  <div id="chatList" role="log"></div>
+  <div class="chatq" id="chatQ" translate="no"></div>
+  <div class="joinrow"><input id="chatIn" maxlength="200" autocomplete="off" placeholder="Scrivi un messaggio…" aria-label="Scrivi un messaggio…"><button class="big gold" id="chatSend">Invia</button></div>
+  <button class="big ghost" id="chatClose">Chiudi</button>
+</div></div>
+<button id="chatPeek" data-chat></button>
+<div id="supFx" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></div>
+<div id="drago" role="button" aria-label="Drago compagno"></div>
 <div id="dbgSheet" class="modal" role="dialog" aria-modal="true" aria-label="Debug"><div class="dlg dbgdlg"><h3>Debug</h3><pre id="dbgOut"></pre><div class="row2"><button class="big gold" id="dbgCopy">Copia tutto</button><button class="big ghost" id="dbgClear">Cancella errori</button></div><button class="big ghost" id="dbgClose">Chiudi</button></div></div>
-<div id="king" aria-hidden="true"></div>
 <button id="dbgBtn" aria-label="Debug" title="Debug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="6" ry="7" fill="#ff5e5b" stroke="#4a0010" stroke-width="1.4"/><circle cx="12" cy="6.5" r="3.2" fill="#222"/><path d="M12 8v13M6 11H2M6 15H2M6 19l-3 2M18 11h4M18 15h4M18 19l3 2M10 4 8 1M14 4l2-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
@@ -1178,8 +1297,18 @@ const DECKS = {
   deco:     {paper:["#15171c","#23262e"], edge:"#c9a14a", ink:{hearts:"#ff5a6e", diamonds:"#ff5a6e", clubs:"#f2c14e", spades:"#f2c14e"}, font:"Limelight,Georgia,serif", fw:400, rk:.95, suits:"classic", frame:"deco", dark:true},
   neon:     {paper:["#0b0b18","#15153a"], edge:"#2de2e6", ink:{hearts:"#ff2bd6", diamonds:"#ffb31a", clubs:"#2de2e6", spades:"#7dff6a"}, font:"Orbitron,sans-serif", fw:900, rk:.82, suits:"neon", frame:"neon", dark:true},
   cristallo:{paper:["#f2fbff","#b9dcff"], edge:"#7fb7e6", ink:{hearts:"#d4145a", diamonds:"#7b2cff", clubs:"#0b6e8a", spades:"#1b2a4a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"crystal"},
-  reale:    {paper:["#17120a","#2b2010"], edge:"#f2c14e", ink:{hearts:"#ff5577", diamonds:"#ff5577", clubs:"#ffd54a", spades:"#ffd54a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"gold", dark:true}
+  reale:    {paper:["#17120a","#2b2010"], edge:"#f2c14e", ink:{hearts:"#ff5577", diamonds:"#ff5577", clubs:"#ffd54a", spades:"#ffd54a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"gold", dark:true},
+  cosmo:    {paper:["#24115e","#070318"], edge:"#a08cff", ink:{hearts:"#ff7ad0", diamonds:"#ffc27a", clubs:"#74ecff", spades:"#d6c8ff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"cosmo", dark:true},
+  palazzo:  {paper:["#fff6cf","#dcae45"], edge:"#7a4a0c", ink:{hearts:"#8e0b1f", diamonds:"#8e0b1f", clubs:"#2a1506", spades:"#2a1506"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"palazzo"},
+  vivo:     {paper:["#fffdf6","#f0e6d0"], edge:"#c9a14a", ink:{hearts:"#d4213b", diamonds:"#e0651a", clubs:"#15803d", spades:"#26306e"}, font:"Playfair Display,Georgia,serif", fw:900, rk:1, suits:"vivo", frame:"classic"}
 };
+// figure del Mazzo Vivo, disegnate in un riquadro 100x120
+const FIG = {
+  K: c => `<path d="M12 120q4-42 38-44 34 2 38 44z" fill="${c}"/><path d="M42 78h16v42H42z" fill="url(#goldG)"/><circle cx="50" cy="50" r="21" fill="#f6cfa4"/><path d="M29 50q0 38 21 38t21-38q-7 11-21 10-14 1-21-10z" fill="#8a5a2c"/><path d="M44 66q6 4 12 0" stroke="#7a1f1f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="42" cy="47" r="3" fill="#222"/><circle cx="58" cy="47" r="3" fill="#222"/><path d="M28 36 23 12l14 10L50 5l13 17 14-10-5 24z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="2.5" stroke-linejoin="round"/><g class="vv-sword" style="transform-origin:84px 102px"><path d="M84 100V46l5-8 5 8v54z" transform="translate(-5 0)" fill="#e8eef7" stroke="#59657a" stroke-width="2"/><path d="M72 98h24" stroke="#c98a00" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="106" r="7" fill="#f6cfa4"/></g>`,
+  Q: c => `<path d="M22 100q-8-70 28-72 36 2 28 72z" fill="#7a3b12"/><path d="M12 120q6-38 38-40 32 2 38 40z" fill="${c}"/><path d="M36 82q14 14 28 0" fill="none" stroke="url(#goldG)" stroke-width="5"/><circle cx="50" cy="52" r="20" fill="#fbd9b5"/><circle cx="38" cy="60" r="4" fill="#ff9aa8" opacity=".7"/><circle cx="62" cy="60" r="4" fill="#ff9aa8" opacity=".7"/><ellipse cx="42" cy="50" rx="3" ry="4" fill="#222"/><g class="vv-wink" style="transform-origin:58px 50px"><ellipse cx="58" cy="50" rx="3" ry="4" fill="#222"/></g><path d="M43 63q7 6 14 0" fill="#d4213b"/><path d="M30 34q0-16 8-20 6 8 12-6 6 14 12 6 8 4 8 20z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="2.5" stroke-linejoin="round"/><g class="vv-kiss" style="transform-origin:72px 60px"><path d="M72 66c-7-5-10-9-10-13 0-6 8-7 10-2 2-5 10-4 10 2 0 4-3 8-10 13z" fill="#ff2a55"/></g>`,
+  J: c => `<path d="M14 120q4-38 36-40 32 2 36 40z" fill="${c}"/><path d="M50 80v40" stroke="url(#goldG)" stroke-width="6"/><circle cx="50" cy="56" r="20" fill="#f6cfa4"/><circle cx="43" cy="54" r="3" fill="#222"/><circle cx="57" cy="54" r="3" fill="#222"/><path d="M42 65q8 7 16 0" stroke="#7a1f1f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 44q4-22 28-24 22 2 24 24z" fill="${c}" stroke="#7a4a0c" stroke-width="2"/><path d="M22 44h56" stroke="url(#goldG)" stroke-width="6" stroke-linecap="round"/><path d="M68 30q18-12 14-28-12 6-18 26z" fill="#ffd23f"/><circle class="vv-b1" cx="16" cy="78" r="6" fill="#ff5e5b"/><circle class="vv-b2" cx="50" cy="8" r="6" fill="#4dc3ff"/><circle class="vv-b3" cx="84" cy="78" r="6" fill="#8ef03c"/>`
+};
+const figS = (r, col, x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w*1.2}" viewBox="0 0 100 120" overflow="visible">${FIG[r](col)}</svg>`;
 let DSTYLE = {...DECKS.classic, id:"f-classico"};
 function deckOf(it){
   const base = DECKS[it?.deck || "classic"] || DECKS.classic;
@@ -1193,6 +1322,7 @@ function pipS(st, s, x, y, z, flip){
     case "gem":   return u(`fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"`) + u(`fill="url(#gemShine)"`);
     case "neon":  return u(`fill="none" stroke="${col}" stroke-width="9" filter="url(#neonGlow)"`) + u(`fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"`);
     case "comic": return u(`fill="${col}" stroke="#111" stroke-width="11" paint-order="stroke" stroke-linejoin="round"`);
+    case "vivo":  return `<g class="vv vv-${s}" style="transform-origin:${x}px ${y}px">${u(`fill="${col}"`)}</g>`;
     default:      return u(`fill="${col}"`);
   }
 }
@@ -1230,6 +1360,19 @@ function paperS(st, col){
       under = `<rect x="10" y="10" width="230" height="330" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2"/>`;
       over = `<path d="M20 330 L230 40 L230 92 L64 330z" fill="#fff" opacity=".16"/><path d="M30 118 L118 22 L140 22 L44 128z" fill="#fff" opacity=".24"/>`;
       break;
+    case "cosmo": {
+      const rnd = lcg(7); let dots = "";
+      for(let i=0;i<46;i++) dots += `<circle cx="${(10 + rnd()*230).toFixed(0)}" cy="${(10 + rnd()*330).toFixed(0)}" r="${(.6 + rnd()*2).toFixed(1)}" fill="#fff" opacity="${(.3 + rnd()*.6).toFixed(2)}"/>`;
+      defs += `<radialGradient id="${P}a"><stop offset="0" stop-color="#ff5ecb" stop-opacity=".5"/><stop offset="1" stop-color="#ff5ecb" stop-opacity="0"/></radialGradient><radialGradient id="${P}b"><stop offset="0" stop-color="#37b6ff" stop-opacity=".5"/><stop offset="1" stop-color="#37b6ff" stop-opacity="0"/></radialGradient>`;
+      under = `<ellipse cx="190" cy="90" rx="110" ry="80" fill="url(#${P}a)"/><ellipse cx="60" cy="270" rx="110" ry="90" fill="url(#${P}b)"/>${dots}<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="#c9bcff" stroke-opacity=".8" stroke-width="2.5"/>`;
+      over = `<path d="M10 290 L190 10 L236 10 L56 290z" fill="#fff" opacity=".08"/>`;
+      break;
+    }
+    case "palazzo": {
+      const q = `<path d="M22 60V22h38M22 48q18-4 14-14-4-8-10-2M48 22q-4 18-14 14" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round"/>`;
+      under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="#7a4a0c" stroke-width="4"/><rect x="15" y="15" width="220" height="320" rx="9" fill="none" stroke="#fffbe0" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${q}</g><g transform="translate(0 350) scale(1 -1)">${q}</g>`;
+      break;
+    }
     case "gold": {
       const gem = y => `<path d="M125 ${y-7} l7 7 -7 7 -7 -7z" fill="url(#goldG)"/>`;
       under = `<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="url(#goldG)" stroke-width="3"/><rect x="16" y="16" width="218" height="318" rx="9" fill="none" stroke="#f2c14e" stroke-opacity=".5" stroke-width="1"/>${gem(9)}${gem(341)}`;
@@ -1260,6 +1403,7 @@ function facePanel(st, s){
 }
 function faceArtS(st, r, s, col){
   const p = facePanel(st, s);
+  if(st.suits === "vivo") return `<rect x="52" y="40" width="146" height="270" rx="14" fill="${p.fill}" stroke="${p.stroke}" stroke-width="4"/>${figS(r, col, 56, 86, 138)}${pipS(st, s, 125, 282, 36)}`;
   return `<rect x="52" y="40" width="146" height="270" rx="${st.frame === "pixel" ? 2 : 14}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="4"${st.frame === "neon" ? ` filter="url(#neonGlow)"` : ""}/>` +
     `<rect x="60" y="48" width="130" height="254" rx="${st.frame === "pixel" ? 2 : 10}" fill="none" stroke="${st.dark ? st.edge : "#c9a14a"}" stroke-opacity=".55" stroke-width="1.5"/>` +
     crownS(r, col) + rankText(st, r, 125, 230, 112, col) + pipS(st, s, 125, 270, 40);
@@ -1275,7 +1419,7 @@ function bigCardSVG(name, st = DSTYLE){
     `<path d="M160 96 154 50l24 20 22-34 22 34 24-20-6 46z" fill="url(#goldG)" stroke="#7a4a0c" stroke-width="4" stroke-linejoin="round" transform="translate(-14 0) scale(.95)"/>` : "";
   return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${frame}` +
     rankText(st, r, ten ? 14 : 24, 132, ten ? 108 : 132, col, "start") +
-    pipS(st, s, 68, 186, 84) + pipS(st, s, 166, 268, 124) + pp.over + `</svg>`;
+    pipS(st, s, 68, 186, 84) + (face && st.suits === "vivo" ? figS(r, col, 92, 150, 148) : pipS(st, s, 166, 268, 124)) + pp.over + `</svg>`;
 }
 function cardSVG(name, big, st = DSTYLE){
   if(big) return bigCardSVG(name, st);
@@ -1389,7 +1533,11 @@ const SFX = {
     for(let i=0;i<34;i++) tone(2300+Math.random()*2800,t+1.1+i*.065+Math.random()*.03,.16,{vol:.045,rev:1});
   }
 };
-function play(name,arg){ if(!unlocked || muted) return; try{ ac(); SFX[name](AC.currentTime+.01,arg); }catch(e){} }
+function play(name,arg){
+  try{ supEvent(name); }catch(e){}
+  if(!unlocked || muted) return;
+  try{ ac(); SFX[name](AC.currentTime+.01,arg); supSound(name, AC.currentTime+.01); }catch(e){}
+}
 const unlock = () => { if(unlocked) return; unlocked = true; try{ ac(); }catch(e){} };
 addEventListener("pointerdown", unlock, {capture:true});
 addEventListener("keydown", unlock, {capture:true});
@@ -1657,7 +1805,7 @@ function triggerZubbio(){
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = "";
   $("zw").innerHTML = [..."ZUBBIO"].map((ch,i) => `<span class="lay" style="--i:${i}"><span class="s">${ch}</span><span class="f">${ch}</span></span>`).join("");
   $("zubbio").classList.add("on"); $("toast").classList.remove("on");
-  play("zubbio");
+  play("zubbio"); dragoWin();
   burst(innerWidth/2, innerHeight/2, 160);
   runFx();
   setTimeout(() => zubbioReady = true, 1200);
@@ -1678,6 +1826,7 @@ function nextBanner(){
   bn.innerHTML = `<div class="bn"><div class="rays"></div>${crown}<div class="bt lay" style="--g:linear-gradient(${c.g})"><span class="s">${c.t}</span><span class="f">${c.t}</span></div><div class="bs">${c.s}</div></div>`;
   bn.className = ""; void bn.offsetWidth; bn.className = "show";
   play("point", c.l);
+  supCombo(RULES.filter(r => r[1] === k).map(r => r[2]()).filter(Boolean).flat().map(i => cardEls[i]));
   burst(innerWidth/2, innerHeight*.45, 50 + c.l*30);
   bannerTimer = setTimeout(() => { bn.className = "hide"; bannerTimer = setTimeout(nextBanner, 330); }, 1350 + c.l*180);
 }
@@ -1760,7 +1909,7 @@ function dialog(title,msg,btns){
   });
   $("dialog").classList.add("on"); $("dB").lastElementChild.focus();
 }
-addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
+addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet","chatSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
 
 /* ============ MULTIGIOCATORE ============ */
 // Dati del progetto Firebase (non sono segreti: identificano solo il database del gioco)
@@ -1868,7 +2017,7 @@ function goHome(){ location.replace(location.pathname + location.search); }
 function mpRender(html){ $("mpBox").innerHTML = html; }
 function mpError(msg){ const e = $("mpErr"); if(e) e.textContent = msg; }
 
-function startSingle(){ MODE = "single"; showScreen(null); deal(); howFirst("single"); }
+function startSingle(){ MODE = "single"; showScreen(null); renderDrago(); deal(); howFirst("single"); }
 
 async function startMulti(code){
   MODE = "lobby"; MP.inviteCode = code;
@@ -1979,7 +2128,7 @@ const playersSorted = room => Object.entries(room.players || {}).filter(([,p]) =
 const hostOf = room => { const ps = playersSorted(room); const on = ps.find(([,p]) => p.online !== false); return (on || ps[0] || [null])[0]; };
 
 function onRoom(room){
-  MP.room = room;
+  MP.room = room; chatSync(room, MP.code);
   if(!room || !room.players || !room.players[PID] || !room.players[PID].name){
     exitGameUI(); showScreen("mpScreen");
     mpRender(`<h2>Partita chiusa</h2><p>${room ? "Non fai più parte di questa partita." : "Questa partita non esiste più."}</p><button class="big ghost" data-act="home">Torna al menu</button>`);
@@ -2040,6 +2189,7 @@ function renderLobby(room){
       <button class="big ghost" data-act="share">Copia il link</button>
     </div>
     <p class="note" id="shareMsg"></p>
+    <button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button>
     <h4>Modalità e giri</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
@@ -2053,7 +2203,7 @@ function renderLobby(room){
       : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
     <button class="big ghost" data-act="shop">Negozio · <span class="wallet"></span></button>
     <button class="big ghost" data-act="leave">Esci</button>`);
-  renderWallets(); howFirst(punti ? "punti" : "mp");
+  renderWallets(); chatCount(); howFirst(punti ? "punti" : "mp");
 }
 
 // gli inviti usano sempre l'indirizzo bello del gioco (tranne nelle prove locali)
@@ -2122,9 +2272,8 @@ function enterGameUI(room){
     MP.startedAt = room.startedAt; MP.round = null; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false;
     MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
     zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
-    if(room.status === "playing" && (room.game?.round || 1) === 1 && !room.game?.n) kingShow((room.order || []).map(id => room.players?.[id]).filter(p => p?.look?.e).map(p => p.name), "entra");
   }
-  if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
+  if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); renderDrago(); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
   const f = room.players[PID].folder;
   if(f !== MP.myFolder){ MP.myFolder = f; MP.round = null; loadFolder(f); syncCards(); renderTags(); }
 }
@@ -2537,14 +2686,13 @@ function showEnd(room){
       recordGame("mp", wonE ? "win" : "lose", "mp:" + rk).then(h => { if(MP.rk?.key === rk){ MP.rk.html = h; if($("endRk")) $("endRk").innerHTML = h; } });
     }
     $("endWho").innerHTML += `<span class="rkline" id="endRk">${MP.rk.html}</span>`;
-    if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt);
+    if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt).then(ok => { if(ok && wonE) dragoWin(); });
   }
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano zubbini nel salvadanaio` : `Hai vinto ${L.won[PID] || 0} ${ZUB(L.won[PID] || 0)}`}: spendili nel negozio!</small>`;
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
-  if(manyE && top[0]?.pts > 0) kingShow(top.filter(r => r.p.look?.e).map(r => r.p.name), "vince");
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
   $("pokeno").classList.remove("on"); $("drawnSheet").classList.remove("on");
   $("endZw").innerHTML = [..."ZUBBIO"].map((ch,i) => `<span class="lay" style="--i:${i}"><span class="s">${ch}</span><span class="f">${ch}</span></span>`).join("");
@@ -2593,7 +2741,7 @@ $("mpBox").addEventListener("keydown", e => {
 });
 $("goSingle").onclick = startSingle;
 // gioco singolo: freccia per tornare al menu (la partita resta salvata)
-$("homeBtn").onclick = () => { play("click"); document.body.classList.remove("drawer"); MODE = "home"; showScreen("home"); };
+$("homeBtn").onclick = () => { play("click"); document.body.classList.remove("drawer"); queue = []; MODE = "home"; showScreen("home"); };
 // telefono: ☰ apre traguardi e storico (o la classifica nel multigiocatore)
 const toggleDrawer = on => { document.body.classList.toggle("drawer", on); play("click"); };
 $("infoBtn").onclick = () => toggleDrawer(!document.body.classList.contains("drawer"));
@@ -2729,27 +2877,31 @@ SHOP_ITEMS.poteri = {title:"Poteri", items:[
   {id:"p-scudo", name:"Scudo", price:15000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<path d="M12 1.5l9 3v7c0 6-4 9.5-9 11-5-1.500-9-5-9-11v-7z" fill="#3d8bff" stroke="#0b2a66" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4.500v15c3.500-1.400 6-4 6-8v-5z" fill="#8fc2ff"/><path d="M8 11.500l3 3 5-5.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`},
   {id:"p-occasione", name:"Seconda occasione", price:12000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<circle cx="12" cy="12" r="10.500" fill="#1fae5b" stroke="#07401e" stroke-width="1.400"/><path d="M17 9a6 6 0 1 0 1 4.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4.800V9.500h-4.700" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`}
 ]};
-// super leggendario: si può comprare solo con tutti i cosmetici
-const CROWN = `<path d="M8 62 2 14l26 22L50 4l22 32 26-22-6 48z" fill="url(#goldG)" stroke="#4a2000" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="44" r="7" fill="#d7263d"/><circle cx="26" cy="49" r="4" fill="#4de8ff"/><circle cx="74" cy="49" r="4" fill="#4de8ff"/>`;
-SHOP_ITEMS.entrata = {title:"Entrata", seen:true, items:[
-  {id:"e-re", name:"Entrata del Re", price:30000, rar:"s", all:true, desc:"Quando inizi una partita o una sfida, e quando vinci, a tutti appare la tua corona a tutto schermo. Si compra solo con tutti i cosmetici del negozio."},
-  {id:"e-nessuna", name:"Nessuna", price:0}
+// super leggendari: servono tutti i cosmetici, e ognuno si sblocca comprando quello prima. Li vede solo chi li ha.
+SHOP_ITEMS.super = {title:"Super leggendari", items:[
+  {id:"s-cosmo", name:"Dimensione Cosmica", price:30000, rar:"s", all:true, desc:"Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione."},
+  {id:"s-drago", name:"Drago compagno", price:40000, rar:"s", all:true, need:"s-cosmo", desc:"Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!"},
+  {id:"s-palazzo", name:"Palazzo d'Oro", price:50000, rar:"s", all:true, need:"s-drago", desc:"Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci."},
+  {id:"s-vivo", name:"Mazzo Vivo", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"Le carte prendono vita: i Re alzano la spada, le Donne fanno l'occhiolino, i Jack fanno i giocolieri e ogni carta girata fa la sua scenetta."}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
-const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno", entrata:"e-nessuna"};
-const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","entrata"].includes(CAT_OF[it.id]));
+const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
+const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","super"].includes(CAT_OF[it.id]));
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
-  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null};
+  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, dragoW: +s.dragoW || 0};
 }catch(e){}
 // account: nome + codice di 4 cifre; i dati stanno sul server, così si ritrovano su ogni dispositivo
 const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 const owns = it => it.price === 0 || shop.owned.includes(it.id);
 const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
+// equipaggia o toglie un super leggendario: Cosmica e Palazzo cambiano tutta la scena, quindi uno alla volta
+const supSet = (eq, id, on) => { eq[id] = on ? 1 : null; if(on && id === "s-cosmo") eq["s-palazzo"] = null; if(on && id === "s-palazzo") eq["s-cosmo"] = null; return eq; };
+const supOk = (it, has) => COSMETICI.every(c => has(c.id)) && (!it.need || has(it.need));
 let shopTab = "fronte";
 
 const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#fff3b8" stroke-width="1.2"/><path d="M8.6 8.2h6.8l-6.8 7.6h6.8" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2759,7 +2911,7 @@ function renderWallets(){
 }
 
 // nome con colore e distintivo, come lo vedono tutti
-const lookOf = () => ({e: shop.equipped.entrata === "e-re" && shop.owned.includes("e-re") ? 1 : null, c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
+const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
 // amministratore: solo l'account franky (dopo l'accesso con il suo codice)
 const ADMIN = "franky";
 // FRANKY è il capo: può nominare altri admin. Gli admin regalano, cacciano dalle stanze e vedono il debug.
@@ -2847,15 +2999,20 @@ const backSVG = (b, P) => `<svg viewBox="0 0 250 350" aria-hidden="true">${backI
 
 function applyTheme(){
   const eq = shop.equipped, root = document.documentElement.style;
-  const t = ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
+  const t = SUP_T[supScene()] || ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
+  document.body.classList.toggle("sup-cosmo", supOn("s-cosmo")); document.body.classList.toggle("sup-palazzo", supOn("s-palazzo")); document.body.classList.toggle("sup-drago", supOn("s-drago"));
+  const gold = SUP_T[supScene()]?.gold;
+  ["--gold-l","--gold","--gold-d"].forEach((k,i) => gold ? root.setProperty(k, gold[i]) : root.removeProperty(k));
   ["bg1","bg2","bg3"].forEach((k,i) => root.setProperty("--" + k, t.bg[i]));
   ["f1","f2","f3"].forEach((k,i) => root.setProperty("--" + k, t.felt[i]));
   if(t.tableBg) root.setProperty("--tableBg", t.tableBg); else root.removeProperty("--tableBg");
   document.body.classList.toggle("anim-aurora", t.anim === "aurora");
   document.body.classList.toggle("anim-twinkle", t.anim === "twinkle");
-  const b = ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
+  const b = SUP_T[supScene()]?.back || ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
   if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
-  setDeck(deckOf(ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"]));
+  const sd = supOn("s-vivo") ? "vivo" : supScene();
+  setDeck(deckOf(sd ? {deck: sd, id: "sup-" + sd} : ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"]));
+  renderDrago();
   const x = ALL_ITEMS[eq.effetti] || ALL_ITEMS["x-coriandoli"];
   FXSTYLE = {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
   renderWallets();
@@ -2864,6 +3021,7 @@ function applyTheme(){
 
 // effetto quando giri una carta (dal negozio, categoria "Girata carte")
 function flipFX(el, it){
+  if(el && !it) supFlip(el);
   it = it || ALL_ITEMS[shop.equipped.girata];
   if(!el || !it || it.id === "g-classica" || RM.matches) return;
   if(it.spin){ el.classList.remove("lift","spin"); void el.offsetWidth; el.classList.add("spin"); setTimeout(() => el.classList.remove("spin"), 800); }
@@ -2879,7 +3037,11 @@ function flipFX(el, it){
 // anteprime degli oggetti, disegnate con i loro colori
 function preview(cat, it){
   if(cat === "poteri") return `<div class="robotpv"><svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg><span class="${it.duel ? "sm" : ""}">${it.tag}</span></div>`;
-  if(cat === "entrata") return it.all ? `<div class="kingpv"><svg viewBox="0 0 100 70" aria-hidden="true">${CROWN}</svg><span class="nm-gold" translate="no">${esc(myName())}</span></div>` : `<div class="badgepv">${nameHTML(myName(), lookOf())}</div>`;
+  if(cat === "super"){
+    if(it.id === "s-drago") return `<div class="suppv">${dragoSVG(2)}</div>`;
+    const st = deckOf({deck: it.id.slice(2), id: "sup" + it.id});
+    return `<div class="suppv pv-${it.id.slice(2)}"><div class="decks aa">${cardSVG("card_hearts_K", false, st)}${cardSVG("card_spades_Q", false, st)}${cardSVG("card_clubs_J", false, st)}</div></div>`;
+  }
   if(cat === "tavolo"){
     const bg = it.tableBg || `radial-gradient(ellipse at 50% 40%,${it.bg[0]},${it.bg[1]} 55%,${it.bg[2]})`;
     return `<div class="tpv ${it.anim === "aurora" ? "anim-aurora-pv" : ""}" style="background:${bg.replace(/"/g, "'")}"><div class="tfelt" style="background:radial-gradient(ellipse at 50% 35%,${it.felt[0]},${it.felt[1]} 55%,${it.felt[2]})"></div></div>`;
@@ -2908,9 +3070,10 @@ function renderShop(){
   const seen = SHOP_ITEMS[shopTab].seen ? `<p class="seenby">Questo lo vedono anche gli altri giocatori nelle partite online.</p>` : "";
   $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.map(it => {
-    const eq = shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
-    const miss = it.all && !own ? cosmMancanti() : 0;
-    const action = miss ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+    const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
+    const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
+    const action = miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
@@ -2934,14 +3097,15 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 90); }
 }
 function buy(it){
-  if(shop.coins < it.price || (it.all && cosmMancanti())) return;
+  if(shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
-      if(!cur || (cur.coins || 0) < it.price || (cur.owned && cur.owned[it.id]) || (it.all && COSMETICI.some(c => !cur.owned?.[c.id]))) return undefined;
+      if(!cur || (cur.coins || 0) < it.price || (cur.owned && cur.owned[it.id]) || (it.all && !supOk(it, id => !!cur.owned?.[id]))) return undefined;
       cur.coins = (cur.coins || 0) - it.price;
       cur.owned = {...(cur.owned || {}), [it.id]: true};
-      if(it.id !== "p-auto") cur.equipped = {...(cur.equipped || {}), [cat]: it.id};
+      if(it.all) cur.equipped = supSet({...(cur.equipped || {})}, it.id, true);
+      else if(it.id !== "p-auto") cur.equipped = {...(cur.equipped || {}), [cat]: it.id};
       return cur;
     }).then(r => {
       if(r.committed){ shop.coins = r.value.coins; shop.owned = Object.keys(r.value.owned || {}); shop.equipped = {...DEF_EQ, ...(r.value.equipped || {})}; applyTheme(); renderShop(); updateLook(); celebrateBuy(it.id); }
@@ -2951,18 +3115,20 @@ function buy(it){
   }
   shop.coins -= it.price;
   if(!shop.owned.includes(it.id)) shop.owned.push(it.id);
-  if(it.id === "p-auto"){ saveShop(); renderShop(); } else equip(it.id);
+  if(it.all){ supSet(shop.equipped, it.id, true); saveShop(); applyTheme(); renderShop(); }
+  else if(it.id === "p-auto"){ saveShop(); renderShop(); } else equip(it.id);
   celebrateBuy(it.id);
 }
 $("shop").addEventListener("click", e => {
   const acc = e.target.closest("[data-accopen]");
   if(acc){ openAccount(acc.dataset.accopen); return; }
   if(e.target.closest("[data-adm]")){ adminAddSelf(); return; }
-  const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try]");
+  const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try],[data-sup]");
   if(!t || t.disabled) return;
   if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); }
   else if(t.dataset.use){ play("lock"); equip(t.dataset.use); }
-  else if(t.dataset.try === "e-re") kingShow([myName()], "entra");
+  else if(t.dataset.sup) toggleSup(t.dataset.sup);
+  else if(ALL_ITEMS[t.dataset.try]?.all) supTry(t.dataset.try);
   else if(t.dataset.try && CAT_OF[t.dataset.try] === "girata"){
     const it = ALL_ITEMS[t.dataset.try], card = t.closest(".item").querySelector(".gdemo");
     if(card){ const down = !card.classList.contains("down"); card.classList.toggle("down", down); play(down ? "flip" : "unflip"); if(down) flipFX(card, it); }
@@ -3030,8 +3196,8 @@ const accError = e => /permission/i.test(String(e && (e.code || e.message)))
 function onProfile(p){
   if(!p || p.pinHash !== ACC.h){ logout(); return; }
   ACC.user = {name: p.name, admin: !!p.admin};
-  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null};
-  applyTheme();
+  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, dragoW: +p.dragoW || 0};
+  applyTheme(); refundKing(p);
   if($("shop").classList.contains("on")) renderShop();
   updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
@@ -3061,7 +3227,7 @@ async function createAccount(name, pin){
   const db = await ensureDb();
   const salt = Math.random().toString(36).slice(2, 12);
   const h = await sha256(u + ":" + pin + ":" + salt);
-  const prof = {name, salt, pinHash: h, coins: shop.coins, owned: Object.fromEntries(shop.owned.map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: {...(shop.chests || {})}, daily: shop.daily || null, created: Date.now()};
+  const prof = {name, salt, pinHash: h, coins: shop.coins, owned: Object.fromEntries(shop.owned.map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: {...(shop.chests || {})}, daily: shop.daily || null, dragoW: shop.dragoW || 0, created: Date.now()};
   const r = await db.tx(`users/${u}`, cur => cur ? undefined : prof);
   if(!r.committed) throw new Error("Questo nome è già usato: scegline un altro, oppure accedi");
   takeGuestShop();
@@ -3274,7 +3440,7 @@ function duName(){
 
 // --- partita (uguale contro il computer e online) ---
 function duelBegin(cfg){
-  $("howSheet").classList.remove("on");
+  $("howSheet").classList.remove("on"); $("chatSheet").classList.remove("on"); $("chatPeek").classList.remove("on"); $("duEmo").classList.remove("on");
   D.cpuT.forEach(clearTimeout);
   Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false, note:0});
   D.pw = D.mode === "online" && D.room?.nopw ? null : myPw();
@@ -3287,9 +3453,9 @@ function duelBegin(cfg){
   $("duel").classList.add("on", "play"); $("duEnd").className = "duend";
   D.small = null; sizeDuel();
   if(D.small === null){ D.small = false; buildDuelBoard(); }
+  renderDrago();
   renderDuel();
   clearInterval(D.timer); D.timer = setInterval(duelTick, 100); duelTick();
-  if(D.start - duelNow() > 1500) kingShow([D.me, D.opp].filter(p => p.look?.e).map(p => p.name), "entra");
 }
 function buildDuelBoard(){
   $("duBoard").innerHTML = D.me.cards.map((n,i) => `<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${cardName(n)}"><div class="inner"><div class="face front">${cardSVG(n, D.small)}</div><div class="face back">${BACK}</div></div></div>`).join("");
@@ -3386,6 +3552,7 @@ function duelScore(p){
   const label = parry ? "PARATO!" : `${fresh.map(id => potTitle(all[id].key)).join(" + ")} −${pts}`;
   if(p === D.me){
     fresh.forEach(id => all[id].hit.forEach(i => { const el = D.els[i]; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }));
+    supCombo(fresh.flatMap(id => all[id].hit).map(i => D.els[i]));
     flyDmg(label, D.els[12], $("duOppHp"));
     play("point", Math.min(3, Math.ceil(pts/3)));
     setTimeout(() => { bumpEl($("duOppHp")); play("chips", 4); }, 750);
@@ -3411,7 +3578,8 @@ function cpuPlan(n, cur){
   D.cpuT.push(setTimeout(() => {
     if(!D.on || D.over || D.n !== n) return;
     idx.forEach(k => D.opp.down[k] = true);
-    duelScore(D.opp); renderDuel();
+    const hp0 = hpOf(D.me); duelScore(D.opp); renderDuel();
+    if(hpOf(D.me) < hp0 && Math.random() < .5) setTimeout(() => showEmo([1,3,5][Math.floor(Math.random()*3)], false), 900);
   }, delay));
 }
 function duelCheckEnd(){
@@ -3439,7 +3607,7 @@ function duelFinish(again){
   D.result = res;
   const rw = res !== "win" ? null : D.mode === "cpu" ? {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}} : {coins: DUEL_WIN_ONLINE, chests: {epica: 1}};
   const got = rw && !D.paid && !(D.mode === "online" && duelRewarded(D.code + ":" + D.t0));
-  if(got){ D.paid = true; grant(rw, D.mode === "online" ? "duel:" + D.code + ":" + D.t0 : null); }
+  if(got){ D.paid = true; dragoWin(); grant(rw, D.mode === "online" ? "duel:" + D.code + ":" + D.t0 : null); }
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
   $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "");
@@ -3449,13 +3617,12 @@ function duelFinish(again){
     recordGame("du", res, "du:" + D.code + ":" + t0).then(h => { if(D.t0 === t0 && D.result === res && $("duRk")) $("duRk").innerHTML = h; });
   }
   duelAgainBtn();
-  const w = res === "win" ? D.me : res === "lose" ? D.opp : null;
-  if(w?.look?.e) kingShow([w.name], "vince");
   if(res === "win"){ play("zubbio"); burst(innerWidth/2, innerHeight*.4, 160); runFx(); }
   else if(res === "lose") play("pokeno");
   else play("point", 1);
 }
 function duelAgainBtn(){
+  $("duChatB").hidden = D.mode !== "online";
   const b = $("duAgain");
   if(D.mode === "cpu"){ b.disabled = false; b.textContent = "Rivincita"; return; }
   const host = duelIds(D.room)[0] === PID, two = duelIds(D.room).length === 2;
@@ -3537,14 +3704,14 @@ function duelEnter(code){
   pushPresence();
 }
 function onDuelRoom(room){
-  D.room = room;
+  D.room = room; chatSync(room, D.code);
   const ids = duelIds(room);
   if(!room || !room.players?.[PID]?.name){
     duelStop(); $("duel").classList.remove("play");
     $("duBox").innerHTML = `<h2>Sfida chiusa</h2><p>${room ? "Non fai più parte di questa sfida." : "Questa sfida non esiste più."}</p><button class="big ghost" data-du="home">Torna al menu</button>`;
     return;
   }
-  if(room.status !== "playing" || !room.t0){ duelStop(); $("duel").classList.remove("play"); $("duEnd").className = "duend"; renderDuelLobby(room, ids); return; }
+  if(room.status !== "playing" || !room.t0){ duelStop(); $("duel").classList.remove("play"); $("duEnd").className = "duend"; renderDuelLobby(room, ids); chatCount(); return; }
   const me = room.players[PID], oppId = ids.find(id => id !== PID), op = oppId && room.players[oppId];
   if(!me.folder){ duelStop(); $("duel").classList.remove("play"); $("duBox").innerHTML = `<h2>Sfida in corso</h2><p>Questi due stanno già giocando.</p><button class="big ghost" data-du="home">Torna al menu</button>`; return; }
   if(!op){
@@ -3554,8 +3721,10 @@ function onDuelRoom(room){
   if(room.t0 !== D.t0 || D.mode !== "online" || !D.me){
     duelBegin({mode:"online", cpu:null, t0:room.t0, iv:SPEEDS[room.speed ?? 1].iv, deck:room.deck, start:room.t0 + DUEL_CD,
       me:mkP(me.name, me.look, me.folder, me.down, me.err, me), opp:mkP(op.name, op.look, op.folder, op.down, op.err, op)});
+    D.emOpp = op.em || null;
     return;
   }
+  if(op.em && op.em !== D.emOpp){ D.emOpp = op.em; showEmo(+op.em.split("|")[1], false); }
   // mosse dell'avversario
   let changed = false;
   for(const k in (op.down || {})) if(!D.opp.down[k]){ D.opp.down[k] = true; changed = true; }
@@ -3583,6 +3752,7 @@ function renderDuelLobby(room, ids){
     ${ps.length < 2 ? `<a class="wa" href="https://wa.me/?text=${encodeURIComponent("Ti sfido a Zubbio, 1 contro 1! Entra qui: " + url)}" target="_blank" rel="noopener">Invia su WhatsApp</a>
     <button class="big ghost" data-du="share">Copia il link</button><p class="note" id="duShareMsg"></p>` : ""}
     <div class="duslots"><div class="duslot">${nameHTML(ps[0].name, ps[0].look, 1)}${frAddBtn(ids[0], ps[0])}${kickBtn(ids[0], "du")}</div><span class="vs">VS</span><div class="duslot ${ps[1] ? "" : "empty"}">${ps[1] ? nameHTML(ps[1].name, ps[1].look, 1) + frAddBtn(ids[1], ps[1]) + kickBtn(ids[1], "du") : "In attesa…"}</div></div>
+    <button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button>
     <h4>Velocità delle carte</h4>
     <div class="duspeed">${SPEEDS.map((s,i) => `<button data-du="speed" data-s="${i}" class="${sp === i ? "on" : ""}" ${host ? "" : "disabled"}>${s.name}<br><small>ogni ${String(s.iv/1000).replace(".", ",")} s</small></button>`).join("")}</div>
     ${host ? `<button class="lockb ${room.nopw ? "" : "on"}" data-du="nopw">${room.nopw ? "Poteri: spenti" : "Poteri: permessi"}</button>` : ""}
@@ -3626,17 +3796,6 @@ $("duBox").addEventListener("click", e => {
   const b = e.target.closest("[data-pw]"); if(b){ play("lock"); choosePw(b.dataset.pw); }
 });
 
-/* ============ ENTRATA DEL RE ============ */
-let kingT = null, kingLast = "";
-function kingShow(names, what){
-  names = names.slice(0, 3); if(!names.length) return;
-  const sig = what + names.join("|"); if(kingT && sig === kingLast) return;
-  const k = $("king"), many = names.length > 1;
-  k.innerHTML = `<div class="rays"></div><div class="kbox"><svg viewBox="0 0 100 70">${CROWN}</svg><div class="kn">${names.map(n => `<span class="nm-gold" translate="no">${esc(n)}</span>`).join("<em>e</em>")}</div><div class="ks">${what === "vince" ? (many ? "hanno vinto!" : "ha vinto!") : many ? "entrano in gioco!" : "entra in gioco!"}</div></div>`;
-  k.classList.remove("on"); void k.offsetWidth; k.classList.add("on"); kingLast = sig;
-  if(what !== "vince") play("zubbio");
-  clearTimeout(kingT); kingT = setTimeout(() => { k.classList.remove("on"); kingT = null; }, 2500);
-}
 // un link #CODICE di una sfida apre la sfida
 async function duelFromLink(code){
   MODE = "duel"; showScreen(null); $("duel").classList.add("on");
@@ -3692,7 +3851,7 @@ async function sendGift(kind){
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = "una " + CHESTS[k].name;
     } else {
-      const ids = kind === "all" ? Object.keys(ALL_ITEMS) : [$("giftItem").value];
+      const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all) : [$("giftItem").value];
       const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
@@ -3982,7 +4141,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19c";
+const BUILD = "2026-12-19d";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -4150,7 +4309,7 @@ function maybeDaily(){
 }
 
 // --- casse ---
-const POOL = () => Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","entrata"].includes(CAT_OF[it.id]));
+const POOL = () => Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","super"].includes(CAT_OF[it.id]));
 const CHEST_W = {comune:{c:55, r:30, e:12, l:3}, epica:{r:55, e:35, l:10}};
 const pickR = a => a[Math.floor(Math.random() * a.length)];
 const dupCoins = it => Math.max(15, Math.round(it.price * .4));
@@ -4371,6 +4530,8 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Ancora (\d+) vittorie per crescere$/, (m,n) => `${n} more wins to grow`],
+  [/^Prima compra: (.+)$/, (m,w) => `Buy first: ${EN[w] || w}`],
   [/^Ti manca(?:no)? (\d+) cosmetic[io]$/, (m,n) => `You still need ${n} ${plural(n,"cosmetic","cosmetics")}`],
   [/^\+(\d+) punti in classifica$/, (m,n) => `+${n} ranking points`],
   [/^(\d+) vittorie di fila!$/, (m,n) => `${n} wins in a row!`],
@@ -4503,6 +4664,265 @@ function setLang(l){
 }
 $("langSw").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if(b && b.dataset.lang !== LANG.cur){ play("click"); setLang(b.dataset.lang); } });
 
+/* ============ SUPER LEGGENDARI ============ */
+const SUP = {try:null, t:null};
+// durante "Prova" vale solo quello provato
+const supOn = id => SUP.try ? SUP.try === id : !!(shop.equipped[id] && shop.owned.includes(id));
+const supScene = () => supOn("s-cosmo") ? "cosmo" : supOn("s-palazzo") ? "palazzo" : null;
+const SUP_T = {
+  cosmo: {bg:["#2a1170","#10063a","#03010d"], felt:["#2f1a7a","#1a0d4c","#0a0426"], gold:["#f3edff","#bba6ff","#6f4fe8"], back:{id:"sup-cosmo", kind:"galassia", base:"#090418"},
+    tableBg:"radial-gradient(1.4px 1.4px at 22% 28%,#fff 50%,transparent 55%) 0 0/170px 170px,radial-gradient(1px 1px at 70% 66%,#cfe3ff 50%,transparent 55%) 0 0/110px 110px,radial-gradient(ellipse at 25% 20%,#5b1fb8aa,transparent 55%),radial-gradient(ellipse at 80% 80%,#0b5fae99,transparent 55%),linear-gradient(#0b0426,#03010d)"},
+  palazzo: {bg:["#8e1a2e","#4a0a18","#1c0308"], felt:["#a01c33","#6d1022","#430813"], gold:["#fff6cf","#ffd75a","#b47a16"], back:{id:"sup-palazzo", kind:"damasco", base:"#3a0610", pat:"#7a1226", line:"#ffd54a"},
+    tableBg:`${ROYAL} 0 0/80px 96px,radial-gradient(ellipse at 50% 35%,#7a1428,#3a0812 60%,#160206)`}
+};
+function toggleSup(id){
+  if(!shop.owned.includes(id)) return;
+  supSet(shop.equipped, id, !shop.equipped[id]); play("lock");
+  if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, Object.fromEntries([id, "s-cosmo", "s-palazzo"].map(k => [k, shop.equipped[k] || null]))).catch(() => {}); else saveShop();
+  applyTheme(); renderShop();
+}
+// prova per pochi secondi, anche senza averlo
+function supTry(id){
+  clearTimeout(SUP.t); SUP.try = id; document.body.classList.add("suptry"); applyTheme(); play("click");
+  const pv = [...$("shopGrid").querySelectorAll(".pv")];
+  setTimeout(() => { if(SUP.try !== id) return; if(id === "s-vivo") pv.forEach((p,i) => setTimeout(() => vvPop(p, ["card_hearts_K","card_spades_Q","card_clubs_J","card_hearts_7"][i % 4]), i*350)); else { supFlip(pv[0]); supCombo(pv); } }, 500);
+  setTimeout(() => { if(SUP.try === id) supEvent("zubbio"); }, 2400);
+  SUP.t = setTimeout(() => { SUP.try = null; document.body.classList.remove("suptry"); applyTheme(); }, 6500);
+}
+const addFx = (cls, html, ms, css) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; if(css) d.style.cssText = css; document.body.append(d); setTimeout(() => d.remove(), ms); return d; };
+const midOf = el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height/2, w: r.width}; };
+function withFx(st, fn){ const keep = FXSTYLE; FXSTYLE = st; fn(); FXSTYLE = keep; }
+const GOLDS = ["#ffd700","#ffcf33","#f2b705","#fff1a8"], FIRE = ["#ff3d00","#ff9f1c","#ffd23f","#fff7c2"];
+function vvPop(el, name){
+  const {s, r} = parse(name), m = midOf(el), face = FIG[r], col = DECKS.vivo.ink[s];
+  addFx("vvpop alive", face ? `<svg viewBox="0 0 100 120">${face(col)}</svg>` : `<svg viewBox="0 0 100 100"><g class="vv-${s}" style="transform-origin:50px 50px"><use href="#s-${s}" x="8" y="8" width="84" height="84" fill="${col}" stroke="#fff" stroke-width="3"/></g></svg>`, 1300, `left:${m.x}px;top:${m.y}px;width:${Math.max(60, Math.min(m.w, 130))}px`);
+}
+// una carta appena girata
+function supFlip(el){
+  if(RM.matches) return;
+  const m = midOf(el), sc = supScene();
+  if(sc === "cosmo") addFx("portal", "", 900, `left:${m.x}px;top:${m.y}px;width:${m.w*1.7}px;height:${m.w*1.7}px`);
+  if(sc === "palazzo") withFx({shape:"c", small:true, colors:GOLDS}, () => burst(m.x, m.y, 12));
+  if(supOn("s-vivo")){
+    const i = cardEls.indexOf(el), k = D.els ? D.els.indexOf(el) : -1, name = i >= 0 ? cards[i].name : k >= 0 ? D.me.cards[k] : null;
+    if(name) vvPop(el, name);
+  }
+  if(supOn("s-drago")) dragoFire(m);
+}
+// una combinazione fatta: els sono le carte che la formano
+function supCombo(els){
+  els = [...new Set(els)].filter(Boolean); if(!els.length || RM.matches) return;
+  const sc = supScene();
+  if(sc === "cosmo"){
+    const p = els.map(midOf);
+    addFx("", `<svg class="constel" viewBox="0 0 ${innerWidth} ${innerHeight}"><path pathLength="1" d="M${p.map(a => a.x.toFixed(0) + " " + a.y.toFixed(0)).join("L")}"/>${p.map(a => `<circle cx="${a.x.toFixed(0)}" cy="${a.y.toFixed(0)}" r="6"/>`).join("")}</svg>`, 2300);
+    withFx({shape:"s", small:true, colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => p.forEach(a => burst(a.x, a.y, 9)));
+  }
+  if(sc === "palazzo") coinRain(inDuel() ? 10 : 34);
+  if(supOn("s-drago")) dragoFly();
+}
+const inDuel = () => $("duel").classList.contains("play") && D.on && !D.over;
+function coinRain(n){
+  for(let i=0;i<n && P.length<900;i++) P.push({k:1, x:Math.random()*W, y:-20 - Math.random()*H*.6, vx:(Math.random()-.5)*1.2, vy:5 + Math.random()*5, r:Math.random()*6.3, vr:(Math.random()-.5)*.2, s:11 + Math.random()*10, c:GOLDS[i % GOLDS.length]});
+  runFx();
+}
+function supEvent(name){
+  const dr = supOn("s-drago");
+  if(dr && ["flip","point","deal","zubbio","lock"].includes(name)) dragoWake();
+  if(name !== "zubbio" || RM.matches) return;
+  const sc = supScene();
+  if(sc === "palazzo") coinRain(120);
+  if(sc === "cosmo") for(let i=0;i<6;i++) setTimeout(() => withFx({shape:"s", colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => burst(Math.random()*W, Math.random()*H*.6, 45)), i*260);
+  if(dr) dragoMega();
+}
+// suoni in più, sopra quelli normali
+function supSound(name, t){
+  const sc = supScene();
+  if(sc === "cosmo"){
+    if(name === "flip") [1174,1760,2349].forEach((f,i) => tone(f, t + .05 + i*.06, .5, {vol:.05, rev:1}));
+    if(name === "point") [880,1108,1318,1760,2217].forEach((f,i) => tone(f, t + .15 + i*.11, 1.1, {vol:.05, rev:1}));
+    if(name === "zubbio") [110,164.8,220,277.2].forEach(f => tone(f, t, 3.2, {type:"sawtooth", vol:.05, lp:900, a:.8, rev:1}));
+  }
+  if(sc === "palazzo"){
+    if(name === "flip") tone(2093, t + .06, .3, {type:"triangle", vol:.06, rev:1});
+    if(name === "point") [523,659,784,1046,1318,1568].forEach((f,i) => tone(f, t + .1 + i*.05, .8, {type:"triangle", vol:.07, rev:1}));
+    if(name === "zubbio") [[392,0],[392,.18],[392,.36],[523,.54],[659,.95],[784,1.35]].forEach(([f,d]) => [1,1.5,2].forEach(m => tone(f*m, t + d, d > .5 ? .6 : .16, {type:"sawtooth", vol:.05, lp:2600, rev:1})));
+  }
+  if(supOn("s-drago")){
+    if(name === "flip") noise(t + .04, .28, {f:700, q:.6, vol:.22});
+    if(name === "zubbio"){ noise(t, 1.5, {type:"lowpass", f:600, q:.7, vol:.5}); tone(120, t, 1.1, {type:"sawtooth", vol:.2, slide:48, lp:500}); }
+  }
+}
+// carte animate: ogni tanto qualcuna si muove (poche alla volta, per non affaticare il telefono)
+setInterval(() => {
+  if(document.hidden || RM.matches || !supOn("s-vivo")) return;
+  const box = $("duel").classList.contains("play") ? "#duBoard" : "#board", fs = [...document.querySelectorAll(box + " .card:not(.down):not(.burn) .front")];
+  for(let i=0;i<3 && fs.length;i++){ const f = fs.splice(Math.floor(Math.random()*fs.length), 1)[0]; f.classList.add("alive"); setTimeout(() => f.classList.remove("alive"), 2100); }
+}, 1500);
+
+// --- il drago ---
+const DR_AT = [3, 12, 30], DR_NAME = ["Uovo di drago","Cucciolo di drago","Drago adulto","Drago d'oro"];
+const DR = {last:0, st:-1, tip:null};
+const dragoStage = w => DR_AT.filter(n => w >= n).length;
+function dragoSVG(st){
+  if(st === 0) return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="dg-egg"><path d="M50 8c22 0 33 34 33 52a33 34 0 0 1-66 0C17 42 28 8 50 8z" fill="#7fd6a0" stroke="#17633a" stroke-width="3"/><g fill="#2f9a5f"><circle cx="38" cy="38" r="6"/><circle cx="62" cy="52" r="8"/><circle cx="40" cy="70" r="7"/><circle cx="60" cy="26" r="4"/></g><path d="M34 22q6-9 14-9" stroke="#e6fff0" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`;
+  const [c, d, b, w] = [null, ["#58cf7b","#17633a","#e2ffd9","#ffb04d"], ["#e2452f","#6a1200","#ffd9a0","#ff9f1c"], ["url(#goldG)","#7a4a0c","#fff8d8","#fff1a8"]][st];
+  const big = st > 1, hs = big ? "" : 'transform="translate(-4 -6) scale(1.14)"';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="dg-all"><g stroke="${d}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <g class="dg-tail"><path d="M66 78q28 8 28-20 0-8-6-12 0 8-2 14-4 10-18 4z" fill="${c}"/><path d="M82 46l12-8 0 14z" fill="${w}"/></g>
+    <g class="dg-wing"><path d="${big ? "M58 54Q60 14 94 8q-6 12-2 20-12 0-14 12-8 0-10 14z" : "M60 56q2-20 22-24-4 8 0 12-8 0-10 12z"}" fill="${w}"/></g>
+    <path d="M36 60q4-14 22-12 20 4 18 26-2 18-22 18-20 0-20-18z" fill="${c}"/><path d="M38 66q8-6 16 0 2 16-6 24-12-2-12-16z" fill="${b}" stroke="none"/>
+    <path d="M42 90v6h-8M62 90v6h-8" fill="none" stroke-width="5"/>
+    <g class="dg-head"><g ${hs}>${big ? `<path d="M44 24 52 6l4 18M34 22 36 6l8 16" fill="${b}"/>` : `<path d="M42 25l4-9 4 9" fill="${w}"/>`}
+      <path d="M58 40q0 18-20 18-8 0-12-4-12 2-14-6 0-8 12-10 4-18 18-18 16 2 16 20z" fill="${c}"/><path d="M14 50q10 5 22 2" fill="none" stroke-width="2"/><circle cx="17" cy="43" r="1.6" fill="${d}" stroke="none"/>
+      <g class="dg-eye" stroke="none"><circle cx="38" cy="36" r="6" fill="#fff"/><circle cx="36" cy="37" r="3.2" fill="#1b1b1b"/><circle cx="35" cy="35.500" r="1.100" fill="#fff"/></g><path class="dg-shut" d="M32 37q6 5 12 0" fill="none"/></g></g></g>
+    <g class="dg-fire"><path d="M14 46q-16-14-34-6 10 2 12 6-10 0-14 8 20 6 36-8z" fill="#ff5a00"/><path d="M12 46q-10-7-20-3 6 2 6 4-4 1-6 3 12 3 20-4z" fill="#ffe066"/></g>
+    <text class="dg-z" x="12" y="22" font-size="18" font-weight="900" fill="#cfe9ff">z z</text></g></svg>`;
+}
+const dragoKey = () => $("duel").classList.contains("play") ? "zubbio-drago-du" : document.body.classList.contains("mp") ? "zubbio-drago-mp" : "zubbio-drago";
+function renderDrago(){
+  const el = $("drago");
+  if(!supOn("s-drago")) return;
+  const st = SUP.try ? 2 : dragoStage(shop.dragoW || 0);
+  if(DR.st !== st){
+    if(!SUP.try && DR.real >= 0 && st > DR.real){ mpToast(`Il tuo drago è cresciuto! <b>${DR_NAME[st]}</b>`); setTimeout(() => { const m = midOf(el); withFx({shape:"s", colors:FIRE}, () => burst(m.x, m.y, 60)); }, 200); }
+    DR.st = st; el.innerHTML = dragoSVG(st) + `<div class="dtip"></div>`;
+    el.style.setProperty("--dw", `clamp(${[46,52,64,70][st]}px, ${[7,8,10,11][st]}vw, ${[84,96,124,136][st]}px)`);
+  }
+  if(!SUP.try) DR.real = st;
+  let p = null; try{ p = JSON.parse(localStorage.getItem(dragoKey()) || "null"); }catch(e){}
+  const land = innerWidth > innerHeight, [dx, dy] = {"zubbio-drago":land ? [.94,.9] : [.86,.94], "zubbio-drago-mp":land ? [.05,.9] : [.58,.1], "zubbio-drago-du":land ? [.12,.85] : [.9,.2]}[dragoKey()];
+  el.style.left = (p ? p.x : dx) * 100 + "%"; el.style.top = (p ? p.y : dy) * 100 + "%";
+}
+function dragoWake(){ DR.last = Date.now(); $("drago").classList.remove("sleep"); }
+function dragoPuff(ms){ const e = $("drago"); dragoWake(); e.classList.add("fire"); clearTimeout(DR.f); DR.f = setTimeout(() => e.classList.remove("fire"), ms); }
+function dragoFire(to){
+  if(DR.st === 0){ $("drago").animate([{transform:"none"},{transform:"translateY(-10px) rotate(8deg)"},{transform:"none"}], 350); return; }
+  const a = midOf($("drago")); if(!a.w) return;
+  dragoPuff(500);
+  const f = addFx("dflame", "", 480), x = a.x - a.w*.4, y = a.y;
+  f.animate([{transform:`translate(${x}px,${y}px) scale(.5)`}, {transform:`translate(${to.x}px,${to.y}px) scale(1.5)`, opacity:1, offset:.85}, {transform:`translate(${to.x}px,${to.y}px) scale(2.6)`, opacity:0}], {duration:450, easing:"ease-in", fill:"both"});
+  setTimeout(() => withFx({shape:"c", small:true, colors:FIRE}, () => burst(to.x, to.y, 12)), 380);
+}
+function dragoFly(){
+  const e = $("drago"), m = midOf(e); if(!m.w) return; dragoWake();
+  if(DR.st === 0){ e.animate([{transform:"none"},{transform:"translateY(-26px) rotate(20deg)"},{transform:"none"},{transform:"translateY(-14px) rotate(-14deg)"},{transform:"none"}], 700); return; }
+  if(inDuel()){ dragoPuff(900); e.animate([{transform:"none"},{transform:"translateY(-16px) scale(1.3) rotate(-10deg)"},{transform:"none"}], 900); return; }
+  const dx = innerWidth*.5 - m.x, dy = innerHeight*.35 - m.y; dragoPuff(1500);
+  e.animate([{transform:"none"}, {transform:`translate(${dx*.5}px,${dy*1.3}px) rotate(-14deg) scale(1.25)`}, {transform:`translate(${dx*1.7}px,${dy}px) rotate(-6deg) scale(1.5)`}, {transform:`translate(${dx*1.2}px,${dy*.3}px) rotate(10deg) scale(1.2)`}, {transform:"none"}], {duration:1700, easing:"ease-in-out"});
+}
+function dragoMega(){ if(DR.st === 0){ dragoFly(); return; } dragoPuff(2200); dragoFly(); addFx("dmega", "", 2000); withFx({shape:"c", colors:FIRE}, () => burst(innerWidth/2, innerHeight*.8, 120)); }
+function dragoWin(){
+  if(!shop.owned.includes("s-drago")) return;
+  if(ACC.u && MP.db) MP.db.tx(`users/${ACC.u}/dragoW`, v => (+v || 0) + 1).catch(() => {});
+  else { shop.dragoW = (shop.dragoW || 0) + 1; saveShop(); renderDrago(); }
+}
+setInterval(() => { if(supOn("s-drago") && DR.st > 0 && Date.now() - DR.last > 14000) $("drago").classList.add("sleep"); }, 1000);
+(() => {
+  const e = $("drago"); let g = null;
+  e.addEventListener("pointerdown", ev => { g = {x:ev.clientX, y:ev.clientY, mv:false}; e.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  e.addEventListener("pointermove", ev => { if(!g) return; if(Math.hypot(ev.clientX - g.x, ev.clientY - g.y) > 7) g.mv = true; if(g.mv){ e.style.left = ev.clientX + "px"; e.style.top = ev.clientY + "px"; } });
+  e.addEventListener("pointerup", ev => {
+    if(!g) return; const mv = g.mv; g = null; dragoWake();
+    if(mv){ lsSet(dragoKey(), JSON.stringify({x: Math.min(.95, Math.max(.05, ev.clientX / innerWidth)), y: Math.min(.96, Math.max(.05, ev.clientY / innerHeight))})); renderDrago(); return; }
+    // se sotto c'è una carta, il tocco è per la carta
+    e.style.visibility = "hidden"; const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".card,button"); e.style.visibility = "";
+    if(under){ under.click(); return; }
+    const m = midOf(e), w = shop.dragoW || 0, next = DR_AT[dragoStage(w)];
+    withFx({shape:"h", small:true, colors:["#ff2a55","#ff6b8b","#ffb3c4"]}, () => burst(m.x, m.y - 20, 14)); play("chips", 3);
+    e.querySelector(".dtip").innerHTML = `<b>${DR_NAME[dragoStage(w)]}</b><span>${next ? (next - w === 1 ? "Ancora 1 vittoria per crescere" : `Ancora ${next - w} vittorie per crescere`) : "È cresciuto del tutto!"}</span>`;
+    e.classList.add("tipon"); clearTimeout(DR.tip); DR.tip = setTimeout(() => e.classList.remove("tipon"), 2600);
+  });
+  e.addEventListener("pointercancel", () => { g = null; renderDrago(); });
+})();
+// chi aveva comprato l'Entrata del Re (tolta dal gioco) riceve indietro gli zubbini, una volta sola
+const KING_BACK = 30000, kingMsg = () => dialog("Entrata del Re", `L'abbiamo tolta dal gioco: ti abbiamo ridato ${KING_BACK} zubbini.`, [["Ok", null, 1]]);
+function refundKing(p){
+  if(!p.owned?.["e-re"]) return;
+  MP.db.tx(`users/${ACC.u}`, cur => {
+    if(!cur) return null;
+    if(!cur.owned?.["e-re"]) return undefined;
+    cur.owned = {...cur.owned}; delete cur.owned["e-re"];
+    if(cur.equipped) cur.equipped = {...cur.equipped, entrata: null};
+    cur.coins = (cur.coins || 0) + KING_BACK; return cur;
+  }).then(r => { if(r.committed && r.value) kingMsg(); }).catch(() => {});
+}
+if(shop.owned.includes("e-re")){ shop.owned = shop.owned.filter(i => i !== "e-re"); shop.coins += KING_BACK; saveShop(); setTimeout(kingMsg, 1500); }
+
+/* ============ CHAT ============ */
+// i messaggi stanno dentro la stanza (rooms/<codice>/chat, al massimo 50) e spariscono con lei
+const CHATQ = ["👍","😂","❤️","🎉","😮","😢","👏","🍀"], EMO = ["😂","😎","😱","😡","👏","🔥","🍀","👋"];
+const CHAT = {code:null, peek:0, sent:0, t:null, emo:0};
+const chatOpen = () => $("chatSheet").classList.contains("on");
+function chatHere(){ const w = myWhere(); return w.room ? {code: w.room, room: w.kind === "duel" ? D.room : MP.room} : null; }
+const chatMsgs = room => Object.entries(room?.chat || {}).filter(([,m]) => m && m.t).sort((a,b) => (a[1].at || 0) - (b[1].at || 0));
+const chatSeen = code => ident.chat?.c === code ? ident.chat.at : 0;
+function chatCount(){
+  const h = chatHere(), n = h ? chatMsgs(h.room).filter(([,m]) => m.p !== PID && m.at > chatSeen(h.code)).length : 0;
+  document.querySelectorAll("[data-chatn]").forEach(e => { e.textContent = n || ""; });
+}
+function chatMark(){ const h = chatHere(); if(!h) return; const l = chatMsgs(h.room); ident.chat = {c: h.code, at: l.length ? l[l.length-1][1].at || 0 : 0}; saveIdent(); chatCount(); }
+function chatSync(room, code){
+  if(!room || !code) return;
+  const l = chatMsgs(room), m = l.length ? l[l.length-1][1] : null;
+  if(CHAT.code !== code){ CHAT.code = code; CHAT.peek = m?.at || 0; }
+  if(chatOpen()){ renderChat(); chatMark(); }
+  else if(m && m.at > CHAT.peek && m.p !== PID && !(D.on && !D.over && $("duel").classList.contains("play"))){
+    const b = $("chatPeek"); b.innerHTML = `<b translate="no">${esc(m.n)}</b> <span translate="no">${esc(m.t)}</span>`;
+    b.classList.add("on"); play("click"); clearTimeout(CHAT.t); CHAT.t = setTimeout(() => b.classList.remove("on"), 3800);
+  }
+  if(m) CHAT.peek = Math.max(CHAT.peek, m.at || 0);
+  chatCount();
+}
+let chatSig = "";
+function renderChat(){
+  const h = chatHere(); if(!h) return;
+  const l = chatMsgs(h.room), sig = h.code + l.map(x => x[0]).join(); if(sig === chatSig) return; chatSig = sig;
+  const box = $("chatList");
+  box.innerHTML = l.map(([id,m]) => `<div class="cm ${m.p === PID ? "me" : ""}">${isAdmin() ? `<button data-chatdel="${esc(id)}" aria-label="Elimina">✕</button>` : ""}<b>${nameHTML(m.n, h.room.players?.[m.p]?.look)}</b><span translate="no">${esc(m.t)}</span></div>`).join("") || `<p class="note">Ancora nessun messaggio: scrivi tu il primo!</p>`;
+  box.scrollTop = box.scrollHeight;
+}
+function openChat(){
+  if(!chatHere()) return;
+  $("chatPeek").classList.remove("on"); $("chatQ").innerHTML = CHATQ.map(e => `<button data-cq="${e}">${e}</button>`).join("");
+  chatSig = ""; $("chatSheet").classList.add("on"); renderChat(); chatMark(); play("click");
+  if(!PHONE.matches) $("chatIn").focus();
+}
+async function sendChat(txt){
+  const h = chatHere(), t = String(txt || "").trim().replace(/\s+/g, " ").slice(0, 200);
+  if(!h || !t || Date.now() - CHAT.sent < 600) return false;
+  CHAT.sent = Date.now();
+  const l = chatMsgs(h.room), upd = {[Date.now().toString(36) + Math.random().toString(36).slice(2, 6)]: {p: PID, n: h.room.players?.[PID]?.name || ident.name || "?", t, at: MP.db.now()}};
+  l.slice(0, Math.max(0, l.length - 49)).forEach(([id]) => { upd[id] = null; });
+  try{ await MP.db.update(`rooms/${h.code}/chat`, upd); return true; }catch(e){ mpToast("Messaggio non inviato, riprova"); return false; }
+}
+const chatGo = () => { const i = $("chatIn"), v = i.value; if(!v.trim()) return; i.value = ""; sendChat(v).then(ok => { if(!ok && !i.value) i.value = v; }); };
+$("chatSend").onclick = chatGo;
+$("chatIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); chatGo(); } });
+$("chatClose").onclick = () => $("chatSheet").classList.remove("on");
+$("chatSheet").onclick = e => { if(e.target.id === "chatSheet") $("chatSheet").classList.remove("on"); };
+$("chatQ").addEventListener("click", e => { const b = e.target.closest("[data-cq]"); if(b) sendChat(b.dataset.cq); });
+$("chatList").addEventListener("click", e => { const b = e.target.closest("[data-chatdel]"), h = chatHere(); if(b && h && isAdmin()) MP.db.update(`rooms/${h.code}/chat`, {[b.dataset.chatdel]: null}); });
+document.addEventListener("click", e => { if(e.target.closest("[data-chat]")) openChat(); });
+// faccine durante la sfida: si scelgono da un elenco fisso
+function showEmo(i, mine){
+  const e = EMO[i]; if(!e) return;
+  const r = $(mine ? "duMyHp" : "duOppHp").getBoundingClientRect(); if(!r.width) return;
+  const d = addFx("emofly", e, 2000, `left:${r.left + r.width/2}px;top:${r.top + 10}px`);
+  d.animate([{transform:"scale(.2)", opacity:0}, {transform:"scale(1.35)", opacity:1, offset:.15}, {transform:"scale(1) rotate(-8deg)", offset:.4}, {transform:"scale(1.05) rotate(8deg)", opacity:1, offset:.75}, {transform:"scale(.6) translateY(-30px)", opacity:0}], {duration:1950, fill:"both"});
+  play("click");
+}
+$("duEmo").innerHTML = EMO.map((e,i) => `<button data-emo="${i}">${e}</button>`).join("");
+$("duEmoB").onclick = () => $("duEmo").classList.toggle("on");
+$("duEmo").addEventListener("click", e => {
+  const b = e.target.closest("[data-emo]"); if(!b) return;
+  $("duEmo").classList.remove("on");
+  if(Date.now() - CHAT.emo < 900) return;
+  CHAT.emo = Date.now(); showEmo(+b.dataset.emo, true);
+  if(D.mode === "online") MP.db.update(`rooms/${D.code}/players/${PID}`, {em: `${Date.now()}|${b.dataset.emo}`}).catch(() => {});
+  else if(Math.random() < .5) setTimeout(() => { if(D.on) showEmo([0,4,7][Math.floor(Math.random()*3)], false); }, 1100);
+});
+
 /* ============ COME SI GIOCA ============ */
 // ogni testo è [italiano, inglese]; la cartella d'esempio è la numero 1
 const hbd = (hit, down = []) => `<div class="hbd" aria-hidden="true">${FOLDERS[1].map((n,i) => `<div class="${hit.includes(i) ? "hit" : hit.length ? "off" : ""}">${down.includes(i) ? BACK : cardSVG(n, true)}</div>`).join("")}</div>`;
@@ -4516,7 +4936,7 @@ const HOW_COLS = {t:["Colonne, angoli e centro","Columns, corners and center"], 
 const HOW_END = {t:["POKENO e ZUBBIO","POKENO and ZUBBIO"], h:() => hbd([], FOLDERS[1].map((_,i) => i)),
   p:["Chi gira una riga intera fa POKENO: le cartelle si svuotano e si passa al giro dopo. All'ultimo giro invece si continua finché qualcuno gira tutte e 25 le carte: quello è lo ZUBBIO!","Turning a whole row makes POKENO: boards are cleared and the next round begins. In the last round you keep going until someone turns all 25 cards: that's the ZUBBIO!"]};
 const HOW_INVITE = {t:["Si gioca insieme","Play together"], h:() => hbd([]),
-  p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri, li blocca e fa iniziare.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds, locks them and starts."]};
+  p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri, li blocca e fa iniziare. Con il tasto Chat vi scrivete.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds, locks them and starts. Use the Chat button to write to each other."]};
 const HOW_DRAW = {t:["Gira le tue carte","Flip your cards"], h:() => hbd([12], [1,3,5]),
   p:["A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Se esce una carta che hai, nella tua cartella brilla: toccala per girarla.","Each round a different player is the dealer and draws the cards. If a card you have comes out, it glows on your board: tap it to flip it."]};
 const PW_EN = {"p-futuro":["See the future","For 10 cards you see the next 3 in advance."], "p-doppio":["Double hit","Your next combination takes twice the life."], "p-scudo":["Shield","Your opponent's next hit doesn't cost you any life."], "p-occasione":["Second chance","Get back a lost card: tap a card with the X and it flips."]};
@@ -4539,16 +4959,22 @@ const HOW = {
     {t:["Togli vita all'avversario","Hit your opponent"], h:() => hptab(DUEL_PTS), p:["Tutti e due partite con 30 di vita. Ogni combinazione toglie all'avversario i punti scritti qui. Chi arriva a 0 perde; se il mazzo finisce, vince chi ha più vita.","You both start with 30 life. Every combination takes the points shown here from your opponent. Whoever reaches 0 loses; if the deck runs out, the one with more life wins."]},
     {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si comprano nel negozio e restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Buy them in the shop and they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
       l:DUEL_PW.map(it => [[it.name, PW_EN[it.id][0]], [it.desc, PW_EN[it.id][1]]])},
-    {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points."]}]}
+    {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica. Durante la sfida puoi mandare faccine con il pulsante in alto.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points. During the duel you can send emojis with the button at the top."]}]}
 };
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
-  "Entrata":"Entrance", "Nessuna":"None", "Entrata del Re":"The King's Entrance", "Super leggendario":"Super legendary", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
-  "Quando inizi una partita o una sfida, e quando vinci, a tutti appare la tua corona a tutto schermo. Si compra solo con tutti i cosmetici del negozio.":"When you start a game or a duel, and when you win, everyone sees your crown full screen. You can only buy it once you own every cosmetic in the shop.",
+  "Entrata del Re":"The King's Entrance", "Super leggendario":"Super legendary", "Super leggendari":"Super legendary", "Attiva":"Turn on", "Disattiva":"Turn off",
+  "Dimensione Cosmica":"Cosmic Dimension", "Drago compagno":"Dragon companion", "Palazzo d'Oro":"Golden Palace", "Mazzo Vivo":"Living Deck",
+  "Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione.":"The whole game becomes deep space: moving stars and nebulae, star-glass cards, a portal for every flipped card and a constellation for every combination.",
+  "Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!":"It lives next to your board and reacts to how you play. It hatches from an egg and grows with your wins: baby, adult, golden dragon. Move it wherever you like and pet it!",
+  "Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci.":"A royal hall of velvet and gold: flickering candles, shimmering engraved cards, a rain of coins for every combination and a fanfare when you win.",
+  "Le carte prendono vita: i Re alzano la spada, le Donne fanno l'occhiolino, i Jack fanno i giocolieri e ogni carta girata fa la sua scenetta.":"The cards come alive: Kings raise their swords, Queens wink, Jacks juggle and every flipped card plays its own little scene.",
+  "Uovo di drago":"Dragon egg", "Cucciolo di drago":"Baby dragon", "Drago adulto":"Adult dragon", "Drago d'oro":"Golden dragon", "Ancora 1 vittoria per crescere":"1 more win to grow", "È cresciuto del tutto!":"Fully grown!", "Il tuo drago è cresciuto!":"Your dragon has grown!",
+  "L'abbiamo tolta dal gioco: ti abbiamo ridato 30000 zubbini.":"We removed it from the game: we gave you back 30000 zubbini.",
+  "Chat":"Chat", "Scrivi un messaggio…":"Write a message…", "Ancora nessun messaggio: scrivi tu il primo!":"No messages yet: write the first one!", "Messaggio non inviato, riprova":"Message not sent, try again", "Manda una faccina":"Send an emoji", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
   "usa il potere":"uses the power", "Dopo:":"Next:", "PARATO!":"BLOCKED!", "1 CONTRO 1":"1 VS 1", "Poteri: spenti":"Powers: off", "Poteri: permessi":"Powers: allowed", "In questa sfida i poteri sono spenti.":"Powers are off in this duel.",
   "Non hai ancora perso nessuna carta":"You haven't lost any card yet", "Tocca una carta con la X per recuperarla":"Tap a card with the X to get it back", "La prossima combinazione vale doppio!":"Your next combination counts double!", "Scudo alzato: il prossimo colpo non conta":"Shield up: the next hit doesn't count",
-  "entra in gioco!":"enters the game!", "entrano in gioco!":"enter the game!", "ha vinto!":"wins!", "hanno vinto!":"win!",
   "Come si gioca":"How to play", "Avanti":"Next", "Ho capito!":"Got it!", "Segnala":"Feedback", "Segnalazioni":"Feedback inbox", "Invia":"Send", "Problema":"Bug", "Da cambiare":"To change", "Consiglio":"Idea",
   "Hai trovato un problema o hai un'idea? Scrivila qui: arriva subito a chi ha creato il gioco.":"Found a problem or have an idea? Write it here: it goes straight to the game's creator.",
   "Scrivi qui cosa è successo o cosa vorresti…":"Write what happened or what you'd like…", "Il tuo messaggio":"Your message",
