@@ -1365,6 +1365,11 @@ body.issuper:has(#duel.on) #dbgBtn{display:grid}
 body:has(#conSheet.on) #dbgBtn{display:none!important}
 .me .pn2,.rklist .nm .pn2{flex-wrap:wrap;row-gap:1px}.me .famtag,.me .admtag{margin-left:0}
 @media (max-width:599px){.me{gap:8px}.me .pn2{font-size:16px;line-height:1.15}}
+/* scene super leggendarie con lo sfondo spento */
+.sfondo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:4px 14px;border-radius:17px;background:#0005;border:2px solid #fff3;font-size:18px;font-weight:900;color:#fff}.sfondo .tog{display:block;flex:none}
+.carte-cosmo .card .front::after,.carte-palazzo .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#ffffff3d 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
+.carte-palazzo .card .front::after{background:linear-gradient(115deg,transparent 43%,#fffbe0aa 50%,transparent 57%)}
+@media (pointer:coarse){.carte-cosmo .card .front::after,.carte-palazzo .card .front::after{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -3627,13 +3632,13 @@ const ARTS = {"t-verde":"sala","t-blu":"sala-blu","t-laguna":"sala-laguna","t-ro
 const artUrl = id => { const a = ARTS[id] || "sala"; return `art/${a.startsWith("sala") ? "salaL" + a.slice(4) : a}.webp`; };
 function applyTheme(){
   const eq = shop.equipped, root = document.documentElement.style;
-  const t = SUP_T[supScene()] || ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
-  document.body.classList.toggle("sup-cosmo", supOn("s-cosmo")); document.body.classList.toggle("sup-palazzo", supOn("s-palazzo")); document.body.classList.toggle("sup-drago", supOn("s-drago"));
-  const gold = SUP_T[supScene()]?.gold;
+  const sb = supBg(), t = SUP_T[sb] || ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
+  document.body.classList.toggle("sup-cosmo", sb === "cosmo"); document.body.classList.toggle("sup-palazzo", sb === "palazzo"); document.body.classList.toggle("carte-cosmo", !sb && supScene() === "cosmo"); document.body.classList.toggle("carte-palazzo", !sb && supScene() === "palazzo"); document.body.classList.toggle("sup-drago", supOn("s-drago"));
+  const gold = SUP_T[sb]?.gold;
   ["--gold-l","--gold","--gold-d"].forEach((k,i) => gold ? root.setProperty(k, gold[i]) : root.removeProperty(k));
   ["bg1","bg2","bg3"].forEach((k,i) => root.setProperty("--" + k, t.bg[i]));
   ["f1","f2","f3"].forEach((k,i) => root.setProperty("--" + k, t.felt[i]));
-  const art = supScene() || ARTS[eq.tavolo] || "sala", pic = Math.max(innerWidth, innerHeight) >= 1000 ? "hd-" + art : art.startsWith("sala") ? "sala" + (innerWidth >= innerHeight ? "L" : "P") + art.slice(4) : art;
+  const art = sb || ARTS[eq.tavolo] || "sala", pic = Math.max(innerWidth, innerHeight) >= 1000 ? "hd-" + art : art.startsWith("sala") ? "sala" + (innerWidth >= innerHeight ? "L" : "P") + art.slice(4) : art;
   root.setProperty("--tableBg", `linear-gradient(#0004,#0001 30%,#0002 70%,#0006),url(art/${pic}.webp) 50% 50%/cover no-repeat`); $("bgArt").style.backgroundImage = `url(art/${pic}.webp)`;
   const b = SUP_T[supScene()]?.back || ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
   if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
@@ -3731,7 +3736,7 @@ function renderShop(){
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
     const action = miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
-      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>`
+      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${shop.equipped[it.id] && /cosmo|palazzo/.test(it.id) ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(it.id.slice(2))}" data-sfondo="${it.id.slice(2)}"><span>Sfondo</span><span class="tog ${sfondoOn(it.id.slice(2)) ? "on" : ""}"><i></i></span></button>` : ""}`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
@@ -3781,11 +3786,12 @@ $("shop").addEventListener("click", e => {
   const acc = e.target.closest("[data-accopen]");
   if(acc){ openAccount(acc.dataset.accopen); return; }
   if(e.target.closest("[data-adm]")){ adminAddSelf(); return; }
-  const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try],[data-sup]");
+  const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try],[data-sup],[data-sfondo]");
   if(!t || t.disabled) return;
   if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); $("shop").scrollTop = 0; }
   else if(t.dataset.use){ play("lock"); equip(t.dataset.use); }
   else if(t.dataset.sup) toggleSup(t.dataset.sup);
+  else if(t.dataset.sfondo) toggleSfondo(t.dataset.sfondo);
   else if(ALL_ITEMS[t.dataset.try]?.all) supTry(t.dataset.try);
   else if(t.dataset.try && CAT_OF[t.dataset.try] === "girata"){
     const it = ALL_ITEMS[t.dataset.try], card = t.closest(".item").querySelector(".gdemo");
@@ -4936,7 +4942,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19i";
+const BUILD = "2026-12-19j";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5588,6 +5594,14 @@ const SUP = {try:null, t:null};
 // durante "Prova" vale solo quello provato
 const supOn = id => SUP.try ? SUP.try === id : !!(shop.equipped[id] && shop.owned.includes(id));
 const supScene = () => supOn("s-cosmo") ? "cosmo" : supOn("s-palazzo") ? "palazzo" : null;
+// lo sfondo della scena si può spegnere: restano carte, dorso ed effetti, e torna il tavolo scelto
+const sfondoOn = sc => shop.equipped["s-" + sc + "-bg"] !== 0;
+const supBg = () => { const sc = supScene(); return sc && (SUP.try || sfondoOn(sc)) ? sc : null; };
+function toggleSfondo(sc){
+  const k = "s-" + sc + "-bg", v = sfondoOn(sc) ? 0 : null; shop.equipped[k] = v; play("lock");
+  if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, {[k]: v}).catch(() => {}); else saveShop();
+  applyTheme(); renderShop();
+}
 const SUP_T = {
   cosmo: {bg:["#2a1170","#10063a","#03010d"], felt:["#2f1a7a","#1a0d4c","#0a0426"], gold:["#f3edff","#bba6ff","#6f4fe8"], back:{id:"sup-cosmo", kind:"galassia", base:"#090418"},
     tableBg:"radial-gradient(1.4px 1.4px at 22% 28%,#fff 50%,transparent 55%) 0 0/170px 170px,radial-gradient(1px 1px at 70% 66%,#cfe3ff 50%,transparent 55%) 0 0/110px 110px,radial-gradient(ellipse at 25% 20%,#5b1fb8aa,transparent 55%),radial-gradient(ellipse at 80% 80%,#0b5fae99,transparent 55%),linear-gradient(#0b0426,#03010d)"},
@@ -5872,6 +5886,7 @@ const HOW = {
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
+  "Sfondo":"Background",
   "PARENTE":"FAMILY", "Famiglia":"Family", "Casa nostra":"Our home", "Di famiglia":"Family name", "Solo per i parenti":"Only for family",
   "Trova una partita":"Find a game", "Si gioca con altre persone, da 5 in su. Se siete in meno, i posti che mancano li prende il computer.":"Play with other people, 5 or more. If there are fewer of you, the computer takes the missing seats.", "oppure gioca con chi conosci":"or play with people you know",
   "Cerco una partita…":"Looking for a game…", "Cerco giocatori…":"Looking for players…", "Si comincia!":"Here we go!", "Libero":"Free", "Si gioca da 5 in su. I posti che mancano li prende il computer.":"You need 5 or more players. The computer takes the missing seats.", "Siete al completo: buona fortuna!":"All seats are taken: good luck!", "Si parte tra poco, ma può entrare ancora qualcuno.":"Starting soon, but someone else can still join.", "Non aspetto: gioco con il computer":"Don't wait: play the computer", "Le carte escono da sole":"Cards come out by themselves", "Ultimo giro: chi fa ZUBBIO?":"Last round: who makes ZUBBIO?", "Hai battuto il computer!":"You beat the computer!", "Un'altra partita":"Another game",
