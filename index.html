@@ -514,6 +514,41 @@ body.isadmin #dbgBtn{display:grid}
 .rkline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-weight:900;font-size:16px;color:#7fe0ff;margin-top:6px}
 .rkline .st{color:#ffb04d}
 .rkline:empty{display:none}
+/* ---------- tutorial e segnalazioni ---------- */
+.homelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.homelinks .friendbtn{min-height:42px}
+#goInbox{display:none;border-color:#ffd23f88}
+body.issuper #goInbox{display:flex}
+.howbtn{justify-self:center;min-height:42px}
+.howslide{display:grid;gap:12px;align-content:start;justify-items:center;flex:1 1 auto;min-height:0;overflow:auto;padding:3px}
+#howSheet .dlg{display:flex;flex-direction:column;height:min(720px,92vh);max-height:92vh;overflow:hidden}
+#howSheet .dlg>*{flex-shrink:0}
+#howSheet .dlg>.howslide{flex-shrink:1}
+#howTabs:empty{display:none}
+#howSheet .row2 .big{min-height:54px;font-size:21px}
+.howslide h4{margin:0!important;font:400 24px/1.1 'Lilita One',sans-serif!important;color:#fff!important;text-align:center}
+.howslide p{font-size:18px;line-height:1.35;text-align:center;margin:0}
+.howslide .ptab{width:100%;grid-template-columns:1fr 1fr}
+.hbd{display:grid;grid-template-columns:repeat(5,34px);gap:4px;padding:7px;border-radius:12px;background:radial-gradient(#1f8a5b,#0c3423);border:2px solid #f2c14e88}
+.hbd div{height:47px;border-radius:5px;overflow:hidden;transition:opacity .2s}
+.hbd svg{display:block;width:100%;height:100%}
+.hbd .off{opacity:.32}
+.hbd .hit{box-shadow:0 0 0 3px #ffd23f,0 0 12px #ffd23f}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:5px;width:100%;font-size:15px;font-weight:700}
+.hlist li{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:6px 10px;border-radius:10px;background:#0003;text-align:left}
+.hlist b{color:#ffe066}
+.hdots{display:flex;justify-content:center;gap:7px}
+.hdots i{width:9px;height:9px;border-radius:50%;background:#ffffff33}
+.hdots i.on{background:var(--gold)}
+.tabs.fbtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs.fbtypes button{min-height:50px;font-size:15px;line-height:1.1;padding:4px}
+#fbText{width:100%;min-height:130px;resize:vertical;font:700 17px/1.4 Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid #fff3;background:#0006;color:#fff}
+#fbText:focus{outline:none;border-color:var(--gold)}
+.fbitem{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:#0003;text-align:left}
+.fbitem header{display:flex;justify-content:space-between;gap:8px;font-weight:900;color:#ffe066}
+.fbitem p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;color:#fff}
+.fbitem small{font-size:11px;color:#a9cdb9;overflow-wrap:anywhere}
+.fbitem .mini{justify-self:end}
 /* ---------- gioco automatico ---------- */
 .autobtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 12px;border-radius:12px;background:#0005;border:1px solid #7fe0ff66;color:#cfe9dc;font-weight:900;font-size:14px}
 body.hasauto.mp .autobtn{display:flex}
@@ -897,7 +932,11 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
       <button class="big ghost" id="goDaily"><span class="hico" id="dailyIco"></span>Premio del giorno<i class="hdot" id="dailyDot"></i></button>
       <button class="big ghost" id="goChests"><span class="hico" id="chestIco"></span>Casse<b class="hcount" id="chestN"></b></button>
     </div>
-    <small>Gioca da solo con la tua cartella, sfida qualcuno 1 contro 1, oppure crea una partita e invita parenti e amici.</small>
+    <div class="homelinks">
+      <button class="friendbtn" data-how="single"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#5cc8ff"/><path d="M9 9.3a3 3 0 1 1 4.4 2.6c-1 .6-1.4 1-1.4 2.1" fill="none" stroke="#06283a" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.4" fill="#06283a"/></svg><span>Come si gioca</span></button>
+      <button class="friendbtn" id="goFb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H11l-5 4v-4H3z" fill="#ffd23f"/><path d="M12 7v4.5" stroke="#5a3200" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="14.3" r="1.3" fill="#5a3200"/></svg><span>Segnala</span></button>
+      <button class="friendbtn" id="goInbox"><span>Segnalazioni</span><b class="hcount" id="fbN"></b></button>
+    </div>
   </div>
 </div>
 <div id="mpScreen" class="screen"><div class="mpbox" id="mpBox"></div></div>
@@ -971,6 +1010,23 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
   <p class="note" id="rankGuest"></p>
   <button class="big ghost" id="rankClose">Chiudi</button>
 </div></div>
+<div id="howSheet" class="modal" role="dialog" aria-modal="true" aria-label="Come si gioca"><div class="dlg friendsdlg">
+  <h3>Come si gioca</h3>
+  <div class="tabs rktabs" id="howTabs"></div>
+  <div class="howslide" id="howSlide"></div>
+  <div class="hdots" id="howDots"></div>
+  <div class="row2"><button class="big ghost" id="howBack"></button><button class="big gold" id="howNext"></button></div>
+</div></div>
+<div id="fbSheet" class="modal" role="dialog" aria-modal="true" aria-label="Segnala"><div class="dlg friendsdlg">
+  <h3>Segnala</h3>
+  <p class="note">Hai trovato un problema o hai un'idea? Scrivila qui: arriva subito a chi ha creato il gioco.</p>
+  <div class="tabs fbtypes" id="fbTypes"></div>
+  <textarea id="fbText" maxlength="800" aria-label="Il tuo messaggio" placeholder="Scrivi qui cosa è successo o cosa vorresti…"></textarea>
+  <p class="note">Insieme al messaggio mandiamo il tuo nome e il tipo di dispositivo. Non scrivere codici segreti.</p>
+  <p class="err" id="fbErr"></p>
+  <div class="row2"><button class="big ghost" id="fbClose">Chiudi</button><button class="big gold" id="fbSend">Invia</button></div>
+</div></div>
+<div id="inboxSheet" class="modal" role="dialog" aria-modal="true" aria-label="Segnalazioni"><div class="dlg friendsdlg"><h3>Segnalazioni</h3><div class="flist" id="inboxList"></div><button class="big ghost" id="inboxClose">Chiudi</button></div></div>
 <div id="dbgSheet" class="modal" role="dialog" aria-modal="true" aria-label="Debug"><div class="dlg dbgdlg"><h3>Debug</h3><pre id="dbgOut"></pre><div class="row2"><button class="big gold" id="dbgCopy">Copia tutto</button><button class="big ghost" id="dbgClear">Cancella errori</button></div><button class="big ghost" id="dbgClose">Chiudi</button></div></div>
 <button id="dbgBtn" aria-label="Debug" title="Debug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="6" ry="7" fill="#ff5e5b" stroke="#4a0010" stroke-width="1.4"/><circle cx="12" cy="6.5" r="3.2" fill="#222"/><path d="M12 8v13M6 11H2M6 15H2M6 19l-3 2M18 11h4M18 15h4M18 19l3 2M10 4 8 1M14 4l2-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
@@ -1652,7 +1708,7 @@ function dialog(title,msg,btns){
   });
   $("dialog").classList.add("on"); $("dB").lastElementChild.focus();
 }
-addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
+addEventListener("keydown", e => { if(e.key === "Escape"){ ["dialog","sheet","accSheet","tabSheet","drawnSheet","rankSheet","howSheet","fbSheet","inboxSheet"].forEach(id => $(id) && $(id).classList.remove("on")); } });
 
 /* ============ MULTIGIOCATORE ============ */
 // Dati del progetto Firebase (non sono segreti: identificano solo il database del gioco)
@@ -1760,7 +1816,7 @@ function goHome(){ location.replace(location.pathname + location.search); }
 function mpRender(html){ $("mpBox").innerHTML = html; }
 function mpError(msg){ const e = $("mpErr"); if(e) e.textContent = msg; }
 
-function startSingle(){ MODE = "single"; showScreen(null); deal(); }
+function startSingle(){ MODE = "single"; showScreen(null); deal(); howFirst("single"); }
 
 async function startMulti(code){
   MODE = "lobby"; MP.inviteCode = code;
@@ -1915,7 +1971,7 @@ function renderLobby(room){
   const modeBox = `<div class="modes">
       <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono gli zubbini delle poste</small></button>
       <button data-act="modePunti" class="${punti ? "on" : ""}" ${!isHost || st.locked ? "disabled" : ""}><b>A punti</b><small>Ogni combinazione vale punti, a chiunque la faccia</small></button>
-    </div>`;
+    </div><button class="friendbtn howbtn" data-how="${punti ? "punti" : "mp"}">Come si gioca</button>`;
   const lapsBox = modeBox + stepper("Giri", st.laps, "laps", 1) +
     (punti
       ? `<p class="note">Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:</p>${puntiTable()}`
@@ -1945,7 +2001,7 @@ function renderLobby(room){
       : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
     <button class="big ghost" data-act="shop">Negozio · <span class="wallet"></span></button>
     <button class="big ghost" data-act="leave">Esci</button>`);
-  renderWallets();
+  renderWallets(); howFirst(punti ? "punti" : "mp");
 }
 
 // gli inviti usano sempre l'indirizzo bello del gioco (tranne nelle prove locali)
@@ -2010,6 +2066,7 @@ const dealerIdOf = room => { const o = room.order || []; return o.length ? o[((g
 
 function enterGameUI(room){
   if(room.startedAt !== MP.startedAt){
+    $("howSheet").classList.remove("on");
     MP.startedAt = room.startedAt; MP.round = null; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false;
     MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
     zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
@@ -2905,7 +2962,7 @@ function onProfile(p){
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null};
   applyTheme();
   if($("shop").classList.contains("on")) renderShop();
-  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p); pushRank(p);
+  updateLook(); showGift(p.gift); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
   if(!MP.code && $("mpScreen").classList.contains("on") && $("nameIn")) nameStep(MP.inviteCode);
 }
 async function startSession(u, h){
@@ -3034,11 +3091,11 @@ async function initAccount(){
 // altrimenti è persa. Ogni combinazione completata toglie vita all'avversario: chi arriva a 0 perde.
 const DUEL_PTS = {coppia:2, doppia:3, tris:4, full:6, poker:6, colore:5, scala:5, reale:8, centro:1, angoli:4, diagonali:6};
 const DUEL_HP = 30, DUEL_CD = 3200, DUEL_WIN_ONLINE = 100;
-const SPEEDS = [{iv:5000, name:"Tranquilla"}, {iv:3500, name:"Normale"}, {iv:2500, name:"Fulmine"}];
+const SPEEDS = [{iv:4000, name:"Tranquilla"}, {iv:3000, name:"Normale"}, {iv:2000, name:"Fulmine"}];
 const CPUS = [
-  {name:"Nonno Pino", lv:"Facile", icon:"👴", p:.72, min:1500, max:4700, speed:0, reward:20},
-  {name:"Zia Carmela", lv:"Normale", icon:"👵", p:.87, min:900, max:3000, speed:1, reward:40, chest:"comune"},
-  {name:"Il Professore", lv:"Difficile", icon:"🧐", p:.96, min:450, max:1800, speed:2, reward:80, chest:"comune"}
+  {name:"Nonno Pino", lv:"Facile", icon:"👴", p:.83, min:1000, max:3600, speed:0, reward:20},
+  {name:"Zia Carmela", lv:"Normale", icon:"👵", p:.92, min:600, max:2400, speed:1, reward:40, chest:"comune"},
+  {name:"Il Professore", lv:"Difficile", icon:"🧐", p:.97, min:300, max:1300, speed:2, reward:80, chest:"comune"}
 ];
 const D = {on:false, timer:null, cpuT:[], unwatch:null, code:null, room:null, small:null};
 let SRV_OFF = 0;
@@ -3053,9 +3110,10 @@ function duelCombos(cards, down){
   for(const [id,key,t] of R){ const hit = t(); if(hit) out[id] = {key, hit}; }
   return out;
 }
-const mkP = (name, look, folder, down) => { const cards = FOLDERS[folder].slice(), dn = {...(down || {})}; return {name, look, folder, cards, down: dn, done: duelCombos(cards, dn)}; };
+const mkP = (name, look, folder, down, err) => { const cards = FOLDERS[folder].slice(), dn = {...(down || {})}; return {name, look, folder, cards, down: dn, err: err || 0, done: duelCombos(cards, dn)}; };
 const dmgOf = p => Object.values(p.done).reduce((s,c) => s + DUEL_PTS[c.key], 0);
-const hpOf = p => DUEL_HP - dmgOf(p === D.me ? D.opp : D.me);
+// ogni tocco sbagliato costa 1 di vita a chi lo fa
+const hpOf = p => DUEL_HP - dmgOf(p === D.me ? D.opp : D.me) - p.err;
 const DUEL_FAST = MOCK && new URLSearchParams(location.search).has("fast");   // solo per le prove: carte velocissime
 const duelNow = () => Date.now() + (D.mode === "online" ? SRV_OFF : 0);
 
@@ -3065,17 +3123,19 @@ function openDuel(){
   duelSetup();
 }
 function duelSetup(err, invite){
+  howFirst("duel");
   const acc = ACC.u && ACC.user;
   const nameField = acc ? `<p class="note">Giochi come ${nameHTML(ACC.user.name, lookOf())}</p><input type="hidden" id="duName" value="${esc(ACC.user.name)}">`
     : `<label>Il tuo nome<input id="duName" maxlength="16" autocomplete="nickname" value="${esc(ident.name || "")}" placeholder="Es. Nonna Rosa"></label>`;
   if(invite){
-    $("duBox").innerHTML = `<h2>Sei stato sfidato!</h2><p>Sfida 1 contro 1</p><div class="codebig">${esc(invite)}</div>${nameField}
+    $("duBox").innerHTML = `<h2>Sei stato sfidato!</h2><p>Sfida 1 contro 1</p><div class="codebig">${esc(invite)}</div><button class="friendbtn howbtn" data-how="duel">Come si gioca</button>${nameField}
       <input type="hidden" id="duCode" value="${esc(invite)}"><button class="big blue" data-du="join">Accetta la sfida</button>
       <p class="err" id="duErr">${err ? esc(err) : ""}</p><button class="big ghost" data-du="home">Torna al menu</button>`;
     return;
   }
   $("duBox").innerHTML = `<h2>1 contro 1</h2>
-    <p class="note">Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.</p>
+    <button class="friendbtn howbtn" data-how="duel">Come si gioca</button>
+    <p class="note">Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! La carta non si illumina: devi trovarla tu. Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.</p>
     <h4>Contro il computer</h4>
     <div class="ducpu">${CPUS.map((c,i) => `<button data-du="cpu" data-lv="${i}"><span class="lv">${c.icon}</span><span><b>${c.name}</b><small>${c.lv} · una carta ogni ${String(SPEEDS[c.speed].iv/1000).replace(".", ",")} secondi</small></span><span class="rw">${chipIcon(16)} +${c.reward}${c.chest ? `<span class="rwc">${chestSVG(c.chest)}</span>` : ""}</span></button>`).join("")}</div>
     <h4>Contro un amico</h4>
@@ -3084,7 +3144,7 @@ function duelSetup(err, invite){
     <div class="or">oppure entra con il codice</div>
     <div class="joinrow"><input id="duCode" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" aria-label="Codice della sfida"><button class="big gold" data-du="join">Entra</button></div>
     <p class="err" id="duErr">${err ? esc(err) : ""}</p>
-    <p class="note dupts">Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ognuno parte con 30 di vita.</p>
+    <p class="note dupts">Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ogni tocco sbagliato toglie 1 a te. Ognuno parte con 30 di vita.</p>
     <button class="big ghost" data-du="home">Torna al menu</button>`;
 }
 const duErr = m => { const e = $("duErr"); if(e) e.textContent = m; play("unflip"); };
@@ -3096,6 +3156,7 @@ function duName(){
 
 // --- partita (uguale contro il computer e online) ---
 function duelBegin(cfg){
+  $("howSheet").classList.remove("on");
   D.cpuT.forEach(clearTimeout);
   Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false});
   if(DUEL_FAST) D.iv = 400;
@@ -3103,7 +3164,7 @@ function duelBegin(cfg){
   const tag = p => `<span class="dun">${nameHTML(p.name, p.look)}</span><small>Cartella ${p.folder}</small>`;
   $("duOppName").innerHTML = (D.cpu ? D.cpu.icon + " " : "") + tag(D.opp);
   $("duMyName").innerHTML = tag(D.me);
-  $("duCur").innerHTML = ""; $("duCount").textContent = "Si comincia…"; $("duHint").textContent = ""; $("duHint").className = "";
+  $("duCur").innerHTML = ""; $("duCount").textContent = "Si comincia…"; $("duHint").textContent = "";
   $("duel").classList.add("on", "play"); $("duEnd").className = "duend";
   D.small = null; sizeDuel();
   if(D.small === null){ D.small = false; buildDuelBoard(); }
@@ -3147,10 +3208,9 @@ function duelNewCard(){
   el.innerHTML = cur ? cardSVG(cur, true) : "";
   el.classList.remove("new"); void el.offsetWidth; if(cur) el.classList.add("new");
   $("duCount").textContent = cur ? `Carta ${D.n} di 52: ${cardName(cur)}` : "Mazzo finito";
-  const mine = cur && D.me.cards.some((c,i) => c === cur && !D.me.down[i]);
-  $("duHint").textContent = !cur ? "" : mine ? "Ce l'hai! Toccala sulla tua cartella" : "Non è nella tua cartella";
-  $("duHint").className = mine ? "yes" : "";
-  if(cur) play(mine ? "lock" : "click");
+  // nessun aiuto: se la carta c'è, bisogna trovarla da soli
+  $("duHint").textContent = cur ? "Ce l'hai? Cercala in fretta!" : "";
+  if(cur) play("click");
   if(cur && D.mode === "cpu") cpuPlan(D.n, cur);
   renderDuel();
 }
@@ -3158,7 +3218,7 @@ function renderDuel(){
   if(!D.me || !D.els) return;
   const cur = D.n >= 1 && D.n <= 52 ? D.deck[D.n-1] : null;
   const st = (p,i) => p.down[i] ? "d" : (D.n > 52 || D.pos[p.cards[i]] < D.n - 1) ? "b" : p.cards[i] === cur ? "g" : "";
-  D.els.forEach((el,i) => { const s = st(D.me, i); el.classList.toggle("down", s === "d"); el.classList.toggle("burn", s === "b"); el.classList.toggle("glow", s === "g"); });
+  D.els.forEach((el,i) => { const s = st(D.me, i); el.classList.toggle("down", s === "d"); el.classList.toggle("burn", s === "b"); });
   $("duOppGrid").innerHTML = D.opp.cards.map((_,i) => `<i class="${st(D.opp, i)}"></i>`).join("");
   hpBar("duOppHp", hpOf(D.opp)); hpBar("duMyHp", hpOf(D.me));
 }
@@ -3171,7 +3231,16 @@ function hpBar(id, hp){
 function duelTap(i){
   if(!D.on || D.over || D.n < 1 || D.n > 52 || D.me.down[i]) return;
   const cur = D.deck[D.n-1], el = D.els[i];
-  if(D.me.cards[i] !== cur){ el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); play("unflip"); return; }
+  if(D.me.cards[i] !== cur){ el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); play("unflip");
+    // se la carta è appena cambiata il tocco era per quella di prima: niente penalità
+    const late = D.n > 1 && D.me.cards[i] === D.deck[D.n-2] && (duelNow() - D.start) % D.iv < 400;
+    if(!late){
+      D.me.err++; flyDmg("SBAGLIATA −1", el, $("duMyHp"), true); bumpEl($("duMyHp"));
+      if(D.mode === "online") MP.db.update(`rooms/${D.code}/players/${PID}`, {err: D.me.err}).catch(() => {});
+      renderDuel();
+    }
+    return;
+  }
   const idx = D.me.cards.map((c,k) => c === cur && !D.me.down[k] ? k : -1).filter(k => k >= 0);
   idx.forEach(k => D.me.down[k] = true);
   play("flip"); flipFX(el);
@@ -3355,15 +3424,17 @@ function onDuelRoom(room){
   }
   if(room.t0 !== D.t0 || D.mode !== "online" || !D.me){
     duelBegin({mode:"online", cpu:null, t0:room.t0, iv:SPEEDS[room.speed ?? 1].iv, deck:room.deck, start:room.t0 + DUEL_CD,
-      me:mkP(me.name, me.look, me.folder, me.down), opp:mkP(op.name, op.look, op.folder, op.down)});
+      me:mkP(me.name, me.look, me.folder, me.down, me.err), opp:mkP(op.name, op.look, op.folder, op.down, op.err)});
     return;
   }
   // mosse dell'avversario
   let changed = false;
   for(const k in (op.down || {})) if(!D.opp.down[k]){ D.opp.down[k] = true; changed = true; }
+  if((op.err || 0) > D.opp.err){ D.opp.err = op.err; changed = true; }
   if(changed){ duelScore(D.opp); renderDuel(); if(D.result) duelFinish(true); }
   // se la mia cartella sul server è rimasta indietro, la rimando
   if(Object.keys(D.me.down).some(k => !(me.down || {})[k])) MP.db.set(`rooms/${D.code}/players/${PID}/down`, {...D.me.down}).catch(() => {});
+  if(D.me.err > (me.err || 0)) MP.db.update(`rooms/${D.code}/players/${PID}`, {err: D.me.err}).catch(() => {});
   if($("duEnd").classList.contains("on")) duelAgainBtn();
 }
 function renderDuelLobby(room, ids){
@@ -3382,7 +3453,7 @@ async function duelStartOnline(){
   if(ids.length < 2 || ids[0] !== PID) return;
   const fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
   const upd = {status:"playing", deck:shuffle([...DECK]), t0:MP.db.now()};
-  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; });
+  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; upd[`players/${id}/err`] = null; });
   await MP.db.update(`rooms/${D.code}`, upd);
 }
 function shareDuel(){
@@ -3751,7 +3822,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19";
+const BUILD = "2026-12-19b";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -4008,7 +4079,7 @@ $("coBtns").addEventListener("click", e => {
 function closeChestOpen(){ $("chestOpen").className = ""; document.body.classList.remove("chesting"); }
 document.addEventListener("click", e => { if(e.target.closest("[data-openchests]")){ e.preventDefault(); openChests(); } });
 function renderHomeBadges(){
-  document.body.classList.toggle("isadmin", isAdmin());
+  document.body.classList.toggle("isadmin", isAdmin()); document.body.classList.toggle("issuper", isSuper());
   document.body.classList.toggle("hasauto", hasAuto());
   if(AUTO.on && !hasAuto()) setAuto(false);
   const n = Object.values(shop.chests || {}).reduce((s,x) => s + (x > 0 ? x : 0), 0);
@@ -4024,7 +4095,6 @@ try{ LANG.cur = localStorage.getItem("zubbio-lang") || (/^it/i.test(navigator.la
 const EN = {
   // menu e generali
   "Giocatore singolo":"Single player", "Multigiocatore":"Multiplayer", "1 contro 1":"1 vs 1", "Negozio":"Shop", "Negozio ·":"Shop ·", "Vai al negozio ·":"Go to the shop ·",
-  "Gioca da solo con la tua cartella, sfida qualcuno 1 contro 1, oppure crea una partita e invita parenti e amici.":"Play alone with your board, challenge someone 1 vs 1, or create a game and invite family and friends.",
   "Accedi":"Log in", "Crea il tuo account":"Create your account", "Crea account":"Create account", "Crea un account":"Create an account", "Esci":"Leave", "Ciao":"Hi",
   "Annulla":"Cancel", "Chiudi":"Close", "Ok":"OK", "Perfetto":"Great", "Resta":"Stay", "Indietro":"Back", "Menu":"Menu", "Torna al menu":"Back to menu", "Un attimo…":"One moment…", "Collegamento…":"Connecting…", "Ops!":"Oops!",
   "Giri":"Rounds", "Giro":"Round", "Cartella":"Board", "Scegli cartella":"Choose board", "Nuovo giro":"New round", "Suoni":"Sounds", "Attiva suoni":"Sound on", "Disattiva suoni":"Sound off",
@@ -4096,11 +4166,11 @@ const EN = {
   "Oggetto da regalare":"Item to give", "Regala l'oggetto":"Give the item", "Regala tutta la collezione":"Give the whole collection", "tutta la collezione":"the whole collection", "Hai regalato":"You gave", "Scrivi quanti zubbini":"Type how many zubbini",
   "Questo account non esiste più":"This account no longer exists", "Non riuscito":"Failed", "Non riuscito, riprova":"Failed, try again",
   // 1 contro 1
-  "Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.":"Two boards and one deck. One card comes out at a time: if you have it, tap it before the next one comes out, or it's lost! Every combination you complete takes life from your opponent: knock them out to win.",
+  "Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! La carta non si illumina: devi trovarla tu. Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.":"Two boards and one deck. One card comes out at a time: if you have it, tap it before the next one comes out, or it's lost! The card doesn't light up: you have to find it yourself. Every combination you complete takes life from your opponent: knock them out to win.",
   "Contro il computer":"Against the computer", "Contro un amico":"Against a friend", "Crea una sfida":"Create a duel", "oppure entra con il codice":"or join with a code", "Codice della sfida":"Duel code",
   "Nonno Pino":"Grandpa Pino", "Zia Carmela":"Aunt Carmela", "Il Professore":"The Professor", "Facile":"Easy", "Normale":"Normal", "Difficile":"Hard", "Tranquilla":"Relaxed",
-  "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Trips 4 · Full house 6 · Quads 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Everyone starts with 30 life.",
-  "Sei stato sfidato!":"You've been challenged!", "Sfida 1 contro 1":"1 vs 1 duel", "Accetta la sfida":"Accept the duel", "Si comincia…":"Here we go…", "Ce l'hai! Toccala sulla tua cartella":"You have it! Tap it on your board", "Non è nella tua cartella":"Not on your board",
+  "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ogni tocco sbagliato toglie 1 a te. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Trips 4 · Full house 6 · Quads 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Every wrong tap costs you 1. Everyone starts with 30 life.",
+  "Sei stato sfidato!":"You've been challenged!", "Sfida 1 contro 1":"1 vs 1 duel", "Accetta la sfida":"Accept the duel", "Si comincia…":"Here we go…", "Ce l'hai? Cercala in fretta!":"Got it? Find it fast!", "SBAGLIATA":"WRONG",
   "HAI VINTO!":"YOU WIN!", "HAI PERSO":"YOU LOSE", "PAREGGIO":"DRAW", "FINE":"OVER", "VIA!":"GO!", "Rivincita":"Rematch", "Aspetta la rivincita…":"Waiting for the rematch…", "L'avversario è uscito":"Your opponent left", "L'avversario ha lasciato la sfida.":"Your opponent left the duel.",
   "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore e la tua serie di vittorie si azzera.":"If you leave, the duel ends for the other player too and your winning streak goes back to zero.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
   "In attesa…":"Waiting…", "Velocità delle carte":"Card speed", "Aspetta l'avversario…":"Waiting for your opponent…", "Inizia la sfida!":"Start the duel!", "Sfida chiusa":"Duel closed", "Non fai più parte di questa sfida.":"You're no longer part of this duel.",
@@ -4271,6 +4341,118 @@ function setLang(l){
   txTree(document.body);
 }
 $("langSw").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if(b && b.dataset.lang !== LANG.cur){ play("click"); setLang(b.dataset.lang); } });
+
+/* ============ COME SI GIOCA ============ */
+// ogni testo è [italiano, inglese]; la cartella d'esempio è la numero 1
+const hbd = (hit, down = []) => `<div class="hbd" aria-hidden="true">${FOLDERS[1].map((n,i) => `<div class="${hit.includes(i) ? "hit" : hit.length ? "off" : ""}">${down.includes(i) ? BACK : cardSVG(n, true)}</div>`).join("")}</div>`;
+const hptab = pts => `<div class="ptab">${Object.entries(pts).sort((a,b) => a[1] - b[1]).map(([k,v]) => `<span><i>${POSTA_NAME[k]}</i><b>${v}</b></span>`).join("")}</div>`;
+const HOW_ROWS = {t:["Le righe","The rows"], h:() => hbd([1,3,5,6,8,9,10,12,13,15,16,17,18,19,20,21,22,24]), l:[
+  [["Coppia","Pair"], ["1ª riga: 2 carte uguali","Row 1: 2 of the same"]], [["Doppia coppia","Two pair"], ["2ª riga: due coppie","Row 2: two pairs"]], [["Tris","Trips"], ["3ª riga: 3 carte uguali","Row 3: 3 of the same"]],
+  [["Full","Full house"], ["4ª riga: tutta la riga","Row 4: the whole row"]], [["Poker","Quads"], ["5ª riga: 4 carte uguali","Row 5: 4 of the same"]]]};
+const HOW_COLS = {t:["Colonne, angoli e centro","Columns, corners and center"], h:() => hbd([0,4,12,20,24]), l:[
+  [["Colore","Flush"], ["1ª o 2ª colonna intera","All of column 1 or 2"]], [["Scala reale","Royal flush"], ["3ª colonna intera","All of column 3"]], [["Scala","Straight"], ["4ª o 5ª colonna intera","All of column 4 or 5"]],
+  [["Angoli","Corners"], ["i quattro angoli","the four corners"]], [["Centro","Center"], ["la carta di mezzo","the middle card"]], [["Trasversale","Diagonal"], ["da angolo ad angolo","corner to corner"]]]};
+const HOW_END = {t:["POKENO e ZUBBIO","POKENO and ZUBBIO"], h:() => hbd([], FOLDERS[1].map((_,i) => i)),
+  p:["Chi gira una riga intera fa POKENO: le cartelle si svuotano e si passa al giro dopo. All'ultimo giro invece si continua finché qualcuno gira tutte e 25 le carte: quello è lo ZUBBIO!","Turning a whole row makes POKENO: boards are cleared and the next round begins. In the last round you keep going until someone turns all 25 cards: that's the ZUBBIO!"]};
+const HOW_INVITE = {t:["Si gioca insieme","Play together"], h:() => hbd([]),
+  p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri, li blocca e fa iniziare.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds, locks them and starts."]};
+const HOW_DRAW = {t:["Gira le tue carte","Flip your cards"], h:() => hbd([12], [1,3,5]),
+  p:["A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Se esce una carta che hai, nella tua cartella brilla: toccala per girarla.","Each round a different player is the dealer and draws the cards. If a card you have comes out, it glows on your board: tap it to flip it."]};
+const HOW = {
+  single: {t:["Giocatore singolo","Single player"], s:[
+    {t:["La tua cartella","Your board"], h:() => hbd([12], [1,3,5]), p:["È la cartella da usare con un mazzo di carte vero. Qualcuno estrae le carte una alla volta: se esce una carta che hai, toccala per girarla. Se sbagli, toccala di nuovo.","It's the board to use with a real deck of cards. Someone draws one card at a time: if a card you have comes out, tap it to flip it. If you make a mistake, tap it again."]},
+    HOW_ROWS, HOW_COLS,
+    {t:["I giri","The rounds"], h:() => hbd([0,1,2,3,4], [0,1,2,3,4]), p:["In alto scegli quanti giri fare con − e +, poi chiudi il lucchetto. Quando giri una riga intera fai POKENO: le carte tornano scoperte e si passa al giro dopo.","At the top choose how many rounds to play with − and +, then close the lock. When you turn a whole row you make POKENO: the cards turn face up again and the next round begins."]},
+    {t:["Lo ZUBBIO","The ZUBBIO"], h:() => hbd([], FOLDERS[1].map((_,i) => i)), p:["All'ultimo giro non ci si ferma al POKENO: si continua finché hai girato tutte e 25 le carte. Quello è lo ZUBBIO!","In the last round you don't stop at POKENO: keep going until you've turned all 25 cards. That's the ZUBBIO!"]}]},
+  mp: {t:["Multi: classica","Multi: classic"], s:[HOW_INVITE, HOW_DRAW, HOW_ROWS, HOW_COLS,
+    {t:["Si vincono gli zubbini","Win the zubbini"], h:() => `<div class="cocoins">${chipIcon(64)}</div>`, p:["A ogni giro ognuno mette degli zubbini sulle 13 poste del tabellone, una per combinazione. Chi fa per primo una combinazione prende tutta la sua posta. Le poste che nessuno prende crescono. Quello che vinci va nel salvadanaio e lo spendi nel negozio.","Each round everyone puts zubbini on the 13 pots of the pot board, one for each combination. The first to make a combination takes its whole pot. Pots nobody takes keep growing. What you win goes into your piggy bank to spend in the shop."]},
+    HOW_END]},
+  punti: {t:["Multi: a punti","Multi: points"], s:[HOW_INVITE, HOW_DRAW, HOW_ROWS, HOW_COLS,
+    {t:["Vince chi fa più punti","Most points wins"], h:() => hptab(PUNTI), p:["Ogni combinazione vale punti a chiunque la faccia, una volta per giro, anche se l'ha già fatta un altro.","Every combination is worth points to anyone who makes it, once per round, even if someone else already made it."]},
+    HOW_END]},
+  duel: {t:["1 contro 1","1 vs 1"], s:[
+    {t:["Due cartelle, un mazzo","Two boards, one deck"], h:() => hbd([]), p:["Ognuno ha la sua cartella. Le carte escono da sole, una alla volta, e il tempo corre: la barra colorata ti dice quanto manca alla prossima.","Each player has a board. The cards come out by themselves, one at a time, and the clock is ticking: the colored bar shows how long until the next one."]},
+    {t:["Trovala in fretta!","Find it fast!"], h:() => hbd([7]), p:["Guarda la carta uscita e cercala nella tua cartella: non si illumina, devi trovarla tu. Se arriva la carta dopo, quella è persa. Attento: ogni tocco sbagliato ti toglie 1 di vita.","Look at the card that came out and search for it on your board: it doesn't light up, you have to find it. Once the next card comes, it's lost. Careful: every wrong tap costs you 1 life."]},
+    HOW_ROWS, HOW_COLS,
+    {t:["Togli vita all'avversario","Hit your opponent"], h:() => hptab(DUEL_PTS), p:["Tutti e due partite con 30 di vita. Ogni combinazione toglie all'avversario i punti scritti qui. Chi arriva a 0 perde; se il mazzo finisce, vince chi ha più vita.","You both start with 30 life. Every combination takes the points shown here from your opponent. Whoever reaches 0 loses; if the deck runs out, the one with more life wins."]},
+    {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points."]}]}
+};
+const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
+(function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
+Object.assign(EN, {
+  "Come si gioca":"How to play", "Avanti":"Next", "Ho capito!":"Got it!", "Segnala":"Feedback", "Segnalazioni":"Feedback inbox", "Invia":"Send", "Problema":"Bug", "Da cambiare":"To change", "Consiglio":"Idea",
+  "Hai trovato un problema o hai un'idea? Scrivila qui: arriva subito a chi ha creato il gioco.":"Found a problem or have an idea? Write it here: it goes straight to the game's creator.",
+  "Scrivi qui cosa è successo o cosa vorresti…":"Write what happened or what you'd like…", "Il tuo messaggio":"Your message",
+  "Insieme al messaggio mandiamo il tuo nome e il tipo di dispositivo. Non scrivere codici segreti.":"We send your name and device type along with the message. Don't write secret codes.",
+  "Scrivi almeno qualche parola":"Write at least a few words", "Hai appena mandato un messaggio: aspetta un minuto":"You just sent a message: wait a minute", "Messaggio inviato: grazie!":"Message sent: thank you!",
+  "Nessuna segnalazione per ora.":"No feedback yet.", "Fatto":"Done", "Eliminare la segnalazione?":"Delete this message?", "Non si potrà recuperare.":"It can't be recovered.", "Elimina":"Delete", "Nuova segnalazione da":"New feedback from"
+});
+function renderHow(){
+  const list = HOW[HW.k].s, x = list[HW.i], last = HW.i === list.length - 1;
+  $("howTabs").innerHTML = !HW.all ? "" : Object.entries(HOW).map(([k,h]) => `<button class="${k === HW.k ? "on" : ""}" data-howtab="${k}">${h.t[0]}</button>`).join("");
+  $("howSlide").innerHTML = `<h4>${x.t[0]}</h4>${x.h()}${x.p ? `<p>${x.p[0]}</p>` : ""}${x.l ? `<ul class="hlist">${x.l.map(([a,b]) => `<li><b>${a[0]}</b><span>${b[0]}</span></li>`).join("")}</ul>` : ""}`;
+  $("howDots").innerHTML = list.map((_,i) => `<i class="${i === HW.i ? "on" : ""}"></i>`).join("");
+  $("howBack").textContent = HW.i ? "Indietro" : "Chiudi"; $("howNext").textContent = last ? "Ho capito!" : "Avanti";
+}
+function openHow(k, all = false){
+  HW.all = all; HW.k = k; HW.i = 0; lsSet("zubbio-how-" + k, 1); renderHow();
+  $("howSheet").classList.add("on"); $("howSlide").scrollTop = 0;
+}
+// la prima volta che si entra in una modalità il tutorial si apre da solo
+function howFirst(k){ if(!lsNum("zubbio-how-" + k) && !$("howSheet").classList.contains("on")) openHow(k); }
+const howMove = d => {
+  const n = HW.i + d; play("click");
+  if(n < 0 || n >= HOW[HW.k].s.length){ $("howSheet").classList.remove("on"); return; }
+  HW.i = n; renderHow(); $("howSlide").scrollTop = 0;
+};
+$("howBack").onclick = () => howMove(-1);
+$("howNext").onclick = () => howMove(1);
+$("howSheet").onclick = e => { if(e.target.id === "howSheet") $("howSheet").classList.remove("on"); };
+$("howTabs").addEventListener("click", e => { const b = e.target.closest("[data-howtab]"); if(b){ play("click"); openHow(b.dataset.howtab, true); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-how]"); if(b){ play("click"); openHow(b.dataset.how, !!b.closest(".homelinks")); } });
+
+/* ============ SEGNALAZIONI ============ */
+// arrivano in users/<capo>/fb: lui le legge dal menu e le elimina quando ha fatto
+const FB = {type:"bug", list:{}};
+const FB_TYPES = {bug:"Problema", cambia:"Da cambiare", idea:"Consiglio"};
+const renderFbTypes = () => { $("fbTypes").innerHTML = Object.entries(FB_TYPES).map(([k,t]) => `<button class="${k === FB.type ? "on" : ""}" data-fbt="${k}">${t}</button>`).join(""); };
+async function sendFb(){
+  const m = $("fbText").value.trim(), err = t => { $("fbErr").textContent = t; play("unflip"); };
+  if(m.length < 5) return err("Scrivi almeno qualche parola");
+  if(Date.now() - lsNum("zubbio-fb-last") < 60000) return err("Hai appena mandato un messaggio: aspetta un minuto");
+  $("fbSend").disabled = true; $("fbErr").textContent = "";
+  try{
+    const db = await ensureDb(), id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const info = `${BUILD} · ${innerWidth}x${innerHeight} · ${LANG.cur} · ${navigator.userAgent}`.slice(0, 300);
+    await db.update(`users/${ADMIN}/fb`, {[id]: {t: FB.type, m: m.slice(0, 800), n: (ACC.user?.name || ident.name || "Ospite").slice(0, 16), u: ACC.u || null, at: Date.now(), info, err: DEBUG.log.slice(-3).join(" | ").slice(0, 400) || null}});
+    lsSet("zubbio-fb-last", Date.now());
+    $("fbText").value = ""; $("fbSheet").classList.remove("on"); play("point", 1); dialog("Segnala", "Messaggio inviato: grazie!", [["Ok", null, 1]]);
+  }catch(e){ err("Non riesco a collegarmi: riprova tra poco."); }
+  finally{ $("fbSend").disabled = false; }
+}
+$("goFb").onclick = () => { play("click"); renderFbTypes(); $("fbErr").textContent = ""; $("fbSheet").classList.add("on"); };
+$("fbTypes").addEventListener("click", e => { const b = e.target.closest("[data-fbt]"); if(b){ FB.type = b.dataset.fbt; play("click"); renderFbTypes(); } });
+$("fbSend").onclick = sendFb;
+$("fbClose").onclick = () => $("fbSheet").classList.remove("on");
+function fbOnProfile(p){
+  if(!isSuper()) return;
+  FB.list = p.fb || {};
+  const items = Object.values(FB.list), seen = lsNum("zubbio-fb-seen"), fresh = items.filter(x => x.at > seen).sort((a,b) => b.at - a.at);
+  $("fbN").textContent = items.length || "";
+  if(fresh.length){ lsSet("zubbio-fb-seen", fresh[0].at); play("point", 0); mpToast(`Nuova segnalazione da <b translate="no">${esc(fresh[0].n)}</b>`); }
+  if($("inboxSheet").classList.contains("on")) renderInbox();
+}
+function renderInbox(){
+  const xs = Object.entries(FB.list).sort((a,b) => b[1].at - a[1].at);
+  $("inboxList").innerHTML = xs.map(([id,x]) => `<div class="fbitem"><header><span>${FB_TYPES[x.t] || "Problema"}</span><span translate="no">${esc(x.n)}${x.u ? "" : " (ospite)"}</span></header><p translate="no">${esc(x.m)}</p>
+    <small translate="no">${esc(new Date(+x.at || 0).toLocaleString("it-IT"))} · ${esc(x.info)}${x.err ? "<br>Errori: " + esc(x.err) : ""}</small><button class="mini gold" data-fbdel="${esc(id)}">Fatto</button></div>`).join("") || `<p class="note">Nessuna segnalazione per ora.</p>`;
+}
+$("goInbox").onclick = () => { if(!isSuper()) return; play("click"); renderInbox(); $("inboxSheet").classList.add("on"); };
+$("inboxClose").onclick = () => $("inboxSheet").classList.remove("on");
+$("inboxList").addEventListener("click", e => {
+  const b = e.target.closest("[data-fbdel]"); if(!b || !isSuper()) return;
+  dialog("Eliminare la segnalazione?", "Non si potrà recuperare.", [["Annulla"], ["Elimina", () => MP.db.update(`users/${ADMIN}/fb`, {[b.dataset.fbdel]: null}), 1]]);
+});
 
 /* ============ AVVIO ============ */
 applyTheme();
