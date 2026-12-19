@@ -514,6 +514,54 @@ body.isadmin #dbgBtn{display:grid}
 .rkline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-weight:900;font-size:16px;color:#7fe0ff;margin-top:6px}
 .rkline .st{color:#ffb04d}
 .rkline:empty{display:none}
+/* ---------- poteri ed entrata del re ---------- */
+.dume{grid-template-columns:auto minmax(0,1fr) auto}
+#duPw{display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 10px 3px 6px;border-radius:99px;font-weight:900;font-size:15px;color:#fff;background:#0006;border:2px solid #ffffff33}
+#duPw[hidden]{display:none}
+#duPw svg{width:32px;height:32px}
+#duPw.ready{border-color:#ffd23f;animation:pwpulse 1.3s ease-in-out infinite}
+#duPw.act{border-color:#7fe0ff;box-shadow:0 0 16px #7fe0ff}
+#duPw.act span,#duPw.used span{display:none}
+#duPw.act,#duPw.used{padding:3px 5px}
+#duPw.used{opacity:.35;filter:grayscale(1)}
+@keyframes pwpulse{50%{box-shadow:0 0 16px #ffd23f}}
+.hp.shield{box-shadow:0 0 0 3px #3d8bff,0 0 14px #3d8bff}
+#duNext:empty{display:none}
+#duNext{display:grid;grid-template-columns:repeat(3,30px);gap:3px;flex:none}
+#duNext small{grid-column:1/-1;font-size:12px;font-weight:900;color:#d9b8ff}
+#duNext i{display:block;height:42px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #b84dff}
+#duNext svg{display:block;width:100%;height:100%}
+#duPwB{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:7;display:none;align-items:center;gap:12px;width:max-content;max-width:92vw;padding:8px 20px 8px 12px;border-radius:18px;translate:-50% -50%;pointer-events:none;background:linear-gradient(#3a1460f2,#160628f2);border:2px solid #ffd23f;color:#fff;font-size:16px;font-weight:800}
+#duPwB.on{display:flex;animation:pwb 2s both}
+#duPwB svg{width:52px;height:52px;flex:none}
+#duPwB strong{display:block;font:400 26px/1.1 'Lilita One',sans-serif;color:#ffe066}
+@keyframes pwb{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.08);opacity:1}18%,82%{transform:none;opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.pwbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.pwbox button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:98px;padding:9px 4px;border-radius:14px;background:#ffffff14;border:2px solid var(--line);color:#fff;text-align:center}
+.pwbox svg{width:40px;height:40px}
+.pwbox b{font-size:13px;line-height:1.1}
+.pwbox small{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:900;color:#ffe066}
+.pwbox small svg{width:13px;height:13px}
+.pwbox .pwno{height:40px;display:grid;place-items:center;font-size:30px}
+.pwbox .on{border-color:var(--gold);background:rgba(242,193,78,.2)}
+.pwbox .lockd>svg,.pwbox .lockd>b{opacity:.5}
+.robotpv span.sm{font-size:13px;letter-spacing:.06em}
+.kingpv{display:grid;justify-items:center;gap:4px;min-width:0;max-width:100%}
+.kingpv svg{width:92px;filter:drop-shadow(0 0 12px #ffd700);animation:bshine 2s ease-in-out infinite}
+.kingpv span{font:400 24px/1.1 'Lilita One',sans-serif}
+.item.r-s{grid-column:1/-1;border:3px solid transparent;background:radial-gradient(circle at 50% 30%,#5a1040,#14041e) padding-box,linear-gradient(120deg,#ff2a55,#ffd700,#5dff8f,#4dc3ff,#b84dff,#ff2a55) border-box;background-size:100% 100%,300% 300%;animation:legend 3s linear infinite;box-shadow:0 0 26px #ffd70066}
+.item.r-s .rar{background:linear-gradient(90deg,#ff2a55,#ffd700,#b84dff);color:#1a0010}
+#king{position:fixed;inset:0;z-index:98;display:none;place-items:center;overflow:hidden;pointer-events:none;text-align:center;background:radial-gradient(circle,#4a2c00e6,#000000d9)}
+#king.on{display:grid;animation:kfade 2.5s both}
+#king .rays{width:170vmax;z-index:0;background:repeating-conic-gradient(rgba(255,214,90,.3) 0 6deg,transparent 6deg 15deg)}
+.kbox{position:relative;display:grid;justify-items:center;gap:10px;padding:0 14px;max-width:100vw}
+.kbox svg{width:min(250px,52vw);filter:drop-shadow(0 8px 0 #4a2000) drop-shadow(0 0 30px #ffd700);animation:kcrown .8s cubic-bezier(.3,1.5,.5,1) both}
+.kn{display:grid;justify-items:center;gap:2px;animation:tagpop .7s .5s both}
+.kn span{font:400 clamp(38px,12vw,96px)/1.1 'Lilita One',sans-serif;overflow-wrap:anywhere}
+.kn em{font-style:normal;font-weight:900;color:#fff}
+.ks{font:400 clamp(22px,6vw,40px)/1.1 'Lilita One',sans-serif;color:#fff;text-shadow:0 3px 0 #000}
+@keyframes kfade{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
+@keyframes kcrown{from{transform:translateY(-60vh) rotate(-25deg)}}
 /* ---------- tutorial e segnalazioni ---------- */
 .homelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
 .homelinks .friendbtn{min-height:42px}
@@ -537,6 +585,8 @@ body.issuper #goInbox{display:flex}
 .hlist{list-style:none;margin:0;padding:0;display:grid;gap:5px;width:100%;font-size:15px;font-weight:700}
 .hlist li{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:6px 10px;border-radius:10px;background:#0003;text-align:left}
 .hlist b{color:#ffe066}
+.hpw{display:flex;gap:12px}
+.hpw svg{width:54px;height:54px}
 .hdots{display:flex;justify-content:center;gap:7px}
 .hdots i{width:9px;height:9px;border-radius:50%;background:#ffffff33}
 .hdots i.on{background:var(--gold)}
@@ -947,12 +997,13 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
       <button class="panel round" id="duExit" aria-label="Esci dalla sfida" title="Esci dalla sfida"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="panel duopp"><div class="duname" id="duOppName"></div><div class="hp" id="duOppHp"><i></i><span></span></div><div class="dumini" id="duOppGrid"></div></div>
     </div>
-    <div class="panel dumid"><div class="ducur" id="duCur"></div><div class="duinfo"><b id="duCount"></b><div class="dutimer"><i id="duTimer"></i></div><small id="duHint"></small></div></div>
-    <div class="panel dume"><div class="duname" id="duMyName"></div><div class="hp" id="duMyHp"><i></i><span></span></div></div>
+    <div class="panel dumid"><div class="ducur" id="duCur"></div><div class="duinfo"><b id="duCount"></b><div class="dutimer"><i id="duTimer"></i></div><small id="duHint"></small></div><div id="duNext"></div></div>
+    <div class="panel dume"><div class="duname" id="duMyName"></div><div class="hp" id="duMyHp"><i></i><span></span></div><button id="duPw" hidden></button></div>
     <div class="duwrap" id="duWrap"><div class="duboard" id="duBoard"></div></div>
   </div>
   <div class="duend" id="duEnd"><div class="rays"></div><div class="box"><h2 id="duEndT"></h2><p id="duEndP"></p><div class="row2"><button class="big gold" id="duAgain">Rivincita</button><button class="big ghost" id="duMenu">Menu</button></div></div></div>
   <div id="duCd"></div>
+  <div id="duPwB"></div>
 </div>
 <div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
@@ -1028,6 +1079,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 </div></div>
 <div id="inboxSheet" class="modal" role="dialog" aria-modal="true" aria-label="Segnalazioni"><div class="dlg friendsdlg"><h3>Segnalazioni</h3><div class="flist" id="inboxList"></div><button class="big ghost" id="inboxClose">Chiudi</button></div></div>
 <div id="dbgSheet" class="modal" role="dialog" aria-modal="true" aria-label="Debug"><div class="dlg dbgdlg"><h3>Debug</h3><pre id="dbgOut"></pre><div class="row2"><button class="big gold" id="dbgCopy">Copia tutto</button><button class="big ghost" id="dbgClear">Cancella errori</button></div><button class="big ghost" id="dbgClose">Chiudi</button></div></div>
+<div id="king" aria-hidden="true"></div>
 <button id="dbgBtn" aria-label="Debug" title="Debug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="6" ry="7" fill="#ff5e5b" stroke="#4a0010" stroke-width="1.4"/><circle cx="12" cy="6.5" r="3.2" fill="#222"/><path d="M12 8v13M6 11H2M6 15H2M6 19l-3 2M18 11h4M18 15h4M18 19l3 2M10 4 8 1M14 4l2-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <div id="tabSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="tabTitle"><div class="sheet tabsheet"><h3 id="tabTitle">Tabellone</h3><div class="tbl big" id="tabBig"></div><div class="tplayers" id="tabPlayers"></div><p class="tnote" id="tabNote"></p><div class="btns"><button class="pri" id="closeT">Chiudi</button></div></div></div>
 <div id="drawnSheet" class="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle"><div class="sheet"><h3 id="dsTitle">Carte uscite</h3><div id="dgrid"></div><div class="btns"><button class="pri" id="closeD">Chiudi</button></div></div></div>
@@ -2070,6 +2122,7 @@ function enterGameUI(room){
     MP.startedAt = room.startedAt; MP.round = null; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false;
     MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
     zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
+    if(room.status === "playing" && (room.game?.round || 1) === 1 && !room.game?.n) kingShow((room.order || []).map(id => room.players?.[id]).filter(p => p?.look?.e).map(p => p.name), "entra");
   }
   if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
   const f = room.players[PID].folder;
@@ -2491,6 +2544,7 @@ function showEnd(room){
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
   MP.ended = true;
+  if(manyE && top[0]?.pts > 0) kingShow(top.filter(r => r.p.look?.e).map(r => r.p.name), "vince");
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
   $("pokeno").classList.remove("on"); $("drawnSheet").classList.remove("on");
   $("endZw").innerHTML = [..."ZUBBIO"].map((ch,i) => `<span class="lay" style="--i:${i}"><span class="s">${ch}</span><span class="f">${ch}</span></span>`).join("");
@@ -2567,7 +2621,7 @@ $("homeFan").innerHTML = ["card_spades_A","card_hearts_K","card_diamonds_Q","car
 const svgURI = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 const MARBLE = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .96 0 0 0 0 .98 0 0 0 -2.2 1.35"/></filter><rect width="700" height="700" fill="#2b3038"/><rect width="700" height="700" filter="url(#f)" opacity=".5"/></svg>`);
 const ROYAL = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96"><g fill="none" stroke="#c9a14a" stroke-width="1.4" opacity=".45"><path d="M40 8c7 10 15 15 15 26 0 9-7 14-15 18-8-4-15-9-15-18 0-11 8-16 15-26z"/><path d="M40 52v22M30 66c6 0 10 3 10 8M50 66c-6 0-10 3-10 8"/><circle cx="0" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="40" cy="92" r="4"/></g></svg>`);
-const RAR = {c:"Comune", r:"Raro", e:"Epico", l:"Leggendario"};
+const RAR = {c:"Comune", r:"Raro", e:"Epico", l:"Leggendario", s:"Super leggendario"};
 const rarOf = it => it.rar || (it.price <= 50 ? "c" : it.price <= 250 ? "r" : it.price <= 800 ? "e" : "l");
 
 const SHOP_ITEMS = {
@@ -2669,12 +2723,23 @@ const SHOP_ITEMS = {
   ]}
 };
 SHOP_ITEMS.poteri = {title:"Poteri", items:[
-  {id:"p-auto", name:"Gioco automatico", price:10000, rar:"l", desc:"Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/>`}
+  {id:"p-auto", name:"Gioco automatico", price:20000, rar:"l", tag:"AUTO", desc:"Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/>`},
+  {id:"p-futuro", name:"Vedi il futuro", price:25000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<circle cx="12" cy="10.5" r="8.5" fill="#8a4dff" stroke="#2a0a5e" stroke-width="1.4"/><path d="M5.5 10.5q6.5-7 13 0q-6.5 7-13 0z" fill="#fff"/><circle cx="12" cy="10.5" r="2.5" fill="#2a0a5e"/><path d="M6 22h12l-2-3.5H8z" fill="#ffd23f" stroke="#7a4a0c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`},
+  {id:"p-doppio", name:"Colpo doppio", price:18000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<path d="M12 1l2.6 4.6 5-1.6-1 5.2 4.4 2.8-4.4 2.8 1 5.2-5-1.6L12 23l-2.6-4.6-5 1.6 1-5.2L1 12l4.4-2.8-1-5.2 5 1.6z" fill="#ff5e3a" stroke="#6a1200" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.6 9.8l4 4.6M10.6 9.8l-4 4.6M13.4 10.3q.4-1.3 1.9-1.3 1.7 0 1.7 1.5 0 1-1.5 2.1l-2.2 2h3.9" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`},
+  {id:"p-scudo", name:"Scudo", price:15000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<path d="M12 1.5l9 3v7c0 6-4 9.5-9 11-5-1.500-9-5-9-11v-7z" fill="#3d8bff" stroke="#0b2a66" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4.500v15c3.500-1.400 6-4 6-8v-5z" fill="#8fc2ff"/><path d="M8 11.500l3 3 5-5.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`},
+  {id:"p-occasione", name:"Seconda occasione", price:12000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<circle cx="12" cy="12" r="10.500" fill="#1fae5b" stroke="#07401e" stroke-width="1.400"/><path d="M17 9a6 6 0 1 0 1 4.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4.800V9.500h-4.700" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`}
+]};
+// super leggendario: si può comprare solo con tutti i cosmetici
+const CROWN = `<path d="M8 62 2 14l26 22L50 4l22 32 26-22-6 48z" fill="url(#goldG)" stroke="#4a2000" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="44" r="7" fill="#d7263d"/><circle cx="26" cy="49" r="4" fill="#4de8ff"/><circle cx="74" cy="49" r="4" fill="#4de8ff"/>`;
+SHOP_ITEMS.entrata = {title:"Entrata", seen:true, items:[
+  {id:"e-re", name:"Entrata del Re", price:30000, rar:"s", all:true, desc:"Quando inizi una partita o una sfida, e quando vinci, a tutti appare la tua corona a tutto schermo. Si compra solo con tutti i cosmetici del negozio."},
+  {id:"e-nessuna", name:"Nessuna", price:0}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3" fill="#7fe0ff" stroke="#0b4a66" stroke-width="1.3"/><circle cx="9.5" cy="12" r="1.8" fill="#0b4a66"/><circle cx="14.5" cy="12" r="1.8" fill="#0b4a66"/><path d="M9.5 16h5" stroke="#0b4a66" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7V4" stroke="#0b4a66" stroke-width="1.5"/><circle cx="12" cy="3.2" r="1.5" fill="#ff5e5b"/><path d="M5 12H3M19 12h2" stroke="#0b4a66" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
-const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
+const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno", entrata:"e-nessuna"};
+const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","entrata"].includes(CAT_OF[it.id]));
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
@@ -2684,16 +2749,17 @@ try{
 const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 const owns = it => it.price === 0 || shop.owned.includes(it.id);
+const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
 let shopTab = "fronte";
 
 const chipIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcf33" stroke="#a26c14" stroke-width="1.5"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#fff3b8" stroke-width="1.2"/><path d="M8.6 8.2h6.8l-6.8 7.6h6.8" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function renderWallets(){
-  try{ renderHomeBadges(); }catch(e){}
+  try{ renderHomeBadges(); renderPwBox(); }catch(e){}
   document.querySelectorAll(".wallet").forEach(e => e.innerHTML = `${chipIcon(e.classList.contains("big") ? 22 : 16)}<b>${shop.coins}</b> ${ZUB(shop.coins)}`);
 }
 
 // nome con colore e distintivo, come lo vedono tutti
-const lookOf = () => ({c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
+const lookOf = () => ({e: shop.equipped.entrata === "e-re" && shop.owned.includes("e-re") ? 1 : null, c: shop.equipped.nome, b: shop.equipped.distintivo, u: ACC.u || null, a: (typeof isAdmin === "function" && isAdmin()) ? 1 : null});
 // amministratore: solo l'account franky (dopo l'accesso con il suo codice)
 const ADMIN = "franky";
 // FRANKY è il capo: può nominare altri admin. Gli admin regalano, cacciano dalle stanze e vedono il debug.
@@ -2713,6 +2779,7 @@ function nameHTML(name, look, giftable){
 const myName = () => ACC.user?.name || ident.name || "Il tuo nome";
 function updateLook(){
   if(MP.db && MP.code && MP.room?.players?.[PID]) MP.db.update(`rooms/${MP.code}/players/${PID}`, {look: lookOf()}).catch(() => {});
+  if(MP.db && D.mode === "online" && D.room?.players?.[PID]) MP.db.update(`rooms/${D.code}/players/${PID}`, {look: lookOf()}).catch(() => {});
 }
 
 // dorsi decorati: ogni stile disegna il suo motivo
@@ -2811,7 +2878,8 @@ function flipFX(el, it){
 
 // anteprime degli oggetti, disegnate con i loro colori
 function preview(cat, it){
-  if(cat === "poteri") return `<div class="robotpv">${ROBOT_SVG}<span>AUTO</span></div>`;
+  if(cat === "poteri") return `<div class="robotpv"><svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg><span class="${it.duel ? "sm" : ""}">${it.tag}</span></div>`;
+  if(cat === "entrata") return it.all ? `<div class="kingpv"><svg viewBox="0 0 100 70" aria-hidden="true">${CROWN}</svg><span class="nm-gold" translate="no">${esc(myName())}</span></div>` : `<div class="badgepv">${nameHTML(myName(), lookOf())}</div>`;
   if(cat === "tavolo"){
     const bg = it.tableBg || `radial-gradient(ellipse at 50% 40%,${it.bg[0]},${it.bg[1]} 55%,${it.bg[2]})`;
     return `<div class="tpv ${it.anim === "aurora" ? "anim-aurora-pv" : ""}" style="background:${bg.replace(/"/g, "'")}"><div class="tfelt" style="background:radial-gradient(ellipse at 50% 35%,${it.felt[0]},${it.felt[1]} 55%,${it.felt[2]})"></div></div>`;
@@ -2841,10 +2909,12 @@ function renderShop(){
   $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.map(it => {
     const eq = shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
-    const action = shopTab === "poteri" && own ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
+    const miss = it.all && !own ? cosmMancanti() : 0;
+    const action = miss ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+      : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
-    const tryBtn = (shopTab === "effetti" || shopTab === "girata") ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
+    const tryBtn = (shopTab === "effetti" || shopTab === "girata" || it.all) ? `<button class="linkbtn" data-try="${it.id}">Prova</button>` : "";
     return `<div class="item r-${rar} ${eq ? "eq" : ""} ${own ? "own" : ""}" data-id="${it.id}"><span class="rar">${RAR[rar]}</span><div class="pv">${preview(shopTab, it)}</div><b>${it.name}</b>${it.desc ? `<small class="desc">${it.desc}</small>` : ""}${action}${tryBtn}</div>`;
   }).join("");
   renderWallets(); renderAccount(); renderAdmin();
@@ -2864,14 +2934,14 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 90); }
 }
 function buy(it){
-  if(shop.coins < it.price) return;
+  if(shop.coins < it.price || (it.all && cosmMancanti())) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
-      if(!cur || (cur.coins || 0) < it.price || (cur.owned && cur.owned[it.id])) return undefined;
+      if(!cur || (cur.coins || 0) < it.price || (cur.owned && cur.owned[it.id]) || (it.all && COSMETICI.some(c => !cur.owned?.[c.id]))) return undefined;
       cur.coins = (cur.coins || 0) - it.price;
       cur.owned = {...(cur.owned || {}), [it.id]: true};
-      cur.equipped = {...(cur.equipped || {}), [cat]: it.id};
+      if(it.id !== "p-auto") cur.equipped = {...(cur.equipped || {}), [cat]: it.id};
       return cur;
     }).then(r => {
       if(r.committed){ shop.coins = r.value.coins; shop.owned = Object.keys(r.value.owned || {}); shop.equipped = {...DEF_EQ, ...(r.value.equipped || {})}; applyTheme(); renderShop(); updateLook(); celebrateBuy(it.id); }
@@ -2881,7 +2951,7 @@ function buy(it){
   }
   shop.coins -= it.price;
   if(!shop.owned.includes(it.id)) shop.owned.push(it.id);
-  equip(it.id);
+  if(it.id === "p-auto"){ saveShop(); renderShop(); } else equip(it.id);
   celebrateBuy(it.id);
 }
 $("shop").addEventListener("click", e => {
@@ -2892,6 +2962,7 @@ $("shop").addEventListener("click", e => {
   if(!t || t.disabled) return;
   if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); }
   else if(t.dataset.use){ play("lock"); equip(t.dataset.use); }
+  else if(t.dataset.try === "e-re") kingShow([myName()], "entra");
   else if(t.dataset.try && CAT_OF[t.dataset.try] === "girata"){
     const it = ALL_ITEMS[t.dataset.try], card = t.closest(".item").querySelector(".gdemo");
     if(card){ const down = !card.classList.contains("down"); card.classList.toggle("down", down); play(down ? "flip" : "unflip"); if(down) flipFX(card, it); }
@@ -3110,12 +3181,58 @@ function duelCombos(cards, down){
   for(const [id,key,t] of R){ const hit = t(); if(hit) out[id] = {key, hit}; }
   return out;
 }
-const mkP = (name, look, folder, down, err) => { const cards = FOLDERS[folder].slice(), dn = {...(down || {})}; return {name, look, folder, cards, down: dn, err: err || 0, done: duelCombos(cards, dn)}; };
-const dmgOf = p => Object.values(p.done).reduce((s,c) => s + DUEL_PTS[c.key], 0);
+// stato di un giocatore: u = potere usato, a = attivo, f = ultima carta in cui vede il futuro,
+// bl = combinazioni dell'avversario parate dal suo scudo, db = sue combinazioni raddoppiate
+const inL = (l, id) => l.split(",").includes(id);
+const pwState = x => { const [u, a, f] = String(x?.ps || "").split("|"); return {u: u || "", a: +a || 0, f: +f || 0, bl: x?.bl || "", db: x?.db || ""}; };
+const mkP = (name, look, folder, down, err, x) => { const cards = FOLDERS[folder].slice(), dn = {...(down || {})}; return {name, look, folder, cards, down: dn, err: err || 0, ...pwState(x), done: duelCombos(cards, dn)}; };
+const ptsOf = (p, t, id) => inL(t.bl, id) ? 0 : DUEL_PTS[p.done[id].key] * (inL(p.db, id) ? 2 : 1);
+const dmgOf = (p, t) => Object.keys(p.done).reduce((s,id) => s + ptsOf(p, t, id), 0);
 // ogni tocco sbagliato costa 1 di vita a chi lo fa
-const hpOf = p => DUEL_HP - dmgOf(p === D.me ? D.opp : D.me) - p.err;
+const hpOf = p => DUEL_HP - dmgOf(p === D.me ? D.opp : D.me, p) - p.err;
 const DUEL_FAST = MOCK && new URLSearchParams(location.search).has("fast");   // solo per le prove: carte velocissime
 const duelNow = () => Date.now() + (D.mode === "online" ? SRV_OFF : 0);
+
+// --- poteri: se ne porta uno solo per sfida e si usa una volta ---
+const DUEL_PW = SHOP_ITEMS.poteri.items.filter(it => it.duel);
+const myPw = () => { const it = ALL_ITEMS[shop.equipped.poteri]; return it && it.duel && owns(it) ? it.id : null; };
+const pwSvg = it => `<svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>`;
+function pwBoxHTML(){
+  const sel = myPw();
+  return `<button class="${sel ? "" : "on"}" data-pw=""><span class="pwno">–</span><b>Nessuno</b></button>` +
+    DUEL_PW.map(it => owns(it) ? `<button class="${sel === it.id ? "on" : ""}" data-pw="${it.id}">${pwSvg(it)}<b>${it.name}</b></button>`
+      : `<button class="lockd" data-pwshop>${pwSvg(it)}<b>${it.name}</b><small>${chipIcon(13)} ${it.price}</small></button>`).join("");
+}
+function renderPwBox(){ document.querySelectorAll("[data-pwbox]").forEach(b => { b.innerHTML = pwBoxHTML(); }); }
+function choosePw(id){
+  shop.equipped.poteri = id || null;
+  if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, {poteri: id || null}).catch(() => {}); else saveShop();
+  renderPwBox();
+}
+const lostCards = () => D.me.cards.map((c,i) => !D.me.down[i] && D.pos[c] < D.n - 1 ? i : -1).filter(i => i >= 0);
+const mePub = () => ({down: {...D.me.down}, err: D.me.err, ps: D.me.u ? `${D.me.u}|${D.me.a}|${D.me.f}` : null, bl: D.me.bl || null, db: D.me.db || null});
+function pubMe(){ if(D.mode === "online" && D.code) MP.db.update(`rooms/${D.code}/players/${PID}`, mePub()).catch(() => {}); }
+function usePower(){
+  if(!D.on || D.over || D.n < 1 || D.n > 52 || !D.pw || D.me.u) return;
+  if(D.pw === "p-occasione" && !lostCards().length){ D.note = D.n; play("unflip"); renderDuel(); return; }
+  Object.assign(D.me, {u: D.pw, a: D.pw === "p-futuro" ? 0 : 1, f: D.pw === "p-futuro" ? Math.min(52, D.n + 9) : 0});
+  pubMe(); pwBanner(D.me); renderDuel();
+}
+function pwBanner(p){
+  const it = ALL_ITEMS[p.u], b = $("duPwB"); if(!it) return;
+  b.innerHTML = `${pwSvg(it)}<div><b translate="no">${esc(p.name)}</b> <span>usa il potere</span><strong>${it.name}</strong></div>`;
+  b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); play("point", 3);
+}
+function renderPower(){
+  const b = $("duPw"), it = ALL_ITEMS[D.me.u || D.pw], see = D.me.u === "p-futuro" && D.n >= 1 && D.n <= D.me.f;
+  b.hidden = !it;
+  if(it && b.dataset.k !== it.id){ b.dataset.k = it.id; b.innerHTML = pwSvg(it) + "<span>Usa</span>"; b.setAttribute("aria-label", it.name); b.title = it.name; }
+  b.className = !D.me.u ? "ready" : D.me.a || see ? "act" : "used"; b.disabled = !!D.me.u;
+  const next = see ? D.deck.slice(D.n, D.n + 3) : [];
+  if($("duNext").dataset.k !== next.join()){ $("duNext").dataset.k = next.join(); $("duNext").innerHTML = next.length ? `<small>Dopo:</small>${next.map(c => `<i>${cardSVG(c, true)}</i>`).join("")}` : ""; }
+  $("duHint").textContent = D.n < 1 || D.n > 52 ? "" : D.note === D.n ? "Non hai ancora perso nessuna carta"
+    : D.me.a && D.me.u === "p-occasione" ? "Tocca una carta con la X per recuperarla" : D.me.a && D.me.u === "p-doppio" ? "La prossima combinazione vale doppio!" : D.me.a && D.me.u === "p-scudo" ? "Scudo alzato: il prossimo colpo non conta" : "Ce l'hai? Cercala in fretta!";
+}
 
 function openDuel(){
   play("click"); MODE = "duel"; showScreen(null);
@@ -3136,6 +3253,7 @@ function duelSetup(err, invite){
   $("duBox").innerHTML = `<h2>1 contro 1</h2>
     <button class="friendbtn howbtn" data-how="duel">Come si gioca</button>
     <p class="note">Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! La carta non si illumina: devi trovarla tu. Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.</p>
+    <h4>Il tuo potere</h4><p class="note">Ne porti uno solo e lo usi una volta per sfida.</p><div class="pwbox" data-pwbox>${pwBoxHTML()}</div>
     <h4>Contro il computer</h4>
     <div class="ducpu">${CPUS.map((c,i) => `<button data-du="cpu" data-lv="${i}"><span class="lv">${c.icon}</span><span><b>${c.name}</b><small>${c.lv} · una carta ogni ${String(SPEEDS[c.speed].iv/1000).replace(".", ",")} secondi</small></span><span class="rw">${chipIcon(16)} +${c.reward}${c.chest ? `<span class="rwc">${chestSVG(c.chest)}</span>` : ""}</span></button>`).join("")}</div>
     <h4>Contro un amico</h4>
@@ -3158,7 +3276,8 @@ function duName(){
 function duelBegin(cfg){
   $("howSheet").classList.remove("on");
   D.cpuT.forEach(clearTimeout);
-  Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false});
+  Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false, note:0});
+  D.pw = D.mode === "online" && D.room?.nopw ? null : myPw();
   if(DUEL_FAST) D.iv = 400;
   D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i]));
   const tag = p => `<span class="dun">${nameHTML(p.name, p.look)}</span><small>Cartella ${p.folder}</small>`;
@@ -3170,6 +3289,7 @@ function duelBegin(cfg){
   if(D.small === null){ D.small = false; buildDuelBoard(); }
   renderDuel();
   clearInterval(D.timer); D.timer = setInterval(duelTick, 100); duelTick();
+  if(D.start - duelNow() > 1500) kingShow([D.me, D.opp].filter(p => p.look?.e).map(p => p.name), "entra");
 }
 function buildDuelBoard(){
   $("duBoard").innerHTML = D.me.cards.map((n,i) => `<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${cardName(n)}"><div class="inner"><div class="face front">${cardSVG(n, D.small)}</div><div class="face back">${BACK}</div></div></div>`).join("");
@@ -3208,8 +3328,6 @@ function duelNewCard(){
   el.innerHTML = cur ? cardSVG(cur, true) : "";
   el.classList.remove("new"); void el.offsetWidth; if(cur) el.classList.add("new");
   $("duCount").textContent = cur ? `Carta ${D.n} di 52: ${cardName(cur)}` : "Mazzo finito";
-  // nessun aiuto: se la carta c'è, bisogna trovarla da soli
-  $("duHint").textContent = cur ? "Ce l'hai? Cercala in fretta!" : "";
   if(cur) play("click");
   if(cur && D.mode === "cpu") cpuPlan(D.n, cur);
   renderDuel();
@@ -3221,6 +3339,8 @@ function renderDuel(){
   D.els.forEach((el,i) => { const s = st(D.me, i); el.classList.toggle("down", s === "d"); el.classList.toggle("burn", s === "b"); });
   $("duOppGrid").innerHTML = D.opp.cards.map((_,i) => `<i class="${st(D.opp, i)}"></i>`).join("");
   hpBar("duOppHp", hpOf(D.opp)); hpBar("duMyHp", hpOf(D.me));
+  $("duOppHp").classList.toggle("shield", D.opp.u === "p-scudo" && !!D.opp.a); $("duMyHp").classList.toggle("shield", D.me.u === "p-scudo" && !!D.me.a);
+  renderPower();
 }
 function hpBar(id, hp){
   const el = $(id), pct = Math.max(0, hp) / DUEL_HP;
@@ -3231,13 +3351,16 @@ function hpBar(id, hp){
 function duelTap(i){
   if(!D.on || D.over || D.n < 1 || D.n > 52 || D.me.down[i]) return;
   const cur = D.deck[D.n-1], el = D.els[i];
+  if(D.me.a && D.me.u === "p-occasione" && lostCards().includes(i)){
+    D.me.a = 0; D.me.down[i] = true; play("flip"); flipFX(el);
+    duelScore(D.me); pubMe(); renderDuel(); return;
+  }
   if(D.me.cards[i] !== cur){ el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); play("unflip");
     // se la carta è appena cambiata il tocco era per quella di prima: niente penalità
     const late = D.n > 1 && D.me.cards[i] === D.deck[D.n-2] && (duelNow() - D.start) % D.iv < 400;
     if(!late){
       D.me.err++; flyDmg("SBAGLIATA −1", el, $("duMyHp"), true); bumpEl($("duMyHp"));
-      if(D.mode === "online") MP.db.update(`rooms/${D.code}/players/${PID}`, {err: D.me.err}).catch(() => {});
-      renderDuel();
+      pubMe(); renderDuel();
     }
     return;
   }
@@ -3245,8 +3368,7 @@ function duelTap(i){
   idx.forEach(k => D.me.down[k] = true);
   play("flip"); flipFX(el);
   // si rimanda tutta la cartella: se una scrittura va persa, la mossa dopo la ripara
-  if(D.mode === "online") MP.db.set(`rooms/${D.code}/players/${PID}/down`, {...D.me.down}).catch(() => {});
-  duelScore(D.me); renderDuel();
+  duelScore(D.me); pubMe(); renderDuel();
 }
 $("duBoard").addEventListener("click", e => { const el = e.target.closest(".card"); if(el) duelTap(+el.dataset.i); });
 $("duBoard").addEventListener("keydown", e => { const el = e.target.closest(".card"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); duelTap(+el.dataset.i); } });
@@ -3255,8 +3377,13 @@ function duelScore(p){
   const all = duelCombos(p.cards, p.down), fresh = Object.keys(all).filter(id => !p.done[id]);
   if(!fresh.length) return;
   fresh.forEach(id => p.done[id] = all[id]);
-  const pts = fresh.reduce((s,id) => s + DUEL_PTS[all[id].key], 0);
-  const label = `${fresh.map(id => potTitle(all[id].key)).join(" + ")} −${pts}`;
+  const t = p === D.me ? D.opp : D.me;
+  if(p === D.me && p.a && p.u === "p-doppio"){ p.a = 0; p.db = fresh.join(); }
+  // lo scudo para tutto il colpo; chi lo ha alzato lo scrive, così i due telefoni fanno gli stessi conti
+  const parry = t.u === "p-scudo" && !!t.a;
+  if(parry){ t.a = 0; t.bl = fresh.join(); if(t === D.me) pubMe(); }
+  const pts = fresh.reduce((s,id) => s + ptsOf(p, t, id), 0);
+  const label = parry ? "PARATO!" : `${fresh.map(id => potTitle(all[id].key)).join(" + ")} −${pts}`;
   if(p === D.me){
     fresh.forEach(id => all[id].hit.forEach(i => { const el = D.els[i]; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }));
     flyDmg(label, D.els[12], $("duOppHp"));
@@ -3264,7 +3391,7 @@ function duelScore(p){
     setTimeout(() => { bumpEl($("duOppHp")); play("chips", 4); }, 750);
   } else {
     flyDmg(label, $("duOppGrid"), $("duMyHp"), true);
-    setTimeout(() => { bumpEl($("duMyHp")); bumpEl($("duBoard"), "hurt"); play("unflip"); }, 750);
+    setTimeout(() => { bumpEl($("duMyHp")); if(!parry) bumpEl($("duBoard"), "hurt"); play(parry ? "lock" : "unflip"); }, 750);
   }
 }
 const bumpEl = (el, c = "hitme") => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
@@ -3305,7 +3432,7 @@ function addCoinsMine(n){
 }
 const duelRes = () => { const a = hpOf(D.me), b = hpOf(D.opp); return a === b ? "draw" : a > b ? "win" : "lose"; };
 function duelFinish(again){
-  if(!D.on) return;
+  if(!D.on || !D.over) return;
   clearInterval(D.timer); renderDuel();
   const a = hpOf(D.me), b = hpOf(D.opp), res = duelRes();
   if(again && res === D.result) return;
@@ -3322,6 +3449,8 @@ function duelFinish(again){
     recordGame("du", res, "du:" + D.code + ":" + t0).then(h => { if(D.t0 === t0 && D.result === res && $("duRk")) $("duRk").innerHTML = h; });
   }
   duelAgainBtn();
+  const w = res === "win" ? D.me : res === "lose" ? D.opp : null;
+  if(w?.look?.e) kingShow([w.name], "vince");
   if(res === "win"){ play("zubbio"); burst(innerWidth/2, innerHeight*.4, 160); runFx(); }
   else if(res === "lose") play("pokeno");
   else play("point", 1);
@@ -3424,17 +3553,28 @@ function onDuelRoom(room){
   }
   if(room.t0 !== D.t0 || D.mode !== "online" || !D.me){
     duelBegin({mode:"online", cpu:null, t0:room.t0, iv:SPEEDS[room.speed ?? 1].iv, deck:room.deck, start:room.t0 + DUEL_CD,
-      me:mkP(me.name, me.look, me.folder, me.down, me.err), opp:mkP(op.name, op.look, op.folder, op.down, op.err)});
+      me:mkP(me.name, me.look, me.folder, me.down, me.err, me), opp:mkP(op.name, op.look, op.folder, op.down, op.err, op)});
     return;
   }
   // mosse dell'avversario
   let changed = false;
   for(const k in (op.down || {})) if(!D.opp.down[k]){ D.opp.down[k] = true; changed = true; }
   if((op.err || 0) > D.opp.err){ D.opp.err = op.err; changed = true; }
-  if(changed){ duelScore(D.opp); renderDuel(); if(D.result) duelFinish(true); }
+  const x = pwState(op);
+  if(x.u && !D.opp.u){ D.opp.u = x.u; pwBanner(D.opp); changed = true; }
+  if(x.db && x.db !== D.opp.db){ D.opp.db = x.db; changed = true; }
+  if(x.bl && x.bl !== D.opp.bl){ D.opp.bl = x.bl; changed = true; }   // quello che scrive lui vale più della mia previsione
+  const act = x.a && !D.opp.bl ? 1 : 0;
+  if(act !== D.opp.a){ D.opp.a = act; changed = true; }
+  if(changed){
+    duelScore(D.opp);
+    // sembrava K.O. ma il colpo era stato parato: si continua
+    if(D.over && !D.result && hpOf(D.me) > 0 && hpOf(D.opp) > 0 && D.n <= 52) D.over = false;
+    renderDuel(); if(D.result) duelFinish(true);
+  }
   // se la mia cartella sul server è rimasta indietro, la rimando
-  if(Object.keys(D.me.down).some(k => !(me.down || {})[k])) MP.db.set(`rooms/${D.code}/players/${PID}/down`, {...D.me.down}).catch(() => {});
-  if(D.me.err > (me.err || 0)) MP.db.update(`rooms/${D.code}/players/${PID}`, {err: D.me.err}).catch(() => {});
+  const mp = mePub();
+  if(Object.keys(D.me.down).some(k => !(me.down || {})[k]) || D.me.err > (me.err || 0) || ["ps","bl","db"].some(k => (me[k] || null) !== mp[k])) pubMe();
   if($("duEnd").classList.contains("on")) duelAgainBtn();
 }
 function renderDuelLobby(room, ids){
@@ -3445,6 +3585,8 @@ function renderDuelLobby(room, ids){
     <div class="duslots"><div class="duslot">${nameHTML(ps[0].name, ps[0].look, 1)}${frAddBtn(ids[0], ps[0])}${kickBtn(ids[0], "du")}</div><span class="vs">VS</span><div class="duslot ${ps[1] ? "" : "empty"}">${ps[1] ? nameHTML(ps[1].name, ps[1].look, 1) + frAddBtn(ids[1], ps[1]) + kickBtn(ids[1], "du") : "In attesa…"}</div></div>
     <h4>Velocità delle carte</h4>
     <div class="duspeed">${SPEEDS.map((s,i) => `<button data-du="speed" data-s="${i}" class="${sp === i ? "on" : ""}" ${host ? "" : "disabled"}>${s.name}<br><small>ogni ${String(s.iv/1000).replace(".", ",")} s</small></button>`).join("")}</div>
+    ${host ? `<button class="lockb ${room.nopw ? "" : "on"}" data-du="nopw">${room.nopw ? "Poteri: spenti" : "Poteri: permessi"}</button>` : ""}
+    ${room.nopw ? `<p class="note">In questa sfida i poteri sono spenti.</p>` : `<h4>Il tuo potere</h4><p class="note">Ne porti uno solo e lo usi una volta per sfida.</p><div class="pwbox" data-pwbox>${pwBoxHTML()}</div>`}
     ${host ? `<button class="big gold" data-du="start" ${ps.length < 2 ? "disabled" : ""}>${ps.length < 2 ? "Aspetta l'avversario…" : "Inizia la sfida!"}</button>` : `<p class="note">Aspetta che ${esc(ps[0].name)} faccia iniziare la sfida.</p>`}
     <button class="big ghost" data-du="home">Esci</button>`;
 }
@@ -3453,7 +3595,7 @@ async function duelStartOnline(){
   if(ids.length < 2 || ids[0] !== PID) return;
   const fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
   const upd = {status:"playing", deck:shuffle([...DECK]), t0:MP.db.now()};
-  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; upd[`players/${id}/err`] = null; });
+  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; for(const f of ["err","ps","bl","db"]) upd[`players/${id}/${f}`] = null; });
   await MP.db.update(`rooms/${D.code}`, upd);
 }
 function shareDuel(){
@@ -3472,11 +3614,29 @@ $("duBox").addEventListener("click", e => {
   else if(a === "join") duelJoin($("duCode").value);
   else if(a === "start"){ play("click"); duelStartOnline(); }
   else if(a === "speed"){ play("click"); MP.db.update(`rooms/${D.code}`, {speed: +b.dataset.s}); }
+  else if(a === "nopw"){ play("click"); MP.db.update(`rooms/${D.code}`, {nopw: D.room?.nopw ? null : true}); }
   else if(a === "share") shareDuel();
   else if(a === "kick") kickAsk(b.dataset.pid, "duel");
 });
 $("duBox").addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "duCode") duelJoin(e.target.value); });
 $("goDuel").onclick = openDuel;
+$("duPw").onclick = usePower;
+$("duBox").addEventListener("click", e => {
+  if(e.target.closest("[data-pwshop]")){ shopTab = "poteri"; openShop(); return; }
+  const b = e.target.closest("[data-pw]"); if(b){ play("lock"); choosePw(b.dataset.pw); }
+});
+
+/* ============ ENTRATA DEL RE ============ */
+let kingT = null, kingLast = "";
+function kingShow(names, what){
+  names = names.slice(0, 3); if(!names.length) return;
+  const sig = what + names.join("|"); if(kingT && sig === kingLast) return;
+  const k = $("king"), many = names.length > 1;
+  k.innerHTML = `<div class="rays"></div><div class="kbox"><svg viewBox="0 0 100 70">${CROWN}</svg><div class="kn">${names.map(n => `<span class="nm-gold" translate="no">${esc(n)}</span>`).join("<em>e</em>")}</div><div class="ks">${what === "vince" ? (many ? "hanno vinto!" : "ha vinto!") : many ? "entrano in gioco!" : "entra in gioco!"}</div></div>`;
+  k.classList.remove("on"); void k.offsetWidth; k.classList.add("on"); kingLast = sig;
+  if(what !== "vince") play("zubbio");
+  clearTimeout(kingT); kingT = setTimeout(() => { k.classList.remove("on"); kingT = null; }, 2500);
+}
 // un link #CODICE di una sfida apre la sfida
 async function duelFromLink(code){
   MODE = "duel"; showScreen(null); $("duel").classList.add("on");
@@ -3509,7 +3669,7 @@ function giftClick(e){
   giftTo = {u: g.dataset.gift, name: g.dataset.gname};
   $("giftTitle").textContent = `Regalo per ${giftTo.name}`;
   $("giftErr").textContent = "";
-  $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
+  $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0 && !it.all).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
   $("giftSheet").classList.add("on"); play("click");
   renderGiftAdmin(giftTo.u);
   return true;
@@ -3822,7 +3982,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19b";
+const BUILD = "2026-12-19c";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -3990,7 +4150,7 @@ function maybeDaily(){
 }
 
 // --- casse ---
-const POOL = () => Object.values(ALL_ITEMS).filter(it => it.price > 0 && CAT_OF[it.id] !== "poteri");
+const POOL = () => Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","entrata"].includes(CAT_OF[it.id]));
 const CHEST_W = {comune:{c:55, r:30, e:12, l:3}, epica:{r:55, e:35, l:10}};
 const pickR = a => a[Math.floor(Math.random() * a.length)];
 const dupCoins = it => Math.max(15, Math.round(it.price * .4));
@@ -4211,6 +4371,7 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Ti manca(?:no)? (\d+) cosmetic[io]$/, (m,n) => `You still need ${n} ${plural(n,"cosmetic","cosmetics")}`],
   [/^\+(\d+) punti in classifica$/, (m,n) => `+${n} ranking points`],
   [/^(\d+) vittorie di fila!$/, (m,n) => `${n} wins in a row!`],
   [/^In corso: (\d+)$/, (m,n) => `Current: ${n}`],
@@ -4358,6 +4519,7 @@ const HOW_INVITE = {t:["Si gioca insieme","Play together"], h:() => hbd([]),
   p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri, li blocca e fa iniziare.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds, locks them and starts."]};
 const HOW_DRAW = {t:["Gira le tue carte","Flip your cards"], h:() => hbd([12], [1,3,5]),
   p:["A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Se esce una carta che hai, nella tua cartella brilla: toccala per girarla.","Each round a different player is the dealer and draws the cards. If a card you have comes out, it glows on your board: tap it to flip it."]};
+const PW_EN = {"p-futuro":["See the future","For 10 cards you see the next 3 in advance."], "p-doppio":["Double hit","Your next combination takes twice the life."], "p-scudo":["Shield","Your opponent's next hit doesn't cost you any life."], "p-occasione":["Second chance","Get back a lost card: tap a card with the X and it flips."]};
 const HOW = {
   single: {t:["Giocatore singolo","Single player"], s:[
     {t:["La tua cartella","Your board"], h:() => hbd([12], [1,3,5]), p:["È la cartella da usare con un mazzo di carte vero. Qualcuno estrae le carte una alla volta: se esce una carta che hai, toccala per girarla. Se sbagli, toccala di nuovo.","It's the board to use with a real deck of cards. Someone draws one card at a time: if a card you have comes out, tap it to flip it. If you make a mistake, tap it again."]},
@@ -4375,11 +4537,18 @@ const HOW = {
     {t:["Trovala in fretta!","Find it fast!"], h:() => hbd([7]), p:["Guarda la carta uscita e cercala nella tua cartella: non si illumina, devi trovarla tu. Se arriva la carta dopo, quella è persa. Attento: ogni tocco sbagliato ti toglie 1 di vita.","Look at the card that came out and search for it on your board: it doesn't light up, you have to find it. Once the next card comes, it's lost. Careful: every wrong tap costs you 1 life."]},
     HOW_ROWS, HOW_COLS,
     {t:["Togli vita all'avversario","Hit your opponent"], h:() => hptab(DUEL_PTS), p:["Tutti e due partite con 30 di vita. Ogni combinazione toglie all'avversario i punti scritti qui. Chi arriva a 0 perde; se il mazzo finisce, vince chi ha più vita.","You both start with 30 life. Every combination takes the points shown here from your opponent. Whoever reaches 0 loses; if the deck runs out, the one with more life wins."]},
+    {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si comprano nel negozio e restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Buy them in the shop and they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
+      l:DUEL_PW.map(it => [[it.name, PW_EN[it.id][0]], [it.desc, PW_EN[it.id][1]]])},
     {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points."]}]}
 };
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
+  "Entrata":"Entrance", "Nessuna":"None", "Entrata del Re":"The King's Entrance", "Super leggendario":"Super legendary", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
+  "Quando inizi una partita o una sfida, e quando vinci, a tutti appare la tua corona a tutto schermo. Si compra solo con tutti i cosmetici del negozio.":"When you start a game or a duel, and when you win, everyone sees your crown full screen. You can only buy it once you own every cosmetic in the shop.",
+  "usa il potere":"uses the power", "Dopo:":"Next:", "PARATO!":"BLOCKED!", "1 CONTRO 1":"1 VS 1", "Poteri: spenti":"Powers: off", "Poteri: permessi":"Powers: allowed", "In questa sfida i poteri sono spenti.":"Powers are off in this duel.",
+  "Non hai ancora perso nessuna carta":"You haven't lost any card yet", "Tocca una carta con la X per recuperarla":"Tap a card with the X to get it back", "La prossima combinazione vale doppio!":"Your next combination counts double!", "Scudo alzato: il prossimo colpo non conta":"Shield up: the next hit doesn't count",
+  "entra in gioco!":"enters the game!", "entrano in gioco!":"enter the game!", "ha vinto!":"wins!", "hanno vinto!":"win!",
   "Come si gioca":"How to play", "Avanti":"Next", "Ho capito!":"Got it!", "Segnala":"Feedback", "Segnalazioni":"Feedback inbox", "Invia":"Send", "Problema":"Bug", "Da cambiare":"To change", "Consiglio":"Idea",
   "Hai trovato un problema o hai un'idea? Scrivila qui: arriva subito a chi ha creato il gioco.":"Found a problem or have an idea? Write it here: it goes straight to the game's creator.",
   "Scrivi qui cosa è successo o cosa vorresti…":"Write what happened or what you'd like…", "Il tuo messaggio":"Your message",
