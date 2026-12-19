@@ -4554,7 +4554,7 @@ function showMsg(m){
   play("point", 1); dialog("Messaggio da " + (m.from || "Zubbio"), m.t, [["Ok", null, 1]]);
 }
 const CON = {hist:[], at:0, names:null, wait:null, busy:false};
-const FAM_GIFT = 5000, conNum = n => Number(n).toLocaleString("it-IT", {useGrouping:"always"});
+const FAM_GIFT = 1500, conNum = n => Number(n).toLocaleString("it-IT", {useGrouping:"always"});
 const conSay = (t, c = "ok") => { const d = document.createElement("div"); d.className = c; d.textContent = t; $("conLog").append(d); $("conLog").scrollTop = 1e9; };
 const conErr = m => { throw new Error(m); };
 async function conAll(){ const r = await MP.db.get("lb") || {}; return CON.names = Object.entries(r).map(([u, x]) => ({u, name: x?.name || u, coins: +x?.coins || 0})).sort((a, b) => a.name.localeCompare(b.name)); }
@@ -4942,7 +4942,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19j";
+const BUILD = "2026-12-19k";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
