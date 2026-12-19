@@ -1315,6 +1315,35 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
   .ducur{width:50px}.dumid{padding:6px 9px!important}.duinfo{gap:4px}.duinfo b{font-size:16px}.duinfo small{font-size:14px;line-height:1.15}.dutimer{height:11px}
   .dume{padding:4px 9px}.duboard{padding:6px}
 }
+/* ================= TROVA UNA PARTITA, NEGOZIO A SEZIONI, ZUBBINI ================= */
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.seat{display:grid;justify-items:center;gap:6px;min-width:0;font-size:15px;font-weight:900}
+.seat .ava{width:min(64px,100%);height:auto;aspect-ratio:1}
+.seat>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat i.vuoto{width:min(64px,100%);aspect-ratio:1;border-radius:50%;border:3px dashed #ffffff59;display:grid;place-items:center;font:400 26px/1 'Lilita One',sans-serif;color:#ffffff73;animation:attesa 1.6s ease-in-out infinite}
+@keyframes attesa{50%{opacity:.4}}
+.qleft{font:400 44px/1 'Lilita One',sans-serif;color:#ffe07a;text-align:center}
+#chatSheet.solo .joinrow{display:none}#chatQ button.frase{width:auto;padding:0 14px;font-size:16px;font-weight:900}
+.coinpill{cursor:pointer;color:inherit}
+.coinpill::after,.shophead .wallet::after{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;margin-left:9px;border-radius:50%;background:linear-gradient(#7be38f,#159a4b);color:#fff;font:400 23px/1 'Lilita One',sans-serif;vertical-align:middle}
+.shophead .wallet{cursor:pointer}
+/* sezioni del negozio */
+#shopSec{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:22px;background:#04251bf5;border:2px solid #ffd98a40}
+#shopSec button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:74px;padding:5px 1px;border-radius:17px;font-size:15px;font-weight:900;color:#cfe5da}
+#shopSec svg{width:34px;height:34px}#shopSec .on{background:linear-gradient(#ffe27a,#f09a12);color:#4a2300;box-shadow:inset 0 2px 0 #fff9}
+#shopTabs,.hub #shopTabs{display:flex;flex-wrap:nowrap;overflow:visible;margin:0;padding:0;gap:8px}#shopTabs:empty{display:none}
+#shopTabs button{flex:1 1 0;min-width:0;min-height:52px;padding:4px 6px;font-size:17px;line-height:1.1}#shopTabs small{display:block;font-size:13px;opacity:.85}
+.zubsec{grid-column:1/-1;display:grid;gap:18px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px}
+.pack{position:relative;display:grid;grid-template-rows:130px auto auto;gap:8px;justify-items:center;align-items:end;padding:16px 10px 12px;border-radius:24px;color:#fff;text-align:center;background:linear-gradient(#1c6f9e,#0b2f52);border:3px solid #7fd0ff73;transition:transform .15s}
+.pack:active{transform:scale(.97)}.pack.top{background:linear-gradient(#a8471a,#4a1206);border-color:#ffd25a}
+.pack img{max-width:100%;max-height:130px}.pack b{font:400 30px/1 'Lilita One',sans-serif;color:#ffe07a;text-shadow:0 3px 0 #0006}.pack b small{display:block;margin-top:3px;font:800 15px/1 Nunito,sans-serif;color:#fff;text-shadow:none}
+.pack .prz{width:100%;padding:11px 6px;border-radius:16px;background:linear-gradient(#7be38f,#159a4b);font:400 22px/1 'Lilita One',sans-serif;box-shadow:inset 0 2px 0 #fff8,0 4px 0 #0005}
+.pack .ptag{position:absolute;top:-9px;right:8px;padding:5px 11px;border-radius:99px;background:#e0233a;font-size:14px;font-weight:900;border:2px solid #fff}
+.presto{padding:12px 16px;border-radius:18px;background:#ffd25a24;border:2px solid #ffd25a80;font-size:17px;font-weight:800;line-height:1.35;text-align:center}
+.gratis{display:grid;gap:10px}.gratis h4{margin:0;font:400 23px/1 'Lilita One',sans-serif}
+.gratis button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:18px;text-align:left;background:linear-gradient(#ffffff26,#ffffff0d);border:2px solid #ffffff30;font-size:17px;font-weight:900;color:#fff}.gratis button b{margin-left:auto;color:#ffe07a;white-space:nowrap}
+@media (max-width:599px){.shopbox{gap:11px!important}.shophead h2{font-size:31px}.shophead .wallet.big{padding:5px 8px 5px 12px;font-size:18px}.shophead .wu{display:none}.presto{padding:9px 12px;font-size:16px}.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.pack.top{grid-column:1/-1}.pack{grid-template-rows:96px auto auto}.pack img{max-height:96px}.pack b{font-size:26px}#shopSec button{font-size:13px;min-height:66px}#shopSec svg{width:30px;height:30px}#shopTabs button{font-size:16px}.coinpill{padding-right:6px}.me .pn2{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1416,11 +1445,11 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 
 <div id="drawerBg"></div>
 <div id="home" class="screen">
-  <div class="topbar"><button class="me" id="meBtn" data-set></button><div class="coinpill"><span class="wallet big"></span></div><button class="icb" data-set aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#auG)" fill-rule="evenodd" d="M10.200 1.500h3.600l.6 2.600 1.800.75 2.250-1.400 2.600 2.600-1.400 2.250.75 1.800 2.600.6v3.600l-2.600.6-.75 1.800 1.400 2.250-2.600 2.600-2.250-1.400-1.800.75-.6 2.600h-3.600l-.6-2.600-1.800-.75-2.250 1.400-2.600-2.600 1.400-2.250-.75-1.800-2.600-.6v-3.600l2.600-.6.75-1.800-1.400-2.250 2.600-2.600 2.250 1.400 1.800-.75zM12 8.600a3.900 3.900 0 1 0 0 7.800 3.900 3.900 0 0 0 0-7.800z"/></svg><b class="hcount" id="setN"></b></button></div>
+  <div class="topbar"><button class="me" id="meBtn" data-set></button><button class="coinpill" id="coinPlus" aria-label="Zubbini"><span class="wallet big"></span></button><button class="icb" data-set aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#auG)" fill-rule="evenodd" d="M10.200 1.500h3.600l.6 2.600 1.800.75 2.250-1.400 2.600 2.600-1.400 2.250.75 1.800 2.600.6v3.600l-2.600.6-.75 1.800 1.400 2.250-2.600 2.600-2.250-1.400-1.800.75-.6 2.600h-3.600l-.6-2.600-1.800-.75-2.250 1.400-2.600-2.600 1.400-2.250-.75-1.800-2.600-.6v-3.600l2.600-.6.75-1.800-1.400-2.250 2.600-2.600 2.250 1.400 1.800-.75zM12 8.600a3.900 3.900 0 1 0 0 7.800 3.900 3.900 0 0 0 0-7.800z"/></svg><b class="hcount" id="setN"></b></button></div>
   <div class="hubmain">
     <h1 class="biglogo" translate="no">ZUBBIO</h1>
     <div class="playmodes">
-      <button class="pmode red" id="goMulti" style="--i:0"><span><b>Insieme</b><small>Fino a 30 giocatori</small></span><img src="art/menu-insieme.webp" alt=""></button>
+      <button class="pmode red" id="goMulti" style="--i:0"><span><b>Insieme</b><small>Con amici o nuovi giocatori</small></span><img src="art/menu-insieme.webp" alt=""></button>
       <button class="pmode blue" id="goDuel" style="--i:1"><span><b>Sfida</b><small>1 contro 1, amico o computer</small></span><img src="art/menu-sfida.webp" alt=""></button>
       <button class="pmode green" id="goSingle" style="--i:2"><span><b>Da solo</b><small>Con il tuo mazzo di carte</small></span><img src="art/menu-solo.webp" alt=""></button>
     </div>
@@ -1475,12 +1504,12 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 <div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
   <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
+  <div id="shopSec"></div>
+  <div class="tabs" id="shopTabs"></div>
+  <p class="shopcoll" id="shopColl"></p>
+  <div class="items" id="shopGrid"></div>
   <p class="shopacc" id="shopAcc"></p>
   <div class="adminbox" id="shopAdmin"></div>
-  <p class="shopcoll" id="shopColl"></p>
-  <p class="note">Gioca, vinci zubbini e rendi Zubbio tutto tuo.</p>
-  <div class="tabs" id="shopTabs"></div>
-  <div class="items" id="shopGrid"></div>
   <button class="big ghost" id="shopClose">Indietro</button>
 </div></div>
 <div id="mpToast" role="status"></div>
@@ -2445,7 +2474,10 @@ function nameStep(code){
        <button class="big ghost" data-act="home">Torna al menu</button>`
     : `<h2>Insieme</h2>
        ${field}
-       <button class="big gold" data-act="create">Crea una partita</button>
+       <button class="big gold" data-act="find">Trova una partita</button>
+       <p class="note">Giochi con altre persone, fino a 5. Se non c'è nessuno, i posti liberi li prende il computer.</p>
+       <div class="or">oppure gioca con chi conosci</div>
+       <button class="big blue" data-act="create">Crea una partita</button>
        <div class="or">oppure entra in una partita</div>
        <label>Codice della partita<input id="codeIn" maxlength="4" autocomplete="off" placeholder="ABCD"></label>
        <button class="big red" data-act="joinCode">Entra</button>
@@ -2480,6 +2512,8 @@ async function joinRoom(code){
   if(!room){ mpError(`Non trovo nessuna partita con il codice ${code}`); return; }
   const me = room.players && room.players[PID] && room.players[PID].name;
   if(room.banned?.[PID]){ mpError("Un admin ti ha tolto da questa partita"); return; }
+  if(room.kind === "coda"){ mpError(`Non trovo nessuna partita con il codice ${code}`); return; }
+  if(room.pub && !me){ if(await joinPub(code)) enterRoom(code); else mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
   const count = Object.values(room.players || {}).filter(p => p && p.name).length;
   if(!me && room.status !== "lobby"){ mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
   if(!me && count >= 30){ mpError("La partita è piena (massimo 30 giocatori)"); return; }
@@ -2509,6 +2543,8 @@ async function leaveRoom(){
         await MP.db.update(`rooms/${MP.code}`, upd);
       } else {
         await MP.db.set(path, false);
+        // partita pubblica finita e nessuno collegato: si libera il posto sul server
+        if(room?.pub && !humansOf(room).some(([id]) => id !== PID)) await MP.db.set(`rooms/${MP.code}`, null);
       }
     }
   }catch(e){}
@@ -2517,16 +2553,16 @@ async function leaveRoom(){
 }
 
 const playersSorted = room => Object.entries(room.players || {}).filter(([,p]) => p && p.name).sort((a,b) => (a[1].joined || 0) - (b[1].joined || 0));
-const hostOf = room => { const ps = playersSorted(room); const on = ps.find(([,p]) => p.online !== false); return (on || ps[0] || [null])[0]; };
+const hostOf = room => { const ps = playersSorted(room).filter(([,p]) => !p.bot); const on = ps.find(([,p]) => p.online !== false); return (on || ps[0] || [null])[0]; };
 
 function onRoom(room){
   MP.room = room; chatSync(room, MP.code);
   if(!room || !room.players || !room.players[PID] || !room.players[PID].name){
     exitGameUI(); showScreen("mpScreen");
-    mpRender(`<h2>Partita chiusa</h2><p>${room ? "Non fai più parte di questa partita." : "Questa partita non esiste più."}</p><button class="big ghost" data-act="home">Torna al menu</button>`);
+    mpRender(`<h2>Partita chiusa</h2><p>${room ? "Non fai più parte di questa partita." : "Questa partita non esiste più."}</p><button class="big gold" data-act="findAgain">Trova una partita</button><button class="big ghost" data-act="home">Torna al menu</button>`);
     return;
   }
-  if(room.status === "lobby"){ exitGameUI(); showScreen("mpScreen"); renderLobby(room); return; }
+  if(room.status === "lobby"){ exitGameUI(); showScreen("mpScreen"); room.pub ? renderQueue(room) : renderLobby(room); return; }
   if(!(room.order || []).includes(PID)){
     exitGameUI(); showScreen("mpScreen");
     mpRender(`<h2>Partita in corso</h2><p>Gli altri stanno già giocando. Resta qui: alla prossima partita entri anche tu.</p><button class="big ghost" data-act="leave">Esci</button>`);
@@ -2651,6 +2687,126 @@ async function startGame(){
     game:{round:1, laps:st.laps, cpp:st.cpp, mode:st.mode, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
 }
 
+// --- trova una partita: 5 posti, si parte da soli ---
+// rooms/CODA dice qual è la stanza pubblica aperta (la O non si usa nei codici, quindi non può capitare a nessuno)
+const PUB_N = 5, PUB_WAIT = 30000, PUB = {key:"", at:0, drew:0, sent:{}, starting:0};
+const srvNow = () => Date.now() + (SRV_OFF || 0);
+const humansOf = room => playersSorted(room).filter(([,p]) => !p.bot && p.online !== false);
+const BOTS = [["Gino","s-clubs|3"],["Pina","s-hearts|0"],["Ciro","s-diamonds|1"],["Lella","s-spades|6"],["Beppe","d-dado|5"]];
+const freeFolder = folders => { const l = Object.keys(FOLDERS).filter(n => !folders[n]); return +l[Math.floor(Math.random()*l.length)]; };
+function newCode(){ const L = "ABCDEFGHJKLMNPQRSTUVWXYZ"; return Array.from({length:4}, () => L[Math.floor(Math.random()*L.length)]).join(""); }
+async function joinPub(code){
+  const name = ident.name;
+  const r = await MP.db.tx(`rooms/${code}`, cur => {
+    const now = srvNow();
+    cur = cur || {status:"lobby", pub:1, created:now, settings:{laps:2, cpp:1, mode:"fiche", locked:true}};
+    if(cur.status !== "lobby" || !cur.pub || cur.banned?.[PID]) return undefined;
+    const ps = cur.players = cur.players || {}, fo = cur.folders = cur.folders || {};
+    for(const id in ps) if(id !== PID && (ps[id].online === false || !ps[id].name)) delete ps[id];
+    for(const f in fo) if(!ps[fo[f]]) delete fo[f];
+    const n = Object.keys(ps).filter(id => id !== PID).length;
+    if(n >= PUB_N) return undefined;
+    const f = ps[PID]?.folder || freeFolder(fo);
+    ps[PID] = {name, joined: ps[PID]?.joined || now, online:true, look: lookOf(), folder:f}; fo[f] = PID;
+    cur.by = n + 1 >= PUB_N ? now + 3000 : n ? Math.max(cur.by || 0, now + 12000) : now + PUB_WAIT;
+    return cur;
+  });
+  return !!(r.committed && r.value?.players?.[PID]);
+}
+async function findMatch(){
+  play("click"); MODE = "lobby"; showScreen("mpScreen"); mpRender("<h2>Cerco una partita…</h2><p>Un attimo…</p>");
+  try{
+    MP.db = MP.db || await initBackend(); let bad = null;
+    for(let i=0;i<6;i++){
+      const r = await MP.db.tx("rooms/CODA", cur => {
+        cur = cur || {kind:"coda", status:"coda"}; const o = cur.open, now = srvNow();
+        if(!o || o.code === bad || now - o.at > 1200000) cur.open = {code:newCode(), at:now};
+        return cur;
+      });
+      const code = r.value?.open?.code; if(!code) continue;
+      if(await joinPub(code)){ enterRoom(code); return; }
+      bad = code;
+    }
+    throw 0;
+  }catch(e){ mpRender(`<h2>Ops!</h2><p>Non riesco a collegarmi. Controlla la connessione e riprova.</p><button class="big gold" data-act="findAgain">Riprova</button><button class="big ghost" data-act="home">Torna al menu</button>`); }
+}
+// si esce dalla stanza di prima e si riparte a cercare da pagina pulita
+function searchAgain(){ try{ sessionStorage.setItem("zubbio-trova", "1"); }catch(e){} leaveRoom(); }
+async function resumeSearch(){
+  MODE = "lobby"; showScreen("mpScreen"); mpRender("<h2>Cerco una partita…</h2><p>Un attimo…</p>");
+  for(let i=0;i<40 && ACC.u && !ACC.user;i++) await new Promise(r => setTimeout(r, 100));
+  if(ACC.user?.name) ident.name = ACC.user.name;
+  if(!ident.name){ startMulti(null); return; }
+  saveIdent(); findMatch();
+}
+function renderQueue(room){
+  const ps = humansOf(room), free = PUB_N - ps.length;
+  mpRender(`<h2>${free > 0 ? "Cerco giocatori…" : "Si comincia!"}</h2>
+    <div class="seats">${ps.slice(0, PUB_N).map(([id,p]) => `<div class="seat">${avaHTML(p.look?.v, p.name)}<span>${id === PID ? "Tu" : esc(p.name)}</span></div>`).join("")}${'<div class="seat"><i class="vuoto">?</i><span>Libero</span></div>'.repeat(Math.max(0, free))}</div>
+    <div class="qleft" id="qLeft"></div>
+    <p>${free > 0 ? "La partita parte da sola. I posti ancora liberi li prende il computer." : "Siete in 5: buona fortuna!"}</p>
+    ${ps.length === 1 ? '<button class="big blue" data-act="solo">Non aspetto: gioco con il computer</button>' : ""}
+    <button class="friendbtn howbtn" data-how="mp">Come si gioca</button>
+    <button class="big ghost" data-act="leave">Annulla</button>`);
+  queueTick(room);
+}
+const pubRank = room => humansOf(room).findIndex(([id]) => id === PID);
+function queueTick(room){
+  const left = (room.by || 0) - srvNow(), rk = pubRank(room), e = $("qLeft");
+  if(e) e.textContent = left > 0 ? Math.ceil(left/1000) : "…";
+  // parte il primo della lista; se non risponde ci pensa il secondo, e così via
+  if(rk >= 0 && left <= -rk*1500 && Date.now() - PUB.starting > 4000){ PUB.starting = Date.now(); pubStart().catch(() => {}); }
+}
+async function pubStart(){
+  const code = MP.code;
+  const r = await MP.db.tx(`rooms/${code}`, cur => {
+    if(!cur || cur.status !== "lobby" || !cur.pub) return undefined;
+    const ps = cur.players || {}, fo = cur.folders = {}, now = srvNow();
+    for(const id in ps) if(ps[id].online === false || !ps[id].name) delete ps[id];
+    const ids = Object.keys(ps); if(!ids.length) return undefined;
+    ids.forEach(id => { if(!ps[id].folder || fo[ps[id].folder]) ps[id].folder = freeFolder(fo); fo[ps[id].folder] = id; });
+    const names = shuffle(BOTS.slice());
+    for(let i=0; ids.length < PUB_N; i++){ const id = "bot" + i, f = freeFolder(fo); ps[id] = {name:names[i][0], bot:1, online:true, joined:now + i, folder:f, look:{v:names[i][1], pc:1}}; fo[f] = id; ids.push(id); }
+    const st = settingsOf(cur);
+    return {...cur, players:ps, status:"playing", order:shuffle(ids), pots:null, pts:null, startedAt:now, game:{round:1, laps:st.laps, cpp:st.cpp, mode:st.mode, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}};
+  });
+  if(r.committed) MP.db.tx("rooms/CODA", cur => !cur ? null : cur.open?.code === code ? {...cur, open:null} : undefined).catch(() => {});
+}
+// combinazioni fatte da una cartella qualsiasi (per i giocatori del computer)
+function comboOf(names, flips){
+  const keep = cards, got = new Set(); cards = names.map((name, i) => ({name, up: !flips.has(i)}));
+  try{ for(const [id,,test] of RULES) if(test()) got.add(POT_OF[id]); return {got, pokeno:[0,1,2,3,4].some(r => allDown(row(r))), zubbio:cards.every(c => !c.up)}; } finally { cards = keep; }
+}
+function pubTick(room){
+  const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length), rk = pubRank(room), key = `${room.startedAt}:${g.round}:${n}`;
+  if(PUB.key !== key){ PUB.key = key; PUB.at = Date.now(); }
+  if(rk < 0 || g.pokeno) return;
+  const sp = DUEL_FAST ? .12 : 1, el = (Date.now() - PUB.at)/sp;
+  // le carte escono da sole: nessuno deve aspettare un mazziere distratto
+  if(n < deck.length && el > (n ? 3600 : 4500) + rk*1800 && Date.now() - PUB.drew > 900*sp){ PUB.drew = Date.now(); drawCard(); }
+  const drawn = drawnOf(g), set = new Set(drawn), last = drawn[n-1];
+  for(const id of room.order || []){
+    const p = room.players?.[id]; if(!p?.bot) continue;
+    const names = FOLDERS[p.folder], fl = new Set(Object.keys(g.flips?.[id] || {}).map(k => +k.slice(1)).filter(i => set.has(names[i]))), upd = {};
+    names.forEach((nm, i) => { if(set.has(nm) && !fl.has(i) && (nm !== last || el > 800 + ((i*37 + n*53 + id.charCodeAt(3)*91) % 17)*100 + rk*2000)) upd["c" + i] = true; });
+    const sig = id + key + Object.keys(upd);
+    if(Object.keys(upd).length && Date.now() - (PUB.sent[sig] || 0) > 3000){ PUB.sent[sig] = Date.now(); MP.db.update(`rooms/${MP.code}/game/flips/${id}`, upd).catch(() => {}); }
+    if(el > rk*2000) botClaim(room, g, id, p, names, fl, n);
+  }
+}
+function botClaim(room, g, id, p, names, fl, n){
+  if(!fl.size) return;
+  const c = comboOf(names, fl), r = g.round, base = `rooms/${MP.code}`, once = (k, f) => { if(MP.claiming[k]) return; MP.claiming[k] = true; f().catch(() => { delete MP.claiming[k]; }); };
+  if(c.pokeno){ c.got.add("pokeno"); if(g.laps > 1) once(`${id}pk${r}`, () => MP.db.tx(base + "/game/pokeno", cur => cur ? undefined : {pid:id, name:p.name, round:r})); }
+  if(c.zubbio && g.laps === 1) c.got.add("zubbio");
+  for(const k of c.got){
+    const pk = `r${r}_${k}`, cur = room.pots?.[pk]; if(cur && (cur.by?.[id] || cur.at !== n)) continue;
+    once(id + pk + "@" + n, () => MP.db.tx(`${base}/pots/${pk}`, c => { if(!c) return {at:n, by:{[id]:p.name}}; if(c.at === n && !c.by?.[id]){ c.by = {...(c.by || {}), [id]:p.name}; return c; } return undefined; }));
+  }
+  if(c.zubbio && g.laps === 1) once(id + "fine" + r, () => MP.db.tx(base + "/status", v => v === "playing" ? "ended" : undefined));
+}
+setInterval(() => { const room = MP.room; if(!room?.pub || !MP.code) return; if(room.status === "lobby") queueTick(room); else if(room.status === "playing") pubTick(room); }, 250);
+
 // --- partita ---
 const gameOf = room => room.game || {round:1, laps:1, n:0, deck:[]};
 const drawnOf = g => (g.deck || []).slice(0, Math.min(g.n || 0, (g.deck || []).length));
@@ -2681,7 +2837,7 @@ function renderGame(room){
   if(newRound){
     const first = MP.round == null;
     MP.round = g.round; MP.lastN = -1; done = {};
-    if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. ${isPunti(room) ? "Si ricomincia!" : "Si punta di nuovo!"}`); }
+    if(!first && room.pub) mpToast(`Giro ${g.round}: si punta di nuovo!`); else if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. ${isPunti(room) ? "Si ricomincia!" : "Si punta di nuovo!"}`); }
     requestAnimationFrame(() => deal());
     if(room.status === "playing" && (!first || (g.round === 1 && !g.n))) MP.seedNext = true;
   }
@@ -3001,6 +3157,7 @@ function renderDrawPanel(room){
   if(room.status !== "playing"){ btn.disabled = true; btn.textContent = "Partita finita"; who.textContent = ""; }
   else if(g.pokeno){ btn.disabled = true; btn.textContent = "POKENO!"; who.textContent = "Nuovo giro tra poco…"; }
   else if(n >= deck.length){ btn.disabled = true; btn.textContent = "Mazzo finito"; who.textContent = "Gira le carte che ti mancano"; }
+  else if(room.pub){ btn.disabled = true; btn.textContent = "Le carte escono da sole"; who.textContent = g.laps === 1 ? "Ultimo giro: chi fa ZUBBIO?" : "Tocca le carte che brillano"; }
   else if(did === PID){ btn.disabled = false; btn.textContent = "Estrai carta"; btn.classList.add("mine"); who.textContent = `Giro ${g.round}: sei tu il mazziere!`; }
   else if(off){ btn.disabled = false; btn.textContent = `Estrai al posto di ${dname}`; who.textContent = `${dname} non è collegato`; }
   else { btn.disabled = true; btn.textContent = "Estrai carta"; who.textContent = `Mazziere: ${dname}`; }
@@ -3051,7 +3208,7 @@ function rankList(room, L){
 function renderScores(room, L){
   const did = dealerIdOf(room);
   $("scoreList").innerHTML = rankList(room, L).map((r,i) =>
-    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${r.p.auto && room.status === "playing" ? `<i class="autotag">AUTO</i>` : ""}${r.id === did && room.status === "playing" ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${r.p.auto && room.status === "playing" ? `<i class="autotag">AUTO</i>` : ""}${r.id === did && room.status === "playing" && !room.pub ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
 }
 
 function showEnd(room){
@@ -3067,7 +3224,7 @@ function showEnd(room){
       : "Partita finita!";
   }
   document.querySelector("#mpEnd h3").textContent = L.punti ? "Punti" : "Zubbini vinti";
-  const mineE = list.some(r => r.id === PID), manyE = (room.order || []).length >= 2 && typeof room.startedAt === "number";
+  const mineE = list.some(r => r.id === PID), people = (room.order || []).filter(id => !room.players?.[id]?.bot).length, manyE = people >= 2 && typeof room.startedAt === "number";
   const wonE = mineE && manyE && top.some(r => r.id === PID) && top[0].pts > 0, rwE = wonE ? MP_WIN : MP_PLAY;
   if(mineE && manyE){
     $("endWho").innerHTML += `<span class="endrw"><b>${wonE ? "Hai vinto la partita!" : "Grazie per aver giocato!"}</b>${rewardHTML(rwE)}<button class="big gold" data-openchests>Apri la cassa</button></span>`;
@@ -3079,6 +3236,12 @@ function showEnd(room){
     $("endWho").innerHTML += `<span class="rkline" id="endRk">${MP.rk.html}</span>`;
     if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt).then(ok => { if(ok && wonE) dragoWin(); });
   }
+  if(mineE && room.pub && people < 2 && top.some(r => r.id === PID) && top[0].pts > 0){
+    const rw = {coins:50, chests:{comune:1}};
+    $("endWho").innerHTML += `<span class="endrw"><b>Hai battuto il computer!</b>${rewardHTML(rw)}<button class="big gold" data-openchests>Apri la cassa</button></span>`;
+    if(!MP.ended) grant(rw, "pc:" + MP.code + ":" + room.startedAt);
+  }
+  $("endAgain").textContent = room.pub ? "Un'altra partita" : "Nuova partita";
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano zubbini nel salvadanaio` : `Hai vinto ${L.won[PID] || 0} ${ZUB(L.won[PID] || 0)}`}: spendili nel negozio!</small>`;
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
@@ -3106,6 +3269,9 @@ function mpToast(html){
 // --- pulsanti ---
 const ACT = {
   home: () => goHome(),
+  find: () => { if(readName()) findMatch(); },
+  findAgain: () => searchAgain(),
+  solo: () => { play("click"); MP.db.update(`rooms/${MP.code}`, {by: srvNow()}); },
   create: () => createRoom().catch(() => mpError("Non riesco a creare la partita, riprova")),
   join: b => joinRoom(b.dataset.code),
   joinCode: () => joinRoom($("codeIn")?.value.trim()),
@@ -3142,7 +3308,7 @@ PHONE.addEventListener("change", () => document.body.classList.remove("drawer"))
 $("goMulti").onclick = () => startMulti(null);
 $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
-$("endAgain").onclick = () => { play("click"); MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null, pts:null}); };
+$("endAgain").onclick = () => { play("click"); if(MP.room?.pub){ searchAgain(); return; } MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null, pts:null}); };
 $("allBtn").onclick = openDrawnGrid;
 $("tabBtn").onclick = openTab;
 $("tabMiniBox").onclick = openTab;
@@ -3313,7 +3479,7 @@ function nameHTML(name, look, giftable){
   const c = ALL_ITEMS[look?.c], b = ALL_ITEMS[look?.b];
   const badge = b && b.svg ? `<svg class="badge ${b.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg>` : "";
   const style = c && c.color && c.id !== "n-bianco" ? ` style="color:${c.color}"` : "";
-  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>${look?.a ? `<i class="admtag">ADMIN</i>` : ""}`;
+  const inner = `${badge}<span class="${c?.cls || ""}"${style}>${esc(name || "?")}</span>${look?.a ? `<i class="admtag">ADMIN</i>` : ""}${look?.pc ? `<i class="autotag">PC</i>` : ""}`;
   // l'amministratore tocca il nome di un altro giocatore con account per fargli un regalo
   if(giftable && isAdmin() && look?.u && look.u !== ACC.u)
     return `<button class="pn2 giftable" data-gift="${esc(look.u)}" data-gname="${esc(name || "")}" title="Fai un regalo">${inner}${GIFT_SVG}</button>`;
@@ -3482,9 +3648,41 @@ function preview(cat, it){
 }
 function starPathStr(){ let d = ""; for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i%2 ? 4.6 : 11; d += (i ? "L" : "M") + (12 + Math.cos(a)*r).toFixed(1) + " " + (12 + Math.sin(a)*r).toFixed(1); } return d + "z"; }
 
+// sezioni del negozio: poche voci grandi, e dentro al massimo tre gruppi
+const SHOP_SEC = [
+  {k:"zub", t:"Zubbini", cats:["zub"], i:'<circle cx="18" cy="18" r="15" fill="url(#auG)" stroke="#8a4b06" stroke-width="1.500"/><circle cx="18" cy="18" r="11" fill="none" stroke="#b8690a" stroke-width="1.500"/><path d="M12.500 11.500h11v3.500l-6.500 6.500h6.500V25h-11v-3.500L19 15h-6.500z" fill="#8a4b06"/>'},
+  {k:"carte", t:"Carte", cats:["fronte","dorso","girata"], i:'<rect x="4" y="7" width="17" height="24" rx="3" transform="rotate(-14 12 19)" fill="url(#blG)"/><rect x="14" y="5" width="18" height="25" rx="3" transform="rotate(9 23 17)" fill="#fffaf0" stroke="#b8690a" stroke-width="1.200"/><use href="#s-hearts" x="17" y="11" width="13" height="13" transform="rotate(9 23 17)" fill="url(#rsG)"/>'},
+  {k:"tavolo", t:"Tavolo", cats:["tavolo","effetti"], i:'<ellipse cx="18" cy="21" rx="16" ry="10" fill="#7a3b12"/><ellipse cx="18" cy="18" rx="16" ry="10" fill="url(#auG)"/><ellipse cx="18" cy="17.500" rx="13.500" ry="8" fill="#12804f"/><use href="#s-spades" x="13" y="12" width="10" height="10" fill="#fff" opacity=".9"/>'},
+  {k:"profilo", t:"Profilo", cats:["nome","distintivo"], i:'<circle cx="18" cy="11.500" r="7.500" fill="url(#blG)"/><path d="M4 33c0-9 6-13 14-13s14 4 14 13z" fill="url(#blG)"/><path d="M27 2l1.800 3.800 4.200.5-3 2.900.8 4.100-3.800-2-3.800 2 .8-4.100-3-2.900 4.200-.5z" fill="url(#auG)"/>'},
+  {k:"speciali", t:"Speciali", cats:["poteri","super"], i:'<path d="M20 2L6 20h9l-3 14 17-20H19z" fill="url(#auG)" stroke="#8a4b06" stroke-width="1.200" stroke-linejoin="round"/>'}
+];
+const secOf = cat => SHOP_SEC.find(x => x.cats.includes(cat)) || SHOP_SEC[1], secLast = {};
+// pacchetti di zubbini: questi codici saranno quelli dei prodotti su App Store e Google Play
+const PACKS = [{id:"zubbini_1000", n:1000, eur:.99}, {id:"zubbini_5500", n:5500, eur:4.99}, {id:"zubbini_12000", n:12000, eur:9.99}, {id:"zubbini_26000", n:26000, eur:19.99}, {id:"zubbini_70000", n:70000, eur:49.99}];
+function packsHTML(){
+  const base = PACKS[0].n / PACKS[0].eur;
+  return `<div class="zubsec"><p class="presto">Gli acquisti arriveranno con l'app. Per ora gli zubbini si vincono giocando!</p>
+    <div class="packs">${PACKS.map((p, i) => { const b = Math.floor((p.n/p.eur/base - 1)*100); return `<button class="pack ${i === PACKS.length - 1 ? "top" : ""}" data-pack="${p.id}">${b > 0 ? `<span class="ptag" translate="no">+${b}%</span>` : ""}<img src="art/zub${i + 1}.webp" alt=""><b>${p.n.toLocaleString("it-IT", {useGrouping:"always"})}<small>zubbini</small></b><span class="prz" translate="no">${p.eur.toFixed(2).replace(".", ",")} €</span></button>`; }).join("")}</div>
+    <div class="gratis"><h4>Zubbini gratis</h4><button data-free="daily">Premio del giorno<b>fino a 1.000</b></button><button data-free="find">Trova una partita<b>fino a 500</b></button><button data-free="duel">Sfida il computer<b>fino a 80</b></button></div>
+    <p class="note">Gli zubbini servono solo per giocare a Zubbio: non sono soldi veri e non si possono cambiare in denaro.</p></div>`;
+}
+function packTap(){ dialog("Acquisti in arrivo", "Potrai comprare gli zubbini quando Zubbio sarà un'app. Per ora non si paga niente.", [["Ok", null, 1]]); }
+function openZub(){ shopTab = "zub"; if($("shop").classList.contains("on")){ play("click"); renderShop(); $("shop").scrollTop = 0; } else if(MODE === "home" || $("home").classList.contains("on")) $("goShop").click(); else openShop(); }
+document.addEventListener("click", e => {
+  if(e.target.closest("#coinPlus,.shophead .wallet")){ openZub(); return; }
+  if(e.target.closest("[data-pack]")){ play("click"); packTap(); return; }
+  const f = e.target.closest("[data-free]"); if(!f) return;
+  if(f.dataset.free === "daily"){ play("click"); openDaily(); return; }
+  if(MODE !== "home" && !$("home").classList.contains("on")){ mpToast("Sei già in una partita"); return; }
+  hubClose(); f.dataset.free === "duel" ? $("goDuel").click() : startMulti(null);
+});
 function renderShop(){
   const total = Object.keys(ALL_ITEMS).length, have = Object.values(ALL_ITEMS).filter(owns).length;
-  $("shopTabs").innerHTML = Object.entries(SHOP_ITEMS).map(([k,c]) => `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${c.title}</button>`).join("");
+  const sec = secOf(shopTab); secLast[sec.k] = shopTab;
+  $("shopSec").innerHTML = SHOP_SEC.map(x => `<button class="${x === sec ? "on" : ""}" data-tab="${secLast[x.k] || x.cats[0]}"><svg viewBox="0 0 36 36" aria-hidden="true">${x.i}</svg><span>${x.t}</span></button>`).join("");
+  $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items; return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
+  $("shopColl").style.display = shopTab === "super" ? "" : "none"; $("shopAcc").style.display = ACC.u ? "none" : "";
+  if(shopTab === "zub"){ $("shopGrid").innerHTML = packsHTML(); renderWallets(); renderAccount(); renderAdmin(); return; }
   const seen = SHOP_ITEMS[shopTab].seen ? `<p class="seenby">Questo lo vedono anche gli altri giocatori nelle partite online.</p>` : "";
   $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.map(it => {
@@ -3543,7 +3741,7 @@ $("shop").addEventListener("click", e => {
   if(e.target.closest("[data-adm]")){ adminAddSelf(); return; }
   const t = e.target.closest("[data-tab],[data-use],[data-buy],[data-try],[data-sup]");
   if(!t || t.disabled) return;
-  if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); }
+  if(t.dataset.tab){ shopTab = t.dataset.tab; play("click"); renderShop(); $("shop").scrollTop = 0; }
   else if(t.dataset.use){ play("lock"); equip(t.dataset.use); }
   else if(t.dataset.sup) toggleSup(t.dataset.sup);
   else if(ALL_ITEMS[t.dataset.try]?.all) supTry(t.dataset.try);
@@ -4560,7 +4758,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19f";
+const BUILD = "2026-12-19g";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -4953,6 +5151,7 @@ const enCard = s => s.replace(/^(\d+|Asso|Jack|Donna|Re) di (cuori|quadri|fiori|
 const enW = s => EN[s] ?? enCard(s);
 const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
+  [/^Giro (\d+): si punta di nuovo!$/, "Round $1: everyone bets again!"],
   [/^Ancora (\d+) vittorie per crescere$/, (m,n) => `${n} more wins to grow`],
   [/^Prima compra: (.+)$/, (m,w) => `Buy first: ${EN[w] || w}`],
   [/^Ti manca(?:no)? (\d+) cosmetic[io]$/, (m,n) => `You still need ${n} ${plural(n,"cosmetic","cosmetics")}`],
@@ -5383,7 +5582,8 @@ const CHATQ = ["👍","😂","❤️","🎉","😮","😢","👏","🍀"], EMO =
 const CHAT = {code:null, peek:0, sent:0, t:null, emo:0};
 const chatOpen = () => $("chatSheet").classList.contains("on");
 function chatHere(){ const w = myWhere(); return w.room ? {code: w.room, room: w.kind === "duel" ? D.room : MP.room} : null; }
-const chatMsgs = room => Object.entries(room?.chat || {}).filter(([,m]) => m && m.t).sort((a,b) => (a[1].at || 0) - (b[1].at || 0));
+const CHATP = [...CHATQ, "Ciao!", "Buona fortuna!", "Bella partita!", "Grazie!"];
+const chatMsgs = room => Object.entries(room?.chat || {}).filter(([,m]) => m && m.t && (!room.pub || CHATP.includes(m.t))).sort((a,b) => (a[1].at || 0) - (b[1].at || 0));
 const chatSeen = code => ident.chat?.c === code ? ident.chat.at : 0;
 function chatCount(){
   const h = chatHere(), n = h ? chatMsgs(h.room).filter(([,m]) => m.p !== PID && m.at > chatSeen(h.code)).length : 0;
@@ -5412,13 +5612,13 @@ function renderChat(){
 }
 function openChat(){
   if(!chatHere()) return;
-  $("chatPeek").classList.remove("on"); $("chatQ").innerHTML = CHATQ.map(e => `<button data-cq="${e}">${e}</button>`).join("");
+  $("chatPeek").classList.remove("on"); const pub = !!chatHere().room?.pub; $("chatSheet").classList.toggle("solo", pub); $("chatQ").innerHTML = (pub ? CHATP : CHATQ).map(e => `<button class="${/[a-z]/i.test(e) ? "frase" : ""}" data-cq="${e}">${e}</button>`).join("");
   chatSig = ""; $("chatSheet").classList.add("on"); renderChat(); chatMark(); play("click");
-  if(!PHONE.matches) $("chatIn").focus();
+  if(!PHONE.matches && !pub) $("chatIn").focus();
 }
 async function sendChat(txt){
   const h = chatHere(), t = String(txt || "").trim().replace(/\s+/g, " ").slice(0, 200);
-  if(!h || !t || Date.now() - CHAT.sent < 600) return false;
+  if(!h || !t || Date.now() - CHAT.sent < 600 || (h.room?.pub && !CHATP.includes(t))) return false;
   CHAT.sent = Date.now();
   const l = chatMsgs(h.room), upd = {[Date.now().toString(36) + Math.random().toString(36).slice(2, 6)]: {p: PID, n: h.room.players?.[PID]?.name || ident.name || "?", t, at: MP.db.now()}};
   l.slice(0, Math.max(0, l.length - 49)).forEach(([id]) => { upd[id] = null; });
@@ -5492,6 +5692,10 @@ const HOW = {
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
+  "Trova una partita":"Find a game", "Giochi con altre persone, fino a 5. Se non c'è nessuno, i posti liberi li prende il computer.":"Play with other people, up to 5. If nobody is around, the computer takes the free seats.", "oppure gioca con chi conosci":"or play with people you know",
+  "Cerco una partita…":"Looking for a game…", "Cerco giocatori…":"Looking for players…", "Si comincia!":"Here we go!", "Libero":"Free", "La partita parte da sola. I posti ancora liberi li prende il computer.":"The game starts by itself. The computer takes any seats still free.", "Siete in 5: buona fortuna!":"You are 5: good luck!", "Non aspetto: gioco con il computer":"Don't wait: play the computer", "Le carte escono da sole":"Cards come out by themselves", "Ultimo giro: chi fa ZUBBIO?":"Last round: who makes ZUBBIO?", "Hai battuto il computer!":"You beat the computer!", "Un'altra partita":"Another game",
+  "Ciao!":"Hi!", "Buona fortuna!":"Good luck!", "Bella partita!":"Nice game!", "Grazie!":"Thanks!", "Carte":"Cards", "Tavolo":"Table", "Profilo":"Profile", "Speciali":"Special",
+  "Gli acquisti arriveranno con l'app. Per ora gli zubbini si vincono giocando!":"Purchases will come with the app. For now you win zubbini by playing!", "Zubbini gratis":"Free zubbini", "fino a 1.000":"up to 1,000", "fino a 500":"up to 500", "Tocca le carte che brillano":"Tap the glowing cards", "Con amici o nuovi giocatori":"With friends or new players", "fino a 80":"up to 80", "Sfida il computer":"Challenge the computer", "Gli zubbini servono solo per giocare a Zubbio: non sono soldi veri e non si possono cambiare in denaro.":"Zubbini are only for playing Zubbio: they are not real money and cannot be exchanged for cash.", "Acquisti in arrivo":"Purchases coming soon", "Potrai comprare gli zubbini quando Zubbio sarà un'app. Per ora non si paga niente.":"You will be able to buy zubbini when Zubbio becomes an app. For now there is nothing to pay.", "Sei già in una partita":"You are already in a game",
   "La tua immagine":"Your picture", "Sfondo":"Background", "Simboli":"Symbols", "Figure del mazzo":"Deck figures", "Cambia immagine":"Change picture",
   "Trova le tue carte prima che passino: ogni combinazione toglie vita all'avversario!":"Find your cards before they pass: every combination takes health from your opponent!", "Gioca, vinci zubbini e rendi Zubbio tutto tuo.":"Play, win zubbini and make Zubbio your own.",
   "Insieme":"Together", "Fino a 30 giocatori":"Up to 30 players", "Sfida":"Duel", "1 contro 1, amico o computer":"1 vs 1, friend or computer", "Da solo":"Solo", "Con il tuo mazzo di carte":"With your own deck of cards",
@@ -5590,7 +5794,9 @@ buildBoard(); sizeBoard(); syncCards(); renderTags(); renderHistory(); renderLap
 const fmLink = location.hash.match(/^#amico-([a-z0-9-]{2,20})$/i);
 if(fmLink){ FR.link = fmLink[1].toLowerCase(); window.history.replaceState(null, "", location.pathname + location.search); setTimeout(handleFriendLink, 900); }
 const startCode = location.hash.slice(1).toUpperCase();
-if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
+let trova = false; try{ trova = !!sessionStorage.getItem("zubbio-trova"); sessionStorage.removeItem("zubbio-trova"); }catch(e){}
+if(trova) resumeSearch();
+else if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
 else showScreen("home");
 setLang(LANG.cur);
 renderHomeBadges(); setTimeout(maybeDaily, 1200);
