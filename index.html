@@ -3696,7 +3696,7 @@ function renderRank(){
   $("rankGuest").innerHTML = ACC.u ? "" : `Per entrare in classifica serve un account. <button class="linkbtn" data-rkacc="new">Crea un account</button> o <button class="linkbtn" data-rkacc="login">accedi</button>`;
   const list = $("rankList");
   if(RK.err || !RK.rows){ list.innerHTML = `<p class="note">${RK.err ? "Non riesco a collegarmi: riprova tra poco." : "Un attimo…"}</p>`; return; }
-  const rows = Object.entries(RK.rows).map(([u,r]) => ({u, r, v: +r[T.k] || 0, c: T.cur ? +r[T.cur] || 0 : 0})).filter(x => x.v > 0)
+  const rows = Object.entries(RK.rows).map(([u,r]) => ({u, r, v: +r[T.k] || 0, c: T.cur ? +r[T.cur] || 0 : 0})).filter(x => x.v > 0 && !(RK.tab === "coins" && x.u === ADMIN))   /* il capo ha zubbini infiniti: fuori gara */
     .sort((a,b) => b.v - a.v || b.c - a.c || String(a.r.name).localeCompare(String(b.r.name)));
   rows.forEach((x,i) => { x.pos = i && rows[i-1].v === x.v ? rows[i-1].pos : i + 1; });
   const li = (x, far) => `<li class="${x.u === ACC.u ? "me" : ""} ${x.pos < 4 ? "m" + x.pos : ""} ${far ? "far" : ""}"><span class="pos">${x.pos}</span><span class="nm">${nameHTML(x.r.name, {c: x.r.c, b: x.r.b, a: x.r.a})}${T.cur ? `<small class="${x.c ? "hot" : ""}">${x.c ? "In corso: " + x.c : "Serie interrotta"}</small>` : ""}</span><span class="val">${RK.tab === "coins" ? chipIcon(20) : ""}${num(x.v)}</span></li>`;
