@@ -558,7 +558,6 @@ body.isadmin #dbgBtn{display:grid}
 .suppv>svg{height:112px;width:auto}
 .pv-cosmo{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent) 0 0/70px 60px,radial-gradient(circle at 25% 60%,#ff5ecb66,transparent 50%),radial-gradient(circle at 80% 30%,#37b6ff66,transparent 50%),#070318}
 .pv-palazzo{background:radial-gradient(circle at 50% 0,#ffcf6a88,transparent 60%),linear-gradient(#6a0f1e,#26060e)}
-.pv-vivo{background:radial-gradient(#2e7d55,#0c3423)}
 #supFx{position:fixed;inset:0;z-index:88;overflow:hidden;pointer-events:none;display:none}
 .sup-cosmo #supFx,.sup-palazzo #supFx{display:block}
 #supFx i{position:absolute;display:block}
@@ -597,33 +596,6 @@ body.isadmin #dbgBtn{display:grid}
   .sup-cosmo .side .panel,body.sup-cosmo.drawer .mpside .score{background:linear-gradient(#2c1768,#0c0530)}
   .sup-palazzo .side .panel,body.sup-palazzo.drawer .mpside .score{background:linear-gradient(#6a1224,#26060e)}
 }
-/* mazzo vivo */
-.aa{--n:infinite}.alive{--n:2}
-.vv-kiss{opacity:0}
-.aa .vv-hearts,.alive .vv-hearts{animation:vvbeat .7s ease-in-out var(--n)}
-.aa .vv-clubs,.alive .vv-clubs{animation:vvbloom 1s ease-in-out var(--n)}
-.aa .vv-diamonds,.alive .vv-diamonds{animation:vvgem .8s ease-in-out var(--n)}
-.aa .vv-spades,.alive .vv-spades{animation:vvsway .8s ease-in-out var(--n)}
-.aa .vv-sword,.alive .vv-sword{animation:vvsword 1s ease-in-out var(--n)}
-.aa .vv-wink,.alive .vv-wink{animation:vvwink 1s var(--n)}
-.aa .vv-kiss,.alive .vv-kiss{animation:vvkiss 1s ease-out var(--n)}
-.aa .vv-b1,.alive .vv-b1{animation:vvj1 .9s linear var(--n)}
-.aa .vv-b2,.alive .vv-b2{animation:vvj2 .9s linear var(--n)}
-.aa .vv-b3,.alive .vv-b3{animation:vvj3 .9s linear var(--n)}
-@keyframes vvbeat{25%{transform:scale(1.22)}45%{transform:scale(.94)}65%{transform:scale(1.14)}}
-@keyframes vvbloom{50%{transform:rotate(180deg) scale(1.2)}to{transform:rotate(360deg)}}
-@keyframes vvgem{50%{transform:scaleX(.15)}}
-@keyframes vvsway{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
-@keyframes vvsword{30%{transform:rotate(38deg)}65%{transform:rotate(-62deg) translateY(-6px)}}
-@keyframes vvwink{30%,60%{transform:scaleY(.12)}40%{transform:scaleY(.12)}}
-@keyframes vvkiss{20%{opacity:1;transform:scale(.6)}to{opacity:0;transform:translate(14px,-38px) scale(1.5)}}
-@keyframes vvj1{50%{transform:translate(34px,-70px)}to{transform:translate(68px,0)}}
-@keyframes vvj2{50%{transform:translate(34px,70px)}to{transform:none}}
-@keyframes vvj3{50%{transform:translate(-34px,-70px)}to{transform:translate(-68px,0)}}
-.vvpop{position:fixed;z-index:83;pointer-events:none;translate:-50% -50%;animation:vvpop 1.25s cubic-bezier(.3,1.4,.5,1) both}
-.vvpop svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px #000a)}
-@keyframes vvpop{0%{transform:scale(.3);opacity:0}25%{transform:translateY(-45%) scale(1.25);opacity:1}75%{transform:translateY(-55%) scale(1.15);opacity:1}100%{transform:translateY(-95%) scale(.7);opacity:0}}
-/* drago */
 #drago{position:fixed;z-index:84;display:none;width:var(--dw,74px);translate:-50% -50%;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 6px #0009)}
 .sup-drago #drago{display:block}
 .sup-drago:has(#duel.on:not(.play)) #drago{display:none}
@@ -1042,7 +1014,7 @@ body::before{display:none}
 .topbar{display:flex;align-items:center;gap:10px;flex:none}
 .me{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:56px;text-align:left;font-size:19px;font-weight:900}
 .me .pn2{font-size:19px}
-.ava{width:54px;height:54px;flex:none;border-radius:50%;background:url(art/KH.webp) 43% 5%/290% no-repeat #7c1226;border:3px solid var(--gold);box-shadow:0 4px 12px #0009}
+.ava{width:54px;height:54px;flex:none;border-radius:50%;border:3px solid var(--gold);box-shadow:0 4px 12px #0009}
 .coinpill{height:50px;display:flex;align-items:center;padding:0 16px 0 8px;border-radius:99px;background:var(--panel);border:2px solid var(--line)}
 .coinpill .wallet.big{background:none;padding:0;font-size:17px}.coinpill .wu{display:none}.coinpill .coinI{--s:36px!important}
 .icb{position:relative;width:54px;height:54px;border-radius:17px;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;flex:none}.icb svg{width:32px;height:32px}.icb .hcount{position:absolute;top:-8px;right:-8px}
@@ -1129,7 +1101,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 .pvcard{position:relative;height:142px;aspect-ratio:5/7;border-radius:9px;filter:drop-shadow(0 6px 8px #0008)}
 .decks .pvcard:first-child{transform:rotate(-8deg) translateX(14px)}.decks .pvcard:last-child{transform:rotate(8deg) translateX(-14px)}
 .suppv{height:100%}.suppv .decks{gap:0}.item.r-s .pv{height:230px}.item.r-s .pvcard{height:206px}
-.pv-cosmo{background:url(art/cosmo.webp) 50% 30%/cover}.pv-palazzo{background:url(art/palazzo.webp) 50% 20%/cover}.pv-vivo{background:url(art/salaL.webp) 50% 50%/cover}.pv-drago{background:url(art/aurora.webp) 50% 60%/cover}
+.pv-cosmo{background:url(art/cosmo.webp) 50% 30%/cover}.pv-palazzo{background:url(art/palazzo.webp) 50% 20%/cover}.pv-zeus{background:url(art/zeus.webp) 50% 38%/cover}.pv-drago{background:url(art/aurora.webp) 50% 60%/cover}
 .pv-drago .dgb{height:220px;width:220px}
 .tpv{border:4px solid #7a4a1c;border-radius:20px;background:50% 60%/cover;box-shadow:inset 0 0 0 2px #ffd98a,0 6px 12px #0008}
 .gdemo{width:112px;height:157px}.namepv,.badgepv{font-size:26px;min-height:130px}.badgepv>svg{width:64px;height:64px}
@@ -1160,7 +1132,6 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 @media (hover:hover){.card:not(.down):hover .inner{transform:translateY(-4%) rotateX(8deg) scale(1.03)}}
 .lvw{position:absolute;overflow:hidden;border-radius:5%;pointer-events:none;opacity:0}.lvw canvas{position:absolute;display:block}.lvw svg{position:absolute;inset:0;width:100%;height:100%}
 .lvon>.lvw{opacity:1}.lvon image.fig{display:none}
-.vvpop.vface{animation-duration:1.45s}.vvpop img{width:100%;display:block;filter:drop-shadow(0 0 12px #ffd25a) drop-shadow(0 8px 10px #000a)}
 .ducur,.drawn{position:relative}
 .flychip{width:30px;height:30px;margin:-5px;border:0;background:url(art/moneta.webp) 0 0/1200% 200%;box-shadow:0 0 0 3px var(--c),0 0 14px var(--c);animation:coinsp .5s steps(1) infinite}
 @keyframes coinsp{0%{background-position:0 0}16%{background-position:18.180% 0}33%{background-position:36.360% 0}50%{background-position:63.630% 0}66%{background-position:81.810% 0}83%{background-position:100% 0}}
@@ -1274,7 +1245,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 @keyframes glowcard{50%{transform:scale(1.05)}}
 .hdot{animation:none}
 @media (pointer:coarse){
-  #drago,.coinI,.pmode img,#nav svg,.chrow .chimg,.pvcard,.crowd,.vvpop img{filter:none}
+  #drago,.coinI,.pmode img,#nav svg,.chrow .chimg,.pvcard,.crowd{filter:none}
   .item.r-l,.item.r-s,.sup-cosmo .card .front::after,.sup-palazzo .card .front::after{animation:none}
   .bt{filter:none}
 }
@@ -1381,6 +1352,24 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
 /* ogni faccina si muove a modo suo */
 .emofly .em0{animation:emride .22s ease-in-out infinite alternate}.emofly .em1{animation:emstile .9s ease-in-out infinite alternate}.emofly .em2,.emofly .em3{animation:emtrema .09s linear infinite alternate}.emofly .em4{animation:embatte .2s ease-in-out infinite alternate}.emofly .em5{animation:embatte .16s ease-in-out infinite alternate}.emofly .em6{animation:emstile .5s ease-in-out infinite alternate}.emofly .em7{animation:emsaluta .28s ease-in-out infinite alternate;transform-origin:50% 90%}
 @keyframes emride{from{transform:translateY(3%) rotate(-7deg)}to{transform:translateY(-6%) rotate(7deg)}}@keyframes emstile{from{transform:rotate(-9deg)}to{transform:rotate(7deg) scale(1.06)}}@keyframes emtrema{from{transform:translateX(-3%)}to{transform:translateX(3%)}}@keyframes embatte{from{transform:scale(.95)}to{transform:scale(1.07)}}@keyframes emsaluta{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+/* ================= IRA DI ZEUS ================= */
+.sup-zeus #supFx{display:block}
+.sup-zeus #supFx .l1{inset:0;background:radial-gradient(ellipse 60% 55% at 50% 12%,#cfe6ffcc,#5a9bff55 45%,transparent 75%);opacity:0;animation:zlontano 13s linear infinite}
+.sup-zeus #supFx .l2{inset:-30% -10%;background:repeating-linear-gradient(101deg,transparent 0 46px,#cfe6ff2e 46px 47px,transparent 47px 83px);animation:zpioggia .9s linear infinite;opacity:.5}
+@keyframes zlontano{0%,41%,43.500%,72%,100%{opacity:0}41.600%{opacity:.42}42.200%{opacity:.12}42.700%{opacity:.34}72.700%{opacity:.26}74%{opacity:0}}
+@keyframes zpioggia{from{transform:translate(0,-12%)}to{transform:translate(-2.300%,12%)}}
+.zflash{position:fixed;inset:0;z-index:82;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#e8f3ff,#6cabff66 50%,transparent 80%);animation:zflash .6s ease-out both}@keyframes zflash{0%{opacity:0}14%{opacity:.6}40%{opacity:.18}52%{opacity:.36}100%{opacity:0}}
+.sup-zeus .dlg,.sup-zeus .mpbox,.sup-zeus .shopbox,.sup-zeus .sheet{background:linear-gradient(#1c3a80,#070f2c);border-color:#8fc4ff88}
+.sup-zeus .rim{background:linear-gradient(150deg,#f4f7ff,#9aa9cc 30%,#4a5a86 62%,#dfe8fb);box-shadow:0 0 44px #4d9bff77,0 0 0 2px #ffd98a,inset 0 2px 0 #ffffff88}
+/* i pannelli prendono il colore della scena */
+.sup-cosmo .panel{background:#1c0f4fd9}.sup-palazzo .panel{background:#40091ad9}.sup-zeus .panel{background:#0c1f50d9;border-color:#8fc4ff55}
+.sup-cosmo #shopSec,.sup-cosmo .coinpill,.sup-cosmo .icb{background:#170b42f2}.sup-palazzo #shopSec,.sup-palazzo .coinpill,.sup-palazzo .icb{background:#350714f2}.sup-zeus #shopSec,.sup-zeus .coinpill,.sup-zeus .icb{background:#0a1a44f2}
+.sup-zeus #nav{background:linear-gradient(#1c3a80f7,#070f2cfc)}
+.sup-zeus .card .front::after,.carte-zeus .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#cfe6ff55 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
+.sup-cosmo .card.hit .face,.carte-cosmo .card.hit .face{animation-name:hitcosmo}.sup-zeus .card.hit .face,.carte-zeus .card.hit .face{animation-name:hitzeus}
+@keyframes hitcosmo{50%{box-shadow:0 0 0 4px #d9c8ff,0 0 34px 12px #8f6bffe6}}@keyframes hitzeus{50%{box-shadow:0 0 0 4px #d6ebff,0 0 34px 12px #3aa0ffe6}}
+@media (pointer:coarse){.sup-zeus #supFx .l2{display:none}.sup-zeus .card .front::after,.carte-zeus .card .front::after{animation:none}}
+@media (max-width:599px) and (orientation:portrait){.sup-zeus .side .panel,body.sup-zeus.drawer .mpside .score{background:linear-gradient(#1c3a80,#070f2c)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1731,7 +1720,7 @@ const DECKS = {
   reale:    {fig:1, paper:["#17120a","#2b2010"], edge:"#f2c14e", ink:{hearts:"#ff5577", diamonds:"#ff5577", clubs:"#ffd54a", spades:"#ffd54a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"gold", dark:true},
   cosmo:    {fig:1, paper:["#24115e","#070318"], edge:"#a08cff", ink:{hearts:"#ff7ad0", diamonds:"#ffc27a", clubs:"#74ecff", spades:"#d6c8ff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"cosmo", dark:true},
   palazzo:  {fig:1, paper:["#fff6cf","#dcae45"], edge:"#7a4a0c", ink:{hearts:"#8e0b1f", diamonds:"#8e0b1f", clubs:"#2a1506", spades:"#2a1506"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"palazzo"},
-  vivo:     {fig:1, paper:["#fffdf6","#f0e6d0"], edge:"#c9a14a", ink:{hearts:"#d4213b", diamonds:"#e0651a", clubs:"#15803d", spades:"#26306e"}, font:"Playfair Display,Georgia,serif", fw:900, rk:1, suits:"vivo", frame:"classic"}
+  zeus:     {fig:1, paper:["#24478f","#070f2c"], edge:"#8fc4ff", ink:{hearts:"#ff7f92", diamonds:"#ffbd63", clubs:"#7df0c8", spades:"#dcebff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"zeus", dark:true}
 };
 // figure dipinte (art/): ogni mazzo le mostra a modo suo
 const FIG_F = {vintage:"f-vintage", comic:"f-comic", deco:"f-deco", neon:"f-neon"};
@@ -1740,7 +1729,7 @@ function figImg(st, r, s, x, y, w, clip){
   const px = st.frame === "pixel", f = FIG_F[st.frame];
   let ray = ""; for(let i=0;i<16;i++) ray += `<path d="M125 150L${(125 + 320*Math.cos(i*Math.PI/8)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8)).toFixed(0)}L${(125 + 320*Math.cos(i*Math.PI/8 + .18)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8 + .18)).toFixed(0)}z"/>`;
   const dark = st.frame === "neon" || st.frame === "deco";
-  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : .1}">${ray}</g><image class="fig" href="art/${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
+  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
 }
 let DSTYLE = {...DECKS.classic, id:"f-classico"};
 function deckOf(it){
@@ -1755,7 +1744,6 @@ function pipS(st, s, x, y, z, flip){
     case "gem":   return u(`fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"`) + u(`fill="url(#gemShine)"`);
     case "neon":  return u(`fill="none" stroke="${col}" stroke-width="9" filter="url(#neonGlow)"`) + u(`fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"`);
     case "comic": return u(`fill="${col}" stroke="#111" stroke-width="11" paint-order="stroke" stroke-linejoin="round"`);
-    case "vivo":  return `<g class="vv vv-${s}" style="transform-origin:${x}px ${y}px">${u(`fill="${col}"`)}${u(`fill="url(#gemShine)"`)}</g>`;
     default:      return u(`fill="${col}"`) + u(`fill="url(#gemShine)" opacity=".55"`);
   }
 }
@@ -1801,6 +1789,12 @@ function paperS(st, col){
       over = `<path d="M10 290 L190 10 L236 10 L56 290z" fill="#fff" opacity=".08"/>`;
       break;
     }
+    case "zeus": {
+      const g = `<path d="M20 64V20h44v30H36V36h14" fill="none" stroke="url(#goldG)" stroke-width="3.500"/>`, f = (x, y, z, o) => `<path transform="translate(${x} ${y}) scale(${z})" d="M10 0-8 16h8l-6 18 18-22H4z" fill="#bfe0ff" opacity="${o}"/>`;
+      under = `${f(186,70,2.2,.16)}${f(46,214,2.6,.14)}${f(150,236,1.500,.12)}<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="url(#goldG)" stroke-width="4"/><rect x="15.500" y="15.500" width="219" height="319" rx="8" fill="none" stroke="#9fd0ff" stroke-opacity=".55" stroke-width="1.500"/><g transform="translate(250 0) scale(-1 1)">${g}</g><g transform="translate(0 350) scale(1 -1)">${g}</g>`;
+      over = `<path d="M10 300 L200 10 L238 10 L48 300z" fill="#fff" opacity=".07"/>`;
+      break;
+    }
     case "palazzo": {
       const q = `<path d="M22 60V22h38M22 48q18-4 14-14-4-8-10-2M48 22q-4 18-14 14" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round"/>`;
       under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="#7a4a0c" stroke-width="4"/><rect x="15" y="15" width="220" height="320" rx="9" fill="none" stroke="#fffbe0" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${q}</g><g transform="translate(0 350) scale(1 -1)">${q}</g>`;
@@ -1837,7 +1831,7 @@ function facePanel(st, s){
 function faceArtS(st, r, s, col){
   const p = facePanel(st, s);
   if(!st.fig) return `<rect x="53" y="38" width="144" height="274" rx="13" fill="${p.fill}" stroke="${p.stroke}" stroke-width="4"/>` + crownS(r, col) + rankText(st, r, 125, 236, 124, col) + pipS(st, s, 125, 274, 50);
-  return figImg(st, r, s, 12, 46, 226, "cpN") + `<rect x="53" y="38" width="144" height="274" rx="${st.frame === "pixel" ? 2 : 13}" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : p.stroke}" stroke-width="5"/>`;
+  return figImg(st, r, s, 24, 60, 202, "cpN") + `<rect x="53" y="38" width="144" height="274" rx="${st.frame === "pixel" ? 2 : 13}" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : p.stroke}" stroke-width="5"/>`;
 }
 const svgCache = {};
 // numero e seme bianchi col bordo del colore del seme, sopra la figura
@@ -1849,7 +1843,7 @@ function bigCardSVG(name, st = DSTYLE){
   if(svgCache[key]) return svgCache[key];
   const {s,r} = parse(name), col = st.ink[s], face = "JQK".includes(r);
   const ten = r === "10", pp = paperS(st, col), p = facePanel(st, s);
-  if(face && st.fig) return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${figImg(st, r, s, 12, 44, 240, "cpB")}<rect x="11" y="11" width="228" height="328" rx="13" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : "url(#goldG)"}" stroke-width="6"/>${bigIdx(st, r, s)}${pp.over}</svg>`;
+  if(face && st.fig) return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${figImg(st, r, s, 30, 58, 226, "cpB")}<rect x="11" y="11" width="228" height="328" rx="13" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : "url(#goldG)"}" stroke-width="6"/>${bigIdx(st, r, s)}${pp.over}</svg>`;
   const frame = face ? `<g transform="translate(112 2) scale(.68)">${crownS(r, col)}</g>` : "";
   return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${frame}` +
     rankText(st, r, ten ? 14 : 24, 132, ten ? 108 : 132, col, "start") +
@@ -2013,10 +2007,18 @@ function drawBit(p){
   else if(p.sh === "f"){ fc.strokeStyle = p.c; fc.lineWidth = 2; fc.lineCap = "round"; fc.beginPath(); for(let i=0;i<3;i++){ const a = i*Math.PI/3, r = p.w/2; fc.moveTo(-Math.cos(a)*r,-Math.sin(a)*r); fc.lineTo(Math.cos(a)*r,Math.sin(a)*r); } fc.stroke(); }
   else fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);
 }
-function chip(){ P.push({k:1,x:Math.random()*W,y:-40,vx:(Math.random()-.5)*1.6,vy:3+Math.random()*5,r:Math.random()*6.3,vr:(Math.random()-.5)*.15,s:16+Math.random()*12,c:CHIPS[Math.floor(Math.random()*CHIPS.length)]}); }
+function chip(){ if(sceneFx()?.glow) return; P.push({k:1,x:Math.random()*W,y:-40,vx:(Math.random()-.5)*1.6,vy:3+Math.random()*5,r:Math.random()*6.3,vr:(Math.random()-.5)*.15,s:16+Math.random()*12,c:CHIPS[Math.floor(Math.random()*CHIPS.length)]}); }
 function runFx(){ if(!fxRaf){ fx.style.visibility = "visible"; fxT = 0; } if(!fxRaf) fxRaf = requestAnimationFrame(stepFx); }
 const coinIm = new Image(); coinIm.src = "art/moneta.webp";
 const glowIm = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,"#fff"); r.addColorStop(.2,"#fff0b8"); r.addColorStop(.5,"#ffb62e66"); r.addColorStop(1,"#ff8a0000"); g.fillStyle = r; g.fillRect(0,0,64,64); return c; })();
+const glowC = {}, glowOf = c => glowC[c] ??= (() => { const k = document.createElement("canvas"); k.width = k.height = 64; const g = k.getContext("2d"), r = g.createRadialGradient(32,32,0,32,32,32); c.forEach((x, i) => r.addColorStop([0,.2,.5,1][i], x)); g.fillStyle = r; g.fillRect(0,0,64,64); return k; })();
+// fulmine: una linea spezzata dal cielo al punto, con due rami
+function bolt(x, y, w = 1){
+  if(RM.matches) return; const zig = (a, b, n, d) => { const l = [a]; for(let i=1;i<n;i++) l.push([a[0] + (b[0]-a[0])*i/n + (Math.random()-.5)*d, a[1] + (b[1]-a[1])*i/n + (Math.random()-.5)*d*.3]); l.push(b); return l; };
+  const m = zig([x + (Math.random()-.5)*W*.3, -12], [x, y], 13, Math.min(W, 900)*.055), ls = [m];
+  for(const k of [4, 8]){ const q = m[k], s = Math.random() < .5 ? -1 : 1; ls.push(zig(q, [q[0] + s*(30 + Math.random()*70), q[1] + y*.2], 5, 18)); }
+  P.push({k:8, x, y, l:1, w, ls}); runFx();
+}
 const drawCoin = (p, s) => { const i = ((Math.floor(p.f) % 24) + 24) % 24; fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); if(coinIm.naturalWidth) fc.drawImage(coinIm, (i % 12)*128, i >= 12 ? 128 : 0, 128, 128, -s/2, -s/2, s, s); fc.restore(); };
 let fxT = 0;
 function stepFx(now){
@@ -2052,7 +2054,12 @@ function stepFx(now){
       p.vy += .42; p.vx *= .995; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.f += p.w; drawCoin(p, p.s);
     } else if(p.k === 6){
       p.vy += p.g; p.vx *= .965; p.vy *= .975; p.x += p.vx; p.y += p.vy; p.l -= p.d; if(p.l <= 0){ p.dead = true; continue; }
-      fc.globalCompositeOperation = "lighter"; fc.globalAlpha = p.l; const q = p.s*(.4 + p.l*.6); fc.drawImage(glowIm, p.x - q/2, p.y - q/2, q, q); fc.globalAlpha = 1; fc.globalCompositeOperation = "source-over";
+      fc.globalCompositeOperation = "lighter"; fc.globalAlpha = p.l; const q = p.s*(.4 + p.l*.6); fc.drawImage(p.im || glowIm, p.x - q/2, p.y - q/2, q, q); fc.globalAlpha = 1; fc.globalCompositeOperation = "source-over";
+    } else if(p.k === 8){
+      p.l -= .05; if(p.l <= 0){ p.dead = true; continue; }
+      fc.globalCompositeOperation = "lighter"; fc.lineJoin = fc.lineCap = "round"; const a = p.l > .8 || (p.l < .62 && p.l > .25) ? p.l : p.l*.35;
+      for(const [lw, c] of [[15,"rgba(60,140,255,.20)"],[7,"rgba(120,190,255,.45)"],[2.6,"#fff"]]) p.ls.forEach((l, i) => { fc.globalAlpha = a*(i ? .6 : 1); fc.lineWidth = lw*p.w*(i ? .5 : 1); fc.strokeStyle = c; fc.beginPath(); l.forEach((q, j) => fc[j ? "lineTo" : "moveTo"](q[0], q[1])); fc.stroke(); });
+      fc.globalAlpha = 1; fc.globalCompositeOperation = "source-over";
     } else if(p.k === 7){
       p.vx *= .93; p.x += p.vx; p.y += p.vy; p.l -= .035; if(p.l <= 0){ p.dead = true; continue; }
       const q = p.s*(1.9 - p.l); fc.globalAlpha = p.l*.2; fc.drawImage(glowIm, p.x - q/2, p.y - q/4, q, q/2); fc.globalAlpha = 1;
@@ -3486,7 +3493,7 @@ SHOP_ITEMS.super = {title:"Super leggendari", items:[
   {id:"s-cosmo", name:"Dimensione Cosmica", price:30000, rar:"s", all:true, desc:"Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione."},
   {id:"s-drago", name:"Drago compagno", price:40000, rar:"s", all:true, need:"s-cosmo", desc:"Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!"},
   {id:"s-palazzo", name:"Palazzo d'Oro", price:50000, rar:"s", all:true, need:"s-drago", desc:"Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci."},
-  {id:"s-vivo", name:"Mazzo Vivo", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"Le carte prendono vita: i Re alzano la spada, le Donne fanno l'occhiolino, i Jack fanno i giocolieri e ogni carta girata fa la sua scenetta."}
+  {id:"s-vivo", name:"Ira di Zeus", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO."}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><image href="art/i-p-auto.webp" width="24" height="24"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
@@ -3506,7 +3513,7 @@ const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
 const owns = it => it.fam ? famOk() : it.price === 0 || shop.owned.includes(it.id);
 const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
 // equipaggia o toglie un super leggendario: Cosmica e Palazzo cambiano tutta la scena, quindi uno alla volta
-const supSet = (eq, id, on) => { eq[id] = on ? 1 : null; if(on && id === "s-cosmo") eq["s-palazzo"] = null; if(on && id === "s-palazzo") eq["s-cosmo"] = null; return eq; };
+const SCENE = ["s-cosmo","s-palazzo","s-vivo"], supSet = (eq, id, on) => { if(on && SCENE.includes(id)) SCENE.forEach(k => { eq[k] = null; }); eq[id] = on ? 1 : null; return eq; };
 const supOk = (it, has) => COSMETICI.every(c => has(c.id)) && (!it.need || has(it.need));
 let shopTab = "fronte";
 
@@ -3541,7 +3548,7 @@ const AVS = ["l","s-hearts","s-diamonds","s-clubs","s-spades","d-corona","d-trof
 const avaOf = (v, name) => { const [i, c] = String(v || "").split("|"); let h = 0; for(const ch of String(name || "")) h = (h*31 + ch.charCodeAt(0)) % 997; return [AVS.includes(i) || AVF.includes(i) ? i : "l", AVC[+c] && c ? +c : h % 7]; };
 function avaHTML(v, name, cls = ""){
   const [i, c] = avaOf(v, name), k = i.slice(2); let inner; if(String(v || "").split("|")[2] === "p") cls += " fam";
-  if(AVF.includes(i)){ const [ex, ey] = FIGS[i], z = 2.7, p = (e, m) => (Math.min(1, Math.max(0, (e*m - .5)/(m - 1)))*100).toFixed(1); inner = `<i class="fg" style="background-image:url(art/${i}.webp);background-size:${z*100}% ${z*125}%;background-position:${p(ex, z)}% ${p(ey + .015, z*1.25)}%"></i>`; }
+  if(AVF.includes(i)) inner = `<i class="fg" style="background:url(art/z-${i}.webp) 50% 22%/112% 140% no-repeat"></i>`;
   else inner = i[0] === "s" || i[0] === "d" ? `<img class="sy" src="art/i-${i}.webp" alt="">` : i[0] === "g" ? `<img src="art/drago${k}.webp" alt="">` : i[0] === "c" ? `<img src="art/${k}0.webp" alt="">` : esc([...String(name || "?")][0].toUpperCase());
   return `<span class="ava ${cls}" translate="no" aria-hidden="true" style="--a1:${AVC[c][0]};--a2:${AVC[c][1]}">${inner}</span>`;
 }
@@ -3570,6 +3577,13 @@ function backInner(b, P){
   let defs = "", fill = "", inner = "";
   const base = b.base || "#650d1d";
   switch(b.kind){
+    case "zeus": {
+      defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="#3f78e0"/><stop offset=".55" stop-color="#15296b"/><stop offset="1" stop-color="${base}"/></radialGradient>`;
+      fill = `url(#${P}r)`; let h = "";
+      for(const [R,n,z] of [[74,10,1.05],[118,14,.95]]) for(let k=0;k<n;k++) h += `<path transform="rotate(${(360/n*k).toFixed(1)} 125 175) translate(125 ${175-R}) scale(${z})" d="M8-18-12 4h9l-7 16 20-24H1z"/>`;
+      inner = `<g fill="url(#auG)" opacity=".95">${h}</g><circle cx="125" cy="175" r="96" fill="none" stroke="url(#auG)" stroke-width="2.500"/>`;
+      break;
+    }
     case "famiglia": {
       defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="#b3213f"/><stop offset="1" stop-color="${base}"/></radialGradient>`;
       fill = `url(#${P}r)`; let h = "";
@@ -3644,7 +3658,7 @@ const artUrl = id => { const a = ARTS[id] || "sala"; return `art/${a.startsWith(
 function applyTheme(){
   const eq = shop.equipped, root = document.documentElement.style;
   const sb = supBg(), t = SUP_T[sb] || ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
-  document.body.classList.toggle("sup-cosmo", sb === "cosmo"); document.body.classList.toggle("sup-palazzo", sb === "palazzo"); document.body.classList.toggle("carte-cosmo", !sb && supScene() === "cosmo"); document.body.classList.toggle("carte-palazzo", !sb && supScene() === "palazzo"); document.body.classList.toggle("sup-drago", supOn("s-drago"));
+  for(const k of ["cosmo","palazzo","zeus"]){ document.body.classList.toggle("sup-" + k, sb === k); document.body.classList.toggle("carte-" + k, !sb && supScene() === k); } document.body.classList.toggle("sup-drago", supOn("s-drago"));
   const gold = SUP_T[sb]?.gold;
   ["--gold-l","--gold","--gold-d"].forEach((k,i) => gold ? root.setProperty(k, gold[i]) : root.removeProperty(k));
   ["bg1","bg2","bg3"].forEach((k,i) => root.setProperty("--" + k, t.bg[i]));
@@ -3653,18 +3667,18 @@ function applyTheme(){
   root.setProperty("--tableBg", `linear-gradient(#0004,#0001 30%,#0002 70%,#0006),url(art/${pic}.webp) 50% 50%/cover no-repeat`); $("bgArt").style.backgroundImage = `url(art/${pic}.webp)`;
   const b = SUP_T[supScene()]?.back || ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
   if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
-  const sd = supOn("s-vivo") ? "vivo" : supScene();
+  const sd = supScene();
   setDeck(deckOf(sd ? {deck: sd, id: "sup-" + sd} : ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"]));
   renderDrago();
   const x = ALL_ITEMS[eq.effetti] || ALL_ITEMS["x-coriandoli"];
-  FXSTYLE = {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
+  FXSTYLE = sd ? {...SUP_S[sd].fx} : {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
   renderWallets();
   renderAccount();
 }
 
 // effetto quando giri una carta (dal negozio, categoria "Girata carte")
 function flipFX(el, it){
-  if(el && !it){ supFlip(el); cardFly(el); }
+  if(el && !it){ supFlip(el); cardFly(el); if(supScene() || supOn("s-drago")) return; }   // con un super leggendario comanda solo la sua animazione
   it = it || ALL_ITEMS[shop.equipped.girata];
   if(!el || !it || it.id === "g-classica" || RM.matches) return;
   if(it.spin){ el.classList.remove("lift","spin"); void el.offsetWidth; el.classList.add("spin"); setTimeout(() => el.classList.remove("spin"), 800); }
@@ -3682,8 +3696,8 @@ function preview(cat, it){
   if(cat === "poteri") return `<div class="robotpv"><svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg><span class="${it.duel ? "sm" : ""}">${it.tag}</span></div>`;
   if(cat === "super"){
     if(it.id === "s-drago") return `<div class="suppv pv-drago">${dragoSVG(2)}</div>`;
-    const st = deckOf({deck: it.id.slice(2), id: "sup" + it.id});
-    return `<div class="suppv pv-${it.id.slice(2)}"><div class="decks aa">${["card_hearts_K","card_spades_Q","card_clubs_J"].map(n => `<div class="pvcard">${cardSVG(n, false, st)}</div>`).join("")}</div></div>`;
+    const st = deckOf({deck: SC_OF[it.id], id: "sup" + it.id});
+    return `<div class="suppv pv-${SC_OF[it.id]}"><div class="decks">${["card_hearts_K","card_spades_Q","card_clubs_J"].map(n => `<div class="pvcard">${cardSVG(n, false, st)}</div>`).join("")}</div></div>`;
   }
   if(cat === "tavolo"){
     return `<div class="tpv" style="background-image:url(${artUrl(it.id)})"></div>`;
@@ -3747,7 +3761,7 @@ function renderShop(){
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
     const action = miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
-      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${shop.equipped[it.id] && /cosmo|palazzo/.test(it.id) ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(it.id.slice(2))}" data-sfondo="${it.id.slice(2)}"><span>Sfondo</span><span class="tog ${sfondoOn(it.id.slice(2)) ? "on" : ""}"><i></i></span></button>` : ""}`
+      : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${shop.equipped[it.id] && SC_OF[it.id] ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(SC_OF[it.id])}" data-sfondo="${SC_OF[it.id]}"><span>Sfondo</span><span class="tog ${sfondoOn(SC_OF[it.id]) ? "on" : ""}"><i></i></span></button>` : ""}`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
       : `<button class="big gold" data-buy="${it.id}" ${poor ? "disabled" : ""}>${chipIcon(18)} ${it.price}</button>${poor ? `<span class="lock">Ti mancano ${it.price - shop.coins} ${ZUB(it.price - shop.coins)}</span>` : ""}`;
@@ -4955,7 +4969,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19l";
+const BUILD = "2026-12-19m";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5494,18 +5508,20 @@ function cardFly(el){
   setTimeout(() => {
     const m = midOf(el); if(!m.w) return; const y = m.y + m.w*.66;
     for(let i=0;i<(LITE ? 4 : 8);i++){ const d = i % 2 ? 1 : -1; P.push({k:7, x: m.x + d*m.w*(.25 + Math.random()*.25), y, vx: d*(.7 + Math.random()*2.2), vy: -Math.random()*.8, s: m.w*(.25 + Math.random()*.3), l:1}); }
-    sparks(m.x, m.y, 9, m.w*.07, m.w*.28);
+    if(!supScene()) sparks(m.x, m.y, 9, m.w*.07, m.w*.28);
   }, 560);
 }
-function sparks(x, y, n, v = 7, sz = 40, g = .07){ if(RM.matches) return; n = few(n); for(let i=0;i<n && P.length<MAXP;i++){ const a = Math.random()*6.283, q = (.2 + Math.random()*.8)*v; P.push({k:6, x, y, vx:Math.cos(a)*q, vy:Math.sin(a)*q, g, s:sz*(.35 + Math.random()*.65), l:1, d:.014 + Math.random()*.02}); } runFx(); }
-function coinFountain(x, y, n, p = 1){ if(RM.matches) return; n = few(n); for(let i=0;i<n && P.length<MAXP;i++) P.push({k:5, x, y, vx:(Math.random()-.5)*11*p, vy:-(8.5 + Math.random()*9)*p, r:Math.random()*6.3, vr:(Math.random()-.5)*.1, s:(W < 600 ? 26 : 34)*(.75 + Math.random()*.7), f:Math.random()*24, w:.25 + Math.random()*.5}); runFx(); }
-function shock(x, y, sz = 300, col = "#fff3c4"){ addFx("shock", "", 800, `left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;border-color:${col}`); }
+const inChest = () => document.body.classList.contains("chesting"), sceneFx = () => inChest() ? null : SUP_S[supScene()];
+function sparks(x, y, n, v = 7, sz = 40, g = .07, im){ if(RM.matches) return; const gl = sceneFx()?.glow; im = im || (gl ? glowOf(gl) : glowIm); n = few(n); for(let i=0;i<n && P.length<MAXP;i++){ const a = Math.random()*6.283, q = (.2 + Math.random()*.8)*v; P.push({k:6, im, x, y, vx:Math.cos(a)*q, vy:Math.sin(a)*q, g, s:sz*(.35 + Math.random()*.65), l:1, d:.014 + Math.random()*.02}); } runFx(); }
+function coinFountain(x, y, n, p = 1){ if(RM.matches) return; if(sceneFx()?.glow){ burst(x, Math.min(y, H*.8), Math.ceil(n*1.6)); return; }   // niente monete nello spazio e nella tempesta
+  n = few(n); for(let i=0;i<n && P.length<MAXP;i++) P.push({k:5, x, y, vx:(Math.random()-.5)*11*p, vy:-(8.5 + Math.random()*9)*p, r:Math.random()*6.3, vr:(Math.random()-.5)*.1, s:(W < 600 ? 26 : 34)*(.75 + Math.random()*.7), f:Math.random()*24, w:.25 + Math.random()*.5}); runFx(); }
+function shock(x, y, sz = 300, col){ col = sceneFx()?.ring || col || "#fff3c4"; addFx("shock", "", 800, `left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;border-color:${col}`); }
 function quake(el, a = 9){ if(!RM.matches && el) el.animate([0,1,2,3,4,5,6,7].map(i => ({transform:`translate(${(i%2 ? 1 : -1)*(7-i)*a/7}px,${(i%3 - 1)*(7-i)*a/8}px)`})), 440); }
 
 /* ============ FIGURE VIVE ============ */
 // una sola tela WebGL disegna a turno tutte le figure visibili: respirano, sbattono gli occhi, l'oro luccica.
 // per ogni figura: centro degli occhi, poi angolo e misura del ritaglio con le palpebre chiuse
-const FIGS = {"KH":[0.435,0.204,0.2644,0.1296,0.3389,0.1356],"QH":[0.5265,0.276,0.3558,0.2017,0.3389,0.1356],"JH":[0.407,0.23,0.2368,0.1555,0.3389,0.1356],"KD":[0.474,0.221,0.3041,0.1459,0.3389,0.1356],"QD":[0.4865,0.272,0.3161,0.1969,0.3389,0.1356],"JD":[0.595,0.234,0.4255,0.1594,0.3389,0.1356],"KC":[0.456,0.191,0.2861,0.1161,0.3389,0.1356],"QC":[0.4915,0.253,0.3209,0.1786,0.3389,0.1356],"JC":[0.392,0.254,0.2224,0.1796,0.3389,0.1356],"KS":[0.5445,0.191,0.375,0.1161,0.3389,0.1356],"QS":[0.4265,0.261,0.256,0.1863,0.3389,0.1356],"JS":[0.589,0.25,0.4195,0.1757,0.3389,0.1356]};
+const FIGS = {};   // oggi la tela viva serve solo al drago
 const LV = {gl:null, off:null, tex:{}, n:0, last:0, bad:false, prog:null, u:{}, st:{}};
 const LVF = `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float t,bl,mode;uniform vec2 e;uniform vec4 pt;
 void main(){ vec2 u=v;
@@ -5554,22 +5570,6 @@ function lvDraw(cv, id, t, mode = 0){
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const c = cv._c ??= cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(LV.off, 0, 0, cv.width, cv.height); return true;
 }
-// mette una tela viva sopra ogni figura del Mazzo Vivo che si vede
-function lvAttach(box){
-  const im = box.querySelector("image.fig"); if(!im || box._lv === im) return; box._lv = im;
-  box.querySelector(".lvw")?.remove(); const id = im.getAttribute("href").slice(4, 6); if(!FIGS[id]) return;
-  const big = im.parentNode.getAttribute("clip-path").includes("cpB"), [cx, cy, cw, ch] = big ? [11,11,228,328] : [53,38,144,274], x = +im.getAttribute("x"), y = +im.getAttribute("y"), w = +im.getAttribute("width");
-  const d = document.createElement("div"); d.className = "lvw"; d.style.cssText = `left:${cx/2.5}%;top:${cy/3.5}%;width:${cw/2.5}%;height:${ch/3.5}%`;
-  const c = document.createElement("canvas"); c.width = big ? 180 : 240; c.height = c.width*1.25; c.style.cssText = `left:${(x-cx)/cw*100}%;top:${(y-cy)/ch*100}%;width:${w/cw*100}%`; c.dataset.f = id; d.append(c);
-  if(big){ const r = parseName(box); if(r) d.insertAdjacentHTML("beforeend", `<svg viewBox="${cx} ${cy} ${cw} ${ch}">${bigIdx(DECKS.vivo, r[0], r[1])}</svg>`); }
-  box.append(d);
-}
-const parseName = box => { const id = box.querySelector("image.fig").getAttribute("href").slice(4, 6), s = {H:"hearts",D:"diamonds",C:"clubs",S:"spades"}[id[1]]; return [id[0], s]; };
-function lvScan(){
-  if(supOn("s-vivo") && lvInit()) document.querySelectorAll("#board .front,#duBoard .front,.ducur,.drawn,.aliveface").forEach(lvAttach);
-  else document.querySelectorAll(".lvw").forEach(e => { const b = e.parentNode; e.remove(); b._lv = null; b.classList.remove("lvon"); });
-}
-setInterval(() => { if(!document.hidden) lvScan(); }, 450);
 (function lvLoop(ms){
   requestAnimationFrame(lvLoop);
   if(ms - LV.last < (LITE ? 55 : 40) || document.hidden || LV.bad || RM.matches) return; LV.last = ms;
@@ -5606,7 +5606,10 @@ matchMedia("(min-aspect-ratio:1/1)").addEventListener("change", () => applyTheme
 const SUP = {try:null, t:null};
 // durante "Prova" vale solo quello provato
 const supOn = id => SUP.try ? SUP.try === id : !!(shop.equipped[id] && shop.owned.includes(id));
-const supScene = () => supOn("s-cosmo") ? "cosmo" : supOn("s-palazzo") ? "palazzo" : null;
+const supScene = () => supOn("s-cosmo") ? "cosmo" : supOn("s-palazzo") ? "palazzo" : supOn("s-vivo") ? "zeus" : null;
+const SC_OF = {"s-cosmo":"cosmo", "s-palazzo":"palazzo", "s-vivo":"zeus"};
+// ogni scena ha i suoi coriandoli, il suo bagliore e il suo anello: niente si mescola con gli effetti scelti nel negozio
+const SUP_S = {cosmo:{fx:{shape:"s", colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, glow:["#fff","#dccbff","#8f6bff77","#5a2cff00"], ring:"#bba6ff"}, palazzo:{fx:{shape:"c", colors:["#ffd700","#ffcf33","#f2b705","#fff1a8"]}, ring:"#ffd75a"}, zeus:{fx:{shape:"s", colors:["#ffffff","#cfe6ff","#5db4ff","#ffe27a"]}, glow:["#fff","#d6ebff","#3aa0ff88","#1a5cff00"], ring:"#9fd4ff"}};
 // lo sfondo della scena si può spegnere: restano carte, dorso ed effetti, e torna il tavolo scelto
 const sfondoOn = sc => shop.equipped["s-" + sc + "-bg"] !== 0;
 const supBg = () => { const sc = supScene(); return sc && (SUP.try || sfondoOn(sc)) ? sc : null; };
@@ -5618,20 +5621,21 @@ function toggleSfondo(sc){
 const SUP_T = {
   cosmo: {bg:["#2a1170","#10063a","#03010d"], felt:["#2f1a7a","#1a0d4c","#0a0426"], gold:["#f3edff","#bba6ff","#6f4fe8"], back:{id:"sup-cosmo", kind:"galassia", base:"#090418"},
     tableBg:"radial-gradient(1.4px 1.4px at 22% 28%,#fff 50%,transparent 55%) 0 0/170px 170px,radial-gradient(1px 1px at 70% 66%,#cfe3ff 50%,transparent 55%) 0 0/110px 110px,radial-gradient(ellipse at 25% 20%,#5b1fb8aa,transparent 55%),radial-gradient(ellipse at 80% 80%,#0b5fae99,transparent 55%),linear-gradient(#0b0426,#03010d)"},
+  zeus: {bg:["#2b55ad","#0f2358","#040a1f"], felt:["#24489a","#132b66","#070f2c"], gold:["#fff6cf","#ffd75a","#b47a16"], back:{id:"sup-zeus", kind:"zeus", base:"#060c24"}},
   palazzo: {bg:["#8e1a2e","#4a0a18","#1c0308"], felt:["#a01c33","#6d1022","#430813"], gold:["#fff6cf","#ffd75a","#b47a16"], back:{id:"sup-palazzo", kind:"damasco", base:"#3a0610", pat:"#7a1226", line:"#ffd54a"},
     tableBg:`${ROYAL} 0 0/80px 96px,radial-gradient(ellipse at 50% 35%,#7a1428,#3a0812 60%,#160206)`}
 };
 function toggleSup(id){
   if(!shop.owned.includes(id)) return;
-  supSet(shop.equipped, id, !shop.equipped[id]); play("lock");
-  if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, Object.fromEntries([id, "s-cosmo", "s-palazzo"].map(k => [k, shop.equipped[k] || null]))).catch(() => {}); else saveShop();
+  supSet(shop.equipped, id, !shop.equipped[id]); P = []; play("lock");   // via gli effetti della scena di prima
+  if(ACC.u) MP.db.update(`users/${ACC.u}/equipped`, Object.fromEntries([id, ...SCENE].map(k => [k, shop.equipped[k] || null]))).catch(() => {}); else saveShop();
   applyTheme(); renderShop();
 }
 // prova per pochi secondi, anche senza averlo
 function supTry(id){
   clearTimeout(SUP.t); SUP.try = id; document.body.classList.add("suptry"); applyTheme(); play("click");
   const pv = [...$("shopGrid").querySelectorAll(".pv")];
-  setTimeout(() => { if(SUP.try !== id) return; if(id === "s-vivo") pv.forEach((p,i) => setTimeout(() => vvPop(p, ["card_hearts_K","card_spades_Q","card_clubs_J","card_hearts_7"][i % 4]), i*350)); else { supFlip(pv[0]); supCombo(pv); } }, 500);
+  setTimeout(() => { if(SUP.try !== id) return; supFlip(pv[0]); setTimeout(() => { if(SUP.try === id) supCombo(pv); }, 900); }, 500);
   setTimeout(() => { if(SUP.try === id) supEvent("zubbio"); }, 2400);
   SUP.t = setTimeout(() => { SUP.try = null; document.body.classList.remove("suptry"); applyTheme(); }, 6500);
 }
@@ -5639,23 +5643,18 @@ const addFx = (cls, html, ms, css) => { const d = document.createElement("div");
 const midOf = el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height/2, w: r.width}; };
 function withFx(st, fn){ const keep = FXSTYLE; FXSTYLE = st; fn(); FXSTYLE = keep; }
 const GOLDS = ["#ffd700","#ffcf33","#f2b705","#fff1a8"], FIRE = ["#ff3d00","#ff9f1c","#ffd23f","#fff7c2"];
-function vvPop(el, name){
-  const {s, r} = parse(name), m = midOf(el), face = "JQK".includes(r);
-  addFx("vvpop alive" + (face ? " vface" : ""), face ? `<img src="art/${figId(r, s)}.webp" alt="">` : `<svg viewBox="0 0 100 100"><g class="vv-${s}" style="transform-origin:50px 50px"><use href="#s-${s}" x="8" y="8" width="84" height="84" fill="${DECKS.vivo.ink[s]}" stroke="#fff" stroke-width="3"/></g></svg>`, 1500, `left:${m.x}px;top:${m.y}px;width:${Math.max(60, Math.min(m.w*(face ? 1.5 : 1), face ? 200 : 130))}px`);
-  sparks(m.x, m.y, 14, 4, 40);
-}
 // una carta appena girata
 function supFlip(el){
   if(RM.matches) return;
   const m = midOf(el), sc = supScene();
   if(sc === "cosmo") addFx("portal", "", 900, `left:${m.x}px;top:${m.y}px;width:${m.w*1.7}px;height:${m.w*1.7}px`);
-  if(sc === "palazzo") withFx({shape:"c", small:true, colors:GOLDS}, () => burst(m.x, m.y, 12));
-  if(supOn("s-vivo")){
-    const i = cardEls.indexOf(el), k = D.els ? D.els.indexOf(el) : -1, name = i >= 0 ? cards[i].name : k >= 0 ? D.me.cards[k] : null;
-    if(name) vvPop(el, name);
-  }
-  if(supOn("s-drago")) dragoFire(m);
+  // monete e fulmine arrivano quando la carta tocca il tavolo, non mentre è ancora in aria
+  if(sc === "palazzo") setTimeout(() => { const a = midOf(el); if(a.w) withFx({shape:"c", small:true, colors:GOLDS}, () => burst(a.x, a.y, 14)); }, 540);
+  if(sc === "zeus") setTimeout(() => { const a = midOf(el); if(a.w) zap(a); }, 520);
+  if(supOn("s-drago") && !sc) dragoFire(m);   // dentro una scena il drago si scatena solo su combinazioni e vittorie
 }
+function zap(a, w = 1){ bolt(a.x, a.y, w); shock(a.x, a.y, Math.max(70, a.w*1.5)); sparks(a.x, a.y, 16, Math.max(3, a.w*.075), Math.max(24, a.w*.42)); }
+const zeusFlash = () => addFx("zflash", "", 620);
 // una combinazione fatta: els sono le carte che la formano
 function supCombo(els){
   els = [...new Set(els)].filter(Boolean); if(!els.length || RM.matches) return;
@@ -5666,6 +5665,7 @@ function supCombo(els){
     withFx({shape:"s", small:true, colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => p.forEach(a => burst(a.x, a.y, 9)));
   }
   if(sc === "palazzo") coinRain(inDuel() ? 10 : 34);
+  if(sc === "zeus"){ zeusFlash(); els.slice(0, LITE ? 3 : 5).forEach((e, i) => setTimeout(() => zap(midOf(e), 1.2), i*110)); }
   if(supOn("s-drago")) dragoFly();
 }
 const inDuel = () => $("duel").classList.contains("play") && D.on && !D.over;
@@ -5679,6 +5679,7 @@ function supEvent(name){
   if(name !== "zubbio" || RM.matches) return;
   const sc = supScene();
   if(sc === "palazzo") coinRain(120);
+  if(sc === "zeus"){ for(let i=0;i<10;i++) setTimeout(() => zap({x: W*(.08 + Math.random()*.84), y: H*(.45 + Math.random()*.45), w:90}, 1.7), 150 + i*230); [0, 900, 1800].forEach(d => setTimeout(zeusFlash, d)); }
   if(sc === "cosmo") for(let i=0;i<6;i++) setTimeout(() => withFx({shape:"s", colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => burst(Math.random()*W, Math.random()*H*.6, 45)), i*260);
   if(dr) dragoMega();
 }
@@ -5695,18 +5696,16 @@ function supSound(name, t){
     if(name === "point") [523,659,784,1046,1318,1568].forEach((f,i) => tone(f, t + .1 + i*.05, .8, {type:"triangle", vol:.07, rev:1}));
     if(name === "zubbio") [[392,0],[392,.18],[392,.36],[523,.54],[659,.95],[784,1.35]].forEach(([f,d]) => [1,1.5,2].forEach(m => tone(f*m, t + d, d > .5 ? .6 : .16, {type:"sawtooth", vol:.05, lp:2600, rev:1})));
   }
+  if(sc === "zeus"){
+    if(name === "flip"){ noise(t + .5, .14, {type:"highpass", f:3200, q:.5, vol:.2}); noise(t + .52, .8, {type:"lowpass", f:240, q:.7, vol:.5, rev:1}); }
+    if(name === "point"){ noise(t + .05, .2, {type:"highpass", f:2600, q:.5, vol:.25}); noise(t + .08, 1.7, {type:"lowpass", f:200, q:.8, vol:.75, rev:1}); [392,587,784].forEach((f,i) => tone(f, t + .25 + i*.06, 1.1, {type:"triangle", vol:.06, rev:1})); }
+    if(name === "zubbio") [0,.7,1.5,2.2].forEach(d => { noise(t + d, .2, {type:"highpass", f:2600, q:.5, vol:.25}); noise(t + d + .03, 2, {type:"lowpass", f:190, q:.8, vol:.7, rev:1}); });
+  }
   if(supOn("s-drago")){
-    if(name === "flip") noise(t + .04, .28, {f:700, q:.6, vol:.22});
+    if(name === "flip" && !sc) noise(t + .04, .28, {f:700, q:.6, vol:.22});
     if(name === "zubbio"){ noise(t, 1.5, {type:"lowpass", f:600, q:.7, vol:.5}); tone(120, t, 1.1, {type:"sawtooth", vol:.2, slide:48, lp:500}); }
   }
 }
-// carte animate: ogni tanto qualcuna si muove (poche alla volta, per non affaticare il telefono)
-setInterval(() => {
-  if(document.hidden || RM.matches || !supOn("s-vivo")) return;
-  const box = $("duel").classList.contains("play") ? "#duBoard" : "#board", fs = [...document.querySelectorAll(box + " .card:not(.down):not(.burn) .front")];
-  for(let i=0;i<3 && fs.length;i++){ const f = fs.splice(Math.floor(Math.random()*fs.length), 1)[0]; f.classList.add("alive"); setTimeout(() => f.classList.remove("alive"), 2100); }
-}, 1500);
-
 // --- il drago ---
 const DR_AT = [3, 12, 30], DR_NAME = ["Uovo di drago","Cucciolo di drago","Drago adulto","Drago d'oro"];
 const DR = {last:0, st:-1, tip:null};
@@ -5734,9 +5733,9 @@ function dragoFire(to){
   const a = midOf($("drago")); if(!a.w) return;
   dragoPuff(500);
   const f = addFx("dflame", "", 480), x = a.x - a.w*.34, y = a.y - a.w*.2;
-  for(let i=1;i<=9;i++) setTimeout(() => sparks(x + (to.x - x)*i/9, y + (to.y - y)*i/9, 3, 1.6, 34, -.05), i*42);
+  for(let i=1;i<=9;i++) setTimeout(() => sparks(x + (to.x - x)*i/9, y + (to.y - y)*i/9, 3, 1.6, 34, -.05, glowIm), i*42);
   f.animate([{transform:`translate(${x}px,${y}px) scale(.5)`}, {transform:`translate(${to.x}px,${to.y}px) scale(1.5)`, opacity:1, offset:.85}, {transform:`translate(${to.x}px,${to.y}px) scale(2.6)`, opacity:0}], {duration:450, easing:"ease-in", fill:"both"});
-  setTimeout(() => sparks(to.x, to.y, 22, 6, 46, -.03), 380);
+  setTimeout(() => sparks(to.x, to.y, 22, 6, 46, -.03, glowIm), 380);
 }
 function dragoFly(){
   const e = $("drago"), m = midOf(e); if(!m.w) return; dragoWake();
@@ -5913,11 +5912,11 @@ Object.assign(EN, {
   "Insieme":"Together", "Fino a 30 giocatori":"Up to 30 players", "Sfida":"Duel", "1 contro 1, amico o computer":"1 vs 1, friend or computer", "Da solo":"Solo", "Con il tuo mazzo di carte":"With your own deck of cards",
   "Premi":"Rewards", "Gioca":"Play", "Impostazioni":"Settings", "Lingua":"Language", "Sezioni":"Sections", "Pronto: tocca per riscattarlo!":"Ready: tap to claim it!", "Già preso: torna domani":"Already claimed: come back tomorrow",
   "Entrata del Re":"The King's Entrance", "Super leggendario":"Super legendary", "Super leggendari":"Super legendary", "Attiva":"Turn on", "Disattiva":"Turn off",
-  "Dimensione Cosmica":"Cosmic Dimension", "Drago compagno":"Dragon companion", "Palazzo d'Oro":"Golden Palace", "Mazzo Vivo":"Living Deck",
+  "Dimensione Cosmica":"Cosmic Dimension", "Drago compagno":"Dragon companion", "Palazzo d'Oro":"Golden Palace", "Ira di Zeus":"Wrath of Zeus",
   "Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione.":"The whole game becomes deep space: moving stars and nebulae, star-glass cards, a portal for every flipped card and a constellation for every combination.",
   "Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!":"It lives next to your board and reacts to how you play. It hatches from an egg and grows with your wins: baby, adult, golden dragon. Move it wherever you like and pet it!",
   "Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci.":"A royal hall of velvet and gold: flickering candles, shimmering engraved cards, a rain of coins for every combination and a fanfare when you win.",
-  "Le carte prendono vita: i Re alzano la spada, le Donne fanno l'occhiolino, i Jack fanno i giocolieri e ogni carta girata fa la sua scenetta.":"The cards come alive: Kings raise their swords, Queens wink, Jacks juggle and every flipped card plays its own little scene.",
+  "Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO.":"The temple of the gods in the storm: marble columns, blue fires, a lightning bolt on every flipped card and a thunderstorm when you make ZUBBIO.",
   "Uovo di drago":"Dragon egg", "Cucciolo di drago":"Baby dragon", "Drago adulto":"Adult dragon", "Drago d'oro":"Golden dragon", "Ancora 1 vittoria per crescere":"1 more win to grow", "È cresciuto del tutto!":"Fully grown!", "Il tuo drago è cresciuto!":"Your dragon has grown!",
   "L'abbiamo tolta dal gioco: ti abbiamo ridato 30000 zubbini.":"We removed it from the game: we gave you back 30000 zubbini.",
   "Chat":"Chat", "Scrivi un messaggio…":"Write a message…", "Ancora nessun messaggio: scrivi tu il primo!":"No messages yet: write the first one!", "Messaggio non inviato, riprova":"Message not sent, try again", "Manda una faccina":"Send an emoji", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
