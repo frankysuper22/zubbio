@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ZmU3aj96eKOJ54oOxEPEOxX9MsyRs00gJ39te1HoBx0=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tWgwV2XyK5z2UAQNgQ8M+DkJDd3QJA3EeTkGMCSkQRM=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -1107,7 +1107,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 .pvcard{position:relative;height:142px;aspect-ratio:5/7;border-radius:9px;filter:drop-shadow(0 6px 8px #0008)}
 .decks .pvcard:first-child{transform:rotate(-8deg) translateX(14px)}.decks .pvcard:last-child{transform:rotate(8deg) translateX(-14px)}
 .suppv{height:100%}.suppv .decks{gap:0}.item.r-s .pv{height:230px}.item.r-s .pvcard{height:206px}
-.pv-cosmo{background:url(art/cosmo.webp) 50% 30%/cover}.pv-palazzo{background:url(art/palazzo.webp) 50% 20%/cover}.pv-zeus{background:url(art/zeus.webp) 50% 38%/cover}.pv-drago{background:url(art/aurora.webp) 50% 60%/cover}
+.pv-cosmo{background:url(art/cosmo.webp) 50% 30%/cover}.pv-palazzo{background:url(art/palazzo.webp) 50% 20%/cover}.pv-zeus{background:url(art/olimpo.webp) 50% 38%/cover}.pv-drago{background:url(art/aurora.webp) 50% 60%/cover}
 .pv-drago .dgb{height:220px;width:220px}
 .tpv{border:4px solid #7a4a1c;border-radius:20px;background:50% 60%/cover;box-shadow:inset 0 0 0 2px #ffd98a,0 6px 12px #0008}
 .gdemo{width:112px;height:157px}.namepv,.badgepv{font-size:26px;min-height:130px}.badgepv>svg{width:64px;height:64px}
@@ -1359,22 +1359,23 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
 .emofly .em0{animation:emride .22s ease-in-out infinite alternate}.emofly .em1{animation:emstile .9s ease-in-out infinite alternate}.emofly .em2,.emofly .em3{animation:emtrema .09s linear infinite alternate}.emofly .em4{animation:embatte .2s ease-in-out infinite alternate}.emofly .em5{animation:embatte .16s ease-in-out infinite alternate}.emofly .em6{animation:emstile .5s ease-in-out infinite alternate}.emofly .em7{animation:emsaluta .28s ease-in-out infinite alternate;transform-origin:50% 90%}
 @keyframes emride{from{transform:translateY(3%) rotate(-7deg)}to{transform:translateY(-6%) rotate(7deg)}}@keyframes emstile{from{transform:rotate(-9deg)}to{transform:rotate(7deg) scale(1.06)}}@keyframes emtrema{from{transform:translateX(-3%)}to{transform:translateX(3%)}}@keyframes embatte{from{transform:scale(.95)}to{transform:scale(1.07)}}@keyframes emsaluta{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
 /* ================= IRA DI ZEUS ================= */
-.sup-zeus #supFx{display:block}
-.sup-zeus #supFx .l1{inset:0;background:radial-gradient(ellipse 60% 55% at 50% 12%,#cfe6ffcc,#5a9bff55 45%,transparent 75%);opacity:0;animation:zlontano 13s linear infinite}
-.sup-zeus #supFx .l2{inset:-30% -10%;background:repeating-linear-gradient(101deg,transparent 0 46px,#cfe6ff2e 46px 47px,transparent 47px 83px);animation:zpioggia .9s linear infinite;opacity:.5}
-@keyframes zlontano{0%,41%,43.500%,72%,100%{opacity:0}41.600%{opacity:.42}42.200%{opacity:.12}42.700%{opacity:.34}72.700%{opacity:.26}74%{opacity:0}}
-@keyframes zpioggia{from{transform:translate(0,-12%)}to{transform:translate(-2.300%,12%)}}
+/* la scena viva di Zeus: cielo e fulmini su una tela, davanti il tempio (di notte e illuminato dal lampo), davanti ancora le fiamme */
+#zeusSc{position:absolute;inset:0;overflow:hidden;background:#070a1e}#zeusSc .zc{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}#zeusSc.v .zc{width:max(100vw,56.25vh);aspect-ratio:9/16}
+#zeusSc canvas,#zeusSc img{position:absolute;display:block}#zeusSc img,#zeusSc .zcie{left:0;top:0;width:100%;height:100%}#zeusSc .zl{opacity:0;will-change:opacity}#zeusSc .zfu{transform:translate(-50%,-86%)}
+body.zlive #home,body.zlive #mpScreen,body.zlive #duel{background:none}body.zlive:has(#home.on,#mpScreen.on,#duel.on) #app{visibility:hidden}
+.zfolg{position:fixed;left:50%;top:44%;width:min(70vmin,460px);aspect-ratio:1;margin:calc(min(70vmin,460px)/-2) 0 0 calc(min(70vmin,460px)/-2);z-index:89;pointer-events:none;background:url(art/i-x-folgore.webp) center/contain no-repeat;animation:zfolg 2.6s both}
+@keyframes zfolg{0%{opacity:0;transform:translateY(-120vh) scale(1.5)}13%{opacity:1;transform:none}16%{transform:scale(1.14,.88)}21%{transform:scale(.96,1.05)}26%,80%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.5)}}
 .zflash{position:fixed;inset:0;z-index:82;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#e8f3ff,#6cabff66 50%,transparent 80%);animation:zflash .6s ease-out both}@keyframes zflash{0%{opacity:0}14%{opacity:.6}40%{opacity:.18}52%{opacity:.36}100%{opacity:0}}
 .sup-zeus .dlg,.sup-zeus .mpbox,.sup-zeus .shopbox,.sup-zeus .sheet{background:linear-gradient(#1c3a80,#070f2c);border-color:#8fc4ff88}
-.sup-zeus .rim{background:linear-gradient(150deg,#f4f7ff,#9aa9cc 30%,#4a5a86 62%,#dfe8fb);box-shadow:0 0 44px #4d9bff77,0 0 0 2px #ffd98a,inset 0 2px 0 #ffffff88}
+.sup-zeus .rim{background:linear-gradient(150deg,#ffffff,#c3cde2 26%,#8c9bc0 52%,#eef2fb 78%,#b4c0da);box-shadow:0 10px 40px #000a,0 0 0 3px #e8b64a,0 0 0 5px #7a4d0c,inset 0 2px 0 #fff}
 /* i pannelli prendono il colore della scena */
 .sup-cosmo .panel{background:#1c0f4fd9}.sup-palazzo .panel{background:#40091ad9}.sup-zeus .panel{background:#0c1f50d9;border-color:#8fc4ff55}
 .sup-cosmo #shopSec,.sup-cosmo .coinpill,.sup-cosmo .icb{background:#170b42f2}.sup-palazzo #shopSec,.sup-palazzo .coinpill,.sup-palazzo .icb{background:#350714f2}.sup-zeus #shopSec,.sup-zeus .coinpill,.sup-zeus .icb{background:#0a1a44f2}
 .sup-zeus #nav{background:linear-gradient(#1c3a80f7,#070f2cfc)}
-.sup-zeus .card .front::after,.carte-zeus .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#cfe6ff55 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
+.sup-zeus .card .front::after,.carte-zeus .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#ffffff80 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
 .sup-cosmo .card.hit .face,.carte-cosmo .card.hit .face{animation-name:hitcosmo}.sup-zeus .card.hit .face,.carte-zeus .card.hit .face{animation-name:hitzeus}
 @keyframes hitcosmo{50%{box-shadow:0 0 0 4px #d9c8ff,0 0 34px 12px #8f6bffe6}}@keyframes hitzeus{50%{box-shadow:0 0 0 4px #d6ebff,0 0 34px 12px #3aa0ffe6}}
-@media (pointer:coarse){.sup-zeus #supFx .l2{display:none}.sup-zeus .card .front::after,.carte-zeus .card .front::after{animation:none}}
+@media (pointer:coarse){.sup-zeus .card .front::after,.carte-zeus .card .front::after{display:none}}
 @media (max-width:599px) and (orientation:portrait){.sup-zeus .side .panel,body.sup-zeus.drawer .mpside .score{background:linear-gradient(#1c3a80,#070f2c)}}
 /* ================= TOCCO DI MIDA ================= */
 .state.arrivo{border-radius:17px;background:#0006;border:2px dashed #ffffff66;color:#fff}
@@ -1411,6 +1412,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
   <clipPath id="cpN"><rect x="53" y="38" width="144" height="274" rx="13"/></clipPath><clipPath id="cpB"><rect x="11" y="11" width="228" height="328" rx="13"/></clipPath>
   <filter id="f-vintage" color-interpolation-filters="sRGB"><feColorMatrix values=".42 .5 .14 0 .02 .34 .46 .12 0 0 .22 .34 .1 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-comic" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.5"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncG type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncB type="discrete" tableValues="0 .3 .55 .8 1"/></feComponentTransfer></filter>
+  <radialGradient id="zeuF" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".5" stop-color="#2b55b8"/><stop offset="1" stop-color="#0d1c4e"/></radialGradient>
   <radialGradient id="oroF" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#ffe88a"/><stop offset=".55" stop-color="#eeb02c"/><stop offset="1" stop-color="#a86408"/></radialGradient>
   <filter id="f-mida" color-interpolation-filters="sRGB"><feColorMatrix values=".52 .62 .18 0 .02 .36 .47 .13 0 -.05 .08 .14 .06 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-deco" color-interpolation-filters="sRGB"><feColorMatrix values=".46 .6 .15 0 -.02 .33 .46 .11 0 -.06 .1 .16 .05 0 -.02 0 0 0 1 0"/></filter>
@@ -1745,7 +1747,7 @@ const DECKS = {
   cosmo:    {fig:1, paper:["#24115e","#070318"], edge:"#a08cff", ink:{hearts:"#ff7ad0", diamonds:"#ffc27a", clubs:"#74ecff", spades:"#d6c8ff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"cosmo", dark:true},
   palazzo:  {fig:1, paper:["#fff6cf","#dcae45"], edge:"#7a4a0c", ink:{hearts:"#8e0b1f", diamonds:"#8e0b1f", clubs:"#2a1506", spades:"#2a1506"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"palazzo"},
   mida:     {fig:1, paper:["#fff0a6","#d8940f"], edge:"#8a5200", ink:{hearts:"#a50f24", diamonds:"#a50f24", clubs:"#3a1c02", spades:"#3a1c02"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"mida"},
-  zeus:     {fig:1, paper:["#24478f","#070f2c"], edge:"#8fc4ff", ink:{hearts:"#ff7f92", diamonds:"#ffbd63", clubs:"#7df0c8", spades:"#dcebff"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"zeus", dark:true}
+  zeus:     {fig:1, paper:["#ffffff","#dde4f1"], edge:"#7f8db0", ink:{hearts:"#b0122d", diamonds:"#b0122d", clubs:"#10255a", spades:"#10255a"}, font:"Cinzel,Georgia,serif", fw:900, rk:.9, suits:"gem", frame:"zeus"}
 };
 // figure dipinte (art/): ogni mazzo le mostra a modo suo
 const FIG_F = {vintage:"f-vintage", comic:"f-comic", deco:"f-deco", neon:"f-neon", mida:"f-mida"};
@@ -1754,7 +1756,7 @@ function figImg(st, r, s, x, y, w, clip){
   const px = st.frame === "pixel", f = FIG_F[st.frame];
   let ray = ""; for(let i=0;i<16;i++) ray += `<path d="M125 150L${(125 + 320*Math.cos(i*Math.PI/8)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8)).toFixed(0)}L${(125 + 320*Math.cos(i*Math.PI/8 + .18)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8 + .18)).toFixed(0)}z"/>`;
   const dark = st.frame === "neon" || st.frame === "deco";
-  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : st.frame === "mida" ? "url(#oroF)" : st.chiaro ? "#f8efd6" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : st.frame === "mida" ? .22 : st.chiaro ? .5 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
+  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : st.frame === "mida" ? "url(#oroF)" : st.frame === "zeus" ? "url(#zeuF)" : st.chiaro ? "#f8efd6" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : st.frame === "mida" ? .22 : st.chiaro ? .5 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
 }
 let DSTYLE = {...DECKS.classic, id:"f-classico"};
 function deckOf(it){
@@ -1817,9 +1819,10 @@ function paperS(st, col){
       break;
     }
     case "zeus": {
-      const g = `<path d="M20 64V20h44v30H36V36h14" fill="none" stroke="url(#goldG)" stroke-width="3.500"/>`, f = (x, y, z, o) => `<path transform="translate(${x} ${y}) scale(${z})" d="M10 0-8 16h8l-6 18 18-22H4z" fill="#bfe0ff" opacity="${o}"/>`;
-      under = `${f(186,70,2.2,.16)}${f(46,214,2.6,.14)}${f(150,236,1.500,.12)}<rect x="9" y="9" width="232" height="332" rx="13" fill="none" stroke="url(#goldG)" stroke-width="4"/><rect x="15.500" y="15.500" width="219" height="319" rx="8" fill="none" stroke="#9fd0ff" stroke-opacity=".55" stroke-width="1.500"/><g transform="translate(250 0) scale(-1 1)">${g}</g><g transform="translate(0 350) scale(1 -1)">${g}</g>`;
-      over = `<path d="M10 300 L200 10 L238 10 L48 300z" fill="#fff" opacity=".07"/>`;
+      // marmo bianco con venature leggere, filo d'oro e greche negli angoli
+      const g = `<path d="M15 47V15h32v21H25v-11h12" fill="none" stroke="#c98f22" stroke-width="3"/>`;
+      under = `<g fill="none" stroke="#7f8fb8" stroke-linecap="round"><path d="M4 92C60 74 92 128 150 104s70-58 98-50" stroke-width="1.600" opacity=".30"/><path d="M4 260c44 22 78-18 124-2s72 48 120 30" stroke-width="1.800" opacity=".26"/><path d="M96 112c-8 40 30 62 14 112-6 22 8 40 2 62" stroke-width="1" opacity=".22"/><path d="M196 70c-12 34 22 60 8 98" stroke-width=".9" opacity=".2"/></g><rect x="6" y="6" width="238" height="338" rx="14" fill="none" stroke="#24407f" stroke-width="3.500"/><rect x="10.500" y="10.500" width="229" height="329" rx="10.500" fill="none" stroke="#d9a233" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${g}</g><g transform="translate(0 350) scale(1 -1)">${g}</g>`;
+      over = `<path d="M10 300 L200 10 L238 10 L48 300z" fill="#fff" opacity=".22"/>`;
       break;
     }
     case "palazzo": {
@@ -2055,12 +2058,19 @@ function runFx(){ if(!fxRaf){ fx.style.visibility = "visible"; fxT = 0; } if(!fx
 const coinIm = new Image(); coinIm.src = "art/moneta.webp";
 const glowIm = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,"#fff"); r.addColorStop(.2,"#fff0b8"); r.addColorStop(.5,"#ffb62e66"); r.addColorStop(1,"#ff8a0000"); g.fillStyle = r; g.fillRect(0,0,64,64); return c; })();
 const glowC = {}, glowOf = c => glowC[c] ??= (() => { const k = document.createElement("canvas"); k.width = k.height = 64; const g = k.getContext("2d"), r = g.createRadialGradient(32,32,0,32,32,32); c.forEach((x, i) => r.addColorStop([0,.2,.5,1][i], x)); g.fillStyle = r; g.fillRect(0,0,64,64); return k; })();
-// fulmine: una linea spezzata dal cielo al punto, con due rami
-function bolt(x, y, w = 1){
-  if(RM.matches) return; const zig = (a, b, n, d) => { const l = [a]; for(let i=1;i<n;i++) l.push([a[0] + (b[0]-a[0])*i/n + (Math.random()-.5)*d, a[1] + (b[1]-a[1])*i/n + (Math.random()-.5)*d*.3]); l.push(b); return l; };
-  const m = zig([x + (Math.random()-.5)*W*.3, -12], [x, y], 13, Math.min(W, 900)*.055), ls = [m];
-  for(const k of [4, 8]){ const q = m[k], s = Math.random() < .5 ? -1 : 1; ls.push(zig(q, [q[0] + s*(30 + Math.random()*70), q[1] + y*.2], 5, 18)); }
-  P.push({k:8, x, y, l:1, w, ls}); runFx();
+// fulmine: si spezza a metà più volte, così è frastagliato come uno vero; con qualche ramo
+function folgore(a, b, dev = .16, rami = 3){
+  const spezza = (l, d, n) => { for(; n > 0; n--, d *= .52){ const o = [l[0]]; for(let i=1;i<l.length;i++){ const p = l[i-1], q = l[i], dx = q[0]-p[0], dy = q[1]-p[1], k = (Math.random()-.5)*d; o.push([(p[0]+q[0])/2 - dy*k*2, (p[1]+q[1])/2 + dx*k*2], q); } l = o; } return l; };
+  const m = spezza([a, b], dev*1.6, 5), ls = [m], L = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  for(let i=0;i<rami;i++){ const q = m[4 + Math.floor(Math.random()*(m.length - 12))], an = Math.atan2(b[1]-a[1], b[0]-a[0]) + (Math.random() < .5 ? -1 : 1)*(.35 + Math.random()*.6), r = L*(.14 + Math.random()*.2); ls.push(spezza([q, [q[0] + Math.cos(an)*r, q[1] + Math.sin(an)*r]], dev*1.4, 3)); }
+  return ls;
+}
+function bolt(x, y, w = 1){ if(RM.matches) return; P.push({k:8, x, y, l:1, w, ls:folgore([x + (Math.random()-.5)*W*.3, -12], [x, y])}); runFx(); }
+// scossa che corre da una carta all'altra e scariche sul bordo
+function catena(pt){ if(RM.matches) return; for(let i=1;i<pt.length;i++) P.push({k:8, x:pt[i].x, y:pt[i].y, l:1, w:.75, ls:folgore([pt[i-1].x, pt[i-1].y], [pt[i].x, pt[i].y], .2, 1)}); runFx(); }
+function scossa(a, h = a.w*1.4){
+  if(RM.matches) return; const x0 = a.x - a.w/2, y0 = a.y - h/2, p = k => { k = ((k % 4) + 4) % 4; const f = k % 1; return k < 1 ? [x0 + a.w*f, y0] : k < 2 ? [x0 + a.w, y0 + h*f] : k < 3 ? [x0 + a.w*(1-f), y0 + h] : [x0, y0 + h*(1-f)]; };
+  for(let i=0;i<(LITE ? 2 : 4);i++) setTimeout(() => { const k = Math.random()*4; P.push({k:8, x:a.x, y:a.y, l:.8, w:.38, ls:folgore(p(k), p(k + .7 + Math.random()*.6), .3, 0)}); runFx(); }, i*85);
 }
 const drawCoin = (p, s) => { const i = ((Math.floor(p.f) % 24) + 24) % 24; fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); if(coinIm.naturalWidth) fc.drawImage(coinIm, (i % 12)*128, i >= 12 ? 128 : 0, 128, 128, -s/2, -s/2, s, s); fc.restore(); };
 let fxT = 0;
@@ -3536,24 +3546,25 @@ const SHOP_ITEMS = {
 };
 SHOP_ITEMS.poteri = {title:"Poteri", items:[
   {id:"p-auto", name:"Gioco automatico", price:20000, dono:1, rar:"l", tag:"AUTO", desc:"Strumento speciale che dà solo il capo. Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<image href="art/i-p-auto.webp" width="24" height="24"/>`},
-  {id:"p-futuro", name:"Vedi il futuro", price:25000, vinte:50, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<image href="art/i-p-futuro.webp" width="24" height="24"/>`},
-  {id:"p-doppio", name:"Colpo doppio", price:18000, vinte:25, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<image href="art/i-p-doppio.webp" width="24" height="24"/>`},
-  {id:"p-scudo", name:"Scudo", price:15000, vinte:10, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<image href="art/i-p-scudo.webp" width="24" height="24"/>`},
-  {id:"p-occasione", name:"Seconda occasione", price:12000, vinte:5, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<image href="art/i-p-occasione.webp" width="24" height="24"/>`}
+  {id:"p-futuro", name:"Vedi il futuro", price:25000, vinte:100, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<image href="art/i-p-futuro.webp" width="24" height="24"/>`},
+  {id:"p-doppio", name:"Colpo doppio", price:18000, vinte:50, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<image href="art/i-p-doppio.webp" width="24" height="24"/>`},
+  {id:"p-scudo", name:"Scudo", price:15000, vinte:25, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<image href="art/i-p-scudo.webp" width="24" height="24"/>`},
+  {id:"p-occasione", name:"Seconda occasione", price:12000, vinte:10, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<image href="art/i-p-occasione.webp" width="24" height="24"/>`}
 ]};
 // super leggendari: servono tutti i cosmetici, e ognuno si sblocca comprando quello prima. Li vede solo chi li ha.
 SHOP_ITEMS.super = {title:"Super leggendari", items:[
   {id:"s-cosmo", name:"Dimensione Cosmica", price:30000, rar:"s", all:true, desc:"Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione."},
   {id:"s-drago", name:"Drago compagno", price:40000, rar:"s", all:true, need:"s-cosmo", desc:"Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!"},
   {id:"s-palazzo", name:"Palazzo d'Oro", price:50000, rar:"s", all:true, need:"s-drago", desc:"Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci."},
-  {id:"s-vivo", name:"Ira di Zeus", price:60000, rar:"s", all:true, soon:1, need:"s-palazzo", desc:"Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO."},
-  {id:"s-mida", name:"Tocco di Mida", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"A ogni combinazione, nelle partite e nelle sfide, una carta diventa d'oro per sempre, con inciso il tuo nome e il giorno: al massimo 3 a partita. Conquistale tutte e 52: nascerà il tuo Mazzo Eterno, unico al mondo."}
+  {id:"s-vivo", name:"Ira di Zeus", price:60000, rar:"s", all:true, need:"s-palazzo", desc:"Il tempio di Zeus nella tempesta, vivo: le nubi scorrono, i fulmini cadono dietro le colonne e le illuminano, i bracieri ardono. Più carte giri, più la tempesta cresce. Carte di marmo e oro, un fulmine a ogni carta, la scossa che corre lungo le combinazioni e la folgore d'oro quando fai ZUBBIO."},
+  {id:"s-mida", name:"Tocco di Mida", price:60000, rar:"s", all:true, need:"s-vivo", desc:"A ogni combinazione, nelle partite e nelle sfide, una carta diventa d'oro per sempre, con inciso il tuo nome e il giorno: al massimo 3 a partita. Conquistale tutte e 52: nascerà il tuo Mazzo Eterno, unico al mondo."}
 ]};
 const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><image href="art/i-p-auto.webp" width="24" height="24"/></svg>`;
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
 const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
-// i poteri non si comprano: si sbloccano vincendo sfide, con amici o contro il computer (il conto lo tiene l'arbitro)
+// i poteri: prima si sbloccano vincendo sfide, con amici o contro il computer (il conto lo tiene l'arbitro), poi si comprano
+const potChiuso = it => !!it.vinte && (shop.vinte || 0) < it.vinte;
 const POTERI = Object.values(ALL_ITEMS).filter(it => it.vinte).sort((a, b) => a.vinte - b.vinte);
 const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","super"].includes(CAT_OF[it.id]));
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
@@ -3568,8 +3579,7 @@ const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-sho
 // nel negozio non si vedono gli oggetti di famiglia e i doni del capo, se non li hai
 const inVendita = it => (!it.fam || famOk()) && (!it.dono || owns(it));
 const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
-// chi aveva già pagato l'ultimo super leggendario di prima ha anche il Tocco di Mida
-const supHas = id => shop.owned.includes(id) || (id === "s-mida" && shop.owned.includes("s-vivo"));
+const supHas = id => shop.owned.includes(id);
 const owns = it => it.fam ? famOk() : it.price === 0 || supHas(it.id);
 const cosmMancanti = () => COSMETICI.filter(it => !owns(it)).length;
 // equipaggia o toglie un super leggendario: Cosmica e Palazzo cambiano tutta la scena, quindi uno alla volta
@@ -3638,10 +3648,12 @@ function backInner(b, P){
   const base = b.base || "#650d1d";
   switch(b.kind){
     case "zeus": {
-      defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="#3f78e0"/><stop offset=".55" stop-color="#15296b"/><stop offset="1" stop-color="${base}"/></radialGradient>`;
-      fill = `url(#${P}r)`; let h = "";
-      for(const [R,n,z] of [[74,10,1.05],[118,14,.95]]) for(let k=0;k<n;k++) h += `<path transform="rotate(${(360/n*k).toFixed(1)} 125 175) translate(125 ${175-R}) scale(${z})" d="M8-18-12 4h9l-7 16 20-24H1z"/>`;
-      inner = `<g fill="url(#auG)" opacity=".95">${h}</g><circle cx="125" cy="175" r="96" fill="none" stroke="url(#auG)" stroke-width="2.500"/>`;
+      // smalto blu notte, raggi, corona d'alloro e quattro folgori d'oro
+      defs = `<radialGradient id="${P}r"><stop offset="0" stop-color="#4f86ee"/><stop offset=".5" stop-color="#1b3787"/><stop offset="1" stop-color="${base}"/></radialGradient>`;
+      fill = `url(#${P}r)`; let ra = "", al = ""; for(let k=0;k<36;k++) ra += `<path d="M125 175L${(125 + 230*Math.cos(k*Math.PI/18)).toFixed(1)} ${(175 + 230*Math.sin(k*Math.PI/18)).toFixed(1)}L${(125 + 230*Math.cos(k*Math.PI/18 + .07)).toFixed(1)} ${(175 + 230*Math.sin(k*Math.PI/18 + .07)).toFixed(1)}z"/>`;
+      for(let k=0;k<26;k++){ const a = 360/26*k + 7; al += `<path transform="rotate(${a.toFixed(1)} 125 175) translate(125 ${k % 2 ? 94 : 100}) rotate(${k % 2 ? 58 : 34})" d="M0-12q7 12 0 24-7-12 0-24z"/>`; }
+      const fo = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(1.500)"><path d="M6-22-13 3h9l-5 19L13-5H3z" fill="url(#auG)" stroke="#5a3200" stroke-width="1"/></g>`;
+      inner = `<clipPath id="${P}c"><rect x="14" y="14" width="222" height="322" rx="11"/></clipPath><g clip-path="url(#${P}c)" fill="#bcd6ff" opacity=".13">${ra}</g><g fill="url(#auG)">${al}</g><circle cx="125" cy="175" r="64" fill="none" stroke="url(#auG)" stroke-width="2"/>${fo(54,58,-14)}${fo(196,58,14)}${fo(54,292,-14)}${fo(196,292,14)}<rect x="23" y="23" width="204" height="304" rx="7" fill="none" stroke="#9fc4ff" stroke-opacity=".5" stroke-width="1.200"/>`;
       break;
     }
     case "famiglia": {
@@ -3719,11 +3731,12 @@ function applyTheme(){
   const eq = shop.equipped, root = document.documentElement.style;
   const sb = supBg(), t = SUP_T[sb] || ALL_ITEMS[eq.tavolo] || ALL_ITEMS["t-verde"];
   for(const k of ["cosmo","palazzo","zeus"]){ document.body.classList.toggle("sup-" + k, sb === k); document.body.classList.toggle("carte-" + k, !sb && supScene() === k); } document.body.classList.toggle("sup-drago", supOn("s-drago"));
+  try{ zeusScena(sb === "zeus"); }catch(e){}   // all'avvio la scena può non essere ancora pronta: ci pensa il giro dopo
   const gold = SUP_T[sb]?.gold;
   ["--gold-l","--gold","--gold-d"].forEach((k,i) => gold ? root.setProperty(k, gold[i]) : root.removeProperty(k));
   ["bg1","bg2","bg3"].forEach((k,i) => root.setProperty("--" + k, t.bg[i]));
   ["f1","f2","f3"].forEach((k,i) => root.setProperty("--" + k, t.felt[i]));
-  const art = sb || ARTS[eq.tavolo] || "sala", pic = Math.max(innerWidth, innerHeight) >= 1000 ? "hd-" + art : art.startsWith("sala") ? "sala" + (innerWidth >= innerHeight ? "L" : "P") + art.slice(4) : art;
+  const art = (sb === "zeus" ? "olimpo" : sb) || ARTS[eq.tavolo] || "sala", pic = Math.max(innerWidth, innerHeight) >= 1000 ? "hd-" + art : art.startsWith("sala") ? "sala" + (innerWidth >= innerHeight ? "L" : "P") + art.slice(4) : art;
   root.setProperty("--tableBg", `linear-gradient(#0004,#0001 30%,#0002 70%,#0006),url(art/${pic}.webp) 50% 50%/cover no-repeat`); $("bgArt").style.backgroundImage = `url(art/${pic}.webp)`;
   const b = SUP_T[supScene()]?.back || ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
   if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
@@ -3817,7 +3830,7 @@ function renderShop(){
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(inVendita).map(it => {
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
-    const action = it.vinte && !own ? `<span class="state sfv"><span>${shop.vinte || 0} su ${it.vinte} sfide vinte</span><i style="--q:${Math.min(100, (shop.vinte || 0)/it.vinte*100)}%"></i></span>` : it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+    const action = potChiuso(it) && !own ? `<span class="state sfv"><span>${shop.vinte || 0} su ${it.vinte} sfide vinte</span><i style="--q:${Math.min(100, (shop.vinte || 0)/it.vinte*100)}%"></i></span>` : it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
       : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${it.id === "s-mida" ? `<button class="big blue" data-mida>Le mie carte d'oro · ${midaN()}/52</button>` : ""}${shop.equipped[it.id] && SC_OF[it.id] ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(SC_OF[it.id])}" data-sfondo="${SC_OF[it.id]}"><span>Sfondo</span><span class="tog ${sfondoOn(SC_OF[it.id]) ? "on" : ""}"><i></i></span></button>` : ""}`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
@@ -3842,7 +3855,7 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 60); shock(r.left + r.width/2, r.top + r.height/2, 220); sparks(r.left + r.width/2, r.top + r.height/2, 40, 9, 50); }
 }
 function buy(it){
-  if(it.soon || it.dono || it.vinte || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
+  if(it.soon || it.dono || potChiuso(it) || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
@@ -4119,7 +4132,7 @@ function pwBoxHTML(){
   const sel = myPw();
   return `<button class="${sel ? "" : "on"}" data-pw=""><span class="pwno">–</span><b>Nessuno</b></button>` +
     DUEL_PW.map(it => owns(it) ? `<button class="${sel === it.id ? "on" : ""}" data-pw="${it.id}">${pwSvg(it)}<b>${it.name}</b></button>`
-      : `<button class="lockd" data-pwshop>${pwSvg(it)}<b>${it.name}</b><small>${shop.vinte || 0}/${it.vinte} vinte</small></button>`).join("");
+      : `<button class="lockd" data-pwshop>${pwSvg(it)}<b>${it.name}</b><small>${potChiuso(it) ? `${shop.vinte || 0}/${it.vinte} vinte` : `${chipIcon(13)} ${it.price}`}</small></button>`).join("");
 }
 function renderPwBox(){ document.querySelectorAll("[data-pwbox]").forEach(b => { b.innerHTML = pwBoxHTML(); }); }
 function choosePw(id){
@@ -4384,8 +4397,8 @@ async function duelFinish(){
     if(!qui()) return;
   } else if(res === "win"){ rw = {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}}; grant(rw, null); }
   clearInterval(D.timer); renderDuel(); D.result = res; giocata();
-  if(res === "win"){ dragoWin(); if(!ACC.u){ shop.vinte = (shop.vinte || 0) + 1; nuovi = POTERI.filter(it => shop.vinte >= it.vinte && !owns(it)).map(it => it.id); shop.owned.push(...nuovi); saveShop(); } }
-  const manca = POTERI.find(it => !owns(it)), pot = nuovi.map(id => ALL_ITEMS[id]).filter(Boolean).map(it => `<span class="pwnew">${pwSvg(it)}<span>Potere sbloccato: <b>${it.name}</b>!</span></span>`).join("") || (res === "win" && manca ? `<br><small>${manca.vinte - (shop.vinte || 0) === 1 ? "Ancora 1 vittoria" : `Ancora ${Math.max(1, manca.vinte - (shop.vinte || 0))} vittorie`} per sbloccare: ${manca.name}</small>` : "");
+  if(res === "win"){ dragoWin(); if(!ACC.u){ shop.vinte = (shop.vinte || 0) + 1; nuovi = POTERI.filter(it => shop.vinte === it.vinte && !owns(it)).map(it => it.id); saveShop(); } }
+  const manca = POTERI.find(potChiuso), pot = nuovi.map(id => ALL_ITEMS[id]).filter(Boolean).map(it => `<span class="pwnew">${pwSvg(it)}<span>Potere sbloccato: <b>${it.name}</b>!<br><small>Ora puoi comprarlo nel negozio</small></span></span>`).join("") || (res === "win" && manca ? `<br><small>${manca.vinte - (shop.vinte || 0) === 1 ? "Ancora 1 vittoria" : `Ancora ${Math.max(1, manca.vinte - (shop.vinte || 0))} vittorie`} per sbloccare: ${manca.name}</small>` : "");
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
   $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, hp[0])}</b> – <b>${Math.max(0, hp[1])}</b> ${esc(D.opp.name)}` + (rw ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "") + (riga ? `<span class="rkline">${riga}</span>` : "") + pot + (avviso ? `<br><small>${esc(avviso)}</small>` : "");
@@ -5035,7 +5048,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20i";
+const BUILD = "2026-12-20j";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5384,6 +5397,7 @@ const EN = {
   "Jolly":"Joker", "Occhio aperto":"Eyes open", "A ogni giro ognuno può girare una carta non ancora uscita":"Each round everyone can flip one card that hasn't come out yet", "Le carte non brillano: trovale da solo":"Cards don't glow: find them yourself",
   "Usa il Jolly":"Use the Joker", "Jolly usato":"Joker used", "Jolly: dalla 5ª carta":"Joker: from the 5th card", "Tocca la carta da girare":"Tap the card to flip", "Usare il Jolly?":"Use the Joker?", "Aspetta":"Wait", "usa il Jolly!":"uses the Joker!", ": uno a testa per ogni giro":": one each per round", ": le carte non brillano":": cards don't glow",
   "Non è ancora uscita: per 3 secondi non puoi toccare":"Not out yet: you can't tap for 3 seconds", "Hai già usato il Jolly in questo giro":"You already used the Joker this round", "L'ultima carta dello ZUBBIO va girata senza Jolly":"The last card of the ZUBBIO must be flipped without the Joker",
+  "Ora puoi comprarlo nel negozio":"You can now buy it in the shop",
   "Potere sbloccato:":"Power unlocked:",
   "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
   "Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano 100 zubbini!":"Finish your first game, with others or against the computer: 100 zubbini will be waiting back in the menu!",
@@ -5689,7 +5703,7 @@ $("setClose").onclick = () => $("setSheet").classList.remove("on");
 $("setAva").onclick = openAva; setTimeout(renderMe);
 $("setDbg").onclick = () => { $("setSheet").classList.remove("on"); openDebug(); };
 $("setSheet").onclick = e => { if(e.target.id === "setSheet" || e.target.closest("#goFb,#goInbox,[data-how],[data-accopen]")) $("setSheet").classList.remove("on"); };
-matchMedia("(min-aspect-ratio:1/1)").addEventListener("change", () => applyTheme());
+matchMedia("(min-aspect-ratio:1/1)").addEventListener("change", () => applyTheme()); RM.addEventListener?.("change", () => applyTheme()); setTimeout(applyTheme);
 
 /* ============ SUPER LEGGENDARI ============ */
 const SUP = {try:null, t:null};
@@ -5739,11 +5753,50 @@ function supFlip(el){
   if(sc === "cosmo") addFx("portal", "", 900, `left:${m.x}px;top:${m.y}px;width:${m.w*1.7}px;height:${m.w*1.7}px`);
   // monete e fulmine arrivano quando la carta tocca il tavolo, non mentre è ancora in aria
   if(sc === "palazzo") setTimeout(() => { const a = midOf(el); if(a.w) withFx({shape:"c", small:true, colors:GOLDS}, () => burst(a.x, a.y, 14)); }, 540);
-  if(sc === "zeus") setTimeout(() => { const a = midOf(el); if(a.w) zap(a); }, 520);
+  if(sc === "zeus") setTimeout(() => { const a = midOf(el); if(a.w){ zap(a); scossa(a, el.offsetHeight); zStrike(.35); } }, 520);
   if(supOn("s-drago") && !sc) dragoFire(m);   // dentro una scena il drago si scatena solo su combinazioni e vittorie
 }
 function zap(a, w = 1){ bolt(a.x, a.y, w); shock(a.x, a.y, Math.max(70, a.w*1.5)); sparks(a.x, a.y, 16, Math.max(3, a.w*.075), Math.max(24, a.w*.42)); }
-const zeusFlash = () => addFx("zflash", "", 620);
+const zeusFlash = () => { addFx("zflash", "", 620); zStrike(1); };
+// --- il tempio vivo: il cielo scorre, i fulmini cadono dietro le colonne e lo illuminano, le fiamme si muovono ---
+const ZS = {el:null, v:null, raf:0, last:0, next:0, b:[], lit:0, x:0, sky:null, f:[]};
+const Z_FUO = {L:[[.2345,.7284,.0522],[.7655,.7284,.0522]], P:[[.2362,.7295,.0702],[.7638,.7295,.0702]]};   // dove stanno i bracieri (li stampa tempio.py)
+function zeusScena(on){
+  const v = innerHeight > innerWidth; on = on && !RM.matches; document.body.classList.toggle("zlive", on);
+  if(!on){ if(ZS.el){ ZS.el.remove(); ZS.el = null; cancelAnimationFrame(ZS.raf); ZS.b = []; } return; }
+  if(ZS.el && ZS.v === v) return; ZS.el?.remove(); cancelAnimationFrame(ZS.raf); ZS.v = v; const k = v ? "P" : "L", d = ZS.el = document.createElement("div"); d.id = "zeusSc"; d.className = v ? "v" : "";
+  d.innerHTML = `<div class="zc"><canvas class="zcie"></canvas><img class="zt" src="art/zeus-${k}-notte.webp" alt=""><img class="zl" src="art/zeus-${k}-lampo.webp" alt=""></div>`; const zc = d.firstChild, c = zc.firstChild;
+  c.width = v ? (LITE ? 480 : 720) : (LITE ? 854 : 1280); c.height = Math.round(v ? c.width*16/9 : c.width*9/16); ZS.c = c.getContext("2d", {alpha:false}); ZS.l = zc.lastChild;
+  ZS.f = Z_FUO[k].map(([x, y, r]) => { const q = document.createElement("canvas"); q.className = "zfu"; q.width = 120; q.height = 170; q.style.cssText = `left:${x*100}%;top:${y*100}%;width:${r*2.5*100}%`; zc.append(q); return {c:q.getContext("2d"), p:[]}; });
+  if(!ZS.sky){ ZS.sky = new Image(); ZS.sky.src = "art/zeus-cielo.webp"; }
+  $("bgArt").append(d); ZS.next = performance.now() + 1800; ZS.raf = requestAnimationFrame(zTick);
+}
+// quante carte ho girato: la tempesta cresce con la partita
+const zForza = () => { const du = $("duel").classList.contains("play"); if($("home").classList.contains("on") || (!du && !cards.length)) return 0; return du ? Object.keys(D.me?.down || {}).length/25 : cards.filter(c => !c.up).length/25; };
+function zStrike(f = 1){
+  if(!ZS.el) return; const c = ZS.c.canvas, x = c.width*(.36 + Math.random()*.28), lato = Math.random() < .3 ? (Math.random() < .5 ? .13 : .87)*c.width : x;
+  if(f > .5) ZS.b.push({t:performance.now(), f, ls:folgore([lato + (Math.random()-.5)*c.width*.14, -6], [lato, c.height*(.50 + Math.random()*.06)], .17, 4), x:lato}); ZS.colpo = {t:performance.now(), f, x:lato};
+}
+// luce di un lampo: accende, trema, si spegne
+const zLuce = ms => ms < 60 ? ms/60 : ms < 130 ? .35 : ms < 200 ? .95 : Math.max(0, .95*Math.exp(-(ms - 200)/190) - .02);
+function zTick(now){
+  if(!ZS.el) return; ZS.raf = requestAnimationFrame(zTick); if(document.hidden || now - ZS.last < (LITE ? 48 : 32)) return; const dt = Math.min(100, now - ZS.last); ZS.last = now;
+  const g = ZS.c, w = g.canvas.width, h = g.canvas.height, q = zForza(), s = ZS.sky;
+  if(now > ZS.next){ zStrike(.75 + Math.random()*.25); ZS.next = now + (8200 - 5400*q)*(.6 + Math.random()*.8); }
+  ZS.x += dt*(.006 + .012*q)*w/900; g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.fillStyle = "#090c22"; g.fillRect(0, 0, w, h);
+  if(s.naturalWidth){ for(const [al, hh, vel, y, op] of [[1, .72, 1, 0, "source-over"], [.45, 1.02, 2.1, -.22, "screen"]]){ g.globalAlpha = al; g.globalCompositeOperation = op; const H2 = h*hh, W2 = H2*s.naturalWidth/s.naturalHeight; for(let x = -((ZS.x*vel) % W2); x < w; x += W2) g.drawImage(s, x, y*h, W2 + 1, H2); } }
+  const luce = ZS.colpo ? zLuce(now - ZS.colpo.t)*ZS.colpo.f : 0; g.globalCompositeOperation = "lighter";
+  if(luce > .01){ const r = g.createRadialGradient(ZS.colpo.x, h*.16, 0, ZS.colpo.x, h*.2, h*.75); r.addColorStop(0, `rgba(190,215,255,${.75*luce})`); r.addColorStop(.35, `rgba(96,140,235,${.42*luce})`); r.addColorStop(1, "rgba(40,70,160,0)"); g.globalAlpha = 1; g.fillStyle = r; g.fillRect(0, 0, w, h); }
+  g.lineJoin = g.lineCap = "round"; ZS.b = ZS.b.filter(b => now - b.t < 620);
+  for(const b of ZS.b){ const a = Math.min(1, zLuce(now - b.t)*1.15); for(const [lw, col, al] of [[w*.016, "#3f7dff", .22], [w*.006, "#9cc4ff", .55], [w*.0024, "#ffffff", 1]]) b.ls.forEach((l, i) => { g.globalAlpha = a*al*(i ? .65 : 1); g.strokeStyle = col; g.lineWidth = lw*(i ? .5 : 1); g.beginPath(); l.forEach((p, j) => j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); }
+  g.globalAlpha = 1; ZS.l.style.opacity = (luce*.92).toFixed(3);
+  // fiamme azzurre: sbuffi di luce che salgono e si stringono
+  for(const f of ZS.f){
+    const k = f.c; k.globalCompositeOperation = "source-over"; k.clearRect(0, 0, 120, 170); k.globalCompositeOperation = "lighter"; for(let i=0;i<(LITE ? 2 : 3);i++) f.p.push({x:60 + (Math.random()-.5)*52, y:146, v:.9 + Math.random()*1.1, l:1, r:15 + Math.random()*9}); const u = dt/33;
+    f.p = f.p.filter(p => p.l > 0); for(const p of f.p){ p.y -= p.v*2.1*u; p.x += (60 - p.x)*.045*u + (Math.random()-.5)*1.6; p.l -= .026*u; const z = p.r*(.35 + p.l*.75); k.globalAlpha = Math.max(0, p.l)*.34; k.drawImage(zBlu, p.x - z, p.y - z*1.35, z*2, z*2.7); }
+  }
+}
+const zBlu = glowOf(["#f2fbff","#8fd0ff","#2f7dff88","#0a2cff00"]);
 // una combinazione fatta: els sono le carte che la formano
 const inGame = () => $("duel").classList.contains("play") || MODE === "mp";
 // dorso d'oro con inciso il valore: si riconosce anche girata
@@ -5793,7 +5846,7 @@ function supCombo(els){
     withFx({shape:"s", small:true, colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => p.forEach(a => burst(a.x, a.y, 9)));
   }
   if(sc === "palazzo") coinRain(inDuel() ? 10 : 34);
-  if(sc === "zeus"){ zeusFlash(); els.slice(0, LITE ? 3 : 5).forEach((e, i) => setTimeout(() => zap(midOf(e), 1.2), i*110)); }
+  if(sc === "zeus"){ zeusFlash(); const p = els.map(midOf).filter(a => a.w); if(p[0]) zap(p[0], 1.3); setTimeout(() => { catena(p); p.slice(0, LITE ? 3 : 6).forEach(a => sparks(a.x, a.y, 10, Math.max(3, a.w*.06), Math.max(22, a.w*.36))); }, 170); setTimeout(() => catena([...p].reverse()), 330); }
   if(supOn("s-drago")) dragoFly();
 }
 const inDuel = () => $("duel").classList.contains("play") && D.on && !D.over;
@@ -5807,7 +5860,11 @@ function supEvent(name){
   if(name !== "zubbio" || RM.matches) return;
   const sc = supScene();
   if(sc === "palazzo") coinRain(120);
-  if(sc === "zeus"){ for(let i=0;i<10;i++) setTimeout(() => zap({x: W*(.08 + Math.random()*.84), y: H*(.45 + Math.random()*.45), w:90}, 1.7), 150 + i*230); [0, 900, 1800].forEach(d => setTimeout(zeusFlash, d)); }
+  if(sc === "zeus"){
+    // scende la folgore d'oro, poi la tempesta si scatena
+    addFx("zfolg", "", 2600); setTimeout(() => { zeusFlash(); shock(W/2, H*.44, 560); quake(document.body, 10); sparks(W/2, H*.44, 60, 14, 70); }, 350);
+    for(let i=0;i<(LITE ? 6 : 10);i++) setTimeout(() => zap({x: W*(.06 + Math.random()*.88), y: H*(.45 + Math.random()*.45), w:90}, 1.6), 800 + i*260); [1300, 2300].forEach(d => setTimeout(zeusFlash, d));
+  }
   if(sc === "cosmo") for(let i=0;i<6;i++) setTimeout(() => withFx({shape:"s", colors:["#ffffff","#bba6ff","#74ecff","#ff7ad0"]}, () => burst(Math.random()*W, Math.random()*H*.6, 45)), i*260);
   if(dr) dragoMega();
 }
@@ -5825,9 +5882,10 @@ function supSound(name, t){
     if(name === "zubbio") [[392,0],[392,.18],[392,.36],[523,.54],[659,.95],[784,1.35]].forEach(([f,d]) => [1,1.5,2].forEach(m => tone(f*m, t + d, d > .5 ? .6 : .16, {type:"sawtooth", vol:.05, lp:2600, rev:1})));
   }
   if(sc === "zeus"){
-    if(name === "flip"){ noise(t + .5, .14, {type:"highpass", f:3200, q:.5, vol:.2}); noise(t + .52, .8, {type:"lowpass", f:240, q:.7, vol:.5, rev:1}); }
-    if(name === "point"){ noise(t + .05, .2, {type:"highpass", f:2600, q:.5, vol:.25}); noise(t + .08, 1.7, {type:"lowpass", f:200, q:.8, vol:.75, rev:1}); [392,587,784].forEach((f,i) => tone(f, t + .25 + i*.06, 1.1, {type:"triangle", vol:.06, rev:1})); }
-    if(name === "zubbio") [0,.7,1.5,2.2].forEach(d => { noise(t + d, .2, {type:"highpass", f:2600, q:.5, vol:.25}); noise(t + d + .03, 2, {type:"lowpass", f:190, q:.8, vol:.7, rev:1}); });
+    const tuono = (d, v = 1) => { noise(d, .09, {type:"highpass", f:3600, q:.4, vol:.22*v}); noise(d + .03, .5, {type:"lowpass", f:520, q:.6, vol:.45*v, rev:1}); noise(d + .12, 2.1, {type:"lowpass", f:150, q:.9, vol:.8*v, rev:1}); };
+    if(name === "flip"){ noise(t + .5, .10, {type:"highpass", f:4200, q:.5, vol:.14}); noise(t + .51, .32, {f:1700, q:1.2, vol:.12}); noise(t + .53, .7, {type:"lowpass", f:200, q:.7, vol:.38, rev:1}); }
+    if(name === "point"){ tuono(t + .05, .85); [294,440,587,880].forEach((f,i) => tone(f, t + .28 + i*.07, 1.3, {type:"triangle", vol:.06, rev:1})); }
+    if(name === "zubbio"){ tuono(t + .34, 1.1); [1.3, 2.3].forEach(d => tuono(t + d, .7)); [146.8,220,293.7,440].forEach(f => tone(f, t + .4, 3, {type:"sawtooth", vol:.04, lp:1100, a:.05, rev:1})); }
   }
   if(supOn("s-drago")){
     if(name === "flip" && !sc) noise(t + .04, .28, {f:700, q:.6, vol:.22});
@@ -5908,6 +5966,8 @@ function refundKing(p){
     cur.coins = (cur.coins || 0) + KING_BACK; return cur;
   }).then(r => { if(r.committed && r.value) kingMsg(); }).catch(() => {});
 }
+// chi giocava senza account e aveva il vecchio Mazzo Vivo tiene anche il Tocco di Mida
+if(!ACC.u && shop.owned.includes("s-vivo") && !lsNum("zubbio-zeus")){ if(!shop.owned.includes("s-mida")) shop.owned.push("s-mida"); saveShop(); } lsSet("zubbio-zeus", 1);
 if(shop.owned.includes("e-re")){ shop.owned = shop.owned.filter(i => i !== "e-re"); shop.coins += KING_BACK; saveShop(); setTimeout(kingMsg, 1500); }
 
 /* ============ CHAT ============ */
@@ -6021,7 +6081,7 @@ const HOW = {
     {t:["Trovala in fretta!","Find it fast!"], h:() => hbd([7]), p:["Guarda la carta uscita e cercala nella tua cartella: non si illumina, devi trovarla tu. Se arriva la carta dopo, quella è persa. Attento: ogni tocco sbagliato ti toglie 1 di vita.","Look at the card that came out and search for it on your board: it doesn't light up, you have to find it. Once the next card comes, it's lost. Careful: every wrong tap costs you 1 life."]},
     HOW_ROWS, HOW_COLS,
     {t:["Togli vita all'avversario","Hit your opponent"], h:() => hptab(DUEL_PTS), p:["Tutti e due partite con 30 di vita. Ogni combinazione toglie all'avversario i punti scritti qui. Chi arriva a 0 perde; se il mazzo finisce, vince chi ha più vita.","You both start with 30 life. Every combination takes the points shown here from your opponent. Whoever reaches 0 loses; if the deck runs out, the one with more life wins."]},
-    {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si sbloccano vincendo sfide, con amici o contro il computer: il primo dopo 5 vittorie. Poi restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Unlock them by winning duels, against friends or the computer: the first after 5 wins. Then they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
+    {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si sbloccano vincendo sfide, con amici o contro il computer: il primo dopo 10 vittorie. Poi li compri nel negozio e restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Unlock them by winning duels, against friends or the computer: the first after 10 wins. Then you buy them in the shop and they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
       l:DUEL_PW.map(it => [[it.name, PW_EN[it.id][0]], [it.desc, PW_EN[it.id][1]]])},
     {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica. Durante la sfida puoi mandare faccine con il pulsante in alto.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points. During the duel you can send emojis with the button at the top."]}]}
 };
@@ -6046,7 +6106,7 @@ Object.assign(EN, {
   "Tutto il gioco diventa spazio profondo: stelle e nebulose in movimento, carte di vetro stellare, un portale a ogni carta girata e una costellazione a ogni combinazione.":"The whole game becomes deep space: moving stars and nebulae, star-glass cards, a portal for every flipped card and a constellation for every combination.",
   "Vive accanto alla tua cartella e reagisce a come giochi. Nasce da un uovo e cresce con le tue vittorie: cucciolo, adulto, drago d'oro. Spostalo dove vuoi e accarezzalo!":"It lives next to your board and reacts to how you play. It hatches from an egg and grows with your wins: baby, adult, golden dragon. Move it wherever you like and pet it!",
   "Una sala reale di velluto e oro: candele che tremolano, carte incise che luccicano, pioggia di monete a ogni combinazione e fanfara quando vinci.":"A royal hall of velvet and gold: flickering candles, shimmering engraved cards, a rain of coins for every combination and a fanfare when you win.",
-  "Il tempio degli dei nella tempesta: colonne di marmo, fuochi azzurri, un fulmine su ogni carta girata e un temporale quando fai ZUBBIO.":"The temple of the gods in the storm: marble columns, blue fires, a lightning bolt on every flipped card and a thunderstorm when you make ZUBBIO.",
+  "Il tempio di Zeus nella tempesta, vivo: le nubi scorrono, i fulmini cadono dietro le colonne e le illuminano, i bracieri ardono. Più carte giri, più la tempesta cresce. Carte di marmo e oro, un fulmine a ogni carta, la scossa che corre lungo le combinazioni e la folgore d'oro quando fai ZUBBIO.":"The temple of Zeus in the storm, alive: clouds drift, lightning falls behind the columns and lights them up, the braziers burn. The more cards you flip, the stronger the storm. Marble and gold cards, a bolt on every card, a shock running along your combinations and the golden thunderbolt when you make ZUBBIO.",
   "Uovo di drago":"Dragon egg", "Cucciolo di drago":"Baby dragon", "Drago adulto":"Adult dragon", "Drago d'oro":"Golden dragon", "Ancora 1 vittoria per crescere":"1 more win to grow", "È cresciuto del tutto!":"Fully grown!", "Il tuo drago è cresciuto!":"Your dragon has grown!",
   "L'abbiamo tolta dal gioco: ti abbiamo ridato 30000 zubbini.":"We removed it from the game: we gave you back 30000 zubbini.",
   "Chat":"Chat", "Scrivi un messaggio…":"Write a message…", "Ancora nessun messaggio: scrivi tu il primo!":"No messages yet: write the first one!", "Messaggio non inviato, riprova":"Message not sent, try again", "Manda una faccina":"Send an emoji", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
