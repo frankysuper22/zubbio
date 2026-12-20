@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-UG2ECZnvD/X+XVHBZrlVyoFo/kJE0bVOLj6Q7lst9L8=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-en+cK+Ke6OEPUWozFtHtHOuU1jWumJuaFEVvqWAEjG8=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -1312,7 +1312,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 #chatSheet.solo .joinrow{display:none}#chatQ button.frase{width:auto;padding:0 14px;font-size:16px;font-weight:900}
 .coinpill{cursor:pointer;color:inherit}
 .coinpill::after,.shophead .wallet::after{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;margin-left:9px;border-radius:50%;background:linear-gradient(#7be38f,#159a4b);color:#fff;font:400 23px/1 'Lilita One',sans-serif;vertical-align:middle}
-.shophead .wallet{cursor:pointer}
+.shophead .wallet{cursor:pointer}.shophead{position:sticky;top:0;z-index:6;margin:-8px -10px 0;padding:8px 10px;border-radius:18px;background:var(--shh,#0f3d2af2)}.sup-cosmo{--shh:#1c0f4ff2}.sup-palazzo{--shh:#40091af2}.sup-zeus{--shh:#122a63f2}.shophead h2{flex:1}.shophead .icb{width:48px;height:48px}
 /* sezioni del negozio */
 #shopSec{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:22px;background:#04251bf5;border:2px solid #ffd98a40}
 #shopSec button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:74px;padding:5px 1px;border-radius:17px;font-size:15px;font-weight:900;color:#cfe5da}
@@ -1574,7 +1574,7 @@ body.zlive #home,body.zlive #mpScreen,body.zlive #duel{background:none}body.zliv
 </div>
 <div id="mpEnd" class="ov"><div class="rays"></div><div class="endbox"><div class="zw" id="endZw"></div><p id="endWho"></p><h3>Zubbini vinti</h3><ol id="endList"></ol><div class="row2"><button class="big gold" id="endAgain">Nuova partita</button><button class="big ghost" id="endExit">Esci</button></div><button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button><button class="linkbtn" id="endShop">Vai al negozio · <span class="wallet"></span></button></div></div>
 <div id="shop" class="screen"><div class="shopbox">
-  <div class="shophead"><h2>Negozio</h2><span class="wallet big"></span></div>
+  <div class="shophead"><button class="icb" id="shopBack" aria-label="Indietro" title="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Negozio</h2><span class="wallet big"></span></div>
   <div id="shopSec"></div>
   <div class="tabs" id="shopTabs"></div>
   <p class="shopcoll" id="shopColl"></p>
@@ -2927,7 +2927,7 @@ function renderGame(room){
   cards.forEach((c,i) => c.up = !flips.has(i));
   syncCards();
   // le carte già uscite che ho in cartella brillano finché non le tocco
-  cardEls.forEach((el,i) => el.classList.toggle("glow", room.status === "playing" && !g.pokeno && !g.occhio && cards[i].up && drawn.has(cards[i].name)));
+  cardEls.forEach((el,i) => el.classList.toggle("glow", room.status === "playing" && !g.pokeno && (!g.occhio || ACC.user?.luce) && cards[i].up && drawn.has(cards[i].name)));
   jolSync(room, g, newRound);
   if(n !== MP.lastN){
     const fresh = MP.lastN >= 0 && n > MP.lastN;
@@ -3892,7 +3892,7 @@ $("shop").addEventListener("click", e => {
     dialog("Comprare?", `${it.name} costa ${it.price} ${ZUB(it.price)}. Te ne resteranno ${shop.coins - it.price}.`, [["Annulla"], ["Compra", () => buy(it), 1]]);
   }
 });
-$("shopClose").onclick = () => { play("click"); $("shop").classList.remove("on"); };
+$("shopBack").onclick = $("shopClose").onclick = () => { play("click"); $("shop").classList.remove("on"); };
 $("goShop").onclick = openShop;
 $("endShop").onclick = openShop;
 
@@ -3929,7 +3929,9 @@ function codeBad(p, u){
 
 function onProfile(p){
   if(!p){ logout(); return; }
-  ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par}; MIDA.map = {...(p.mida || {})};
+  const luce0 = ACC.user?.luce; ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par, luce: !!p.luce};
+  if(luce0 !== undefined && luce0 !== ACC.user.luce && MODE === "mp" && MP.room) renderGame(MP.room);   // vale subito, anche a partita iniziata
+  MIDA.map = {...(p.mida || {})};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, gio: p.gio || p.stats?.mp?.p || p.stats?.du?.p || 0, vinte: p.vinte ?? p.stats?.du?.w ?? 0, dragoW: +p.dragoW || 0};
   applyTheme(); refundKing(p); midaCheck();
   if($("shop").classList.contains("on")) renderShop();
@@ -4706,7 +4708,7 @@ const CMD = {
     const now = srvNow(), l = (await Promise.all((await conAll()).map(async x => ({...x, p: await MP.db.get(`users/${x.u}/pres`).catch(() => null)})))).filter(x => x.p && now - x.p.seen < 120000);
     conSay(l.map(x => `${x.name} · ${x.p.room ? (x.p.kind === "duel" ? "sfida " : "partita ") + x.p.room : "nel menu"}`).join("\n") || "Nessuno collegato."); }},
   info: {a:"<nome>", h:"tutto su un account", async f(a){ const {u, p} = await conUser(a), c = p.chests || {}, st = p.stats || {};
-    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nsfide vinte: ${p.vinte ?? st.du?.w ?? 0}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
+    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nsfide vinte: ${p.vinte ?? st.du?.w ?? 0}\nluce segreta: ${p.luce ? "sì" : "no"}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
   parente: {a:"<nome> [no]", h:"dà il ruolo Parente (con regalo di benvenuto), o lo toglie con no", async f(a){
     const off = /\s(no|togli)$/i.test(a), name = a.replace(/\s(no|togli|si|sì)$/i, ""), {u, p} = await conUser(name); let first = false;
     if(!off && p.par) conErr(`${p.name} è già un parente.`); if(off && !p.par) conErr(`${p.name} non è un parente.`);
@@ -4735,6 +4737,10 @@ const CMD = {
     await arbitro("termina", {code}); conSay(room.kind === "duel" ? `Sfida ${code} interrotta.` : `Partita ${code} terminata.`); }},
   estrai: {a:"[quante]", h:"fa uscire una o più carte nella partita in cui sei", async f(a){ const {code, room} = await conRoom(""); if(room.kind === "duel" || room.status !== "playing") conErr("Funziona solo in una partita in corso."); const n = Math.min(52, Math.max(1, Math.floor(+a || 1))), r = await arbitro("estrai", {code, q: n}); conSay(`Carte uscite: ${r.n} su 52.`); }},
   caccia: {a:"<nome>", h:"toglie un giocatore dalla stanza in cui sei", async f(a){ const du = D.mode === "online" && $("duel").classList.contains("on"), room = du ? D.room : MP.room; if(!room) conErr("Non sei in una stanza."); const q = unameOf(a), x = Object.entries(room.players || {}).find(([id, p]) => p && id !== PID && unameOf(p.name) === q); if(!q || !x) conErr("In questa stanza ci sono: " + Object.values(room.players || {}).map(p => p?.name).filter(Boolean).join(", ")); await kickPlayer(x[0], du ? "duel" : "mp"); conSay(`${x[1].name} è fuori dalla stanza.`); }},
+  luce: {a:"<nome> [no]", h:"di nascosto, gli fa brillare le carte anche con Occhio aperto; con no lo toglie. Senza nome: chi ce l'ha", async f(a){
+    if(!a.trim()){ const l = (await Promise.all((await conAll()).map(async x => (await MP.db.get(`users/${x.u}/luce`).catch(() => 0)) ? x.name : null))).filter(Boolean); conSay(l.length ? "Hanno la luce: " + l.join(", ") : "Nessuno ha la luce."); return; }
+    const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.luce) conErr(`${p.name} ce l'ha già.`); if(off && !p.luce) conErr(`${p.name} non ce l'ha.`);
+    await conEdit(u, cur => { cur.luce = off ? null : true; }); conSay(off ? `Tolta la luce a ${p.name}.` : `Da adesso a ${p.name} le carte brillano anche con Occhio aperto. Nessun avviso, né a lui né agli altri: lo sai solo tu.`); }},
   automatico: {a:"<nome> [no]", h:"dà il Gioco automatico, o lo toglie con no: puoi farlo solo tu", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.owned?.["p-auto"]) conErr(`${p.name} ce l'ha già.`); if(off && !p.owned?.["p-auto"]) conErr(`${p.name} non ce l'ha.`); await conEdit(u, cur => { if(off){ delete cur.owned["p-auto"]; return; } cur.owned = {...(cur.owned || {}), "p-auto": true}; conGift(cur, "il Gioco automatico"); }); conSay(off ? `Tolto il Gioco automatico a ${p.name}.` : `${p.name} ora ha il Gioco automatico.`); }},
   copie: {h:"copie di sicurezza degli account: quante sono e l'ultima", async f(){ const x = await arbitro("copie"); conSay(x.ultima ? `Ultima copia: ${new Date(x.ultima.at).toLocaleString("it-IT")} · ${x.ultima.account} account\nCopie conservate: ${x.l.length}` : "Ancora nessuna copia automatica."); conSay("Per ripristinare un account chiedi a Claude.", "hint"); }},
   segnalazioni: {h:"apre le segnalazioni ricevute", f(){ closeConsole(); $("goInbox").click(); }},
@@ -5035,7 +5041,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20k";
+const BUILD = "2026-12-20l";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
