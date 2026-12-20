@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-porAUVJFfWybqpSMcUe99gGPz068SU6vuO+npKOFsuw=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SoeyeYj1RH8KNetlqfCw6JLIUaNRjruWGid2HWFYYsk=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -550,6 +550,7 @@ body.isadmin #dbgBtn{display:grid}
 .pwbox .on{border-color:var(--gold);background:rgba(242,193,78,.2)}
 .pwbox .lockd>svg,.pwbox .lockd>b{opacity:.5}
 .robotpv span.sm{font-size:13px;letter-spacing:.06em}
+.item .sfv{display:grid;gap:7px;justify-items:center;align-content:center;font-size:16px}.sfv i{width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--q),#0007 0)}.pwnew{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}.pwnew svg{width:56px;height:56px}
 .item.r-s{grid-column:1/-1;border:3px solid transparent;background:radial-gradient(circle at 50% 30%,#5a1040,#14041e) padding-box,linear-gradient(120deg,#ff2a55,#ffd700,#5dff8f,#4dc3ff,#b84dff,#ff2a55) border-box;background-size:100% 100%,300% 300%;animation:legend 3s linear infinite;box-shadow:0 0 26px #ffd70066}
 .item.r-s .rar{background:linear-gradient(90deg,#ff2a55,#ffd700,#b84dff);color:#1a0010}
 /* ---------- super leggendari ---------- */
@@ -3499,10 +3500,10 @@ const SHOP_ITEMS = {
 };
 SHOP_ITEMS.poteri = {title:"Poteri", items:[
   {id:"p-auto", name:"Gioco automatico", price:20000, dono:1, rar:"l", tag:"AUTO", desc:"Strumento speciale che dà solo il capo. Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<image href="art/i-p-auto.webp" width="24" height="24"/>`},
-  {id:"p-futuro", name:"Vedi il futuro", price:25000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<image href="art/i-p-futuro.webp" width="24" height="24"/>`},
-  {id:"p-doppio", name:"Colpo doppio", price:18000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<image href="art/i-p-doppio.webp" width="24" height="24"/>`},
-  {id:"p-scudo", name:"Scudo", price:15000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<image href="art/i-p-scudo.webp" width="24" height="24"/>`},
-  {id:"p-occasione", name:"Seconda occasione", price:12000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<image href="art/i-p-occasione.webp" width="24" height="24"/>`}
+  {id:"p-futuro", name:"Vedi il futuro", price:25000, vinte:50, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<image href="art/i-p-futuro.webp" width="24" height="24"/>`},
+  {id:"p-doppio", name:"Colpo doppio", price:18000, vinte:25, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<image href="art/i-p-doppio.webp" width="24" height="24"/>`},
+  {id:"p-scudo", name:"Scudo", price:15000, vinte:10, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<image href="art/i-p-scudo.webp" width="24" height="24"/>`},
+  {id:"p-occasione", name:"Seconda occasione", price:12000, vinte:5, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Recuperi una carta persa: tocca una carta con la X e si gira.", svg:`<image href="art/i-p-occasione.webp" width="24" height="24"/>`}
 ]};
 // super leggendari: servono tutti i cosmetici, e ognuno si sblocca comprando quello prima. Li vede solo chi li ha.
 SHOP_ITEMS.super = {title:"Super leggendari", items:[
@@ -3516,11 +3517,13 @@ const ROBOT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><image href="art/
 const ALL_ITEMS = Object.fromEntries(Object.values(SHOP_ITEMS).flatMap(c => c.items.map(i => [i.id, i])));
 const CAT_OF = Object.fromEntries(Object.entries(SHOP_ITEMS).flatMap(([k,c]) => c.items.map(i => [i.id, k])));
 const DEF_EQ = {tavolo:"t-verde", dorso:"b-rosso", fronte:"f-classico", effetti:"x-coriandoli", girata:"g-classica", nome:"n-bianco", distintivo:"d-nessuno"};
+// i poteri non si comprano: si sbloccano vincendo sfide, con amici o contro il computer (il conto lo tiene l'arbitro)
+const POTERI = Object.values(ALL_ITEMS).filter(it => it.vinte).sort((a, b) => a.vinte - b.vinte);
 const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poteri","super"].includes(CAT_OF[it.id]));
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
-  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, gio: s.gio || 0, dragoW: +s.dragoW || 0};
+  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, gio: s.gio || 0, vinte: +s.vinte || 0, dragoW: +s.dragoW || 0};
 }catch(e){}
 // account: nome + codice segreto; i dati stanno sul server, così si ritrovano su ogni dispositivo
 const ACC = {u:null, user:null, unwatch:null, weak:false, old:null};
@@ -3767,7 +3770,7 @@ document.addEventListener("click", e => {
   hubClose(); f.dataset.free === "duel" ? $("goDuel").click() : startMulti(null);
 });
 function renderShop(){
-  const pub = Object.values(ALL_ITEMS).filter(it => !it.fam && !it.dono), total = pub.length, have = pub.filter(owns).length;
+  const pub = Object.values(ALL_ITEMS).filter(it => !it.fam && !it.dono && !it.vinte), total = pub.length, have = pub.filter(owns).length;
   const sec = secOf(shopTab); secLast[sec.k] = shopTab;
   $("shopSec").innerHTML = SHOP_SEC.map(x => `<button class="${x === sec ? "on" : ""}" data-tab="${secLast[x.k] || x.cats[0]}"><svg viewBox="0 0 36 36" aria-hidden="true">${x.i}</svg><span>${x.t}</span></button>`).join("");
   $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items.filter(inVendita); return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
@@ -3778,7 +3781,7 @@ function renderShop(){
   $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(inVendita).map(it => {
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
-    const action = it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
+    const action = it.vinte && !own ? `<span class="state sfv"><span>${shop.vinte || 0} su ${it.vinte} sfide vinte</span><i style="--q:${Math.min(100, (shop.vinte || 0)/it.vinte*100)}%"></i></span>` : it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
       : it.all && own ? `<button class="big ${shop.equipped[it.id] ? "ghost" : "gold"}" data-sup="${it.id}">${shop.equipped[it.id] ? "Disattiva" : "Attiva"}</button>${it.id === "s-mida" ? `<button class="big blue" data-mida>Le mie carte d'oro · ${midaN()}/52</button>` : ""}${shop.equipped[it.id] && SC_OF[it.id] ? `<button class="sfondo" role="switch" aria-checked="${sfondoOn(SC_OF[it.id])}" data-sfondo="${SC_OF[it.id]}"><span>Sfondo</span><span class="tog ${sfondoOn(SC_OF[it.id]) ? "on" : ""}"><i></i></span></button>` : ""}`
       : shopTab === "poteri" && own && !it.duel ? `<span class="state">Sbloccato</span>` : eq ? `<span class="state">In uso</span>`
       : own ? `<button class="big ghost" data-use="${it.id}">Usa</button>`
@@ -3803,7 +3806,7 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 60); shock(r.left + r.width/2, r.top + r.height/2, 220); sparks(r.left + r.width/2, r.top + r.height/2, 40, 9, 50); }
 }
 function buy(it){
-  if(it.soon || it.dono || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
+  if(it.soon || it.dono || it.vinte || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
@@ -3891,7 +3894,7 @@ function codeBad(p, u){
 function onProfile(p){
   if(!p){ logout(); return; }
   ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par}; MIDA.map = {...(p.mida || {})};
-  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, gio: p.gio || p.stats?.mp?.p || p.stats?.du?.p || 0, dragoW: +p.dragoW || 0};
+  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, gio: p.gio || p.stats?.mp?.p || p.stats?.du?.p || 0, vinte: p.vinte ?? p.stats?.du?.w ?? 0, dragoW: +p.dragoW || 0};
   applyTheme(); refundKing(p); midaCheck();
   if($("shop").classList.contains("on")) renderShop();
   updateLook(); showGift(p.gift); showMsg(p.msg); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
@@ -4080,7 +4083,7 @@ function pwBoxHTML(){
   const sel = myPw();
   return `<button class="${sel ? "" : "on"}" data-pw=""><span class="pwno">–</span><b>Nessuno</b></button>` +
     DUEL_PW.map(it => owns(it) ? `<button class="${sel === it.id ? "on" : ""}" data-pw="${it.id}">${pwSvg(it)}<b>${it.name}</b></button>`
-      : `<button class="lockd" data-pwshop>${pwSvg(it)}<b>${it.name}</b><small>${chipIcon(13)} ${it.price}</small></button>`).join("");
+      : `<button class="lockd" data-pwshop>${pwSvg(it)}<b>${it.name}</b><small>${shop.vinte || 0}/${it.vinte} vinte</small></button>`).join("");
 }
 function renderPwBox(){ document.querySelectorAll("[data-pwbox]").forEach(b => { b.innerHTML = pwBoxHTML(); }); }
 function choosePw(id){
@@ -4332,23 +4335,24 @@ const duelRes = () => { const a = hpOf(D.me), b = hpOf(D.opp); return a === b ? 
 async function duelFinish(){
   if(!D.on || !D.over || D.result) return;
   const t0 = D.t0, start = D.start, online = D.mode === "online"; let res = duelRes(), rw = null, riga = "", avviso = "", hp = [hpOf(D.me), hpOf(D.opp)];
-  const qui = () => D.on && D.start === start && !D.result;
+  const qui = () => D.on && D.start === start && !D.result; let nuovi = []; const vede = x => (x.r || []).forEach(y => { if(y.nuovi) nuovi.push(...y.nuovi); });
   if(online){
     // il risultato lo dà l'arbitro, rifacendo la sfida mossa per mossa
     let x = null; for(let i = 0; i < 4 && !x; i++){ try{ x = await arbitro("dfine", {code: D.code}); }catch(e){ await new Promise(r => setTimeout(r, 1200)); } if(!qui()) return; }
     if(x?.aperta){ D.over = false; return; }   // per l'arbitro non è ancora finita: si continua
-    if(x){ res = {quit:"lose", void:"draw"}[x.res] || x.res; const opp = duelIds(D.room).find(i => i !== PID); if(x.hp && typeof x.hp[PID] === "number") hp = [x.hp[PID], x.hp[opp] ?? hp[1]]; const y = (x.r || []).find(z => z.key === "du:" + D.code + ":" + start); if(x.v) takeProfile(x.v); if(y){ riga = rigaPunti(y); if(res === "win") rw = {coins: y.c, chests: y.ch || {}}; } else if(res === "win" && !ACC.u && !duelRewarded(D.code + ":" + t0)){ rw = {coins: DUEL_WIN_ONLINE, chests: {epica: 1}}; grant(rw, "duel:" + D.code + ":" + t0); } }
+    if(x){ vede(x); res = {quit:"lose", void:"draw"}[x.res] || x.res; const opp = duelIds(D.room).find(i => i !== PID); if(x.hp && typeof x.hp[PID] === "number") hp = [x.hp[PID], x.hp[opp] ?? hp[1]]; const y = (x.r || []).find(z => z.key === "du:" + D.code + ":" + start); if(x.v) takeProfile(x.v); if(y){ riga = rigaPunti(y); if(res === "win") rw = {coins: y.c, chests: y.ch || {}}; } else if(res === "win" && !ACC.u && !duelRewarded(D.code + ":" + t0)){ rw = {coins: DUEL_WIN_ONLINE, chests: {epica: 1}}; grant(rw, "duel:" + D.code + ":" + t0); } }
     else avviso = "L'arbitro non risponde: il premio, se ti spetta, arriva appena torna la linea.";
   } else if(ACC.u){
-    if(D.cid){ try{ const x = await arbitro("cfine", {id: D.cid, l: D.log, pw: D.me.u || null, pwt: D.pwt, err: D.me.err, t: Math.round(duelNow() - start)}); if(x.v) takeProfile(x.v); if(x.r?.[0]) rw = {coins: x.r[0].c, chests: x.r[0].ch || {}}; }catch(e){ if(res === "win") avviso = e.message; } }
+    if(D.cid){ try{ const x = await arbitro("cfine", {id: D.cid, l: D.log, pw: D.me.u || null, pwt: D.pwt, err: D.me.err, t: Math.round(duelNow() - start)}); vede(x); if(x.v) takeProfile(x.v); if(x.r?.[0]) rw = {coins: x.r[0].c, chests: x.r[0].ch || {}}; }catch(e){ if(res === "win") avviso = e.message; } }
     else if(res === "win") avviso = "Giocata senza collegamento: questa volta niente premio.";
     if(!qui()) return;
   } else if(res === "win"){ rw = {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}}; grant(rw, null); }
   clearInterval(D.timer); renderDuel(); D.result = res; giocata();
-  if(res === "win") dragoWin();
+  if(res === "win"){ dragoWin(); if(!ACC.u){ shop.vinte = (shop.vinte || 0) + 1; nuovi = POTERI.filter(it => shop.vinte >= it.vinte && !owns(it)).map(it => it.id); shop.owned.push(...nuovi); saveShop(); } }
+  const manca = POTERI.find(it => !owns(it)), pot = nuovi.map(id => ALL_ITEMS[id]).filter(Boolean).map(it => `<span class="pwnew">${pwSvg(it)}<span>Potere sbloccato: <b>${it.name}</b>!</span></span>`).join("") || (res === "win" && manca ? `<br><small>${manca.vinte - (shop.vinte || 0) === 1 ? "Ancora 1 vittoria" : `Ancora ${Math.max(1, manca.vinte - (shop.vinte || 0))} vittorie`} per sbloccare: ${manca.name}</small>` : "");
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
-  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, hp[0])}</b> – <b>${Math.max(0, hp[1])}</b> ${esc(D.opp.name)}` + (rw ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "") + (riga ? `<span class="rkline">${riga}</span>` : "") + (avviso ? `<br><small>${esc(avviso)}</small>` : "");
+  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, hp[0])}</b> – <b>${Math.max(0, hp[1])}</b> ${esc(D.opp.name)}` + (rw ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "") + (riga ? `<span class="rkline">${riga}</span>` : "") + pot + (avviso ? `<br><small>${esc(avviso)}</small>` : "");
   duelAgainBtn();
   if(res === "win"){ play("zubbio"); bigWin(); burst(innerWidth/2, innerHeight*.4, 90); runFx(); }
   else if(res === "lose") play("pokeno");
@@ -4589,7 +4593,7 @@ async function sendGift(kind){
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = "una " + CHESTS[k].name;
     } else {
-      const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all && !ALL_ITEMS[id].dono) : [$("giftItem").value];
+      const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all && !ALL_ITEMS[id].dono && !ALL_ITEMS[id].vinte) : [$("giftItem").value];
       const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
@@ -4666,7 +4670,7 @@ const CMD = {
     const now = srvNow(), l = (await Promise.all((await conAll()).map(async x => ({...x, p: await MP.db.get(`users/${x.u}/pres`).catch(() => null)})))).filter(x => x.p && now - x.p.seen < 120000);
     conSay(l.map(x => `${x.name} · ${x.p.room ? (x.p.kind === "duel" ? "sfida " : "partita ") + x.p.room : "nel menu"}`).join("\n") || "Nessuno collegato."); }},
   info: {a:"<nome>", h:"tutto su un account", async f(a){ const {u, p} = await conUser(a), c = p.chests || {}, st = p.stats || {};
-    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
+    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nsfide vinte: ${p.vinte ?? st.du?.w ?? 0}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
   parente: {a:"<nome> [no]", h:"dà il ruolo Parente (con regalo di benvenuto), o lo toglie con no", async f(a){
     const off = /\s(no|togli)$/i.test(a), name = a.replace(/\s(no|togli|si|sì)$/i, ""), {u, p} = await conUser(name); let first = false;
     if(!off && p.par) conErr(`${p.name} è già un parente.`); if(off && !p.par) conErr(`${p.name} non è un parente.`);
@@ -4686,7 +4690,7 @@ const CMD = {
     const what = n === 1 ? "una " + CHESTS[k].name : `${n} × ${CHESTS[k].name}`; await conMany(name, what, u => conEdit(u, cur => { applyReward(cur, {chests: {[k]: n}}); conGift(cur, what); })); }},
   oggetto: {a:"<nome> <oggetto>", h:"dà un oggetto del negozio, per esempio: oggetto rosa mazzo reale", async f(a){ const r = await conNameItem(a); await conMany(r.name, `"${r.it.name}"`, u => conEdit(u, cur => { cur.owned = {...(cur.owned || {}), [r.it.id]: true}; conGift(cur, r.it.name); })); }},
   togli: {a:"<nome> <oggetto>", h:"toglie un oggetto a un account", async f(a){ const r = await conNameItem(a); if(/^tutti$/i.test(r.name)) conErr("Togli gli oggetti a un account per volta."); const {u, p} = await conUser(r.name); if(!p.owned?.[r.it.id]) conErr(`${p.name} non ha "${r.it.name}".`); await conEdit(u, cur => { delete cur.owned[r.it.id]; const e = cur.equipped || {}, c = CAT_OF[r.it.id]; if(e[c] === r.it.id) e[c] = DEF_EQ[c] || null; if(e[r.it.id]) e[r.it.id] = null; }); conSay(`Tolto "${r.it.name}" a ${p.name}.`); }},
-  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && !it.dono && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
+  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && !it.dono && !it.vinte && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
   punti: {a:"<nome> <quanti>", h:"aggiunge punti in classifica; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q) ? +q : 0; if(!name || !n || Math.abs(n) > 1e6) conErr("Scrivi così: punti rosa 50"); const {u, p} = await conUser(name), v = await conEdit(u, cur => { cur.stats = {...(cur.stats || {}), pts: Math.max(0, (cur.stats?.pts || 0) + n)}; }); conLb(u, {pts: v.stats.pts}); conSay(`${p.name} ora ha ${v.stats.pts} punti.`); }},
   messaggio: {a:"<nome> <testo>", h:"fa comparire un avviso sullo schermo di un giocatore, anche se lo leggerà dopo", async f(a){ const r = await conNameText(a); await conMany(r.name, "il messaggio", u => MP.db.update(`users/${u}`, {msg: {from: ACC.user.name, t: r.t.slice(0, 200), at: Date.now()}})); }},
   termina: {a:"[codice]", h:"chiude subito la partita: vince chi è in testa; una sfida torna alla stanza d'attesa", async f(a){
@@ -4995,7 +4999,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20g";
+const BUILD = "2026-12-20h";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5079,6 +5083,7 @@ function applyReward(cur, rw, key){
 function takeProfile(v){
   if(!v) return;
   shop.coins = Math.max(0, +v.coins || 0); shop.chests = v.chests || {}; if(v.daily) shop.daily = v.daily;
+  if(v.vinte !== undefined) shop.vinte = v.vinte;
   if(v.owned) shop.owned = Array.isArray(v.owned) ? v.owned : Object.keys(v.owned);
   renderWallets();
 }
@@ -5340,6 +5345,7 @@ const EN = {
   "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
   "Tu contro quattro avversari: le carte escono da sole.":"You against four opponents: the cards come out by themselves.", "La tua cartella":"Your board", "A caso":"Random", "1 giro":"1 round", "2 giri":"2 rounds", "3 giri":"3 rounds", "veloce":"short", "media":"medium", "lunga":"long", "Gioca contro il computer":"Play against the computer",
   "oppure siete attorno a un tavolo":"or you are around a table", "Qualcuno estrae le carte da un mazzo vero e tu le giri qui.":"Someone draws cards from a real deck and you flip them here.", "Preparo il tavolo…":"Setting the table…", "Non riesco a preparare la partita: riprova":"I can't set up the game: try again",
+  "Potere sbloccato:":"Power unlocked:",
   "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
   "Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano 100 zubbini!":"Finish your first game, with others or against the computer: 100 zubbini will be waiting back in the menu!",
   "L'arbitro non risponde: riprova":"The referee isn't answering: try again", "Arriva la carta…":"The card is coming…", "Senza collegamento: si gioca lo stesso, ma senza premio":"No connection: you can still play, but without a prize",
@@ -5449,6 +5455,7 @@ const EN_RX = [
   [/^Mazziere: (.+)$/, (m,w) => `Dealer: ${w}`],
   [/^Carte uscite nel giro (\d+): (\d+) su 52$/, (m,g,n) => `Cards drawn in round ${g}: ${n} of 52`],
   [/^Le carte tornano scoperte e i giri scendono a (\d+)\.$/, (m,n) => `The cards turn face up again and the rounds go down to ${n}.`],
+  [/^(\d+) su (\d+) sfide vinte$/, (m,x,y) => `${x} of ${y} duels won`], [/^(\d+)\/(\d+) vinte$/, (m,x,y) => `${x}/${y} won`], [/^Ancora (\d+) vittori[ae] per sbloccare: (.+)$/, (m,n,p) => `${n} more win${n === "1" ? "" : "s"} to unlock: ${EN[p] || p}`],
   [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
   [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
   [/^A ogni giocata ognuno punta (\d+) zubbin[io]: (\d+) su ciascuna delle 13 poste\.$/, (m,a,b) => `Each play everyone bets ${a} ${ZUB(a)}: ${b} on each of the 13 pots.`],
@@ -5974,7 +5981,7 @@ const HOW = {
     {t:["Trovala in fretta!","Find it fast!"], h:() => hbd([7]), p:["Guarda la carta uscita e cercala nella tua cartella: non si illumina, devi trovarla tu. Se arriva la carta dopo, quella è persa. Attento: ogni tocco sbagliato ti toglie 1 di vita.","Look at the card that came out and search for it on your board: it doesn't light up, you have to find it. Once the next card comes, it's lost. Careful: every wrong tap costs you 1 life."]},
     HOW_ROWS, HOW_COLS,
     {t:["Togli vita all'avversario","Hit your opponent"], h:() => hptab(DUEL_PTS), p:["Tutti e due partite con 30 di vita. Ogni combinazione toglie all'avversario i punti scritti qui. Chi arriva a 0 perde; se il mazzo finisce, vince chi ha più vita.","You both start with 30 life. Every combination takes the points shown here from your opponent. Whoever reaches 0 loses; if the deck runs out, the one with more life wins."]},
-    {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si comprano nel negozio e restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Buy them in the shop and they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
+    {t:["I poteri","Powers"], h:() => `<div class="hpw">${DUEL_PW.map(pwSvg).join("")}</div>`, p:["Si sbloccano vincendo sfide, con amici o contro il computer: il primo dopo 5 vittorie. Poi restano tuoi. Prima della sfida ne scegli uno solo e lo usi una volta, toccando il pulsante accanto alla tua vita.","Unlock them by winning duels, against friends or the computer: the first after 5 wins. Then they're yours forever. Before the duel you choose just one and use it once, by tapping the button next to your life bar."],
       l:DUEL_PW.map(it => [[it.name, PW_EN[it.id][0]], [it.desc, PW_EN[it.id][1]]])},
     {t:["Contro chi giochi","Who you play against"], h:() => `<div class="cocoins">${CPUS.map(c => c.icon).join(" ")}</div>`, p:["Allenati con Nonno Pino, poi prova Zia Carmela. Il Professore non sbaglia quasi mai! Contro un amico crea una sfida e manda il link: lì si vincono punti in classifica. Durante la sfida puoi mandare faccine con il pulsante in alto.","Practice with Grandpa Pino, then try Aunt Carmela. The Professor almost never misses! To play a friend, create a duel and send the link: that's where you win ranking points. During the duel you can send emojis with the button at the top."]}]}
 };
