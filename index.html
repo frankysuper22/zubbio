@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-sce2yd3VzQg56wxrHUQuuASZ7QSmDQ5ZCstaljrrSVE=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-porAUVJFfWybqpSMcUe99gGPz068SU6vuO+npKOFsuw=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -282,7 +282,7 @@ a.big{text-decoration:none}
 .mpbox .note{font-size:14px;color:#cfe9dc;font-weight:700}
 .mpbox label{display:grid;gap:6px;font-size:14px;color:#cfe9dc}
 .mpbox input{font:800 20px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:#0006;color:#fff;width:100%}
-.mpbox input:focus{outline:none;border-color:var(--gold)}
+.mpbox select{font:800 20px Nunito,sans-serif;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:#0b2a20;color:#fff;width:100%}.mpbox input:focus{outline:none;border-color:var(--gold)}
 #codeIn{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:26px}
 .or{display:flex;align-items:center;gap:10px;color:#a9cdb9;font-size:14px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
@@ -650,6 +650,7 @@ body.suptry #drago{display:block;z-index:89}
 #goInbox{display:none;border-color:#ffd23f88}
 body.issuper #goInbox{display:flex}
 .howbtn{justify-self:center;min-height:42px}
+body.sola #mpSide [data-chat],body.sola #mpEnd [data-chat]{display:none}
 .howslide{display:grid;gap:12px;align-content:start;justify-items:center;flex:1 1 auto;min-height:0;overflow:auto;padding:3px}
 #howSheet .dlg{display:flex;flex-direction:column;height:min(720px,92vh);max-height:92vh;overflow:hidden}
 #howSheet .dlg>*{flex-shrink:0}
@@ -1495,7 +1496,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
     <div class="playmodes">
       <button class="pmode red" id="goMulti" style="--i:0"><span><b>Insieme</b><small>Con amici o nuovi giocatori</small></span><img src="art/menu-insieme.webp" alt=""></button>
       <button class="pmode blue" id="goDuel" style="--i:1"><span><b>Sfida</b><small>1 contro 1, amico o computer</small></span><img src="art/menu-sfida.webp" alt=""></button>
-      <button class="pmode green" id="goSingle" style="--i:2"><span><b>Da solo</b><small>Con il tuo mazzo di carte</small></span><img src="art/menu-solo.webp" alt=""></button>
+      <button class="pmode green" id="goSingle" style="--i:2"><span><b>Da solo</b><small>Contro il computer o con il tuo mazzo</small></span><img src="art/menu-solo.webp" alt=""></button>
     </div>
   </div>
   <div id="homeFan" hidden></div>
@@ -2835,7 +2836,7 @@ async function findMatch(){
   }catch(e){ mpRender(`<h2>Ops!</h2><p>Non riesco a collegarmi. Controlla la connessione e riprova.</p><button class="big gold" data-act="findAgain">Riprova</button><button class="big ghost" data-act="home">Torna al menu</button>`); }
 }
 // si esce dalla stanza di prima e si riparte a cercare da pagina pulita
-function searchAgain(){ try{ sessionStorage.setItem("zubbio-trova", "1"); }catch(e){} leaveRoom(); }
+function searchAgain(){ try{ MP.room?.sola ? sessionStorage.setItem("zubbio-sola", JSON.stringify(SOLA.f || SOLA.l > 1 ? SOLA : {f:0, l:settingsOf(MP.room).laps})) : sessionStorage.setItem("zubbio-trova", "1"); }catch(e){} leaveRoom(); }
 async function resumeSearch(){
   MODE = "lobby"; showScreen("mpScreen"); mpRender("<h2>Cerco una partita…</h2><p>Un attimo…</p>");
   for(let i=0;i<40 && ACC.u && !ACC.user;i++) await new Promise(r => setTimeout(r, 100));
@@ -2892,7 +2893,7 @@ function enterGameUI(room){
     MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
     zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
   }
-  if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); renderDrago(); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
+  if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); document.body.classList.toggle("sola", !!room.sola); renderDrago(); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
   const f = room.players[PID].folder;
   if(f !== MP.myFolder){ MP.myFolder = f; MP.round = null; loadFolder(f); syncCards(); renderTags(); }
 }
@@ -3337,7 +3338,33 @@ $("mpBox").addEventListener("keydown", e => {
   if(e.target.id === "codeIn") ACT.joinCode();
   else if(e.target.id === "nameIn"){ const b = $("mpBox").querySelector('[data-act="join"],[data-act="create"]'); if(b) ACT[b.dataset.act](b); }
 });
-$("goSingle").onclick = startSingle;
+// --- da solo: contro il computer, oppure come cartella per giocare con un mazzo vero ---
+const SOLA = {f:0, l:1};
+function openSolo(){
+  MODE = "lobby"; showScreen("mpScreen");
+  mpRender(`<h2>Da solo</h2>
+    <h4>Contro il computer</h4><p class="note">Tu contro quattro avversari: le carte escono da sole.</p>
+    <label>La tua cartella<select id="solaF"><option value="0">A caso</option>${Object.keys(FOLDERS).map(n => `<option value="${n}" ${+n === SOLA.f ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <div class="duspeed">${[1,2,3].map(n => `<button data-act="solaL" data-n="${n}" class="${SOLA.l === n ? "on" : ""}">${n === 1 ? "1 giro" : n + " giri"}<br><small>${["veloce","media","lunga"][n - 1]}</small></button>`).join("")}</div>
+    <button class="big gold" data-act="sola">Gioca contro il computer</button><button class="friendbtn howbtn" data-how="sola">Come si gioca</button>
+    <div class="or">oppure siete attorno a un tavolo</div>
+    <p class="note">Qualcuno estrae le carte da un mazzo vero e tu le giri qui.</p><button class="big blue" data-act="mazzo">Con il tuo mazzo di carte</button>
+    <p class="err" id="mpErr"></p><button class="big ghost" data-act="home">Torna al menu</button>`);
+}
+async function startSola(){
+  mpRender("<h2>Preparo il tavolo…</h2><p>Un attimo…</p>");
+  for(let i=0;i<40 && ACC.u && !ACC.user;i++) await new Promise(r => setTimeout(r, 100));
+  try{ MP.db = MP.db || await initBackend(); const {code} = await arbitro("sola", {pid: PID, name: ACC.user?.name || ident.name || (LANG.cur === "en" ? "You" : "Tu"), folder: SOLA.f, laps: SOLA.l}); enterRoom(code); updateLook(); }
+  catch(e){ openSolo(); mpError(e.message); }
+}
+Object.assign(ACT, {
+  solaL: b => { play("click"); SOLA.f = +$("solaF").value; SOLA.l = +b.dataset.n; openSolo(); }, mazzo: () => { play("click"); startSingle(); },
+  sola: () => {
+    play("click"); SOLA.f = +$("solaF").value; if(lsNum("zubbio-how-sola")){ startSola(); return; }
+    howFirst("sola"); const t = setInterval(() => { if(!$("howSheet").classList.contains("on")){ clearInterval(t); if($("solaF")) startSola(); } }, 200);   // la prima volta si parte dopo la spiegazione
+  }
+});
+$("goSingle").onclick = () => { play("click"); openSolo(); };
 // gioco singolo: freccia per tornare al menu (la partita resta salvata)
 $("homeBtn").onclick = () => { play("click"); document.body.classList.remove("drawer"); queue = []; MODE = "home"; showScreen("home"); };
 // telefono: ☰ apre traguardi e storico (o la classifica nel multigiocatore)
@@ -3471,7 +3498,7 @@ const SHOP_ITEMS = {
   ]}
 };
 SHOP_ITEMS.poteri = {title:"Poteri", items:[
-  {id:"p-auto", name:"Gioco automatico", price:20000, rar:"l", tag:"AUTO", desc:"Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<image href="art/i-p-auto.webp" width="24" height="24"/>`},
+  {id:"p-auto", name:"Gioco automatico", price:20000, dono:1, rar:"l", tag:"AUTO", desc:"Strumento speciale che dà solo il capo. Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.", svg:`<image href="art/i-p-auto.webp" width="24" height="24"/>`},
   {id:"p-futuro", name:"Vedi il futuro", price:25000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Per 10 carte vedi in anticipo le 3 che stanno per uscire.", svg:`<image href="art/i-p-futuro.webp" width="24" height="24"/>`},
   {id:"p-doppio", name:"Colpo doppio", price:18000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"La tua prossima combinazione toglie il doppio della vita.", svg:`<image href="art/i-p-doppio.webp" width="24" height="24"/>`},
   {id:"p-scudo", name:"Scudo", price:15000, rar:"l", duel:true, tag:"1 CONTRO 1", desc:"Il prossimo colpo dell'avversario non ti toglie vita.", svg:`<image href="art/i-p-scudo.webp" width="24" height="24"/>`},
@@ -3499,6 +3526,8 @@ try{
 const ACC = {u:null, user:null, unwatch:null, weak:false, old:null};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 // gli oggetti di famiglia li ha solo chi ha il ruolo Parente (e il capo)
+// nel negozio non si vedono gli oggetti di famiglia e i doni del capo, se non li hai
+const inVendita = it => (!it.fam || famOk()) && (!it.dono || owns(it));
 const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
 // chi aveva già pagato l'ultimo super leggendario di prima ha anche il Tocco di Mida
 const supHas = id => shop.owned.includes(id) || (id === "s-mida" && shop.owned.includes("s-vivo"));
@@ -3738,15 +3767,15 @@ document.addEventListener("click", e => {
   hubClose(); f.dataset.free === "duel" ? $("goDuel").click() : startMulti(null);
 });
 function renderShop(){
-  const pub = Object.values(ALL_ITEMS).filter(it => !it.fam), total = pub.length, have = pub.filter(owns).length;
+  const pub = Object.values(ALL_ITEMS).filter(it => !it.fam && !it.dono), total = pub.length, have = pub.filter(owns).length;
   const sec = secOf(shopTab); secLast[sec.k] = shopTab;
   $("shopSec").innerHTML = SHOP_SEC.map(x => `<button class="${x === sec ? "on" : ""}" data-tab="${secLast[x.k] || x.cats[0]}"><svg viewBox="0 0 36 36" aria-hidden="true">${x.i}</svg><span>${x.t}</span></button>`).join("");
-  $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items.filter(it => !it.fam || famOk()); return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
+  $("shopTabs").innerHTML = sec.cats.length < 2 ? "" : sec.cats.map(k => { const l = SHOP_ITEMS[k].items.filter(inVendita); return `<button class="${k === shopTab ? "on" : ""}" data-tab="${k}">${SHOP_ITEMS[k].title}<small translate="no">${l.filter(owns).length}/${l.length}</small></button>`; }).join("");
   $("shopColl").style.display = shopTab === "super" ? "" : "none"; $("shopAcc").style.display = ACC.u ? "none" : "";
   if(shopTab === "zub"){ $("shopGrid").innerHTML = packsHTML(); renderWallets(); renderAccount(); renderAdmin(); return; }
   const seen = SHOP_ITEMS[shopTab].seen ? `<p class="seenby">Questo lo vedono anche gli altri giocatori nelle partite online.</p>` : "";
   $("shopColl").innerHTML = `Collezione: <b>${have}</b> su ${total} <span class="cbar"><i style="width:${(have/total*100).toFixed(1)}%"></i></span>`;
-  $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(it => !it.fam || famOk()).map(it => {
+  $("shopGrid").innerHTML = seen + SHOP_ITEMS[shopTab].items.filter(inVendita).map(it => {
     const eq = it.all ? !!(owns(it) && shop.equipped[it.id]) : shop.equipped[shopTab] === it.id, own = owns(it), poor = shop.coins < it.price, rar = rarOf(it);
     const miss = it.all && !own ? cosmMancanti() : 0, prev = it.all && !own && !miss && it.need && !shop.owned.includes(it.need) ? ALL_ITEMS[it.need] : null;
     const action = it.soon ? `<span class="state arrivo">In arrivo</span>` : miss || prev ? `<button class="big gold" disabled>${chipIcon(18)} ${it.price}</button><span class="lock">${prev ? `Prima compra: ${prev.name}` : miss === 1 ? "Ti manca 1 cosmetico" : `Ti mancano ${miss} cosmetici`}</span>`
@@ -3774,7 +3803,7 @@ function celebrateBuy(id){
   if(card){ card.classList.add("bought"); const r = card.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 60); shock(r.left + r.width/2, r.top + r.height/2, 220); sparks(r.left + r.width/2, r.top + r.height/2, 40, 9, 50); }
 }
 function buy(it){
-  if(it.soon || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
+  if(it.soon || it.dono || shop.coins < it.price || (it.all && !supOk(it, id => shop.owned.includes(id)))) return;
   if(ACC.u){
     const cat = CAT_OF[it.id];
     MP.db.tx(`users/${ACC.u}`, cur => {
@@ -4537,7 +4566,7 @@ function giftClick(e){
   giftTo = {u: g.dataset.gift, name: g.dataset.gname};
   $("giftTitle").textContent = `Regalo per ${giftTo.name}`;
   $("giftErr").textContent = "";
-  $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0 && !it.all).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
+  $("giftItem").innerHTML = `<optgroup label="Casse">${CHEST_ORDER.map(k => `<option value="chest:${k}">${CHESTS[k].name}</option>`).join("")}</optgroup>` + Object.entries(SHOP_ITEMS).map(([k,c]) => `<optgroup label="${c.title}">${c.items.filter(it => it.price > 0 && !it.all && (!it.dono || isSuper())).map(it => `<option value="${it.id}">${esc(it.name)} (${it.price})</option>`).join("")}</optgroup>`).join("");
   $("giftSheet").classList.add("on"); play("click");
   renderGiftAdmin(giftTo.u);
   return true;
@@ -4560,7 +4589,7 @@ async function sendGift(kind){
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = "una " + CHESTS[k].name;
     } else {
-      const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all) : [$("giftItem").value];
+      const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all && !ALL_ITEMS[id].dono) : [$("giftItem").value];
       const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
@@ -4657,7 +4686,7 @@ const CMD = {
     const what = n === 1 ? "una " + CHESTS[k].name : `${n} × ${CHESTS[k].name}`; await conMany(name, what, u => conEdit(u, cur => { applyReward(cur, {chests: {[k]: n}}); conGift(cur, what); })); }},
   oggetto: {a:"<nome> <oggetto>", h:"dà un oggetto del negozio, per esempio: oggetto rosa mazzo reale", async f(a){ const r = await conNameItem(a); await conMany(r.name, `"${r.it.name}"`, u => conEdit(u, cur => { cur.owned = {...(cur.owned || {}), [r.it.id]: true}; conGift(cur, r.it.name); })); }},
   togli: {a:"<nome> <oggetto>", h:"toglie un oggetto a un account", async f(a){ const r = await conNameItem(a); if(/^tutti$/i.test(r.name)) conErr("Togli gli oggetti a un account per volta."); const {u, p} = await conUser(r.name); if(!p.owned?.[r.it.id]) conErr(`${p.name} non ha "${r.it.name}".`); await conEdit(u, cur => { delete cur.owned[r.it.id]; const e = cur.equipped || {}, c = CAT_OF[r.it.id]; if(e[c] === r.it.id) e[c] = DEF_EQ[c] || null; if(e[r.it.id]) e[r.it.id] = null; }); conSay(`Tolto "${r.it.name}" a ${p.name}.`); }},
-  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
+  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && !it.dono && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
   punti: {a:"<nome> <quanti>", h:"aggiunge punti in classifica; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q) ? +q : 0; if(!name || !n || Math.abs(n) > 1e6) conErr("Scrivi così: punti rosa 50"); const {u, p} = await conUser(name), v = await conEdit(u, cur => { cur.stats = {...(cur.stats || {}), pts: Math.max(0, (cur.stats?.pts || 0) + n)}; }); conLb(u, {pts: v.stats.pts}); conSay(`${p.name} ora ha ${v.stats.pts} punti.`); }},
   messaggio: {a:"<nome> <testo>", h:"fa comparire un avviso sullo schermo di un giocatore, anche se lo leggerà dopo", async f(a){ const r = await conNameText(a); await conMany(r.name, "il messaggio", u => MP.db.update(`users/${u}`, {msg: {from: ACC.user.name, t: r.t.slice(0, 200), at: Date.now()}})); }},
   termina: {a:"[codice]", h:"chiude subito la partita: vince chi è in testa; una sfida torna alla stanza d'attesa", async f(a){
@@ -4666,6 +4695,8 @@ const CMD = {
     await arbitro("termina", {code}); conSay(room.kind === "duel" ? `Sfida ${code} interrotta.` : `Partita ${code} terminata.`); }},
   estrai: {a:"[quante]", h:"fa uscire una o più carte nella partita in cui sei", async f(a){ const {code, room} = await conRoom(""); if(room.kind === "duel" || room.status !== "playing") conErr("Funziona solo in una partita in corso."); const n = Math.min(52, Math.max(1, Math.floor(+a || 1))), r = await arbitro("estrai", {code, q: n}); conSay(`Carte uscite: ${r.n} su 52.`); }},
   caccia: {a:"<nome>", h:"toglie un giocatore dalla stanza in cui sei", async f(a){ const du = D.mode === "online" && $("duel").classList.contains("on"), room = du ? D.room : MP.room; if(!room) conErr("Non sei in una stanza."); const q = unameOf(a), x = Object.entries(room.players || {}).find(([id, p]) => p && id !== PID && unameOf(p.name) === q); if(!q || !x) conErr("In questa stanza ci sono: " + Object.values(room.players || {}).map(p => p?.name).filter(Boolean).join(", ")); await kickPlayer(x[0], du ? "duel" : "mp"); conSay(`${x[1].name} è fuori dalla stanza.`); }},
+  automatico: {a:"<nome> [no]", h:"dà il Gioco automatico, o lo toglie con no: puoi farlo solo tu", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.owned?.["p-auto"]) conErr(`${p.name} ce l'ha già.`); if(off && !p.owned?.["p-auto"]) conErr(`${p.name} non ce l'ha.`); await conEdit(u, cur => { if(off){ delete cur.owned["p-auto"]; return; } cur.owned = {...(cur.owned || {}), "p-auto": true}; conGift(cur, "il Gioco automatico"); }); conSay(off ? `Tolto il Gioco automatico a ${p.name}.` : `${p.name} ora ha il Gioco automatico.`); }},
+  copie: {h:"copie di sicurezza degli account: quante sono e l'ultima", async f(){ const x = await arbitro("copie"); conSay(x.ultima ? `Ultima copia: ${new Date(x.ultima.at).toLocaleString("it-IT")} · ${x.ultima.account} account\nCopie conservate: ${x.l.length}` : "Ancora nessuna copia automatica."); conSay("Per ripristinare un account chiedi a Claude.", "hint"); }},
   segnalazioni: {h:"apre le segnalazioni ricevute", f(){ closeConsole(); $("goInbox").click(); }},
   debug: {h:"apre i dati tecnici", f(){ closeConsole(); openDebug(); }},
   pulisci: {h:"svuota la console", f(){ $("conLog").innerHTML = ""; }}
@@ -4964,7 +4995,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20f";
+const BUILD = "2026-12-20g";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5307,6 +5338,8 @@ const EN = {
   "Il tuo codice è troppo facile da indovinare. Scegline uno nuovo, di almeno 6 caratteri, numeri o lettere, e segnatelo: non perdi niente.":"Your code is too easy to guess. Choose a new one with at least 6 characters, numbers or letters, and write it down: you won't lose anything.",
   "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.":"At least 6 characters, numbers or letters. Your other devices will have to log in again with the new code.",
   "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
+  "Tu contro quattro avversari: le carte escono da sole.":"You against four opponents: the cards come out by themselves.", "La tua cartella":"Your board", "A caso":"Random", "1 giro":"1 round", "2 giri":"2 rounds", "3 giri":"3 rounds", "veloce":"short", "media":"medium", "lunga":"long", "Gioca contro il computer":"Play against the computer",
+  "oppure siete attorno a un tavolo":"or you are around a table", "Qualcuno estrae le carte da un mazzo vero e tu le giri qui.":"Someone draws cards from a real deck and you flip them here.", "Preparo il tavolo…":"Setting the table…", "Non riesco a preparare la partita: riprova":"I can't set up the game: try again",
   "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
   "Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano 100 zubbini!":"Finish your first game, with others or against the computer: 100 zubbini will be waiting back in the menu!",
   "L'arbitro non risponde: riprova":"The referee isn't answering: try again", "Arriva la carta…":"The card is coming…", "Senza collegamento: si gioca lo stesso, ma senza premio":"No connection: you can still play, but without a prize",
@@ -5363,7 +5396,7 @@ const EN = {
   "Un admin ti ha tolto da questa partita":"An admin removed you from this game", "Un admin ti ha tolto da questa sfida":"An admin removed you from this duel",
   "È un admin":"Is an admin", "Non è admin":"Not an admin", "Admin…":"Admin…", "Debug":"Debug", "Copia tutto":"Copy all", "Cancella errori":"Clear errors", "Copiato!":"Copied!",
   "Poteri":"Powers", "Gioco automatico":"Auto play", "Sbloccato":"Unlocked", "Automatico: spento":"Auto: off", "Automatico: acceso":"Auto: on",
-  "Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.":"In multiplayer games it flips your cards, draws when you're the dealer and collects the zubbini for you. Turn it on and off whenever you like.",
+  "Strumento speciale che dà solo il capo. Nelle partite multigiocatore gira le carte, estrae quando sei il mazziere e raccoglie gli zubbini al posto tuo. Si accende e spegne quando vuoi.":"A special tool only the boss can give. In multiplayer games it flips your cards, draws when you're the dealer and collects the zubbini for you. Turn it on and off whenever you like.",
   "Gioco automatico acceso: le carte si girano da sole e gli zubbini arrivano lo stesso":"Auto play on: your cards flip by themselves and the zubbini still come in"
 };
 const RK_EN = {Asso:"Ace", Jack:"Jack", Donna:"Queen", Re:"King"}, SU_EN = {cuori:"hearts", quadri:"diamonds", fiori:"clubs", picche:"spades"};
@@ -5959,7 +5992,7 @@ Object.assign(EN, {
   "Gli acquisti arriveranno con l'app. Per ora gli zubbini si vincono giocando!":"Purchases will come with the app. For now you win zubbini by playing!", "Zubbini gratis":"Free zubbini", "fino a 1.000":"up to 1,000", "fino a 500":"up to 500", "Tocca le carte che brillano":"Tap the glowing cards", "Con amici o nuovi giocatori":"With friends or new players", "fino a 80":"up to 80", "Sfida il computer":"Challenge the computer", "Gli zubbini servono solo per giocare a Zubbio: non sono soldi veri e non si possono cambiare in denaro.":"Zubbini are only for playing Zubbio: they are not real money and cannot be exchanged for cash.", "Acquisti in arrivo":"Purchases coming soon", "Potrai comprare gli zubbini quando Zubbio sarà un'app. Per ora non si paga niente.":"You will be able to buy zubbini when Zubbio becomes an app. For now there is nothing to pay.", "Sei già in una partita":"You are already in a game",
   "La tua immagine":"Your picture", "Sfondo":"Background", "Simboli":"Symbols", "Figure del mazzo":"Deck figures", "Cambia immagine":"Change picture",
   "Trova le tue carte prima che passino: ogni combinazione toglie vita all'avversario!":"Find your cards before they pass: every combination takes health from your opponent!", "Gioca, vinci zubbini e rendi Zubbio tutto tuo.":"Play, win zubbini and make Zubbio your own.",
-  "Insieme":"Together", "Fino a 30 giocatori":"Up to 30 players", "Sfida":"Duel", "1 contro 1, amico o computer":"1 vs 1, friend or computer", "Da solo":"Solo", "Con il tuo mazzo di carte":"With your own deck of cards",
+  "Insieme":"Together", "Fino a 30 giocatori":"Up to 30 players", "Sfida":"Duel", "1 contro 1, amico o computer":"1 vs 1, friend or computer", "Da solo":"Solo", "Con il tuo mazzo di carte":"With your own deck of cards", "Contro il computer o con il tuo mazzo":"Against the computer or with your deck",
   "Premi":"Rewards", "Gioca":"Play", "Impostazioni":"Settings", "Lingua":"Language", "Sezioni":"Sections", "Pronto: tocca per riscattarlo!":"Ready: tap to claim it!", "Già preso: torna domani":"Already claimed: come back tomorrow",
   "Entrata del Re":"The King's Entrance", "Super leggendario":"Super legendary", "Super leggendari":"Super legendary", "Attiva":"Turn on", "Disattiva":"Turn off",
   "Dimensione Cosmica":"Cosmic Dimension", "Drago compagno":"Dragon companion", "Palazzo d'Oro":"Golden Palace", "Ira di Zeus":"Wrath of Zeus",
@@ -5986,6 +6019,9 @@ function renderHow(){
   $("howDots").innerHTML = list.map((_,i) => `<i class="${i === HW.i ? "on" : ""}"></i>`).join("");
   $("howBack").textContent = HW.i ? "Indietro" : "Chiudi"; $("howNext").textContent = last ? "Ho capito!" : "Avanti";
 }
+HOW.sola = {t:["Contro il computer","Vs computer"], s:[
+  {t:["Tu contro quattro","You against four"], h:() => hbd([12], [1,3,5]), p:["Le carte escono da sole, una ogni pochi secondi. Se una carta che hai esce, brilla: toccala per girarla. Non serve correre, ma chi completa per primo una combinazione prende la posta.","Cards come out by themselves, one every few seconds. If a card you have comes out, it glows: tap it to flip it. No need to rush, but the first to complete a combination takes the pot."]},
+  HOW_ROWS, HOW_COLS, HOW.mp.s[4], HOW_END]};
 function openHow(k, all = false){
   HW.all = all; HW.k = k; HW.i = 0; lsSet("zubbio-how-" + k, 1); renderHow();
   $("howSheet").classList.add("on"); $("howSlide").scrollTop = 0;
@@ -6028,6 +6064,7 @@ $("fbSend").onclick = sendFb;
 $("fbClose").onclick = () => $("fbSheet").classList.remove("on");
 function fbOnProfile(p){
   if(!isSuper()) return;
+  if(Date.now() - lsNum("zubbio-copie") > 864e5){ lsSet("zubbio-copie", Date.now()); arbitro("copie").then(x => { if(x.ultima && Date.now() - x.ultima.at > 2*864e5) mpToast("Attenzione: la copia degli account è ferma da più di due giorni"); }).catch(() => {}); }
   FB.list = p.fb || {};
   const items = Object.values(FB.list), seen = lsNum("zubbio-fb-seen"), fresh = items.filter(x => x.at > seen).sort((a,b) => b.at - a.at);
   $("fbN").textContent = items.length || "";
@@ -6056,7 +6093,9 @@ const fmLink = location.hash.match(/^#amico-([a-z0-9-]{2,20})$/i);
 if(fmLink){ FR.link = fmLink[1].toLowerCase(); window.history.replaceState(null, "", location.pathname + location.search); setTimeout(handleFriendLink, 900); }
 const startCode = location.hash.slice(1).toUpperCase();
 let trova = false; try{ trova = !!sessionStorage.getItem("zubbio-trova"); sessionStorage.removeItem("zubbio-trova"); }catch(e){}
-if(trova) resumeSearch();
+let sola = null; try{ sola = JSON.parse(sessionStorage.getItem("zubbio-sola") || "null"); sessionStorage.removeItem("zubbio-sola"); }catch(e){}
+if(sola){ Object.assign(SOLA, sola); MODE = "lobby"; showScreen("mpScreen"); startSola(); }
+else if(trova) resumeSearch();
 else if(/^[A-Z]{4}$/.test(startCode)) startMulti(startCode);
 else showScreen("home");
 setLang(LANG.cur);
