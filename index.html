@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H3LEAfquAvRvVHY8mOf5gNtBuUHvx0FoUSVukGms5Qs=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jpVKi3oPDyak+PdCAGmIwyEgf3RZy32CCwmbx3vDTvs=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -858,8 +858,8 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 .item .state{min-height:46px;display:grid;place-items:center;font-weight:900;color:#ffe066}
 .item .lock{font-size:12px;color:#ffb3b3;font-weight:700}
 .sw{width:100%;height:100%;border-radius:16px;border:9px solid #5a2d15;box-shadow:inset 0 0 0 2px rgba(242,193,78,.7),0 4px 8px rgba(0,0,0,.4)}
-.fxpv{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:120px}
-.fxpv svg{width:30px;height:30px}
+.fxpv{height:100%;display:grid;justify-items:center;align-content:center;position:relative}
+.fxpv img{height:146px;width:146px;margin-top:14px;filter:drop-shadow(0 5px 7px #0007)}.cocard .fxpv img{height:200px;width:200px;margin:0}@media (max-width:599px){.item .fxpv img{height:112px;width:112px;margin-top:20px}}.fxpv .fwtag{position:absolute;bottom:0;white-space:nowrap}
 .item.bought{animation:got .9s ease}
 .shopacc{margin:0;font-size:14px;color:#e6f5ec;font-weight:700}
 .seenby{grid-column:1/-1;margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,224,102,.15);color:#ffe066;font-weight:800;font-size:14px}
@@ -1098,7 +1098,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 .items{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .item{padding:14px;border-radius:24px;font-size:18px;background:linear-gradient(#ffffff21,#ffffff0a);border-width:3px;border-color:#ffffff26}
 .item>b{font:400 22px/1.1 'Lilita One',sans-serif}.item .pv{height:170px}.item .pv>svg{height:164px}.item .desc{font-size:15px;line-height:1.3}.item .big{min-height:54px;font-size:21px}.item .state{min-height:54px;font-size:18px}.item .lock{font-size:15px}.item .rar{font-size:13px;padding:4px 12px;top:10px;left:10px}
-.seenby{font-size:16px}.fwtag{font-size:14px}.fxpv svg{width:38px;height:38px}.fxpv{max-width:160px}
+.seenby{font-size:16px}.fwtag{font-size:14px}
 .decks svg,.suppv .decks svg{height:100%;width:100%;transform:none!important;filter:none}
 .pvcard{position:relative;height:142px;aspect-ratio:5/7;border-radius:9px;filter:drop-shadow(0 6px 8px #0008)}
 .decks .pvcard:first-child{transform:rotate(-8deg) translateX(14px)}.decks .pvcard:last-child{transform:rotate(8deg) translateX(-14px)}
@@ -1407,6 +1407,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
   <clipPath id="cpN"><rect x="53" y="38" width="144" height="274" rx="13"/></clipPath><clipPath id="cpB"><rect x="11" y="11" width="228" height="328" rx="13"/></clipPath>
   <filter id="f-vintage" color-interpolation-filters="sRGB"><feColorMatrix values=".42 .5 .14 0 .02 .34 .46 .12 0 0 .22 .34 .1 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-comic" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.5"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncG type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncB type="discrete" tableValues="0 .3 .55 .8 1"/></feComponentTransfer></filter>
+  <radialGradient id="oroF" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#ffe88a"/><stop offset=".55" stop-color="#eeb02c"/><stop offset="1" stop-color="#a86408"/></radialGradient>
   <filter id="f-mida" color-interpolation-filters="sRGB"><feColorMatrix values=".52 .62 .18 0 .02 .36 .47 .13 0 -.05 .08 .14 .06 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-deco" color-interpolation-filters="sRGB"><feColorMatrix values=".46 .6 .15 0 -.02 .33 .46 .11 0 -.06 .1 .16 .05 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-neon" color-interpolation-filters="sRGB"><feColorMatrix values=".6 .7 .2 0 -.28 .1 .9 .5 0 -.24 .8 .5 .9 0 -.1 0 0 0 1 0"/></filter>
@@ -1749,13 +1750,15 @@ function figImg(st, r, s, x, y, w, clip){
   const px = st.frame === "pixel", f = FIG_F[st.frame];
   let ray = ""; for(let i=0;i<16;i++) ray += `<path d="M125 150L${(125 + 320*Math.cos(i*Math.PI/8)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8)).toFixed(0)}L${(125 + 320*Math.cos(i*Math.PI/8 + .18)).toFixed(0)} ${(150 + 320*Math.sin(i*Math.PI/8 + .18)).toFixed(0)}z"/>`;
   const dark = st.frame === "neon" || st.frame === "deco";
-  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
+  return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : st.frame === "mida" ? "url(#oroF)" : st.chiaro ? "#f8efd6" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : st.frame === "mida" ? .22 : st.chiaro ? .5 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
 }
 let DSTYLE = {...DECKS.classic, id:"f-classico"};
 function deckOf(it){
   const base = DECKS[it?.deck || "classic"] || DECKS.classic;
   return {...base, ...(it?.paper ? {paper: it.paper} : {}), id: it?.id || "f-classico"};
 }
+// con il Tocco di Mida le carte non ancora conquistate sono quasi bianche: così quelle d'oro si riconoscono subito
+const midaBase = st => supOn("s-mida") && (st.frame === "palazzo" || st.id === "f-oro") ? {...st, paper:["#fffefb","#fbf5e6"], edge:"#d9c48f", chiaro:1, id:st.id + "-chiaro"} : st;
 // un simbolo (seme) nello stile del mazzo
 function pipS(st, s, x, y, z, flip){
   const col = st.ink[s], X = x - z/2, Y = y - z/2, tr = flip ? ` transform="rotate(180 ${x} ${y})"` : "";
@@ -1816,8 +1819,8 @@ function paperS(st, col){
       break;
     }
     case "palazzo": {
-      const q = `<path d="M22 60V22h38M22 48q18-4 14-14-4-8-10-2M48 22q-4 18-14 14" fill="none" stroke="#7a4a0c" stroke-width="2.4" stroke-linecap="round"/>`;
-      under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="#7a4a0c" stroke-width="4"/><rect x="15" y="15" width="220" height="320" rx="9" fill="none" stroke="#fffbe0" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${q}</g><g transform="translate(0 350) scale(1 -1)">${q}</g>`;
+      const k = st.chiaro ? "#d3b873" : "#7a4a0c", q = `<path d="M22 60V22h38M22 48q18-4 14-14-4-8-10-2M48 22q-4 18-14 14" fill="none" stroke="${k}" stroke-width="2.4" stroke-linecap="round"/>`;
+      under = `<rect x="8" y="8" width="234" height="334" rx="13" fill="none" stroke="${k}" stroke-width="${st.chiaro ? 2.5 : 4}"/><rect x="15" y="15" width="220" height="320" rx="9" fill="none" stroke="#fffbe0" stroke-width="2"/><g transform="translate(250 0) scale(-1 1)">${q}</g><g transform="translate(0 350) scale(1 -1)">${q}</g>`;
       break;
     }
     case "mida": {
@@ -3657,7 +3660,7 @@ function applyTheme(){
   const b = SUP_T[supScene()]?.back || ALL_ITEMS[eq.dorso] || ALL_ITEMS["b-rosso"];
   if(MP.backId !== b.id){ MP.backId = b.id; $("cardback").innerHTML = backInner(b, "cb"); }
   const sd = supScene();
-  setDeck(deckOf(sd ? {deck: sd, id: "sup-" + sd} : ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"]));
+  setDeck(midaBase(deckOf(sd ? {deck: sd, id: "sup-" + sd} : ALL_ITEMS[eq.fronte] || ALL_ITEMS["f-classico"])));
   renderDrago();
   const x = ALL_ITEMS[eq.effetti] || ALL_ITEMS["x-coriandoli"];
   FXSTYLE = sd ? {...SUP_S[sd].fx} : {shape: x.shape, colors: x.colors, mode: x.mode, soft: x.soft};
@@ -3702,13 +3705,9 @@ function preview(cat, it){
   if(cat === "distintivo") return it.svg
     ? `<div class="badgepv"><svg class="${it.cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>${nameHTML(myName(), {c: shop.equipped.nome, b: it.id})}</div>`
     : `<div class="badgepv">${nameHTML(myName(), {c: shop.equipped.nome})}</div>`;
-  const shapes = it.shape === "s" ? `<path d="${starPathStr()}"/>` : it.shape === "h" ? `<path d="M12 21C5 15.6 1 11.8 1 7.6 1 4.4 3.4 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2 20.6 2 23 4.4 23 7.6c0 4.2-4 8-11 13.4z"/>`
-    : it.shape === "c" ? `<circle cx="12" cy="12" r="9"/>` : it.shape === "p" ? `<ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-30 12 12)"/>`
-    : it.shape === "f" ? `<g stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" stroke="currentColor"/></g>` : `<rect x="4" y="8" width="16" height="8" rx="1" transform="rotate(-25 12 12)"/>`;
-  const cols = it.colors || CONF;
-  return `<div class="fxpv">${it.mode === "fw" ? `<span class="fwtag">esplodono in cielo</span>` : ""}${cols.slice(0,6).map(c => `<svg viewBox="0 0 24 24" fill="${c}" style="color:${c}">${shapes}</svg>`).join("")}</div>`;
+  return `<div class="fxpv"><img src="art/i-${it.id}.webp" alt="" loading="lazy">${it.mode === "fw" ? `<span class="fwtag">esplodono in cielo</span>` : ""}</div>`;
 }
-function starPathStr(){ let d = ""; for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i%2 ? 4.6 : 11; d += (i ? "L" : "M") + (12 + Math.cos(a)*r).toFixed(1) + " " + (12 + Math.sin(a)*r).toFixed(1); } return d + "z"; }
+
 
 // sezioni del negozio: poche voci grandi, e dentro al massimo tre gruppi
 const SHOP_SEC = [
@@ -4965,7 +4964,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20d";
+const BUILD = "2026-12-20e";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
