@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9+JCc6eCpehEcscMjgwbgX9TnPiYE+LAB3YJ4VzS7bY=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H3LEAfquAvRvVHY8mOf5gNtBuUHvx0FoUSVukGms5Qs=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -3284,7 +3284,7 @@ function showEnd(room){
   renderWallets();
   $("endList").innerHTML = list.map((r,i) => `<li class="${r.id === PID ? "me" : ""}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${frAddBtn(r.id, r.p)}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
   if(MP.ended) return;
-  MP.ended = true;
+  MP.ended = true; if(mineE) giocata();
   queue = []; clearTimeout(bannerTimer); bannerBusy = false; $("banner").innerHTML = ""; $("banner").className = "";
   $("pokeno").classList.remove("on"); $("drawnSheet").classList.remove("on");
   $("endZw").innerHTML = [..."ZUBBIO"].map((ch,i) => `<span class="lay" style="--i:${i}"><span class="s">${ch}</span><span class="f">${ch}</span></span>`).join("");
@@ -3490,7 +3490,7 @@ const COSMETICI = Object.values(ALL_ITEMS).filter(it => it.price > 0 && !["poter
 let shop = {coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily:null};
 try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
-  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, dragoW: +s.dragoW || 0};
+  if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, gio: s.gio || 0, dragoW: +s.dragoW || 0};
 }catch(e){}
 // account: nome + codice segreto; i dati stanno sul server, così si ritrovano su ogni dispositivo
 const ACC = {u:null, user:null, unwatch:null, weak:false, old:null};
@@ -3863,7 +3863,7 @@ function codeBad(p, u){
 function onProfile(p){
   if(!p){ logout(); return; }
   ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par}; MIDA.map = {...(p.mida || {})};
-  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, dragoW: +p.dragoW || 0};
+  shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, gio: p.gio || p.stats?.mp?.p || p.stats?.du?.p || 0, dragoW: +p.dragoW || 0};
   applyTheme(); refundKing(p); midaCheck();
   if($("shop").classList.contains("on")) renderShop();
   updateLook(); showGift(p.gift); showMsg(p.msg); maybeDaily(); friendsOnProfile(p); pushRank(p); fbOnProfile(p);
@@ -3914,12 +3914,10 @@ async function login(name, pin){
   ACC.weak = !!codeBad(pin, u); ACC.old = ACC.weak ? pin : null;
   await startSession(u);
 }
-// i vecchi codici di 4 cifre si possono indovinare: si chiede di cambiarli, e chi è admin deve farlo
+// i vecchi codici di 4 cifre si possono indovinare: tutti devono cambiarli prima di continuare (mai a partita in corso)
 function weakAsk(){
-  if(!ACC.weak || !ACC.user || !$("home").classList.contains("on") || document.querySelector(".modal.on,#dialog.on")) return;
-  if(isAdmin()){ openAccount("change"); return; }
-  if(ACC.asked) return; ACC.asked = true;
-  dialog("Rinforza il tuo codice", "I codici di 4 cifre si indovinano facilmente. Scegline uno nuovo, di almeno 6 caratteri: ci vuole un attimo.", [["Più tardi"], ["Cambia codice", () => openAccount("change"), 1]]);
+  const menu = $("home").classList.contains("on") || ($("mpScreen").classList.contains("on") && !MP.code);
+  if(ACC.weak && ACC.user && menu && !document.querySelector(".modal.on,#dialog.on")) openAccount("change");
 }
 setInterval(weakAsk, 1500);
 async function changeCode(old, pin){
@@ -3942,11 +3940,11 @@ function openAccount(mode){
 function renderAccSheet(){
   document.querySelectorAll("#accTabs button").forEach(b => b.classList.toggle("on", b.dataset.acc === accMode));
   const chg = accMode === "change", sh = (id, on) => { $(id).style.display = on ? "" : "none"; };
-  sh("accPin2Row", accMode !== "login"); sh("accTabs", !chg); sh("accNameRow", !chg); sh("accOldRow", chg && !ACC.old); sh("accCancel", !(chg && ACC.weak && isAdmin()));
+  sh("accPin2Row", accMode !== "login"); sh("accTabs", !chg); sh("accNameRow", !chg); sh("accOldRow", chg && !ACC.old); $("accCancel").textContent = chg && ACC.weak ? "Esci dall'account" : "Annulla";
   $("accTitle").textContent = chg ? "Cambia codice" : "Il tuo account"; $("accPinL").textContent = chg ? "Codice nuovo" : "Codice segreto";
   $("accPin").autocomplete = accMode === "login" ? "current-password" : "new-password";
   $("accGo").textContent = chg ? "Cambia codice" : accMode === "new" ? "Crea account" : "Accedi";
-  $("accNote").textContent = chg ? (ACC.weak && isAdmin() ? "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri." : "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.")
+  $("accNote").textContent = chg ? (ACC.weak ? "Il tuo codice è troppo facile da indovinare. Scegline uno nuovo, di almeno 6 caratteri, numeri o lettere, e segnatelo: non perdi niente." : "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.")
     : accMode === "new" ? `Scegli un nome e un codice di almeno 6 caratteri, numeri o lettere. Segnatelo: con questi ritrovi tutto su telefono, tablet e computer.${shop.coins ? ` Passano nel nuovo account anche ${Math.min(GUEST_MAX, shop.coins)} zubbini di questo dispositivo.` : ""}`
     : ACC.back ? "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente."
     : `Scrivi il nome e il codice del tuo account.`;
@@ -3994,7 +3992,7 @@ $("accBar").addEventListener("click", e => {
 });
 $("accTabs").addEventListener("click", e => { const b = e.target.closest("[data-acc]"); if(b){ accMode = b.dataset.acc; play("click"); renderAccSheet(); } });
 $("accGo").onclick = submitAccount;
-$("accCancel").onclick = () => $("accSheet").classList.remove("on");
+$("accCancel").onclick = () => { if(accMode === "change" && ACC.weak) logout(); else $("accSheet").classList.remove("on"); };
 $("accSheet").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); submitAccount(); } });
 
 async function initAccount(){
@@ -4318,7 +4316,7 @@ async function duelFinish(){
     else if(res === "win") avviso = "Giocata senza collegamento: questa volta niente premio.";
     if(!qui()) return;
   } else if(res === "win"){ rw = {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}}; grant(rw, null); }
-  clearInterval(D.timer); renderDuel(); D.result = res;
+  clearInterval(D.timer); renderDuel(); D.result = res; giocata();
   if(res === "win") dragoWin();
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
@@ -4967,7 +4965,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20c";
+const BUILD = "2026-12-20d";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5050,7 +5048,7 @@ function applyReward(cur, rw, key){
 }
 function takeProfile(v){
   if(!v) return;
-  shop.coins = Math.max(0, +v.coins || 0); shop.chests = v.chests || {}; shop.daily = v.daily || null;
+  shop.coins = Math.max(0, +v.coins || 0); shop.chests = v.chests || {}; if(v.daily) shop.daily = v.daily;
   if(v.owned) shop.owned = Array.isArray(v.owned) ? v.owned : Object.keys(v.owned);
   renderWallets();
 }
@@ -5073,18 +5071,23 @@ function dailyCalc(d){
   if(d && d.last === today()) return {can:false, day:d.streak || 1};
   return {can:true, day: d && d.last === today(-1) ? ((d.streak || 0) % 7) + 1 : 1};
 }
+// il primo premio si sblocca finendo la prima partita (insieme, sfida o contro il computer); con l'account lo controlla l'arbitro
+const dailyLocked = () => !shop.daily && !shop.gio, dailyCan = () => !dailyLocked() && dailyCalc(shop.daily).can;
+function giocata(){ if(!ACC.u && !shop.gio){ shop.gio = 1; saveShop(); } }
 function renderDaily(fresh){
   const s = dailyCalc(shop.daily);
   $("dailyGrid").innerHTML = DAILY.map((rw,i) => {
     const n = i + 1, st = (s.can ? n < s.day : n <= s.day) ? "got" : s.can && n === s.day ? "today" : "";
     return `<div class="dt ${st} ${n === 7 ? "big" : ""} ${fresh === n ? "claimed" : ""}"><small>Giorno ${n}</small>${n === 7 ? chestSVG(rw.chest) : chipIcon(30)}<b>${rw.coins}${rw.chest ? " + " + CHESTS[rw.chest].name : ""}</b></div>`;
   }).join("");
+  if(dailyLocked()){ $("dailyNote").textContent = `Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano ${DAILY[0].coins} zubbini!`; $("dailyGo").disabled = false; $("dailyGo").textContent = "Gioca e sblocca il premio"; return; }
   $("dailyNote").textContent = s.can ? "Torna ogni giorno per premi sempre più grandi: se salti un giorno si riparte dal giorno 1." : `Già riscattato oggi. Torna domani per il giorno ${s.day % 7 + 1}!`;
   $("dailyGo").disabled = !s.can;
   $("dailyGo").textContent = s.can ? `Riscatta il giorno ${s.day}` : "Torna domani";
 }
 function openDaily(){ renderDaily(); $("dailySheet").classList.add("on"); }
 async function claimDaily(){
+  if(dailyLocked()){ play("click"); $("dailySheet").classList.remove("on"); hubClose(); return; }
   const s = dailyCalc(shop.daily);
   if(!s.can) return;
   const day = s.day, rw = DAILY[day - 1], d = today();
@@ -5112,8 +5115,9 @@ $("dailyClose").onclick = () => $("dailySheet").classList.remove("on");
 $("dailySheet").onclick = e => { if(e.target.id === "dailySheet") $("dailySheet").classList.remove("on"); };
 let dailyAuto = false;
 function maybeDaily(){
-  if(dailyAuto || !$("home").classList.contains("on") || !dailyCalc(shop.daily).can) return;
+  if(dailyAuto || !$("home").classList.contains("on")) return;
   if(ACC.u && !ACC.user) return;   // aspetta che arrivi l'account
+  if(!dailyLocked() && !dailyCalc(shop.daily).can) return;
   setTimeout(() => { if(dailyAuto || !$("home").classList.contains("on")) return; dailyAuto = true; openDaily(); }, 600);
 }
 
@@ -5227,9 +5231,9 @@ function renderHomeBadges(){
   if(AUTO.on && !hasAuto()) setAuto(false);
   const n = Object.values(shop.chests || {}).reduce((s,x) => s + (x > 0 ? x : 0), 0);
   $("chestN").textContent = n ? n : "";
-  $("dailyDot").classList.toggle("on", dailyCalc(shop.daily).can);
-  $("dailySub").textContent = dailyCalc(shop.daily).can ? "Pronto: tocca per riscattarlo!" : "Già preso: torna domani";
-  $("goDaily").classList.toggle("can", dailyCalc(shop.daily).can);
+  $("dailyDot").classList.toggle("on", dailyCan());
+  $("dailySub").textContent = dailyLocked() ? "Si sblocca con la tua prima partita" : dailyCan() ? "Pronto: tocca per riscattarlo!" : "Già preso: torna domani";
+  $("goDaily").classList.toggle("can", dailyCan());
   $("setN").textContent = isSuper() ? $("fbN").textContent : "";
 }
 
@@ -5300,11 +5304,12 @@ const EN = {
   "Bianco":"White", "Giallo oro":"Gold yellow", "Azzurro":"Sky blue", "Verde smeraldo":"Emerald green", "Rosso fuoco":"Fire red", "Rosa":"Pink", "Arcobaleno":"Rainbow", "Ghiaccio":"Ice", "Oro brillante":"Shiny gold", "Insegna al neon":"Neon sign", "Fuoco vivo":"Living fire",
   "Nessuno":"None", "Quadrifoglio":"Four-leaf clover", "Ferro di cavallo":"Horseshoe", "Stella":"Star", "Cuore":"Heart", "Dado":"Die", "Asso di picche":"Ace of spades", "Diamante":"Diamond", "Fulmine":"Lightning", "Trofeo":"Trophy", "Corona":"Crown", "Fiamma viva":"Living flame", "Corona leggendaria":"Legendary crown",
   // account
-  "Il tuo account":"Your account", "Codice segreto":"Secret code", "Codice nuovo":"New code", "Codice di adesso":"Current code", "Cambia codice":"Change code", "Più tardi":"Later", "Rinforza il tuo codice":"Make your code stronger",
-  "I codici di 4 cifre si indovinano facilmente. Scegline uno nuovo, di almeno 6 caratteri: ci vuole un attimo.":"4-digit codes are easy to guess. Choose a new one with at least 6 characters: it only takes a moment.",
-  "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri.":"You're an admin: your account needs a stronger code, with at least 6 characters.",
+  "Il tuo account":"Your account", "Codice segreto":"Secret code", "Codice nuovo":"New code", "Codice di adesso":"Current code", "Cambia codice":"Change code", "Esci dall'account":"Log out",
+  "Il tuo codice è troppo facile da indovinare. Scegline uno nuovo, di almeno 6 caratteri, numeri o lettere, e segnatelo: non perdi niente.":"Your code is too easy to guess. Choose a new one with at least 6 characters, numbers or letters, and write it down: you won't lose anything.",
   "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.":"At least 6 characters, numbers or letters. Your other devices will have to log in again with the new code.",
   "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
+  "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
+  "Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano 100 zubbini!":"Finish your first game, with others or against the computer: 100 zubbini will be waiting back in the menu!",
   "L'arbitro non risponde: riprova":"The referee isn't answering: try again", "Arriva la carta…":"The card is coming…", "Senza collegamento: si gioca lo stesso, ma senza premio":"No connection: you can still play, but without a prize",
   "Giocata senza collegamento: questa volta niente premio.":"Played without a connection: no prize this time.", "L'arbitro non risponde: il premio, se ti spetta, arriva appena torna la linea.":"The referee isn't answering: if you won a prize, it arrives once you're back online.",
   "Codice cambiato: ora il tuo account è più sicuro!":"Code changed: your account is safer now!", "Nome o codice sbagliato":"Wrong name or code", "Scrivi il tuo codice":"Type your code",
