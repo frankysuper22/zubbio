@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-p6zuj7PQjr2n3J20ox1zTqdgRs8gj9NXC3qbu0Ln0Co=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9+JCc6eCpehEcscMjgwbgX9TnPiYE+LAB3YJ4VzS7bY=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -2472,22 +2472,22 @@ function loadScript(k){
 // i testi scritti da altri giocatori non possono contenere codice: < > " ' diventano segni tipografici innocui
 const cleanS = s => s.replace(/[<>"'`]/g, c => ({"<":"‹", ">":"›", '"':"”", "'":"’", "`":"’"})[c]);
 const clean = v => typeof v === "string" ? cleanS(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [cleanS(k), clean(x)])) : v;
-// quanto si può guadagnare al giorno: lo controlla anche il server (zubbio-firebase/regole.js, stessi numeri)
-const CAPS = {c:15000, k:60, p:1500}, sumCh = o => Object.values(o?.chests || {}).reduce((s, x) => s + (+x || 0), 0);
-// ogni modifica al proprio account porta con sé il registro dei guadagni del giorno, altrimenti il server la rifiuta
-function seal(old, nw){
-  if(!old || !nw) return nw;
-  const fresh = Object.keys(nw.owned || {}).filter(id => !old.owned?.[id]); if(fresh.length === 1) nw.last = fresh[0];
-  if(isAdmin()) return nw;
-  const d = Math.floor(srvNow() / 864e5), b = old.bud?.d >= d ? {c:0, k:0, p:0, ...old.bud} : {d, c:0, k:0, p:0}, o = {c: +old.coins || 0, k: sumCh(old), p: +old.stats?.pts || 0};
-  const gain = {c: (+nw.coins || 0) - o.c, k: sumCh(nw) - o.k, p: (+nw.stats?.pts || 0) - o.p};
-  if(gain.c > CAPS.c - b.c){ if(Date.now() - (seal.t || 0) > 60000){ seal.t = Date.now(); setTimeout(() => mpToast("Hai raggiunto il massimo di zubbini per oggi: domani si ricomincia!"), 1500); } gain.c = Math.max(0, CAPS.c - b.c); nw.coins = o.c + gain.c; }
-  if(gain.k > CAPS.k - b.k){ gain.k = 0; nw.chests = old.chests || null; }
-  if(gain.p > CAPS.p - b.p){ gain.p = Math.max(0, CAPS.p - b.p); nw.stats.pts = o.p + gain.p; }
-  if(Object.values(gain).some(x => x > 0)) nw.bud = {d: b.d, ...Object.fromEntries(["c","k","p"].map(k => [k, b[k] + Math.max(0, gain[k])]))};
-  return nw;
+// L'ARBITRO: un server che mescola, estrae, controlla le mosse e dà i premi (zubbio-arbitro/arbitro.mjs). Il telefono chiede e basta
+const ARBITRO = EMU ? "http://127.0.0.1:8787" : "https://zubbio-arbitro.zubbio-arbitro.workers.dev";
+async function arbitro(op, dati = {}){
+  const db = await ensureDb(); if(!db.auth.token) throw new Error("In questa prova l'arbitro non c'è");
+  const c = new AbortController(), k = setTimeout(() => c.abort(), 12000);
+  try{
+    const r = await fetch(ARBITRO, {method:"POST", headers:{"content-type":"application/json", authorization:"Bearer " + await db.auth.token()}, body:JSON.stringify({op, ...dati}), signal:c.signal}), j = await r.json();
+    if(!r.ok) throw new Error(j.err || "L'arbitro non risponde: riprova"); return clean(j);
+  }catch(e){ dbgLog("arbitro " + op + ": " + e.message); throw /fetch|abort|JSON|load/i.test(e.message) ? new Error("L'arbitro non risponde: riprova") : e; } finally { clearTimeout(k); }
 }
-const sealTx = (path, fn) => ACC.u && path === "users/" + ACC.u ? cur => seal(cur && JSON.parse(JSON.stringify(cur)), fn(cur)) : fn;
+// i premi li ha già scritti l'arbitro nell'account: qui si aggiorna solo quello che si vede
+async function ritira(){ if(!ACC.u || MOCK) return null; const x = await arbitro("ritira"); if(x.v) takeProfile(x.v); return x.r; }
+const rigaPunti = x => x?.res ? `<span>+${x.p} punti in classifica</span>` + (x.res === "win" && x.s > 1 ? `<span class="st">${x.s} vittorie di fila!</span>` : "") : "";
+// comprando un oggetto si dice al server quale
+const sealTx = (path, fn) => ACC.u && path === "users/" + ACC.u ? cur => { const old = Object.keys(cur?.owned || {}), nw = fn(cur), f = Object.keys(nw?.owned || {}).filter(id => !old.includes(id)); if(f.length === 1) nw.last = f[0]; return nw; } : fn;
+const sumCh = o => Object.values(o?.chests || {}).reduce((s, x) => s + (+x || 0), 0);
 
 // nome account + codice diventano un accesso vero di Firebase: il codice lo controlla solo il server
 const MAIL = "@zubbio.web.app", codeKey = (u, p) => `${u}:${p}:`;
@@ -2504,7 +2504,7 @@ async function realDB(){
   d.ref(".info/serverTimeOffset").on("value", s => { SRV_OFF = s.val() || 0; });
   return {
     auth: {
-      uid: () => a.currentUser?.uid, name: () => a.currentUser?.email?.endsWith(MAIL) ? a.currentUser.email.slice(0, -MAIL.length) : null,
+      token: () => a.currentUser.getIdToken(), uid: () => a.currentUser?.uid, name: () => a.currentUser?.email?.endsWith(MAIL) ? a.currentUser.email.slice(0, -MAIL.length) : null,
       signIn: (u, p) => a.signInWithEmailAndPassword(u + MAIL, codeKey(u, p)), signUp: (u, p) => a.createUserWithEmailAndPassword(u + MAIL, codeKey(u, p)),
       change: (u, p) => a.currentUser.updatePassword(codeKey(u, p)), out: () => a.signOut(),
       lost: cb => a.onAuthStateChanged(x => { if(!x) cb(); })
@@ -2646,7 +2646,7 @@ async function joinRoom(code){
   const me = room.players && room.players[PID] && room.players[PID].name;
   if(room.banned?.[PID]){ mpError("Un admin ti ha tolto da questa partita"); return; }
   if(room.kind === "coda"){ mpError(`Non trovo nessuna partita con il codice ${code}`); return; }
-  if(room.pub && !me){ if(await joinPub(code)) enterRoom(code); else mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
+  if(room.pub && !me){ try{ await arbitro("trova", {pid: PID, name, code}); enterRoom(code); updateLook(); }catch(e){ mpError(e.message); } return; }
   const count = Object.values(room.players || {}).filter(p => p && p.name).length;
   if(!me && room.status !== "lobby"){ mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
   if(!me && count >= 30){ mpError("La partita è piena (massimo 30 giocatori)"); return; }
@@ -2676,8 +2676,6 @@ async function leaveRoom(){
         await MP.db.update(`rooms/${MP.code}`, upd);
       } else {
         await MP.db.set(path, false);
-        // partita pubblica finita e nessuno collegato: si libera il posto sul server
-        if(room?.pub && !humansOf(room).some(([id]) => id !== PID)) await MP.db.set(`rooms/${MP.code}`, null);
       }
     }
   }catch(e){}
@@ -2816,8 +2814,7 @@ async function startGame(){
   const order = playersSorted(room).filter(([,p]) => p.folder && p.online !== false).map(([id]) => id);
   if(!order.length) return;
   play("deal");
-  await MP.db.update(`rooms/${MP.code}`, {status:"playing", order, pots:null, pts:null, startedAt:MP.db.now(),
-    game:{round:1, laps:st.laps, cpp:st.cpp, mode:st.mode, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}});
+  try{ await arbitro("start", {code: MP.code}); }catch(e){ mpToast(esc(e.message)); }
 }
 
 // --- trova una partita: minimo 5 giocatori, massimo 30, si parte da soli ---
@@ -2827,41 +2824,11 @@ const srvNow = () => Date.now() + (SRV_OFF || 0);
 const humansOf = room => playersSorted(room).filter(([,p]) => !p.bot && p.online !== false);
 const BOTS = [["Gino","s-clubs|3"],["Pina","s-hearts|0"],["Ciro","s-diamonds|1"],["Lella","s-spades|6"],["Beppe","d-dado|5"]];
 const freeFolder = folders => { const l = Object.keys(FOLDERS).filter(n => !folders[n]); return +l[Math.floor(Math.random()*l.length)]; };
-function newCode(){ const L = "ABCDEFGHJKLMNPQRSTUVWXYZ"; return Array.from({length:4}, () => L[Math.floor(Math.random()*L.length)]).join(""); }
-async function joinPub(code){
-  const name = ident.name;
-  const r = await MP.db.tx(`rooms/${code}`, cur => {
-    const now = srvNow();
-    cur = cur || {status:"lobby", pub:1, created:now, settings:{laps:2, cpp:1, mode:"fiche", locked:true}};
-    if(cur.status !== "lobby" || !cur.pub || cur.banned?.[PID]) return undefined;
-    const ps = cur.players = cur.players || {}, fo = cur.folders = cur.folders || {};
-    for(const id in ps) if(id !== PID && (ps[id].online === false || !ps[id].name)) delete ps[id];
-    for(const f in fo) if(!ps[fo[f]]) delete fo[f];
-    const n = Object.keys(ps).filter(id => id !== PID).length;
-    if(n >= PUB_MAX) return undefined;
-    const f = ps[PID]?.folder || freeFolder(fo);
-    ps[PID] = {name, joined: ps[PID]?.joined || now, online:true, look: lookOf(), folder:f}; fo[f] = PID; cur.m = {...(cur.m || {}), [MP.db.auth.uid()]: PID};
-    if(!n) cur.t0 = now;   // chi arriva allunga un po' l'attesa, ma mai oltre 75 secondi dal primo
-    cur.by = n + 1 >= PUB_MAX ? now + 3000 : n ? Math.max(cur.by || 0, Math.min(now + 12000, (cur.t0 || now) + 75000)) : now + PUB_WAIT;
-    return cur;
-  });
-  return !!(r.committed && r.value?.players?.[PID]);
-}
 async function findMatch(){
   play("click"); MODE = "lobby"; showScreen("mpScreen"); mpRender("<h2>Cerco una partita…</h2><p>Un attimo…</p>");
   try{
-    MP.db = MP.db || await initBackend(); let bad = null;
-    for(let i=0;i<6;i++){
-      const r = await MP.db.tx("rooms/CODA", cur => {
-        cur = cur || {kind:"coda", status:"coda"}; const o = cur.open, now = srvNow();
-        if(!o || o.code === bad || now - o.at > 1200000) cur.open = {code:newCode(), at:now};
-        return cur;
-      });
-      const code = r.value?.open?.code; if(!code) continue;
-      if(await joinPub(code)){ enterRoom(code); return; }
-      bad = code;
-    }
-    throw 0;
+    MP.db = MP.db || await initBackend();
+    const {code} = await arbitro("trova", {pid: PID, name: ident.name}); enterRoom(code); updateLook();
   }catch(e){ mpRender(`<h2>Ops!</h2><p>Non riesco a collegarmi. Controlla la connessione e riprova.</p><button class="big gold" data-act="findAgain">Riprova</button><button class="big ghost" data-act="home">Torna al menu</button>`); }
 }
 // si esce dalla stanza di prima e si riparte a cercare da pagina pulita
@@ -2891,53 +2858,21 @@ function queueTick(room){
   // parte il primo della lista; se non risponde ci pensa il secondo, e così via
   if(rk >= 0 && left <= -rk*1500 && Date.now() - PUB.starting > 4000){ PUB.starting = Date.now(); pubStart().catch(() => {}); }
 }
-async function pubStart(){
-  const code = MP.code;
-  const r = await MP.db.tx(`rooms/${code}`, cur => {
-    if(!cur || cur.status !== "lobby" || !cur.pub) return undefined;
-    const ps = cur.players || {}, fo = cur.folders = {}, now = srvNow();
-    for(const id in ps) if(ps[id].online === false || !ps[id].name) delete ps[id];
-    const ids = Object.keys(ps); if(!ids.length) return undefined;
-    ids.forEach(id => { if(!ps[id].folder || fo[ps[id].folder]) ps[id].folder = freeFolder(fo); fo[ps[id].folder] = id; });
-    const names = shuffle(BOTS.slice());
-    for(let i=0; ids.length < PUB_MIN; i++){ const id = "bot" + i, f = freeFolder(fo); ps[id] = {name:names[i][0], bot:1, online:true, joined:now + i, folder:f, look:{v:names[i][1], pc:1}}; fo[f] = id; ids.push(id); }
-    const st = settingsOf(cur);
-    return {...cur, players:ps, status:"playing", order:shuffle(ids), pots:null, pts:null, startedAt:now, game:{round:1, laps:st.laps, cpp:st.cpp, mode:st.mode, n:0, deck:shuffle([...DECK]), pokeno:null, flips:null}};
-  });
-  if(r.committed) MP.db.tx("rooms/CODA", cur => !cur ? null : cur.open?.code === code ? {...cur, open:null} : undefined).catch(() => {});
-}
-// combinazioni fatte da una cartella qualsiasi (per i giocatori del computer)
-function comboOf(names, flips){
-  const keep = cards, got = new Set(); cards = names.map((name, i) => ({name, up: !flips.has(i)}));
-  try{ for(const [id,,test] of RULES) if(test()) got.add(POT_OF[id]); return {got, pokeno:[0,1,2,3,4].some(r => allDown(row(r))), zubbio:cards.every(c => !c.up)}; } finally { cards = keep; }
-}
+const pubStart = () => arbitro("parti", {code: MP.code});
 function pubTick(room){
   const g = gameOf(room), deck = g.deck || [], n = Math.min(g.n || 0, deck.length), rk = pubRank(room), key = `${room.startedAt}:${g.round}:${n}`;
   if(PUB.key !== key){ PUB.key = key; PUB.at = Date.now(); }
   if(rk < 0 || g.pokeno) return;
   const sp = DUEL_FAST ? .12 : 1, el = (Date.now() - PUB.at)/sp;
   // le carte escono da sole: nessuno deve aspettare un mazziere distratto
-  if(n < deck.length && el > (n ? 3600 : 4500) + rk*1800 && Date.now() - PUB.drew > 900*sp){ PUB.drew = Date.now(); drawCard(); }
+  if(n < 52 && el > (n ? 3600 : 4500) + rk*1800 && Date.now() - PUB.drew > 900*sp){ PUB.drew = Date.now(); drawCard(); }
   const drawn = drawnOf(g), set = new Set(drawn), last = drawn[n-1];
+  // le mosse dei giocatori del computer le fa l'arbitro: qui si controlla solo se è ora di chiederglielo
   for(const id of room.order || []){
     const p = room.players?.[id]; if(!p?.bot) continue;
-    const names = FOLDERS[p.folder], fl = new Set(Object.keys(g.flips?.[id] || {}).map(k => +k.slice(1)).filter(i => set.has(names[i]))), upd = {};
-    names.forEach((nm, i) => { if(set.has(nm) && !fl.has(i) && (nm !== last || el > 800 + ((i*37 + n*53 + id.charCodeAt(3)*91) % 17)*100 + rk*2000)) upd["c" + i] = true; });
-    const sig = id + key + Object.keys(upd);
-    if(Object.keys(upd).length && Date.now() - (PUB.sent[sig] || 0) > 3000){ PUB.sent[sig] = Date.now(); MP.db.update(`rooms/${MP.code}/game/flips/${id}`, upd).catch(() => {}); }
-    if(el > rk*2000) botClaim(room, g, id, p, names, fl, n);
+    const fl = g.flips?.[id] || {}, manca = FOLDERS[p.folder].some((nm, i) => set.has(nm) && !fl["c" + i] && (nm !== last || el > 900 + ((i*37 + n*53 + id.charCodeAt(3)*91) % 17)*100 + rk*2000));
+    if(manca && Date.now() - (PUB.bot || 0) > 900){ PUB.bot = Date.now(); arbitro("bot", {code: MP.code}).catch(() => {}); return; }
   }
-}
-function botClaim(room, g, id, p, names, fl, n){
-  if(!fl.size) return;
-  const c = comboOf(names, fl), r = g.round, base = `rooms/${MP.code}`, once = (k, f) => { if(MP.claiming[k]) return; MP.claiming[k] = true; f().catch(() => { delete MP.claiming[k]; }); };
-  if(c.pokeno){ c.got.add("pokeno"); if(g.laps > 1) once(`${id}pk${r}`, () => MP.db.tx(base + "/game/pokeno", cur => cur ? undefined : {pid:id, name:p.name, round:r})); }
-  if(c.zubbio && g.laps === 1) c.got.add("zubbio");
-  for(const k of c.got){
-    const pk = `r${r}_${k}`, cur = room.pots?.[pk]; if(cur && (cur.by?.[id] || cur.at !== n)) continue;
-    once(id + pk + "@" + n, () => MP.db.tx(`${base}/pots/${pk}`, c => { if(!c) return {at:n, by:{[id]:p.name}}; if(c.at === n && !c.by?.[id]){ c.by = {...(c.by || {}), [id]:p.name}; return c; } return undefined; }));
-  }
-  if(c.zubbio && g.laps === 1) once(id + "fine" + r, () => MP.db.tx(base + "/status", v => v === "playing" ? "ended" : undefined));
 }
 setInterval(() => { const room = MP.room; if(!room?.pub || !MP.code) return; if(room.status === "lobby") queueTick(room); else if(room.status === "playing") pubTick(room); }, 250);
 
@@ -3025,7 +2960,7 @@ function mpFlip(i){
   play("flip"); flipFX(el);
   // salvo subito anche nella copia locale, così i controlli vedono la carta girata
   g.flips = g.flips || {}; g.flips[PID] = {...(g.flips[PID] || {}), ["c" + i]: true};
-  MP.db.set(`rooms/${MP.code}/game/flips/${PID}/c${i}`, true);
+  MP.flipP = MP.db.set(`rooms/${MP.code}/game/flips/${PID}/c${i}`, MP.db.now()).catch(() => {});
   updateMyTags(true);
   checkMine(room);
 }
@@ -3038,39 +2973,14 @@ function checkMine(room){
   const zubbio = cards.every(c => !c.up);
   if(pokeno) got.add("pokeno");
   if(zubbio && g.laps === 1) got.add("zubbio");
-  // il POKENO (giri non finali) si segna per primo, così tutti vedono subito la sua schermata
-  if(pokeno && g.laps > 1 && !g.pokeno){
-    MP.db.tx(`rooms/${MP.code}/game/pokeno`, cur => cur ? undefined : {pid: PID, name: ident.name, round: r}).catch(() => {});
+  // se ho qualcosa di nuovo chiedo all'arbitro di guardare le cartelle: è lui che assegna le poste
+  const n = Math.min(g.n || 0, 52), pts = room.pts || {}, miei = cards.filter(c => !c.up).length;
+  const manca = [...got].some(k => { const pk = `r${r}_${k}`; return g.mode === "punti" ? !pts[pk]?.[PID] : !pots[pk] || (pots[pk].at === n && !pots[pk].by?.[PID]); }) || (pokeno && g.laps > 1 && !g.pokeno) || (zubbio && g.laps === 1);
+  if(manca){
+    const sig = `${r}@${n}:${miei}:${[...got].sort()}`, code = MP.code;
+    if(!MP.claiming[sig]){ MP.claiming[sig] = true; Promise.resolve(MP.flipP).then(() => arbitro("combo", {code})).catch(() => setTimeout(() => { delete MP.claiming[sig]; if(MP.room && MP.code === code) checkMine(MP.room); }, 1500)); }
   }
-  // "contemporaneamente" = completata con la stessa carta estratta (prima che ne esca un'altra)
-  const n = Math.min(g.n || 0, (g.deck || []).length);
-  // modalità a punti: ognuno segna le sue combinazioni, senza togliere niente agli altri
-  if(g.mode === "punti"){
-    const pts = room.pts || {};
-    for(const key of got){
-      const pk = `r${r}_${key}`;
-      if(pts[pk]?.[PID] || MP.claiming[pk]) continue;
-      MP.claiming[pk] = true;
-      MP.db.set(`rooms/${MP.code}/pts/${pk}/${PID}`, {name: ident.name, at: n}).catch(() => { delete MP.claiming[pk]; });
-    }
-    got.clear();
-  }
-  for(const key of got){
-    const pk = `r${r}_${key}`, cur = pots[pk];
-    if(cur && (cur.by?.[PID] || cur.at !== n)) continue;
-    const sig = pk + "@" + n;
-    if(MP.claiming[sig]) continue;
-    MP.claiming[sig] = true;
-    MP.db.tx(`rooms/${MP.code}/pots/${pk}`, c => {
-      if(!c) return {at: n, by: {[PID]: ident.name}};
-      if(c.at === n && !(c.by && c.by[PID])){ c.by = {...(c.by || {}), [PID]: ident.name}; return c; }
-      return undefined;
-    }).catch(() => { delete MP.claiming[sig]; });
-  }
-  if(zubbio && g.laps === 1){
-    MP.db.tx(`rooms/${MP.code}/status`, v => v === "playing" ? "ended" : undefined).catch(() => {});
-    return;
-  }
+  if(zubbio && g.laps === 1) return;
   if(pokeno && g.laps === 1 && MP.lastLapWarned !== r){
     MP.lastLapWarned = r;
     $("toast").classList.add("on");
@@ -3112,10 +3022,7 @@ function pokenoPrize(room, L){
 
 function nextRound(r){
   if(!MP.room) return;
-  MP.db.tx(`rooms/${MP.code}/game`, cur => {
-    if(!cur || cur.round !== r || !cur.pokeno) return undefined;
-    return {round: r + 1, laps: Math.max(1, (cur.laps || 1) - 1), cpp: cur.cpp || 1, mode: cur.mode || "fiche", n: 0, deck: shuffle([...DECK]), pokeno: null, flips: null};
-  }).catch(() => {});
+  if(MP.room.game?.round === r) arbitro("giro", {code: MP.code, r}).catch(() => {}).then(() => setTimeout(() => { if(MP.room?.game?.round === r && MP.room.status === "playing") nextRound(r); }, 1500));
 }
 
 // --- zubbini: tutto si ricava dalle puntate e da chi ha preso le poste ---
@@ -3290,7 +3197,7 @@ function renderDrawPanel(room){
   btn.classList.remove("mine");
   if(room.status !== "playing"){ btn.disabled = true; btn.textContent = "Partita finita"; who.textContent = ""; }
   else if(g.pokeno){ btn.disabled = true; btn.textContent = "POKENO!"; who.textContent = "Nuovo giro tra poco…"; }
-  else if(n >= deck.length){ btn.disabled = true; btn.textContent = "Mazzo finito"; who.textContent = "Gira le carte che ti mancano"; }
+  else if(n >= 52){ btn.disabled = true; btn.textContent = "Mazzo finito"; who.textContent = "Gira le carte che ti mancano"; }
   else if(room.pub){ btn.disabled = true; btn.textContent = "Le carte escono da sole"; who.textContent = g.laps === 1 ? "Ultimo giro: chi fa ZUBBIO?" : "Tocca le carte che brillano"; }
   else if(did === PID){ btn.disabled = false; btn.textContent = "Estrai carta"; btn.classList.add("mine"); who.textContent = `Giro ${g.round}: sei tu il mazziere!`; }
   else if(off){ btn.disabled = false; btn.textContent = `Estrai al posto di ${dname}`; who.textContent = `${dname} non è collegato`; }
@@ -3299,15 +3206,10 @@ function renderDrawPanel(room){
 
 async function drawCard(){
   const room = MP.room; if(!room || room.status !== "playing") return;
-  const g = gameOf(room), expect = g.n || 0, r = g.round, total = (g.deck || []).length;
+  const g = gameOf(room);
   if(g.pokeno) return;
   $("drawBtn").disabled = true;
-  try{
-    await MP.db.tx(`rooms/${MP.code}/game/n`, cur => {
-      const now = MP.room?.game;
-      return (cur === expect && cur < total && now && now.round === r && !now.pokeno) ? cur + 1 : undefined;
-    });
-  }catch(e){ renderDrawPanel(MP.room); }
+  try{ const x = await arbitro("carta", {code: MP.code, n: g.n || 0}); if(!x.ok && MP.room) setTimeout(() => MP.room && renderDrawPanel(MP.room), 600); }catch(e){ if(!room.pub) mpToast(esc(e.message)); if(MP.room) renderDrawPanel(MP.room); }
 }
 
 // griglia con tutte le carte uscite nel giro, ordinate per seme
@@ -3365,15 +3267,17 @@ function showEnd(room){
     const rk = MP.code + ":" + room.startedAt;
     if(MP.rk?.key !== rk){
       MP.rk = {key: rk, html: ""};
-      recordGame("mp", wonE ? "win" : "lose", "mp:" + rk).then(h => { if(MP.rk?.key === rk){ MP.rk.html = h; if($("endRk")) $("endRk").innerHTML = h; } });
+      // chi ha vinto lo decide l'arbitro: qui si ritira il premio già scritto
+      const prendi = k => ritira().then(l => { const x = l?.find(y => y.key === "mp:" + rk); if(!x){ if(l && k < 3) setTimeout(() => prendi(k + 1), 1500); return; } if(x.res === "win") dragoWin(); if(MP.rk?.key === rk){ MP.rk.html = rigaPunti(x); if($("endRk")) $("endRk").innerHTML = MP.rk.html; } }).catch(() => { if(k < 3) setTimeout(() => prendi(k + 1), 2500); });
+      if(ACC.u) setTimeout(() => prendi(0), 500);
     }
     $("endWho").innerHTML += `<span class="rkline" id="endRk">${MP.rk.html}</span>`;
-    if(!MP.ended) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt).then(ok => { if(ok && wonE) dragoWin(); });
+    if(!MP.ended && !ACC.u) grant(rwE, (wonE ? "win:" : "play:") + MP.code + ":" + room.startedAt).then(ok => { if(ok && wonE) dragoWin(); });
   }
   if(mineE && room.pub && people < 2 && top.some(r => r.id === PID) && top[0].pts > 0){
     const rw = {coins:50, chests:{comune:1}};
     $("endWho").innerHTML += `<span class="endrw"><b>Hai battuto il computer!</b>${rewardHTML(rw)}<button class="big gold" data-openchests>Apri la cassa</button></span>`;
-    if(!MP.ended) grant(rw, "pc:" + MP.code + ":" + room.startedAt);
+    if(!MP.ended && ACC.u) setTimeout(() => ritira().catch(() => {}), 700); else if(!MP.ended) grant(rw, "pc:" + MP.code + ":" + room.startedAt);
   }
   $("endAgain").textContent = room.pub ? "Un'altra partita" : "Nuova partita";
   $("endWho").innerHTML += `<br><small class="saved">${L.punti ? `I tuoi ${L.won[PID] || 0} punti diventano zubbini nel salvadanaio` : `Hai vinto ${L.won[PID] || 0} ${ZUB(L.won[PID] || 0)}`}: spendili nel negozio!</small>`;
@@ -3405,7 +3309,7 @@ const ACT = {
   home: () => goHome(),
   find: () => { if(readName()) findMatch(); },
   findAgain: () => searchAgain(),
-  solo: () => { play("click"); MP.db.update(`rooms/${MP.code}`, {by: srvNow()}); },
+  solo: () => { play("click"); arbitro("solo", {code: MP.code}).catch(e => mpToast(esc(e.message))); },
   create: () => createRoom().catch(() => mpError("Non riesco a creare la partita, riprova")),
   join: b => joinRoom(b.dataset.code),
   joinCode: () => joinRoom($("codeIn")?.value.trim()),
@@ -3442,7 +3346,7 @@ PHONE.addEventListener("change", () => document.body.classList.remove("drawer"))
 $("goMulti").onclick = () => startMulti(null);
 $("drawBtn").onclick = drawCard;
 $("leave").onclick = () => { play("click"); dialog("Uscire dalla partita?", "Potrai rientrare aprendo di nuovo lo stesso link.", [["Resta"],["Esci", leaveRoom, 1]]); };
-$("endAgain").onclick = () => { play("click"); if(MP.room?.pub){ searchAgain(); return; } MP.db.update(`rooms/${MP.code}`, {status:"lobby", order:null, game:null, pots:null, pts:null}); };
+$("endAgain").onclick = () => { play("click"); if(MP.room?.pub){ searchAgain(); return; } arbitro("ancora", {code: MP.code}).catch(e => mpToast(esc(e.message))); };
 $("allBtn").onclick = openDrawnGrid;
 $("tabBtn").onclick = openTab;
 $("tabMiniBox").onclick = openTab;
@@ -3929,22 +3833,7 @@ $("endShop").onclick = openShop;
 function creditCoins(room, L){
   if(typeof room.startedAt !== "number") return;
   const key = MP.code + ":" + room.startedAt, won = L.won[PID] || 0;
-  if(ACC.u){
-    const sig = key + ":" + won;
-    if(!won || MP.creditSig === sig) return;
-    MP.creditSig = sig;
-    MP.db.tx(`users/${ACC.u}`, cur => {
-      if(!cur) return undefined;
-      const cr = {...(cur.credited || {})}, prev = cr[key] || 0;
-      if(won <= prev) return undefined;
-      cur.coins = (cur.coins || 0) + won - prev;
-      cr[key] = won;
-      const ks = Object.keys(cr); if(ks.length > 40) delete cr[ks[0]];
-      cur.credited = cr;
-      return cur;
-    }).catch(() => { MP.creditSig = null; });
-    return;
-  }
+  if(ACC.u) return;   // con l'account paga l'arbitro a fine partita
   const prev = shop.credited[key] || 0;
   if(won <= prev) return;
   shop.coins += won - prev; shop.credited[key] = won;
@@ -3988,7 +3877,7 @@ async function startSession(u){
   ACC.u = u;
   if(ACC.unwatch) ACC.unwatch(); else db.auth.lost(() => logout());   // codice cambiato da un altro dispositivo: qui si esce
   ACC.unwatch = db.watch(`users/${u}`, onProfile);
-  accMark();
+  accMark(); ritira().catch(() => {});   // premi di partite finite mentre non c'ero
 }
 let goingOut = false;
 async function logout(){
@@ -3997,18 +3886,9 @@ async function logout(){
   try{ await MP.db?.auth.out(); }catch(e){}
   location.reload();
 }
-// il salvadanaio di chi giocava senza account passa nell'account (una volta sola)
-function takeGuestShop(){
-  const g = {coins: shop.coins, owned: shop.owned.slice(), equipped: {...shop.equipped}, chests: {...(shop.chests || {})}};
-  try{ localStorage.setItem("zubbio-shop", JSON.stringify({coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily: shop.daily})); }catch(e){}
-  return g;
-}
-// il server accetta da un dispositivo al massimo 5.000 zubbini e 20 casse, e mai poteri o super leggendari
-const guestOk = id => ALL_ITEMS[id]?.price > 0 && !ALL_ITEMS[id].fam && !["poteri","super"].includes(CAT_OF[id]);
-function newProfile(name){
-  const ch = {}; let left = 20; for(const k of CHEST_ORDER){ const n = Math.min(left, Math.max(0, Math.floor(+shop.chests?.[k] || 0))); if(n) ch[k] = n; left -= n; }
-  return {name, coins: Math.min(5000, Math.max(0, Math.floor(+shop.coins || 0))), owned: Object.fromEntries(shop.owned.filter(guestOk).map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: ch, daily: shop.daily || null, dragoW: 0, created: Date.now()};
-}
+// nel nuovo account passano al massimo 500 zubbini: quello che sta su un telefono si può falsificare
+const GUEST_MAX = 500;
+const newProfile = name => ({name, coins: Math.min(GUEST_MAX, Math.max(0, Math.floor(+shop.coins || 0))), equipped: {...DEF_EQ, avatar: shop.equipped.avatar || null}, created: Date.now()});
 async function createAccount(name, pin){
   name = cleanS(name.trim().replace(/\s+/g, " ").slice(0, 16));
   const u = unameOf(name);
@@ -4017,7 +3897,6 @@ async function createAccount(name, pin){
   const db = await ensureDb();
   await db.auth.signUp(u, pin);
   await db.set(`users/${u}`, newProfile(name));
-  takeGuestShop();
   ident.name = name; saveIdent(); ACC.weak = false;
   await startSession(u);
 }
@@ -4029,16 +3908,8 @@ async function login(name, pin){
   await db.auth.signIn(u, pin);
   let p = await db.get(`users/${u}`);
   // account creato ma rimasto a metà (per esempio è caduta la linea): si completa adesso
-  if(!p){ p = newProfile(cleanS(name.trim().replace(/\s+/g, " ").slice(0, 16))); await db.set(`users/${u}`, p); takeGuestShop(); }
+  if(!p){ p = newProfile(cleanS(name.trim().replace(/\s+/g, " ").slice(0, 16))); await db.set(`users/${u}`, p); }
   ACC.u = u;
-  // gli zubbini e le casse di questo dispositivo si aggiungono all'account; gli oggetti diventano zubbini, come i doppioni
-  const items = shop.owned.filter(guestOk), g = (shop.coins || items.length || sumCh(shop) > 0) ? takeGuestShop() : null;
-  if(g) await db.tx(`users/${u}`, cur => {
-    if(!cur) return null;
-    cur.coins = (cur.coins || 0) + Math.min(5000, g.coins + items.reduce((s, id) => s + dupCoins(ALL_ITEMS[id]), 0));
-    cur.chests = {...(cur.chests || {})}; for(const k of CHEST_ORDER) if(g.chests[k] > 0) cur.chests[k] = (cur.chests[k] || 0) + Math.min(20, g.chests[k]);
-    return cur;
-  }).catch(() => {});
   ident.name = p.name; saveIdent();
   ACC.weak = !!codeBad(pin, u); ACC.old = ACC.weak ? pin : null;
   await startSession(u);
@@ -4075,11 +3946,10 @@ function renderAccSheet(){
   $("accTitle").textContent = chg ? "Cambia codice" : "Il tuo account"; $("accPinL").textContent = chg ? "Codice nuovo" : "Codice segreto";
   $("accPin").autocomplete = accMode === "login" ? "current-password" : "new-password";
   $("accGo").textContent = chg ? "Cambia codice" : accMode === "new" ? "Crea account" : "Accedi";
-  const has = shop.coins || shop.owned.length;
   $("accNote").textContent = chg ? (ACC.weak && isAdmin() ? "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri." : "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.")
-    : accMode === "new" ? `Scegli un nome e un codice di almeno 6 caratteri, numeri o lettere. Segnatelo: con questi ritrovi tutto su telefono, tablet e computer.${has ? ` I ${shop.coins} zubbini e gli oggetti di questo dispositivo passano nel nuovo account.` : ""}`
+    : accMode === "new" ? `Scegli un nome e un codice di almeno 6 caratteri, numeri o lettere. Segnatelo: con questi ritrovi tutto su telefono, tablet e computer.${shop.coins ? ` Passano nel nuovo account anche ${Math.min(GUEST_MAX, shop.coins)} zubbini di questo dispositivo.` : ""}`
     : ACC.back ? "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente."
-    : `Scrivi il nome e il codice del tuo account.${has ? ` I ${shop.coins} zubbini di questo dispositivo si aggiungeranno al tuo account.` : ""}`;
+    : `Scrivi il nome e il codice del tuo account.`;
   $("accErr").textContent = "";
 }
 async function submitAccount(){
@@ -4193,13 +4063,28 @@ function choosePw(id){
   renderPwBox();
 }
 const lostCards = () => D.me.cards.map((c,i) => !D.me.down[i] && D.pos[c] < D.n - 1 ? i : -1).filter(i => i >= 0);
-const mePub = () => ({down: {...D.me.down}, err: D.me.err, ps: D.me.u ? `${D.me.u}|${D.me.a}|${D.me.f}` : null, bl: D.me.bl || null, db: D.me.db || null});
-function pubMe(){ if(D.mode === "online" && D.code) MP.db.update(`rooms/${D.code}/players/${PID}`, mePub()).catch(() => {}); }
+const mePub = () => ({err: D.me.err, ps: D.me.u ? `${D.me.u}|${D.me.a}|${D.me.f}` : null, bl: D.me.bl || null, db: D.me.db || null});
+// ogni mossa parte da sola con l'ora del server; quelle già arrivate non si rimandano
+function pubMe(){
+  if(D.mode !== "online" || !D.code) return;
+  const me = D.room?.players?.[PID] || {}, up = mePub(); D.sent = D.sent || {};
+  for(const i in D.me.down) if(!me.down?.[i] && !(Date.now() - D.sent[i] < 2500)){ up["down/" + i] = MP.db.now(); D.sent[i] = Date.now(); }
+  if(D.me.u && !me.pw && !D.sent.pw){ up.pw = D.me.u; up.pwt = MP.db.now(); D.sent.pw = 1; }
+  MP.db.update(`rooms/${D.code}/players/${PID}`, up).catch(() => { delete D.sent.pw; });
+}
+// le carte della sfida arrivano una alla volta, appena prima che tocchi a loro
+function duelCarte(t){
+  const have = (D.deck || []).length, rk = duelIds(D.room)[0] === PID ? 0 : 450, futuro = D.me.u === "p-futuro" && D.n <= D.me.f && D.futN !== D.n && D.n > 0;
+  if((have < 52 && t > (have - 0)*D.iv - 1150 + rk || futuro) && Date.now() - (D.ask || 0) > 450){
+    D.ask = Date.now(); const n = D.n, t0 = D.t0;
+    arbitro("dcarta", {code: D.code, da: Math.max(0, have)}).then(x => { if(D.t0 === t0 && x.fut){ D.fut = x.fut; D.futN = n; renderPower(); } }).catch(() => {});
+  }
+}
 function usePower(){
   if(!D.on || D.over || D.n < 1 || D.n > 52 || !D.pw || D.me.u) return;
   if(D.pw === "p-occasione" && !lostCards().length){ D.note = D.n; play("unflip"); renderDuel(); return; }
   Object.assign(D.me, {u: D.pw, a: D.pw === "p-futuro" ? 0 : 1, f: D.pw === "p-futuro" ? Math.min(52, D.n + 9) : 0});
-  pubMe(); pwBanner(D.me); renderDuel();
+  D.pwt = duelNow() - D.start; pubMe(); pwBanner(D.me); renderDuel();
 }
 function pwBanner(p){
   const it = ALL_ITEMS[p.u], b = $("duPwB"); if(!it) return;
@@ -4211,7 +4096,7 @@ function renderPower(){
   b.hidden = !it;
   if(it && b.dataset.k !== it.id){ b.dataset.k = it.id; b.innerHTML = pwSvg(it) + "<span>Usa</span>"; b.setAttribute("aria-label", it.name); b.title = it.name; }
   b.className = !D.me.u ? "ready" : D.me.a || see ? "act" : "used"; b.disabled = !!D.me.u;
-  const next = see ? D.deck.slice(D.n, D.n + 3) : [];
+  const next = see ? (D.mode === "online" ? D.fut || [] : D.deck).slice(D.n, D.n + 3) : [];
   if($("duNext").dataset.k !== next.join()){ $("duNext").dataset.k = next.join(); $("duNext").innerHTML = next.length ? `<small>Dopo:</small>${next.map(c => `<i>${cardSVG(c, true)}</i>`).join("")}` : ""; }
   $("duHint").textContent = D.n < 1 || D.n > 52 ? "" : D.note === D.n ? "Non hai ancora perso nessuna carta"
     : D.me.a && D.me.u === "p-occasione" ? "Tocca una carta con la X per recuperarla" : D.me.a && D.me.u === "p-doppio" ? "La prossima combinazione vale doppio!" : D.me.a && D.me.u === "p-scudo" ? "Scudo alzato: il prossimo colpo non conta" : "Ce l'hai? Cercala in fretta!";
@@ -4259,10 +4144,10 @@ function duName(){
 function duelBegin(cfg){
   $("howSheet").classList.remove("on"); $("chatSheet").classList.remove("on"); $("chatPeek").classList.remove("on"); $("duEmo").classList.remove("on");
   D.cpuT.forEach(clearTimeout);
-  Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false, note:0});
+  Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false, note:0, sent:{}, fut:null, futN:-1, ask:0, log:[], pwt:0});
   D.pw = D.mode === "online" && D.room?.nopw ? null : myPw();
   if(DUEL_FAST) D.iv = 400;
-  D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i]));
+  D.deck = D.deck || []; D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i]));
   const tag = p => `${p.look ? avaHTML(p.look.v, p.name, "sm") : ""}<span class="dun">${nameHTML(p.name, p.look)}</span><small>Cartella ${p.folder}</small>`;
   $("duOppName").innerHTML = (D.cpu ? D.cpu.icon + " " : "") + tag(D.opp);
   $("duMyName").innerHTML = tag(D.me);
@@ -4293,6 +4178,7 @@ new ResizeObserver(sizeDuel).observe($("duWrap"));
 function duelTick(){
   if(!D.on) return;
   const t = duelNow() - D.start;
+  if(D.mode === "online" && !D.over) duelCarte(t);
   if(t < 0){
     const s = Math.ceil(-t/1000);
     if(s !== D.cd && s <= 3){ D.cd = s; cdShow(s); play("click"); }
@@ -4310,7 +4196,7 @@ function duelNewCard(){
   const cur = D.n <= 52 ? D.deck[D.n-1] : null, el = $("duCur");
   el.innerHTML = cur ? cardSVG(cur, true) : "";
   el.classList.remove("new"); void el.offsetWidth; if(cur) el.classList.add("new");
-  $("duCount").textContent = cur ? `Carta ${D.n} di 52: ${cardName(cur)}` : "Mazzo finito";
+  $("duCount").textContent = cur ? `Carta ${D.n} di 52: ${cardName(cur)}` : D.n <= 52 ? "Arriva la carta…" : "Mazzo finito";
   if(cur) play("click");
   if(cur && D.mode === "cpu") cpuPlan(D.n, cur);
   renderDuel();
@@ -4332,10 +4218,10 @@ function hpBar(id, hp){
   el.classList.toggle("mid", pct <= .5 && pct > .25); el.classList.toggle("low", pct <= .25);
 }
 function duelTap(i){
-  if(!D.on || D.over || D.n < 1 || D.n > 52 || D.me.down[i]) return;
-  const cur = D.deck[D.n-1], el = D.els[i];
+  if(!D.on || D.over || D.n < 1 || D.n > 52 || D.me.down[i] || !D.deck[D.n-1]) return;
+  const ms = duelNow() - D.start, cur = D.deck[D.n-1], el = D.els[i];
   if(D.me.a && D.me.u === "p-occasione" && lostCards().includes(i)){
-    D.me.a = 0; D.me.down[i] = true; play("flip"); flipFX(el);
+    D.me.a = 0; D.me.down[i] = true; D.log.push([i, ms]); play("flip"); flipFX(el);
     duelScore(D.me); pubMe(); renderDuel(); return;
   }
   if(D.me.cards[i] !== cur){ el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); play("unflip");
@@ -4348,7 +4234,7 @@ function duelTap(i){
     return;
   }
   const idx = D.me.cards.map((c,k) => c === cur && !D.me.down[k] ? k : -1).filter(k => k >= 0);
-  idx.forEach(k => D.me.down[k] = true);
+  idx.forEach(k => { D.me.down[k] = true; D.log.push([k, ms]); });
   play("flip"); flipFX(el);
   // si rimanda tutta la cartella: se una scrittura va persa, la mossa dopo la ripara
   duelScore(D.me); pubMe(); renderDuel();
@@ -4390,8 +4276,9 @@ function flyDmg(txt, from, to, bad){
 }
 function cpuPlan(n, cur){
   const c = D.cpu, idx = D.opp.cards.map((x,k) => x === cur && !D.opp.down[k] ? k : -1).filter(k => k >= 0);
-  if(!idx.length || Math.random() > c.p) return;
-  const delay = (c.min + Math.random() * (c.max - c.min)) * D.iv / SPEEDS[c.speed].iv;
+  const pn = D.piano ? D.piano[n-1] : Math.random() > c.p ? -1 : c.min + Math.random() * (c.max - c.min);   // con l'account le mosse del computer le decide l'arbitro
+  if(!idx.length || pn < 0) return;
+  const delay = pn * D.iv / SPEEDS[c.speed].iv;
   D.cpuT.push(setTimeout(() => {
     if(!D.on || D.over || D.n !== n) return;
     idx.forEach(k => D.opp.down[k] = true);
@@ -4411,28 +4298,31 @@ function duelRewarded(key){
   l.push(key); try{ localStorage.setItem("zubbio-duelrw", JSON.stringify(l.slice(-30))); }catch(e){}
   return false;
 }
-function addCoinsMine(n){
+function addCoinsMine(n){ if(ACC.u) return;
   if(ACC.u && MP.db) MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; cur.coins = (cur.coins || 0) + n; return cur; }).catch(() => {});
   else { shop.coins += n; saveShop(); renderWallets(); }
 }
 const duelRes = () => { const a = hpOf(D.me), b = hpOf(D.opp); return a === b ? "draw" : a > b ? "win" : "lose"; };
-function duelFinish(again){
-  if(!D.on || !D.over) return;
-  clearInterval(D.timer); renderDuel();
-  const a = hpOf(D.me), b = hpOf(D.opp), res = duelRes();
-  if(again && res === D.result) return;
-  D.result = res;
-  const rw = res !== "win" ? null : D.mode === "cpu" ? {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}} : {coins: DUEL_WIN_ONLINE, chests: {epica: 1}};
-  const got = rw && !D.paid && !(D.mode === "online" && duelRewarded(D.code + ":" + D.t0));
-  if(got){ D.paid = true; dragoWin(); grant(rw, D.mode === "online" ? "duel:" + D.code + ":" + D.t0 : null); }
+async function duelFinish(){
+  if(!D.on || !D.over || D.result) return;
+  const t0 = D.t0, start = D.start, online = D.mode === "online"; let res = duelRes(), rw = null, riga = "", avviso = "", hp = [hpOf(D.me), hpOf(D.opp)];
+  const qui = () => D.on && D.start === start && !D.result;
+  if(online){
+    // il risultato lo dà l'arbitro, rifacendo la sfida mossa per mossa
+    let x = null; for(let i = 0; i < 4 && !x; i++){ try{ x = await arbitro("dfine", {code: D.code}); }catch(e){ await new Promise(r => setTimeout(r, 1200)); } if(!qui()) return; }
+    if(x?.aperta){ D.over = false; return; }   // per l'arbitro non è ancora finita: si continua
+    if(x){ res = {quit:"lose", void:"draw"}[x.res] || x.res; const opp = duelIds(D.room).find(i => i !== PID); if(x.hp && typeof x.hp[PID] === "number") hp = [x.hp[PID], x.hp[opp] ?? hp[1]]; const y = (x.r || []).find(z => z.key === "du:" + D.code + ":" + start); if(x.v) takeProfile(x.v); if(y){ riga = rigaPunti(y); if(res === "win") rw = {coins: y.c, chests: y.ch || {}}; } else if(res === "win" && !ACC.u && !duelRewarded(D.code + ":" + t0)){ rw = {coins: DUEL_WIN_ONLINE, chests: {epica: 1}}; grant(rw, "duel:" + D.code + ":" + t0); } }
+    else avviso = "L'arbitro non risponde: il premio, se ti spetta, arriva appena torna la linea.";
+  } else if(ACC.u){
+    if(D.cid){ try{ const x = await arbitro("cfine", {id: D.cid, l: D.log, pw: D.me.u || null, pwt: D.pwt, err: D.me.err, t: Math.round(duelNow() - start)}); if(x.v) takeProfile(x.v); if(x.r?.[0]) rw = {coins: x.r[0].c, chests: x.r[0].ch || {}}; }catch(e){ if(res === "win") avviso = e.message; } }
+    else if(res === "win") avviso = "Giocata senza collegamento: questa volta niente premio.";
+    if(!qui()) return;
+  } else if(res === "win"){ rw = {coins: D.cpu.reward, chests: D.cpu.chest ? {[D.cpu.chest]: 1} : {}}; grant(rw, null); }
+  clearInterval(D.timer); renderDuel(); D.result = res;
+  if(res === "win") dragoWin();
   $("duEnd").className = "duend on " + res;
   $("duEndT").textContent = res === "win" ? "HAI VINTO!" : res === "lose" ? "HAI PERSO" : "PAREGGIO";
-  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, a)}</b> – <b>${Math.max(0, b)}</b> ${esc(D.opp.name)}` + (got ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "");
-  if(D.mode === "online"){
-    const t0 = D.t0;
-    $("duEndP").insertAdjacentHTML("beforeend", `<span class="rkline" id="duRk"></span>`);
-    recordGame("du", res, "du:" + D.code + ":" + t0).then(h => { if(D.t0 === t0 && D.result === res && $("duRk")) $("duRk").innerHTML = h; });
-  }
+  $("duEndP").innerHTML = `${esc(D.me.name)} <b>${Math.max(0, hp[0])}</b> – <b>${Math.max(0, hp[1])}</b> ${esc(D.opp.name)}` + (rw ? `<br>${rewardHTML(rw)}${Object.keys(rw.chests).length ? `<button class="linkbtn" data-openchests>Apri la cassa</button>` : ""}` : "") + (riga ? `<span class="rkline">${riga}</span>` : "") + (avviso ? `<br><small>${esc(avviso)}</small>` : "");
   duelAgainBtn();
   if(res === "win"){ play("zubbio"); bigWin(); burst(innerWidth/2, innerHeight*.4, 90); runFx(); }
   else if(res === "lose") play("pokeno");
@@ -4447,9 +4337,9 @@ function duelAgainBtn(){
 }
 function duelStop(){ D.on = false; clearInterval(D.timer); D.cpuT.forEach(clearTimeout); D.cpuT = []; $("duCd").classList.remove("on"); }
 async function duelQuit(){
-  const left = D.mode === "online" && D.on && !D.result && D.n > 0 ? (D.over ? duelRes() : "quit") : null;
+  const left = D.mode === "online" && D.on && !D.result && D.n > 0;
   duelStop();
-  if(left) await recordGame("du", left, "du:" + D.code + ":" + D.t0);
+  if(left) try{ await arbitro("desce", {code: D.code}); }catch(e){}
   if(D.mode === "online" && D.code){
     const code = D.code;
     if(D.unwatch){ D.unwatch(); D.unwatch = null; }
@@ -4460,10 +4350,11 @@ async function duelQuit(){
   D.mode = null; $("duEnd").className = "duend";
   $("duel").classList.remove("on", "play"); MODE = "menu"; showScreen("home");
 }
-function duelVsCpu(lv){
-  const c = CPUS[lv], fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
-  D.lv = lv;
-  duelBegin({mode:"cpu", cpu:c, iv:SPEEDS[c.speed].iv, deck:shuffle([...DECK]), start:Date.now() + DUEL_CD, t0:null,
+async function duelVsCpu(lv){
+  const c = CPUS[lv]; let x = null; D.lv = lv;
+  if(ACC.u && !DUEL_FAST){ const b = [...document.querySelectorAll("[data-du=cpu],#duAgain")]; b.forEach(e => { e.disabled = true; }); try{ x = await arbitro("cstart", {lv}); }catch(e){ mpToast("Senza collegamento: si gioca lo stesso, ma senza premio"); } b.forEach(e => { e.disabled = false; }); if(!$("duel").classList.contains("on")) return; }
+  const fs = x?.f || shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
+  duelBegin({mode:"cpu", cpu:c, cid:x?.id || null, piano:x?.piano || null, iv:SPEEDS[c.speed].iv, deck:x?.deck || shuffle([...DECK]), start:Date.now() + DUEL_CD, t0:null,
     me:mkP(ACC.user?.name || ident.name || (LANG.cur === "en" ? "You" : "Tu"), lookOf(), fs[0]), opp:mkP(LANG.cur === "en" ? EN[c.name] : c.name, null, fs[1])});
 }
 $("duAgain").onclick = () => { play("click"); if(D.mode === "cpu") duelVsCpu(D.lv); else duelStartOnline(); };
@@ -4533,8 +4424,14 @@ function onDuelRoom(room){
   const me = room.players[PID], oppId = ids.find(id => id !== PID), op = oppId && room.players[oppId];
   if(!me.folder){ duelStop(); $("duel").classList.remove("play"); $("duBox").innerHTML = `<h2>Sfida in corso</h2><p>Questi due stanno già giocando.</p><button class="big ghost" data-du="home">Torna al menu</button>`; return; }
   if(!op){
-    if(D.on && !D.over){ duelStop(); $("duEnd").className = "duend on left"; $("duEndT").textContent = "FINE"; $("duEndP").textContent = "L'avversario ha lasciato la sfida."; duelAgainBtn(); }
+    if(D.on && !D.over){
+      duelStop(); $("duEnd").className = "duend on left"; $("duEndT").textContent = "FINE"; $("duEndP").textContent = "L'avversario ha lasciato la sfida."; duelAgainBtn();
+      arbitro("dfine", {code: D.code}).then(x => { if(x.v) takeProfile(x.v); const y = (x.r || []).find(z => z.k === "du"); if(x.res === "win"){ $("duEndT").textContent = "HAI VINTO!"; $("duEndP").innerHTML = "L'avversario ha lasciato la sfida." + (y ? `<br>${rewardHTML({coins: y.c, chests: y.ch || {}})}<span class="rkline">${rigaPunti(y)}</span>` : ""); dragoWin(); } }).catch(() => {});
+    }
     return;
+  }
+  if(D.mode === "online" && room.t0 === D.t0 && (room.deck || []).length > (D.deck || []).length){
+    const prima = !D.deck[D.n-1]; D.deck = room.deck.slice(); D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i])); if(prima && D.on && D.n >= 1 && D.deck[D.n-1]) duelNewCard();
   }
   if(room.t0 !== D.t0 || D.mode !== "online" || !D.me){
     duelBegin({mode:"online", cpu:null, t0:room.t0, iv:SPEEDS[room.speed ?? 1].iv, deck:room.deck, start:room.t0 + DUEL_CD,
@@ -4557,7 +4454,7 @@ function onDuelRoom(room){
     duelScore(D.opp);
     // sembrava K.O. ma il colpo era stato parato: si continua
     if(D.over && !D.result && hpOf(D.me) > 0 && hpOf(D.opp) > 0 && D.n <= 52) D.over = false;
-    renderDuel(); if(D.result) duelFinish(true);
+    renderDuel();
   }
   // se la mia cartella sul server è rimasta indietro, la rimando
   const mp = mePub();
@@ -4581,10 +4478,7 @@ function renderDuelLobby(room, ids){
 async function duelStartOnline(){
   const ids = duelIds(D.room);
   if(ids.length < 2 || ids[0] !== PID) return;
-  const fs = shuffle(Object.keys(FOLDERS).map(Number)).slice(0, 2);
-  const upd = {status:"playing", deck:shuffle([...DECK]), t0:MP.db.now()};
-  ids.slice(0, 2).forEach((id,k) => { upd[`players/${id}/folder`] = fs[k]; upd[`players/${id}/down`] = null; for(const f of ["err","ps","bl","db"]) upd[`players/${id}/${f}`] = null; });
-  await MP.db.update(`rooms/${D.code}`, upd);
+  try{ await arbitro("dstart", {code: D.code}); }catch(e){ mpToast(esc(e.message)); }
 }
 function shareDuel(){
   const url = duelURL(), out = t => { const m = $("duShareMsg"); if(m) m.textContent = t; };
@@ -4772,8 +4666,8 @@ const CMD = {
   termina: {a:"[codice]", h:"chiude subito la partita: vince chi è in testa; una sfida torna alla stanza d'attesa", async f(a){
     if(!a && D.on && D.mode !== "online"){ closeConsole(); duelQuit(); return; }
     const {code, room} = await conRoom(a); if(room.status !== "playing") conErr(`La partita ${code} non è in corso.`);
-    await MP.db.update(`rooms/${code}`, room.kind === "duel" ? {status:"lobby", t0:null} : {status:"ended"}); conSay(room.kind === "duel" ? `Sfida ${code} interrotta.` : `Partita ${code} terminata.`); }},
-  estrai: {a:"[quante]", h:"fa uscire una o più carte nella partita in cui sei", async f(a){ const {code, room} = await conRoom(""); if(room.kind === "duel" || room.status !== "playing") conErr("Funziona solo in una partita in corso."); const n = Math.min(52, Math.max(1, Math.floor(+a || 1))), r = await MP.db.tx(`rooms/${code}/game`, g => { if(!g) return null; if(g.pokeno) return undefined; return {...g, n: Math.min((g.deck || []).length, (g.n || 0) + n)}; }); if(!r.committed) conErr("Adesso non si può: aspetta il nuovo giro."); conSay(`Carte uscite: ${r.value.n} su ${r.value.deck.length}.`); }},
+    await arbitro("termina", {code}); conSay(room.kind === "duel" ? `Sfida ${code} interrotta.` : `Partita ${code} terminata.`); }},
+  estrai: {a:"[quante]", h:"fa uscire una o più carte nella partita in cui sei", async f(a){ const {code, room} = await conRoom(""); if(room.kind === "duel" || room.status !== "playing") conErr("Funziona solo in una partita in corso."); const n = Math.min(52, Math.max(1, Math.floor(+a || 1))), r = await arbitro("estrai", {code, q: n}); conSay(`Carte uscite: ${r.n} su 52.`); }},
   caccia: {a:"<nome>", h:"toglie un giocatore dalla stanza in cui sei", async f(a){ const du = D.mode === "online" && $("duel").classList.contains("on"), room = du ? D.room : MP.room; if(!room) conErr("Non sei in una stanza."); const q = unameOf(a), x = Object.entries(room.players || {}).find(([id, p]) => p && id !== PID && unameOf(p.name) === q); if(!q || !x) conErr("In questa stanza ci sono: " + Object.values(room.players || {}).map(p => p?.name).filter(Boolean).join(", ")); await kickPlayer(x[0], du ? "duel" : "mp"); conSay(`${x[1].name} è fuori dalla stanza.`); }},
   segnalazioni: {h:"apre le segnalazioni ricevute", f(){ closeConsole(); $("goInbox").click(); }},
   debug: {h:"apre i dati tecnici", f(){ closeConsole(); openDebug(); }},
@@ -4991,34 +4885,6 @@ function handleFriendLink(){
 /* ============ CLASSIFICHE ============ */
 // Contano solo le partite online. In users/<io>/stats ci sono punti e vittorie di fila (s = in corso, b = record);
 // in lb/<io> ognuno pubblica la sua riga, così la classifica non tocca mai i dati degli account.
-const RK_PTS = {mp: {win:50, lose:10}, du: {win:25, draw:5, lose:5, quit:0}};
-function applyGame(cur, kind, res, key){
-  const st = cur || {}, done = {...(st.done || {})}, last = st.last;
-  let g = {p:0, w:0, s:0, b:0, ...(st[kind] || {})}, pts = st.pts || 0;
-  if(done[key]){
-    // già contata; nel duello però una mossa arrivata in ritardo può cambiare il risultato: si annulla e si rifà
-    if(!last || last.key !== key || last.res === res) return undefined;
-    g = {...last.g}; pts -= RK_PTS[kind][last.res];
-  }
-  const before = {...g};
-  g.p++;
-  if(res === "win"){ g.w++; g.s++; g.b = Math.max(g.b, g.s); }
-  else if(res !== "draw") g.s = 0;
-  done[key] = Date.now();
-  const ks = Object.keys(done).sort((a,b) => done[a] - done[b]);
-  while(ks.length > 40) delete done[ks.shift()];
-  return {...st, [kind]: g, pts: pts + RK_PTS[kind][res], done, last: {key, res, g: before}};
-}
-// segna la partita e restituisce la scritta per la schermata finale
-async function recordGame(kind, res, key){
-  if(!ACC.u || !MP.db) return "";
-  try{
-    const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; const st = applyGame(cur.stats, kind, res, key); if(!st) return undefined; cur.stats = st; return cur; });
-    if(!r.committed || !r.value?.stats) return "";
-    const s = r.value.stats[kind].s, p = RK_PTS[kind][res];
-    return `<span>+${p} punti in classifica</span>` + (res === "win" && s > 1 ? `<span class="st">${s} vittorie di fila!</span>` : "");
-  }catch(e){ return ""; }
-}
 // la riga deve essere uguale all'account sul server: si manda quando il profilo si è fermato, e se arriva troppo presto si riprova
 function pushRank(p){ RK.p = p; clearTimeout(RK.t); RK.t = setTimeout(sendRank, 700); }
 function sendRank(){
@@ -5101,7 +4967,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20b";
+const BUILD = "2026-12-20c";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5188,17 +5054,12 @@ function takeProfile(v){
   if(v.owned) shop.owned = Array.isArray(v.owned) ? v.owned : Object.keys(v.owned);
   renderWallets();
 }
-async function grant(rw, key){
-  if(ACC.u && MP.db){
-    try{
-      const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return applyReward(cur, rw, key) ? cur : undefined; });
-      if(r.committed && r.value){ takeProfile(r.value); return true; }
-    }catch(e){}
-    return false;
-  }
+// solo per chi gioca senza account: i suoi zubbini restano su questo dispositivo
+function grant(rw, key){
+  if(ACC.u) return Promise.resolve(false);
   const ok = applyReward(shop, rw, key);
   if(ok){ saveShop(); renderWallets(); }
-  return ok;
+  return Promise.resolve(ok);
 }
 function rewardHTML(rw){
   const parts = [];
@@ -5236,8 +5097,8 @@ async function claimDaily(){
   };
   $("dailyGo").disabled = true;
   let ok = false;
-  if(ACC.u && MP.db){
-    try{ const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return apply(cur) ? cur : undefined; }); if(r.committed && r.value){ takeProfile(r.value); ok = true; } }catch(e){}
+  if(ACC.u){
+    try{ const r = await arbitro("giorno"); takeProfile(r.v); ok = true; }catch(e){ mpToast(esc(e.message)); }
   } else { ok = apply(shop); if(ok){ saveShop(); renderWallets(); } }
   if(!ok){ renderDaily(); return; }
   renderDaily(day);
@@ -5288,8 +5149,8 @@ const CO = {busy:false, type:null, pick:null};
 async function openChest(type){
   if(CO.busy || !((shop.chests || {})[type] > 0)) return;
   CO.busy = true;
-  const owned = new Set(shop.owned), pick = rollChest(type, owned), it = pick.id && ALL_ITEMS[pick.id];
-  const dup = !!(it && owned.has(it.id));
+  const owned = new Set(shop.owned); let pick, it, dup;
+  if(!ACC.u){ pick = rollChest(type, owned); it = pick.id && ALL_ITEMS[pick.id]; dup = !!(it && owned.has(it.id)); }
   const apply = cur => {
     if(!((cur.chests || {})[type] > 0)) return false;
     cur.chests = {...cur.chests, [type]: cur.chests[type] - 1};
@@ -5302,8 +5163,8 @@ async function openChest(type){
     return true;
   };
   let ok = false;
-  if(ACC.u && MP.db){
-    try{ const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; return apply(cur) ? cur : undefined; }); if(r.committed && r.value){ takeProfile(r.value); ok = true; } }catch(e){}
+  if(ACC.u){   // cosa c'è nella cassa lo sorteggia l'arbitro
+    try{ const r = await arbitro("cassa", {tipo: type}); pick = r.pick; it = pick.id && ALL_ITEMS[pick.id]; dup = r.dup; takeProfile(r.v); ok = true; }catch(e){}
   } else { ok = apply(shop); if(ok){ saveShop(); renderWallets(); } }
   if(!ok){ CO.busy = false; dialog("Non riuscito", "Non riesco ad aprire la cassa: riprova tra poco.", [["Ok", null, 1]]); return; }
   CO.type = type; CO.pick = pick; CO.dup = dup;
@@ -5444,7 +5305,8 @@ const EN = {
   "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri.":"You're an admin: your account needs a stronger code, with at least 6 characters.",
   "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.":"At least 6 characters, numbers or letters. Your other devices will have to log in again with the new code.",
   "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
-  "Hai raggiunto il massimo di zubbini per oggi: domani si ricomincia!":"You reached today's limit of zubbini: come back tomorrow!",
+  "L'arbitro non risponde: riprova":"The referee isn't answering: try again", "Arriva la carta…":"The card is coming…", "Senza collegamento: si gioca lo stesso, ma senza premio":"No connection: you can still play, but without a prize",
+  "Giocata senza collegamento: questa volta niente premio.":"Played without a connection: no prize this time.", "L'arbitro non risponde: il premio, se ti spetta, arriva appena torna la linea.":"The referee isn't answering: if you won a prize, it arrives once you're back online.",
   "Codice cambiato: ora il tuo account è più sicuro!":"Code changed: your account is safer now!", "Nome o codice sbagliato":"Wrong name or code", "Scrivi il tuo codice":"Type your code",
   "Troppi tentativi sbagliati: aspetta qualche minuto":"Too many wrong attempts: wait a few minutes", "Questo codice è troppo facile da indovinare: scegline un altro":"This code is too easy to guess: choose another one",
   "Il codice nuovo è uguale a quello vecchio":"The new code is the same as the old one", "Qualcosa non ha funzionato, riprova.":"Something went wrong, try again.", "Questa richiesta non vale più":"This request is no longer valid",
@@ -5815,7 +5677,7 @@ function midaPour(el, done){
 }
 function midaCombo(els){
   if(!supOn("s-mida") || SUP.try || !inGame()) return;
-  const du = $("duel").classList.contains("play"), m = {}, hit = [], gk = String(du ? (D.deck || []).slice(0, 12) : MP.startedAt); if(MIDA.gk !== gk){ MIDA.gk = gk; MIDA.q = 0; }
+  const du = $("duel").classList.contains("play"), m = {}, hit = [], gk = String(du ? D.start : MP.startedAt); if(MIDA.gk !== gk){ MIDA.gk = gk; MIDA.q = 0; }
   for(const e of shuffle([...els])){ if(hit.length || MIDA.q >= 3) break; const i = du ? D.els.indexOf(e) : cardEls.indexOf(e), n = i < 0 ? null : du ? D.me.cards[i] : cards[i].name; if(n && !MIDA.map[n] && !m[n]){ m[n] = Date.now(); hit.push([e, n, i]); } }
   const k = hit.length; if(!k) return; MIDA.q += k; midaSave(m); MIDA.sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || "");
   hit.forEach(([e, n, i], j) => setTimeout(() => midaPour(e, () => { midaMark(e, n); const f = e.querySelector(".front"); if(f) f.innerHTML = cardSVG(n, du ? D.small : bigCards); }), 250 + j*110));
