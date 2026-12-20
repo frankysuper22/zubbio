@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SoeyeYj1RH8KNetlqfCw6JLIUaNRjruWGid2HWFYYsk=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ZmU3aj96eKOJ54oOxEPEOxX9MsyRs00gJ39te1HoBx0=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -670,7 +670,7 @@ body.sola #mpSide [data-chat],body.sola #mpEnd [data-chat]{display:none}
 .hlist li{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:6px 10px;border-radius:10px;background:#0003;text-align:left}
 .hlist b{color:#ffe066}
 .hpw{display:flex;gap:12px}
-.hpw svg{width:54px;height:54px}
+.hpw svg{width:54px;height:54px}.hpw img{width:110px;height:110px}
 .hdots{display:flex;justify-content:center;gap:7px}
 .hdots i{width:9px;height:9px;border-radius:50%;background:#ffffff33}
 .hdots i.on{background:var(--gold)}
@@ -685,7 +685,9 @@ body.sola #mpSide [data-chat],body.sola #mpEnd [data-chat]{display:none}
 .fbitem .mini{justify-self:end}
 /* ---------- gioco automatico ---------- */
 .autobtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 12px;border-radius:12px;background:#0005;border:1px solid #7fe0ff66;color:#cfe9dc;font-weight:900;font-size:14px}
-body.hasauto.mp .autobtn{display:flex}
+body.hasauto.mp:not(.occhio) .autobtn{display:flex}
+.jolbtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:2px 12px;border-radius:14px;background:linear-gradient(#8b4fe0,#4a1a96);border:2px solid #ffd75a;color:#fff;font-weight:900;font-size:16px;grid-column:1/-1}.jolbtn img{width:34px;height:34px}body.jolly.mp .jolbtn{display:flex}.jolbtn:disabled{filter:grayscale(.8);opacity:.55}.jolbtn.on{background:linear-gradient(#ffe27a,#e29a12);color:#4a2600}body.sceglie #board .card:not(.down){outline:3px solid #ffd75a;outline-offset:-1px}
+.opzs{display:grid;gap:10px}.opz{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:8px 12px;border-radius:18px;background:#0005;border:2px solid #fff3;color:#fff;text-align:left}.opz[aria-checked=true]{border-color:var(--gold)}.opz>img{width:50px;height:50px;flex:none;object-fit:contain}.opz>span:nth-child(2){flex:1;display:grid;gap:3px}.opz b{font-size:19px}.opz small{font-size:15px;line-height:1.25;font-weight:700;color:#cfe9dc}.opz .tog{flex:none;display:block}.opz:disabled{opacity:1}.opz:disabled .tog{opacity:.6}
 .autobtn .ai{width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='7' width='14' height='12' rx='3' fill='%237fe0ff'/%3E%3Ccircle cx='9.5' cy='12' r='1.8' fill='%230b4a66'/%3E%3Ccircle cx='14.5' cy='12' r='1.8' fill='%230b4a66'/%3E%3Cpath d='M12 7V4' stroke='%230b4a66' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='3.2' r='1.5' fill='%23ff5e5b'/%3E%3C/svg%3E")}
 .autobtn.on{background:linear-gradient(#1fae3b,#0d6b22);border-color:#7dff8a;color:#fff;box-shadow:0 0 16px #7dff8a88;animation:autopulse 1.6s ease-in-out infinite}
 .autobtn.on .ai{animation:autobob .8s ease-in-out infinite alternate}
@@ -1187,7 +1189,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
   .draw{grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;gap:3px 10px}
   .drawn{width:64px;grid-row:1/4}.dinfo{display:contents}.dinfo small,.dinfo b{grid-column:2;font-size:14px;line-height:1.15}.dinfo b{font-size:16px}
   #drawBtn{grid-column:2/-1;grid-row:3;min-height:50px;font-size:22px}
-  .autobtn{grid-column:3;grid-row:1/3;width:48px;min-height:44px;padding:0}#autoTxt{display:none}.autobtn .ai{width:30px;height:30px}
+  .autobtn{grid-column:3;grid-row:1/3;width:48px;min-height:44px;padding:0}#autoTxt{display:none}.jolbtn{min-height:44px}.autobtn .ai{width:30px;height:30px}
   .draw .links{grid-column:1/-1;margin-top:5px}
   .links{flex-wrap:nowrap;gap:6px;grid-column:1/-1}.links .linkbtn{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px}body:not(.mp) .links #scoreBtn{display:none}
   #roomPill b{font-size:28px}#roomPill{padding:6px 14px}#roomPill span{font-size:15px}
@@ -1479,7 +1481,7 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
           <small id="drawCount">Nessuna carta estratta</small>
           <b id="dealerName"></b>
           <button class="big gold" id="drawBtn" disabled>Estrai carta</button>
-          <button class="autobtn" id="autoBtn" aria-pressed="false"><span class="ai"></span><span id="autoTxt">Automatico: spento</span></button>
+          <button class="jolbtn" id="jolBtn" aria-pressed="false"><img src="art/i-x-jolly.webp" alt=""><span id="jolTxt">Usa il Jolly</span></button><button class="autobtn" id="autoBtn" aria-pressed="false"><span class="ai"></span><span id="autoTxt">Automatico: spento</span></button>
           <div class="links"><button class="linkbtn" id="allBtn">Carte uscite</button><button class="linkbtn" id="tabBtn">Tabellone <span id="tabBtnZ"></span></button><button class="linkbtn" id="scoreBtn">Classifica</button><button class="linkbtn chatl" data-chat>Chat<b class="hcount" data-chatn></b></button></div>
         </div>
       </div>
@@ -2708,7 +2710,7 @@ function onRoom(room){
 }
 
 // --- stanza d'attesa ---
-const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp: Math.min(10, Math.max(1, +(room.settings?.cpp) || 1)), locked: !!room.settings?.locked, mode: room.settings?.mode === "punti" ? "punti" : "fiche"});
+const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp: Math.min(10, Math.max(1, +(room.settings?.cpp) || 1)), locked: !!room.settings?.locked, mode: room.settings?.mode === "punti" ? "punti" : "fiche", jolly: !!room.settings?.jolly, occhio: !!room.settings?.occhio});
 // modalità "A punti": ogni combinazione vale punti in base a quanto è difficile, e li prende chiunque la faccia
 const PUNTI = {centro:1, coppia:2, tris:3, doppia:4, poker:4, angoli:4, pokeno:4, colore:5, scala:5, full:6, diagonali:6, reale:8, zubbio:15};
 const isPunti = room => (room.game?.mode || room.settings?.mode) === "punti";
@@ -2737,7 +2739,10 @@ function renderLobby(room){
       <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono gli zubbini delle poste</small></button>
       <button data-act="modePunti" class="${punti ? "on" : ""}" ${!isHost || st.locked ? "disabled" : ""}><b>A punti</b><small>Ogni combinazione vale punti, a chiunque la faccia</small></button>
     </div><button class="friendbtn howbtn" data-how="${punti ? "punti" : "mp"}">Come si gioca</button>`;
-  const lapsBox = modeBox + stepper("Giri", st.laps, "laps", 1) +
+  // due varianti della Classica, una, l'altra o tutte e due
+  const opz = (k, t, d) => `<button class="opz" role="switch" aria-checked="${st[k]}" data-act="opz" data-k="${k}" ${!isHost || st.locked ? "disabled" : ""}><img src="art/i-x-${k}.webp" alt=""><span><b>${t}</b><small>${d}</small></span><span class="tog ${st[k] ? "on" : ""}"><i></i></span></button>`;
+  const opzBox = punti ? "" : `<div class="opzs">${opz("jolly", "Jolly", "A ogni giro ognuno può girare una carta non ancora uscita")}${opz("occhio", "Occhio aperto", "Le carte non brillano: trovale da solo")}</div>`;
+  const lapsBox = modeBox + opzBox + stepper("Giri", st.laps, "laps", 1) +
     (punti
       ? `<p class="note">Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:</p>${puntiTable()}`
       : stepper("Zubbini su ogni posta, a testa", st.cpp, "cpp", 1) + `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} ${ZUB(st.cpp * 13)}: ${st.cpp} su ciascuna delle 13 poste.</p>`) +
@@ -2805,6 +2810,10 @@ function toggleLapsLock(){
   const st = settingsOf(MP.room);
   play("lock");
   MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode: st.mode, locked: !st.locked});
+}
+function setOpz(k){
+  const st = settingsOf(MP.room); if(st.locked || !["jolly","occhio"].includes(k)) return; play("click");
+  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, [k]: !st[k], locked: false});
 }
 function setMode(mode){
   const st = settingsOf(MP.room);
@@ -2901,6 +2910,7 @@ function enterGameUI(room){
 function exitGameUI(){
   if(AUTO.on){ AUTO.on = false; $("autoBtn").classList.remove("on"); $("autoTxt").textContent = "Automatico: spento"; }
   if(MODE === "mp"){ document.body.classList.remove("mp"); requestAnimationFrame(sizeBoard); }
+  document.body.classList.remove("jolly", "occhio", "sceglie"); JOL.on = false;
   MODE = "lobby"; zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); MP.startedAt = null;
 }
 
@@ -2920,10 +2930,11 @@ function renderGame(room){
   cards.forEach((c,i) => c.up = !flips.has(i));
   syncCards();
   // le carte già uscite che ho in cartella brillano finché non le tocco
-  cardEls.forEach((el,i) => el.classList.toggle("glow", room.status === "playing" && !g.pokeno && cards[i].up && drawn.has(cards[i].name)));
+  cardEls.forEach((el,i) => el.classList.toggle("glow", room.status === "playing" && !g.pokeno && !g.occhio && cards[i].up && drawn.has(cards[i].name)));
+  jolSync(room, g, newRound);
   if(n !== MP.lastN){
     const fresh = MP.lastN >= 0 && n > MP.lastN;
-    if(fresh) play(cards.some(c => c.name === deck[n-1]) ? "lock" : "click");
+    if(fresh) play(!g.occhio && cards.some(c => c.name === deck[n-1]) ? "lock" : "click");
     renderDrawn(deck[n-1], fresh);
     MP.lastN = n;
     if($("drawnSheet").classList.contains("on")) renderDrawnGrid();
@@ -2949,14 +2960,38 @@ function updateMyTags(animate){
   done = mineDone; renderTags(MP.primed && animate ? fresh : []);
 }
 
+// --- Jolly: una volta per giro si gira una carta non ancora uscita; decide l'arbitro ---
+const JOL = {on:false, stop:0, sig:"", busy:false};
+function jolSync(room, g, nuovo){
+  const b = document.body.classList, gioca = room.status === "playing"; b.toggle("jolly", !!g.jolly && gioca); b.toggle("occhio", !!g.occhio && gioca);
+  if(nuovo){ JOL.stop = 0; jolOn(false); if(gioca && g.round === 1 && !g.n && (g.jolly || g.occhio)) mpToast([g.jolly && "<b>Jolly</b>: uno a testa per ogni giro", g.occhio && "<b>Occhio aperto</b>: le carte non brillano"].filter(Boolean).join("<br>")); }
+  // chi l'ha usato lo vedono tutti, una volta sola
+  const jo = Object.keys(g.jo || {}), sig = room.startedAt + ":" + g.round + ":", prima = JOL.sig.startsWith(sig) ? JOL.sig.slice(sig.length).split(",") : null;
+  if(prima) for(const id of jo) if(!prima.includes(id) && id !== PID){ mpToast(`<b>${esc(room.players?.[id]?.name || "?")}</b> usa il Jolly!`); play("point", 1); }
+  JOL.sig = sig + jo.join();
+  if(!g.jolly) return; const usato = g.jo?.[PID] !== undefined, presto = (g.n || 0) < 5; if((usato || g.pokeno) && JOL.on) jolOn(false);
+  $("jolBtn").disabled = usato || presto || !!g.pokeno || JOL.busy; $("jolTxt").textContent = usato ? "Jolly usato" : presto ? "Jolly: dalla 5ª carta" : JOL.on ? "Tocca la carta da girare" : "Usa il Jolly";
+}
+function jolOn(x){ JOL.on = x; $("jolBtn").classList.toggle("on", x); $("jolBtn").setAttribute("aria-pressed", x); document.body.classList.toggle("sceglie", x); if(x) document.body.classList.remove("drawer"); }
+$("jolBtn").onclick = () => { if(!MP.room) return; play("click"); jolOn(!JOL.on); jolSync(MP.room, gameOf(MP.room)); };
+function jolUsa(i){
+  const c = cards[i], code = MP.code; dialog("Usare il Jolly?", `Giri ${cardName(c.name)} anche se non è uscita. In questo giro non ne avrai un altro.`, [["Aspetta"], ["Usa il Jolly", async () => {
+    JOL.busy = true; jolOn(false); if(MP.room) jolSync(MP.room, gameOf(MP.room));
+    try{ await MP.flipP; await arbitro("jolly", {code, i}); play("zubbio"); const m = cardEls[i] && midOf(cardEls[i]); if(m?.w) burst(m.x, m.y, 40); }catch(e){ play("unflip"); mpToast(esc(e.message)); }
+    JOL.busy = false; if(MP.room) jolSync(MP.room, gameOf(MP.room));
+  }, 1]]);
+}
 function mpFlip(i){
   const room = MP.room; if(!room || room.status !== "playing") return;
   const g = gameOf(room); if(g.pokeno) return;
   const c = cards[i], el = cardEls[i];
   if(!c.up) return;
+  if(JOL.stop > Date.now()){ mpToast(`Hai sbagliato carta: aspetta ancora ${Math.ceil((JOL.stop - Date.now())/1000)} secondi`); return; }
   if(!drawnOf(g).includes(c.name)){
+    if(JOL.on){ jolUsa(i); return; }
     el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope");
-    play("unflip"); mpToast("Questa carta non è ancora uscita");
+    play("unflip");
+    if(g.occhio){ JOL.stop = Date.now() + 3000; mpToast("Non è ancora uscita: per 3 secondi non puoi toccare"); } else mpToast("Questa carta non è ancora uscita");
     return;
   }
   c.up = false;
@@ -3229,7 +3264,7 @@ function renderDrawnGrid(){
   const cell = (s,r) => {
     const nm = `card_${s}_${r}`, rr = r === "A" ? "A" : r.replace(/^0/, ""), col = isRed(s) ? RED : BLK;
     return set.has(nm)
-      ? `<div class="dc on${nm === last ? " last" : ""}${mine.has(nm) ? " mine" : ""}" style="color:${col}" title="${cardName(nm)}"><b>${rr}</b><svg viewBox="0 0 100 100"><use href="#s-${s}" fill="${col}"/></svg></div>`
+      ? `<div class="dc on${nm === last ? " last" : ""}${mine.has(nm) && !g.occhio ? " mine" : ""}" style="color:${col}" title="${cardName(nm)}"><b>${rr}</b><svg viewBox="0 0 100 100"><use href="#s-${s}" fill="${col}"/></svg></div>`
       : `<div class="dc" title="${cardName(nm)}: non ancora uscita"><b>${rr}</b></div>`;
   };
   $("dgrid").innerHTML = innerWidth < 600
@@ -3327,6 +3362,7 @@ const ACT = {
   cppDown: () => changeCpp(-1),
   modeFiche: () => setMode("fiche"),
   modePunti: () => setMode("punti"),
+  opz: b => setOpz(b.dataset.k),
   share: () => shareLink(),
   shop: () => openShop(),
   account: () => openAccount("login"),
@@ -4999,7 +5035,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20h";
+const BUILD = "2026-12-20i";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5045,7 +5081,7 @@ $("autoBtn").onclick = () => {
   if(AUTO.on) mpToast("Gioco automatico acceso: le carte si girano da sole e gli zubbini arrivano lo stesso");
 };
 setInterval(() => {
-  if(!AUTO.on || MODE !== "mp") return;
+  if(!AUTO.on || MODE !== "mp" || document.body.classList.contains("occhio")) return;
   cardEls.forEach((el,i) => {
     if(!el.classList.contains("glow") || AUTO.pending.has(i)) return;
     AUTO.pending.add(i);
@@ -5345,6 +5381,9 @@ const EN = {
   "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
   "Tu contro quattro avversari: le carte escono da sole.":"You against four opponents: the cards come out by themselves.", "La tua cartella":"Your board", "A caso":"Random", "1 giro":"1 round", "2 giri":"2 rounds", "3 giri":"3 rounds", "veloce":"short", "media":"medium", "lunga":"long", "Gioca contro il computer":"Play against the computer",
   "oppure siete attorno a un tavolo":"or you are around a table", "Qualcuno estrae le carte da un mazzo vero e tu le giri qui.":"Someone draws cards from a real deck and you flip them here.", "Preparo il tavolo…":"Setting the table…", "Non riesco a preparare la partita: riprova":"I can't set up the game: try again",
+  "Jolly":"Joker", "Occhio aperto":"Eyes open", "A ogni giro ognuno può girare una carta non ancora uscita":"Each round everyone can flip one card that hasn't come out yet", "Le carte non brillano: trovale da solo":"Cards don't glow: find them yourself",
+  "Usa il Jolly":"Use the Joker", "Jolly usato":"Joker used", "Jolly: dalla 5ª carta":"Joker: from the 5th card", "Tocca la carta da girare":"Tap the card to flip", "Usare il Jolly?":"Use the Joker?", "Aspetta":"Wait", "usa il Jolly!":"uses the Joker!", ": uno a testa per ogni giro":": one each per round", ": le carte non brillano":": cards don't glow",
+  "Non è ancora uscita: per 3 secondi non puoi toccare":"Not out yet: you can't tap for 3 seconds", "Hai già usato il Jolly in questo giro":"You already used the Joker this round", "L'ultima carta dello ZUBBIO va girata senza Jolly":"The last card of the ZUBBIO must be flipped without the Joker",
   "Potere sbloccato:":"Power unlocked:",
   "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
   "Finisci la tua prima partita, insieme o contro il computer: appena torni al menu ti aspettano 100 zubbini!":"Finish your first game, with others or against the computer: 100 zubbini will be waiting back in the menu!",
@@ -5455,6 +5494,7 @@ const EN_RX = [
   [/^Mazziere: (.+)$/, (m,w) => `Dealer: ${w}`],
   [/^Carte uscite nel giro (\d+): (\d+) su 52$/, (m,g,n) => `Cards drawn in round ${g}: ${n} of 52`],
   [/^Le carte tornano scoperte e i giri scendono a (\d+)\.$/, (m,n) => `The cards turn face up again and the rounds go down to ${n}.`],
+  [/^Giri (.+) anche se non è uscita\. In questo giro non ne avrai un altro\.$/, (m,c) => `You flip ${EN[c] || c} even though it hasn't come out. You won't get another one this round.`], [/^Hai sbagliato carta: aspetta ancora (\d+) secondi$/, (m,n) => `Wrong card: wait ${n} more seconds`],
   [/^(\d+) su (\d+) sfide vinte$/, (m,x,y) => `${x} of ${y} duels won`], [/^(\d+)\/(\d+) vinte$/, (m,x,y) => `${x}/${y} won`], [/^Ancora (\d+) vittori[ae] per sbloccare: (.+)$/, (m,n,p) => `${n} more win${n === "1" ? "" : "s"} to unlock: ${EN[p] || p}`],
   [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
   [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
@@ -6029,6 +6069,7 @@ function renderHow(){
 HOW.sola = {t:["Contro il computer","Vs computer"], s:[
   {t:["Tu contro quattro","You against four"], h:() => hbd([12], [1,3,5]), p:["Le carte escono da sole, una ogni pochi secondi. Se una carta che hai esce, brilla: toccala per girarla. Non serve correre, ma chi completa per primo una combinazione prende la posta.","Cards come out by themselves, one every few seconds. If a card you have comes out, it glows: tap it to flip it. No need to rush, but the first to complete a combination takes the pot."]},
   HOW_ROWS, HOW_COLS, HOW.mp.s[4], HOW_END]};
+HOW.mp.s.push({t:["Jolly e Occhio aperto","Joker and Eyes open"], h:() => `<div class="hpw"><img src="art/i-x-jolly.webp" alt=""><img src="art/i-x-occhio.webp" alt=""></div>`, p:["Chi crea la partita può accendere due varianti. Con il Jolly, una volta per giro, giri una tua carta anche se non è uscita: dalla 5ª carta in poi, ma non per l'ultima dello ZUBBIO. Con Occhio aperto le carte non brillano: devi accorgerti da solo che sono uscite, e se ne tocchi una sbagliata aspetti 3 secondi.","Whoever creates the game can turn on two variants. With the Joker, once per round, you flip one of your cards even if it hasn't come out: from the 5th card on, but not for the last card of the ZUBBIO. With Eyes open the cards don't glow: you have to notice them yourself, and if you tap a wrong one you wait 3 seconds."]});
 function openHow(k, all = false){
   HW.all = all; HW.k = k; HW.i = 0; lsSet("zubbio-how-" + k, 1); renderHow();
   $("howSheet").classList.add("on"); $("howSlide").scrollTop = 0;
