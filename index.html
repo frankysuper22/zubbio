@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tWgwV2XyK5z2UAQNgQ8M+DkJDd3QJA3EeTkGMCSkQRM=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-UG2ECZnvD/X+XVHBZrlVyoFo/kJE0bVOLj6Q7lst9L8=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -687,7 +687,16 @@ body.sola #mpSide [data-chat],body.sola #mpEnd [data-chat]{display:none}
 .autobtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 12px;border-radius:12px;background:#0005;border:1px solid #7fe0ff66;color:#cfe9dc;font-weight:900;font-size:14px}
 body.hasauto.mp:not(.occhio) .autobtn{display:flex}
 .jolbtn{display:none;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:2px 12px;border-radius:14px;background:linear-gradient(#8b4fe0,#4a1a96);border:2px solid #ffd75a;color:#fff;font-weight:900;font-size:16px;grid-column:1/-1}.jolbtn img{width:34px;height:34px}body.jolly.mp .jolbtn{display:flex}.jolbtn:disabled{filter:grayscale(.8);opacity:.55}.jolbtn.on{background:linear-gradient(#ffe27a,#e29a12);color:#4a2600}body.sceglie #board .card:not(.down){outline:3px solid #ffd75a;outline-offset:-1px}
-.opzs{display:grid;gap:10px}.opz{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:8px 12px;border-radius:18px;background:#0005;border:2px solid #fff3;color:#fff;text-align:left}.opz[aria-checked=true]{border-color:var(--gold)}.opz>img{width:50px;height:50px;flex:none;object-fit:contain}.opz>span:nth-child(2){flex:1;display:grid;gap:3px}.opz b{font-size:19px}.opz small{font-size:15px;line-height:1.25;font-weight:700;color:#cfe9dc}.opz .tog{flex:none;display:block}.opz:disabled{opacity:1}.opz:disabled .tog{opacity:.6}
+#mpScreen .lobbar{display:none}#mpScreen.lob{grid-template-rows:auto auto;align-content:start;justify-items:center;gap:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}#mpScreen.lob .lobbar{display:flex;gap:10px;align-items:center;width:min(640px,100%)}.lobsp{flex:1}
+.lob .mpbox{gap:9px;padding:13px 14px}.lobtop{display:flex;align-items:center;gap:8px}.lobtop>b{flex:1;font:400 clamp(34px,11vw,48px)/1 'Lilita One',sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 3px 0 #0008}.lobtop .wa{min-height:48px;padding:4px 14px;font-size:17px;border-radius:15px;flex:none}.lobtop .wa svg{width:28px;height:28px}@media (max-width:479px),(max-height:520px){.lobtop .wa{width:48px;padding:0}.lobtop .wa span{display:none}}.lobtop .lobic{width:48px;height:48px;border-radius:15px;background:#ffffff1c;border:1px solid var(--line);display:grid;place-items:center;flex:none;font:400 24px/1 'Lilita One',sans-serif;color:#fff}.lobic svg{width:24px;height:24px}
+.lobpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;max-height:158px;overflow:auto;padding:2px}.lobpl button{display:flex;align-items:center;gap:11px;min-height:48px;padding:4px 8px 4px 7px;border-radius:14px;background:#0004;color:#fff;text-align:left;min-width:0}.lobpl .me{outline:2px solid var(--gold)}.lobpl .off{opacity:.5}.lobpl .av{position:relative;flex:none}.lobpl .ava{width:36px;height:36px;font-size:18px;border-width:2px}.lobpl .pn2{flex:1;min-width:0;font-size:15px;overflow:hidden}.lobpl .pn2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lobpl .badge,.lobpl .admtag,.lobpl .famtag{display:none}
+.lobpl .nf{position:absolute;right:-8px;bottom:-5px;min-width:24px;height:22px;padding:0 4px;border-radius:8px;display:grid;place-items:center;background:#4a5563;border:1.5px solid #0009;font:400 14px/1 'Lilita One',sans-serif;color:#fff}.lobpl .nf.si{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00}
+.lobcol{display:grid;gap:9px;align-content:start;min-width:0}.lob .mpbox .big.attesa{font-size:18px;line-height:1.15;opacity:.62}@media (max-height:520px) and (min-width:640px){#mpScreen.lob .lobbar,#mpScreen.lob .mpbox{width:min(860px,100%)}.lob .mpbox{grid-template-columns:1fr 1fr;gap:12px}.lob .lobbar .icb{width:46px;height:46px}#mpScreen.lob{gap:6px;padding-top:6px;padding-bottom:6px}}
+.mpbox .lobsel{display:block;position:relative}.mpbox .lobsel select{appearance:none;-webkit-appearance:none;min-height:54px;padding:6px 48px 6px 16px;border-radius:16px;border:2px solid #ffd98a88;background:linear-gradient(#ffffff2e,#ffffff0f),#0a2219;font:400 21px/1.1 'Lilita One',sans-serif;color:#fff;cursor:pointer}.mpbox .lobsel select option{background:#0b2a20;color:#fff;font:800 18px Nunito,sans-serif}.lobsel::after{content:"";position:absolute;right:18px;top:50%;width:13px;height:13px;margin-top:-10px;border:solid var(--gold);border-width:0 4px 4px 0;transform:rotate(45deg);pointer-events:none}.mpbox .lobsel.manca select{border-color:var(--gold);animation:lobsel 1.6s ease-in-out infinite}@keyframes lobsel{50%{box-shadow:0 0 0 5px #ffd75a44}}
+.lobseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:17px;background:#0005}.lobseg button{min-height:44px;border-radius:13px;font:400 20px/1 'Lilita One',sans-serif;color:#fff}.lobseg .on{background:linear-gradient(var(--gold-l),var(--gold) 55%,var(--gold-d));color:#3a1d00}
+.lobdue{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.lobst{display:grid;gap:3px;justify-items:center;padding:7px 6px;border-radius:16px;background:#0004}.lobst>small{font-size:14px;font-weight:800;color:#d5ebe0;text-align:center}.lobst div{display:flex;align-items:center;gap:10px}.lobst b{min-width:34px;text-align:center;font:400 30px/1 'Lilita One',sans-serif;color:var(--gold)}.lobst .stepb{width:44px;height:44px;font-size:27px}
+.opz{display:flex;align-items:center;gap:8px;min-height:50px;padding:3px 10px 3px 6px;border-radius:16px;background:#0004;border:2px solid transparent;color:#fff;font-weight:900;font-size:16px;text-align:left}.opz img{width:38px;height:38px;object-fit:contain}.opz span{flex:1;line-height:1.1}.opz i{width:24px;height:24px;flex:none;border-radius:8px;border:2px solid #fff7;display:grid;place-items:center;font:900 16px/1 Nunito,sans-serif;font-style:normal}.opz[aria-checked=true]{border-color:var(--gold);background:#ffd75a26}.opz[aria-checked=true] i{background:linear-gradient(#5fe08d,#159a4b);border-color:#fff}.opz[aria-checked=true] i::after{content:"✓"}
+.mpbox .lobsum{padding:11px 12px;border-radius:16px;background:#0004;font-size:16px}.lob .mpbox .big{min-height:58px}.mpbox .lobno{font-size:16px;line-height:1.25}
 .autobtn .ai{width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='7' width='14' height='12' rx='3' fill='%237fe0ff'/%3E%3Ccircle cx='9.5' cy='12' r='1.8' fill='%230b4a66'/%3E%3Ccircle cx='14.5' cy='12' r='1.8' fill='%230b4a66'/%3E%3Cpath d='M12 7V4' stroke='%230b4a66' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='3.2' r='1.5' fill='%23ff5e5b'/%3E%3C/svg%3E")}
 .autobtn.on{background:linear-gradient(#1fae3b,#0d6b22);border-color:#7dff8a;color:#fff;box-shadow:0 0 16px #7dff8a88;animation:autopulse 1.6s ease-in-out infinite}
 .autobtn.on .ai{animation:autobob .8s ease-in-out infinite alternate}
@@ -1539,7 +1548,11 @@ body.zlive #home,body.zlive #mpScreen,body.zlive #duel{background:none}body.zliv
   <button class="big ghost" id="setDbg">Debug</button>
   <button class="big gold" id="setClose">Fatto</button>
 </div></div>
-<div id="mpScreen" class="screen"><div class="mpbox" id="mpBox"></div></div>
+<div id="mpScreen" class="screen"><div class="lobbar" id="lobBar">
+  <button class="icb" id="lobEsci" aria-label="Esci dalla partita" title="Esci dalla partita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="lobsp"></span>
+  <button class="icb" data-chat aria-label="Chat" title="Chat"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h24a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H17l-8 7v-7H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z" fill="url(#blG)"/><circle cx="11" cy="15.500" r="2.400" fill="#fff"/><circle cx="18" cy="15.500" r="2.400" fill="#fff"/><circle cx="25" cy="15.500" r="2.400" fill="#fff"/></svg><b class="hcount" data-chatn></b></button>
+  <button class="icb" id="lobShop" aria-label="Negozio" title="Negozio"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 5h4.500l4.500 17.500h16.500" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.500 9.500H33l-3.600 11.200H11.400z" fill="url(#auG)"/><circle cx="13.500" cy="29" r="3.300" fill="url(#rsG)"/><circle cx="26" cy="29" r="3.300" fill="url(#rsG)"/></svg></button>
+</div><div class="mpbox" id="mpBox"></div></div>
 <div id="duel">
   <div id="duSetup"><div class="mpbox" id="duBox"></div></div>
   <div id="duGame">
@@ -2584,7 +2597,7 @@ const MP = {db:null, code:null, room:null, unwatch:null, lastN:-1, seen:{}, prim
 
 function showScreen(id){ ["home","mpScreen"].forEach(s => $(s).classList.toggle("on", s === id)); }
 function goHome(){ location.replace(location.pathname + location.search); }
-function mpRender(html){ $("mpBox").innerHTML = html; }
+function mpRender(html){ $("mpScreen").classList.remove("lob"); $("mpBox").innerHTML = html; }
 function mpError(msg){ const e = $("mpErr"); if(e) e.textContent = msg; }
 
 function startSingle(){ MODE = "single"; showScreen(null); renderDrago(); deal(); howFirst("single"); }
@@ -2724,70 +2737,49 @@ const settingsOf = room => ({laps: Math.max(1, +(room.settings?.laps) || 3), cpp
 // modalità "A punti": ogni combinazione vale punti in base a quanto è difficile, e li prende chiunque la faccia
 const PUNTI = {centro:1, coppia:2, tris:3, doppia:4, poker:4, angoli:4, pokeno:4, colore:5, scala:5, full:6, diagonali:6, reale:8, zubbio:15};
 const isPunti = room => (room.game?.mode || room.settings?.mode) === "punti";
-function puntiTable(){
-  const order = ["centro","coppia","tris","doppia","poker","angoli","pokeno","colore","scala","full","diagonali","reale","zubbio"];
-  return `<div class="ptab">${order.map(k => `<span><i>${POSTA_NAME[k] === "ZUBBIO" ? "ZUBBIO" : POSTA_NAME[k]}</i><b>${PUNTI[k]}</b></span>`).join("")}</div>`;
-}
+// tutto in una schermata: codice e inviti, giocatori, cartella, impostazioni, via. Esci, chat e negozio stanno fuori dal riquadro
 function renderLobby(room){
-  const ps = playersSorted(room), host = hostOf(room), isHost = host === PID, folders = room.folders || {};
-  const owner = n => { const p = folders[n]; return p && room.players[p] && room.players[p].name ? p : null; };
-  const online = ps.filter(([,p]) => p.online !== false);
-  const st = settingsOf(room);
-  const allFolders = online.length > 0 && online.every(([,p]) => p.folder);
-  const ready = allFolders && st.locked;
-  const hostName = esc(room.players[host]?.name || "");
-  const url = shareURL();
-  const msg = `Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ${url}`;
-  const stepper = (label, val, act, min) => isHost
-    ? `<div class="lapsbox"><span>${label}</span>
-         <button class="stepb" data-act="${act}Down" ${st.locked || val <= min ? "disabled" : ""} aria-label="${label}: meno">&minus;</button>
-         <b>${val}</b>
-         <button class="stepb" data-act="${act}Up" ${st.locked ? "disabled" : ""} aria-label="${label}: più">+</button></div>`
-    : `<div class="lapsbox"><span>${label}</span><b>${val}</b></div>`;
-  const punti = st.mode === "punti";
-  const modeBox = `<div class="modes">
-      <button data-act="modeFiche" class="${punti ? "" : "on"}" ${!isHost || st.locked ? "disabled" : ""}><b>Classica</b><small>Si vincono gli zubbini delle poste</small></button>
-      <button data-act="modePunti" class="${punti ? "on" : ""}" ${!isHost || st.locked ? "disabled" : ""}><b>A punti</b><small>Ogni combinazione vale punti, a chiunque la faccia</small></button>
-    </div><button class="friendbtn howbtn" data-how="${punti ? "punti" : "mp"}">Come si gioca</button>`;
-  // due varianti della Classica, una, l'altra o tutte e due
-  const opz = (k, t, d) => `<button class="opz" role="switch" aria-checked="${st[k]}" data-act="opz" data-k="${k}" ${!isHost || st.locked ? "disabled" : ""}><img src="art/i-x-${k}.webp" alt=""><span><b>${t}</b><small>${d}</small></span><span class="tog ${st[k] ? "on" : ""}"><i></i></span></button>`;
-  const opzBox = punti ? "" : `<div class="opzs">${opz("jolly", "Jolly", "A ogni giro ognuno può girare una carta non ancora uscita")}${opz("occhio", "Occhio aperto", "Le carte non brillano: trovale da solo")}</div>`;
-  const lapsBox = modeBox + opzBox + stepper("Giri", st.laps, "laps", 1) +
-    (punti
-      ? `<p class="note">Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:</p>${puntiTable()}`
-      : stepper("Zubbini su ogni posta, a testa", st.cpp, "cpp", 1) + `<p class="note">A ogni giocata ognuno punta ${st.cpp * 13} ${ZUB(st.cpp * 13)}: ${st.cpp} su ciascuna delle 13 poste.</p>`) +
-    (isHost
-      ? `<button class="lockb ${st.locked ? "on" : ""}" data-act="lapsLock">${st.locked ? "Bloccati: nessuno può cambiarli" : (punti ? "Blocca modalità e giri" : "Blocca giri e puntata")}</button>`
-      : `<p class="note">${st.locked ? "Impostazioni bloccate" : `${hostName} sta scegliendo le impostazioni`}</p>`);
-  mpRender(`
-    <h2>Partita</h2>
-    <div class="codebig">${esc(MP.code)}</div>
-    <p class="note">Manda il link agli altri giocatori: basta aprirlo e scrivere il proprio nome.</p>
-    <div class="row2">
-      <a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Invia su WhatsApp</a>
-      <button class="big ghost" data-act="share">Copia il link</button>
-    </div>
-    <p class="note" id="shareMsg"></p>
-    <button class="friendbtn chatb" data-chat>Chat<b class="hcount" data-chatn></b></button>
-    <h4>Modalità e giri</h4>
-    ${lapsBox}
-    <h4>Giocatori (${ps.length})</h4>
-    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${avaHTML(p.look?.v, p.name, "sm")}${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}${frAddBtn(id, p)}${room.status === "lobby" ? kickBtn(id, "act") : ""}<span class="tagf">${p.folder ? "Cartella " + esc(p.folder) : "sceglie…"}</span></li>`).join("")}</ul>
-    <h4>Scegli la tua cartella</h4>
-    <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
-      return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
-    ${isHost
-      ? `<button class="big gold" data-act="start" ${ready ? "" : "disabled"}>Inizia la partita</button>${ready ? "" : `<p class="note">${st.locked ? "Tutti devono scegliere una cartella" : "Scegli i giri e bloccali per iniziare"}</p>`}`
-      : `<p>Aspetta che ${hostName} inizi la partita…</p>`}
-    <button class="big ghost" data-act="shop">Negozio · <span class="wallet"></span></button>
-    <button class="big ghost" data-act="leave">Esci</button>`);
-  renderWallets(); chatCount(); howFirst(punti ? "punti" : "mp");
+  // se il menu delle cartelle è aperto non si ridisegna sotto il dito: lo si fa appena si chiude
+  if($("mpScreen").classList.contains("lob") && document.activeElement?.id === "lobF"){ MP.lobDopo = true; return; } MP.lobDopo = false;
+  const ps = playersSorted(room), host = hostOf(room), isHost = host === PID, folders = room.folders || {}, st = settingsOf(room), punti = st.mode === "punti", mia = room.players[PID]?.folder, top = $("mpScreen").scrollTop;
+  const owner = n => { const p = folders[n]; return p && room.players[p]?.name ? p : null; };
+  const senza = ps.filter(([,p]) => p.online !== false && !p.folder).map(([id,p]) => id === PID ? "tu" : p.name), hostName = esc(room.players[host]?.name || "");
+  const msg = `Gioca a Zubbio con me! Apri il link e scrivi il tuo nome: ${shareURL()}`;
+  const passo = (label, val, act, min, max) => `<div class="lobst"><small>${label}</small><div><button class="stepb" data-act="${act}Down" ${val <= min ? "disabled" : ""} aria-label="${label}: meno">&minus;</button><b>${val}</b><button class="stepb" data-act="${act}Up" ${val >= max ? "disabled" : ""} aria-label="${label}: più">+</button></div></div>`;
+  const opz = (k, n) => `<button class="opz" role="switch" aria-checked="${st[k]}" data-act="opz" data-k="${k}"><img src="art/i-x-${k}.webp" alt=""><span>${n}</span><i></i></button>`;
+  const regole = isHost ? `<div class="lobseg"><button data-act="modeFiche" class="${punti ? "" : "on"}" aria-pressed="${!punti}">Classica</button><button data-act="modePunti" class="${punti ? "on" : ""}" aria-pressed="${punti}">A punti</button></div>
+      <div class="lobdue">${passo("Giri", st.laps, "laps", 1, 99)}${punti ? "" : passo("Zubbini per posta", st.cpp, "cpp", 1, 10)}</div>${punti ? "" : `<div class="lobdue">${opz("jolly", "Jolly")}${opz("occhio", "Occhio aperto")}</div>`}`
+    : `<p class="lobsum"><b>${punti ? "A punti" : "Classica"}</b> · <span>${st.laps === 1 ? "1 giro" : st.laps + " giri"}</span>${punti ? "" : ` · <span>${st.cpp} per posta</span>`}${!punti && st.jolly ? " · <span>Jolly</span>" : ""}${!punti && st.occhio ? " · <span>Occhio aperto</span>" : ""}</p>`;
+  mpRender(`<div class="lobcol"><div class="lobtop"><b translate="no" aria-label="Codice della partita">${esc(MP.code)}</b>
+      <a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" aria-label="Invia su WhatsApp" title="Invia su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z" fill="#fff"/><path d="M8.600 6.800c-.4 0-1 .2-1.400.8-.5.700-.9 1.500-.6 2.700.5 2 2.200 4.200 4.200 5.600 1.800 1.300 3.500 1.800 4.700 1.400 1-.3 1.700-1 1.800-2 0-.5-.1-.7-.6-.9l-1.900-.9c-.4-.2-.7-.1-1 .3l-.6.8c-.2.2-.5.3-.8.1a8 8 0 0 1-3.200-3c-.2-.3-.1-.5.1-.8l.6-.7c.2-.3.200-.6.1-.9l-.8-1.900c-.2-.5-.3-.6-.6-.6z" fill="#128c4a"/></svg><span>WhatsApp</span></a>
+      <button class="lobic" data-act="share" aria-label="Copia il link" title="Copia il link"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.500.4l3-3a4.500 4.500 0 0 0-6.400-6.400L11.600 6.500M14 10a4.500 4.500 0 0 0-6.500-.4l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.500-1.500"/></svg></button>
+      <button class="lobic" data-how="${punti ? "punti" : "mp"}" aria-label="Come si gioca" title="Come si gioca">?</button></div>
+    <div class="lobpl">${ps.map(([id,p]) => `<button data-act="chi" data-pid="${esc(id)}" class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><span class="av">${avaHTML(p.look?.v, p.name, "sm")}<span class="nf ${p.folder ? "si" : ""}">${p.folder ? esc(p.folder) : "…"}</span></span>${nameHTML(p.name, p.look)}</button>`).join("")}</div>
+    <label class="lobsel ${mia ? "" : "manca"}"><select id="lobF" aria-label="Scegli la tua cartella">${mia ? "" : '<option value="" selected disabled>Scegli la tua cartella</option>'}<option value="caso">A caso</option>${Object.keys(FOLDERS).map(n => { const o = owner(n); return `<option value="${n}" ${+n === +mia ? "selected" : ""} ${o && o !== PID ? "disabled" : ""}>Cartella ${n}${o && o !== PID ? " · " + esc(room.players[o].name) : ""}</option>`; }).join("")}</select></label></div>
+    <div class="lobcol">${regole}
+    ${isHost ? `<button class="big gold ${senza.length ? "attesa" : ""}" data-act="start" ${senza.length ? "disabled" : ""}>${!senza.length ? "Inizia la partita" : senza.length === 1 && senza[0] === "tu" ? "Scegli la tua cartella per iniziare" : "Manca la cartella di: " + esc(senza.slice(0, 3).join(", ")) + (senza.length > 3 ? "…" : "")}</button>`
+      : `<p class="lobno">Aspetta che ${hostName} inizi la partita…</p>`}</div>`);
+  $("mpScreen").classList.add("lob"); $("mpScreen").scrollTop = top; chatCount(); howFirst(punti ? "punti" : "mp");
 }
+// toccando un giocatore si apre quello che si può fare con lui
+function lobChi(pid){
+  const p = MP.room?.players?.[pid]; if(!p || pid === PID) return; play("click"); const u = p.look?.u, b = [["Chiudi"]];
+  if(isAdmin()) b.push(["Caccia", () => kickAsk(pid, "mp")]); if(isAdmin() && u && u !== ACC.u) b.push(["Fai un regalo", () => { const g = document.createElement("button"); g.dataset.gift = u; g.dataset.gname = p.name; giftClick({target:g, preventDefault(){}, stopPropagation(){}}); }]);
+  if(u && ACC.user && u !== ACC.u && !isFriend(u)) b.push(["+ amico", () => sendFriendReq(u), 1]);
+  dialog(p.name, p.folder ? `Cartella ${p.folder}` : "Sta scegliendo la cartella", b);
+}
+const lobRidisegna = () => { if(MP.lobDopo && MP.room?.status === "lobby" && !MP.room.pub && document.activeElement?.id !== "lobF") renderLobby(MP.room); };
+$("mpBox").addEventListener("change", e => {
+  if(e.target.id !== "lobF") return; const v = e.target.value, room = MP.room; e.target.blur(); if(!room) return;
+  const libere = Object.keys(FOLDERS).filter(n => { const p = room.folders?.[n]; return !p || !room.players?.[p]?.name; }); chooseFolder(v === "caso" ? +libere[Math.floor(Math.random()*libere.length)] : +v).catch(() => {}).then(lobRidisegna);
+});
+$("mpBox").addEventListener("focusout", () => setTimeout(lobRidisegna, 60));
+$("lobEsci").onclick = () => { play("click"); leaveRoom(); }; $("lobShop").onclick = () => openShop();
 
 // gli inviti usano sempre l'indirizzo bello del gioco (tranne nelle prove locali)
 function shareURL(){ return (TESTQ ? location.origin + location.pathname + TESTQ : "https://zubbio.web.app/") + "#" + MP.code; }
 function shareLink(){
-  const url = shareURL(), out = t => { const m = $("shareMsg"); if(m) m.textContent = t; };
+  const url = shareURL(), out = t => mpToast(esc(t));
   if(navigator.share){ navigator.share({title:"Zubbio", text:"Gioca a Zubbio con me!", url}).catch(() => {}); return; }
   if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => out("Link copiato! Incollalo nella chat."), () => out(url));
   else out(url);
@@ -2806,39 +2798,34 @@ async function chooseFolder(n){
 
 function changeLaps(delta){
   const st = settingsOf(MP.room);
-  if(st.locked || st.laps + delta < 1) return;
+  if(st.laps + delta < 1 || st.laps + delta > 99) return;
   play("click");
   MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps + delta, cpp: st.cpp, locked: false});
 }
 function changeCpp(delta){
   const st = settingsOf(MP.room);
-  if(st.locked || st.cpp + delta < 1 || st.cpp + delta > 10) return;
+  if(st.cpp + delta < 1 || st.cpp + delta > 10) return;
   play("click");
   MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp + delta, locked: false});
 }
-function toggleLapsLock(){
-  const st = settingsOf(MP.room);
-  play("lock");
-  MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode: st.mode, locked: !st.locked});
-}
 function setOpz(k){
-  const st = settingsOf(MP.room); if(st.locked || !["jolly","occhio"].includes(k)) return; play("click");
+  const st = settingsOf(MP.room); if(!["jolly","occhio"].includes(k)) return; play("click");
   MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, [k]: !st[k], locked: false});
 }
 function setMode(mode){
   const st = settingsOf(MP.room);
-  if(st.locked || st.mode === mode) return;
+  if(st.mode === mode) return;
   play("click");
   MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode, locked: false});
 }
 
 async function startGame(){
   const room = MP.room, st = settingsOf(room);
-  if(!st.locked) return;
   const order = playersSorted(room).filter(([,p]) => p.folder && p.online !== false).map(([id]) => id);
   if(!order.length) return;
   play("deal");
-  try{ await arbitro("start", {code: MP.code}); }catch(e){ mpToast(esc(e.message)); }
+  // iniziando, le impostazioni si bloccano da sole
+  try{ await MP.db.update(`rooms/${MP.code}/settings`, {laps: st.laps, cpp: st.cpp, mode: st.mode, locked: true}); await arbitro("start", {code: MP.code}); }catch(e){ mpToast(esc(e.message)); }
 }
 
 // --- trova una partita: minimo 5 giocatori, massimo 30, si parte da soli ---
@@ -3367,11 +3354,11 @@ const ACT = {
   start: () => startGame(),
   lapsUp: () => changeLaps(1),
   lapsDown: () => changeLaps(-1),
-  lapsLock: () => toggleLapsLock(),
   cppUp: () => changeCpp(1),
   cppDown: () => changeCpp(-1),
   modeFiche: () => setMode("fiche"),
   modePunti: () => setMode("punti"),
+  chi: b => lobChi(b.dataset.pid),
   opz: b => setOpz(b.dataset.k),
   share: () => shareLink(),
   shop: () => openShop(),
@@ -5048,7 +5035,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20j";
+const BUILD = "2026-12-20k";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5397,6 +5384,7 @@ const EN = {
   "Jolly":"Joker", "Occhio aperto":"Eyes open", "A ogni giro ognuno può girare una carta non ancora uscita":"Each round everyone can flip one card that hasn't come out yet", "Le carte non brillano: trovale da solo":"Cards don't glow: find them yourself",
   "Usa il Jolly":"Use the Joker", "Jolly usato":"Joker used", "Jolly: dalla 5ª carta":"Joker: from the 5th card", "Tocca la carta da girare":"Tap the card to flip", "Usare il Jolly?":"Use the Joker?", "Aspetta":"Wait", "usa il Jolly!":"uses the Joker!", ": uno a testa per ogni giro":": one each per round", ": le carte non brillano":": cards don't glow",
   "Non è ancora uscita: per 3 secondi non puoi toccare":"Not out yet: you can't tap for 3 seconds", "Hai già usato il Jolly in questo giro":"You already used the Joker this round", "L'ultima carta dello ZUBBIO va girata senza Jolly":"The last card of the ZUBBIO must be flipped without the Joker",
+  "WhatsApp":"WhatsApp", "Sta scegliendo la cartella":"Choosing a board", "Fai un regalo":"Give a gift", "Scegli la tua cartella":"Choose your board", "Zubbini per posta":"Zubbini per pot", "Scegli la tua cartella per iniziare":"Choose your board to start", "Codice della partita":"Game code",
   "Ora puoi comprarlo nel negozio":"You can now buy it in the shop",
   "Potere sbloccato:":"Power unlocked:",
   "Gioca e sblocca il premio":"Play and unlock the prize", "Si sblocca con la tua prima partita":"Unlocks with your first game", "Finisci la tua prima partita per sbloccare il premio":"Finish your first game to unlock the prize",
@@ -5509,6 +5497,7 @@ const EN_RX = [
   [/^Carte uscite nel giro (\d+): (\d+) su 52$/, (m,g,n) => `Cards drawn in round ${g}: ${n} of 52`],
   [/^Le carte tornano scoperte e i giri scendono a (\d+)\.$/, (m,n) => `The cards turn face up again and the rounds go down to ${n}.`],
   [/^Giri (.+) anche se non è uscita\. In questo giro non ne avrai un altro\.$/, (m,c) => `You flip ${EN[c] || c} even though it hasn't come out. You won't get another one this round.`], [/^Hai sbagliato carta: aspetta ancora (\d+) secondi$/, (m,n) => `Wrong card: wait ${n} more seconds`],
+  [/^Cartella (\d+)( · .+)?$/, (m,n,x) => `Board ${n}${x || ""}`], [/^Manca la cartella di: (.+)$/, (m,x) => `Still choosing a board: ${x}`], [/^(\d+) giri$/, (m,n) => `${n} rounds`], [/^(\d+) per posta$/, (m,n) => `${n} per pot`],
   [/^(\d+) su (\d+) sfide vinte$/, (m,x,y) => `${x} of ${y} duels won`], [/^(\d+)\/(\d+) vinte$/, (m,x,y) => `${x}/${y} won`], [/^Ancora (\d+) vittori[ae] per sbloccare: (.+)$/, (m,n,p) => `${n} more win${n === "1" ? "" : "s"} to unlock: ${EN[p] || p}`],
   [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
   [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
@@ -6060,7 +6049,7 @@ const HOW_COLS = {t:["Colonne, angoli e centro","Columns, corners and center"], 
 const HOW_END = {t:["POKENO e ZUBBIO","POKENO and ZUBBIO"], h:() => hbd([], FOLDERS[1].map((_,i) => i)),
   p:["Chi gira una riga intera fa POKENO: le cartelle si svuotano e si passa al giro dopo. All'ultimo giro invece si continua finché qualcuno gira tutte e 25 le carte: quello è lo ZUBBIO!","Turning a whole row makes POKENO: boards are cleared and the next round begins. In the last round you keep going until someone turns all 25 cards: that's the ZUBBIO!"]};
 const HOW_INVITE = {t:["Si gioca insieme","Play together"], h:() => hbd([]),
-  p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri, li blocca e fa iniziare. Con il tasto Chat vi scrivete.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds, locks them and starts. Use the Chat button to write to each other."]};
+  p:["Crea una partita e manda il link agli altri: basta aprirlo. Ognuno sceglie la sua cartella. Chi ha creato la partita sceglie i giri e fa iniziare. Con il tasto Chat vi scrivete.","Create a game and send the link to the others: they just open it. Everyone chooses a board. Whoever created the game picks the rounds and starts. Use the Chat button to write to each other."]};
 const HOW_DRAW = {t:["Gira le tue carte","Flip your cards"], h:() => hbd([12], [1,3,5]),
   p:["A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Se esce una carta che hai, nella tua cartella brilla: toccala per girarla.","Each round a different player is the dealer and draws the cards. If a card you have comes out, it glows on your board: tap it to flip it."]};
 const PW_EN = {"p-futuro":["See the future","For 10 cards you see the next 3 in advance."], "p-doppio":["Double hit","Your next combination takes twice the life."], "p-scudo":["Shield","Your opponent's next hit doesn't cost you any life."], "p-occasione":["Second chance","Get back a lost card: tap a card with the X and it flips."]};
