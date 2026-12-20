@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x8jwMeSDWfQj8OCHuzosBvYViX9SKUmPAR02/Tyarus=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -883,7 +884,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 .accdlg label{display:grid;gap:6px;font-size:14px;color:#cfe9dc;margin-bottom:10px}
 .accdlg input{font:800 20px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:#0006;color:#fff;width:100%}
 .accdlg input:focus{outline:none;border-color:var(--gold)}
-#accPin,#accPin2{letter-spacing:.4em;text-align:center}
+#accOld,#accPin,#accPin2{letter-spacing:.2em;text-align:center}
 .accdlg .err{text-align:center;margin:0 0 10px}
 @media (max-width:599px){ .items{grid-template-columns:repeat(2,minmax(0,1fr))} .item .pv{height:104px} .item .pv>svg{height:98px} }
 .flychip{position:fixed;left:0;top:0;width:20px;height:20px;border-radius:50%;z-index:95;pointer-events:none;border:3px dashed rgba(255,255,255,.9);
@@ -1208,7 +1209,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 }
 /* ---- schermi larghi: iPad in orizzontale e PC ---- */
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  .playmodes{width:min(1320px,100%);grid-template-columns:repeat(3,1fr)}
+  .playmodes{width:min(1320px,100%);grid-template-columns:repeat(3,1fr)}.testata{margin-bottom:clamp(14px,3.5vh,34px)}
   .pmode{height:auto;aspect-ratio:1/.92;max-height:60vh;min-height:230px;padding:0 18px 24px;flex-direction:column;justify-content:flex-end;text-align:center}
   .pmode span{justify-items:center}.pmode b{font-size:clamp(32px,3.6vw,48px)}.pmode small{font-size:18px}
   .pmode img{left:4%;right:4%;width:92%;height:auto;max-height:70%;bottom:auto;top:-4%;object-position:50% 100%;border-radius:0}.pmode img.soft{-webkit-mask:none;mask:none}
@@ -1316,7 +1317,7 @@ body.hub #dbgBtn,body.isadmin:not(.mp) #dbgBtn{display:none}
 .gratis{display:grid;gap:10px}.gratis h4{margin:0;font:400 23px/1 'Lilita One',sans-serif}
 .gratis button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:18px;text-align:left;background:linear-gradient(#ffffff26,#ffffff0d);border:2px solid #ffffff30;font-size:17px;font-weight:900;color:#fff}.gratis button b{margin-left:auto;color:#ffe07a;white-space:nowrap}
 @media (max-width:599px){.shopbox{gap:11px!important}.shophead h2{font-size:31px}.shophead .wallet.big{padding:5px 8px 5px 12px;font-size:18px}.shophead .wu{display:none}.presto{padding:9px 12px;font-size:16px}.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.pack.top{grid-column:1/-1}.pack{grid-template-rows:96px auto auto}.pack img{max-height:96px}.pack b{font-size:26px}#shopSec button{font-size:13px;min-height:66px}#shopSec svg{width:30px;height:30px}#shopTabs button{font-size:16px}.coinpill{padding-right:6px}.me .pn2{font-size:17px}}
-.seats{row-gap:12px;max-height:46dvh;overflow:auto}
+.seats{row-gap:12px;max-height:46dvh;overflow:auto}
 /* ================= PARENTI E CONSOLE ================= */
 .famtag{display:inline-block;margin-left:5px;font:900 11px/1.6 Nunito,sans-serif;padding:0 7px;border-radius:99px;background:linear-gradient(90deg,#ff5f7a,#e0861a);color:#fff;vertical-align:middle;letter-spacing:.04em;font-style:normal;-webkit-text-fill-color:#fff}
 .nm-fam{background-image:linear-gradient(90deg,#ff7d93,#ffe08a,#ff9f5a,#ffd1dc,#ff7d93);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 4s linear infinite}
@@ -1336,7 +1337,7 @@ body.issuper:has(#duel.on) #dbgBtn{display:grid}
 .conrow .big{width:auto;flex:none}
 body:has(#conSheet.on) #dbgBtn{display:none!important}
 .me .pn2,.rklist .nm .pn2{flex-wrap:wrap;row-gap:1px}.me .famtag,.me .admtag{margin-left:0}
-@media (max-width:599px){.me{gap:8px}.me .pn2{font-size:16px;line-height:1.15}}
+@media (max-width:599px){.me{gap:8px}.me .pn2{font-size:16px;line-height:1.15}}
 /* scene super leggendarie con lo sfondo spento */
 .sfondo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:4px 14px;border-radius:17px;background:#0005;border:2px solid #fff3;font-size:18px;font-weight:900;color:#fff}.sfondo .tog{display:block;flex:none}
 .carte-cosmo .card .front::after,.carte-palazzo .card .front::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 44%,#ffffff3d 50%,transparent 56%);animation:glass 7s ease-in-out infinite;pointer-events:none}
@@ -1567,9 +1568,10 @@ body:has(#conSheet.on) #dbgBtn{display:none!important}
   <h3 id="accTitle">Il tuo account</h3>
   <div class="tabs" id="accTabs"><button data-acc="login">Accedi</button><button data-acc="new">Crea account</button></div>
   <p class="note" id="accNote"></p>
-  <label>Nome<input id="accName" maxlength="16" autocomplete="username" placeholder="Es. Nonna Rosa"></label>
-  <label>Codice segreto (4 cifre)<input id="accPin" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password" placeholder="••••"></label>
-  <label id="accPin2Row">Ripeti il codice<input id="accPin2" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password" placeholder="••••"></label>
+  <label id="accNameRow">Nome<input id="accName" maxlength="16" autocomplete="username" placeholder="Es. Nonna Rosa"></label>
+  <label id="accOldRow">Codice di adesso<input id="accOld" maxlength="32" type="password" autocomplete="current-password" placeholder="••••••"></label>
+  <label><span id="accPinL">Codice segreto</span><input id="accPin" maxlength="32" type="password" autocomplete="current-password" autocapitalize="off" placeholder="••••••"></label>
+  <label id="accPin2Row">Ripeti il codice<input id="accPin2" maxlength="32" type="password" autocomplete="new-password" autocapitalize="off" placeholder="••••••"></label>
   <p class="err" id="accErr"></p>
   <div class="btns"><button id="accCancel">Annulla</button><button class="pri" id="accGo">Accedi</button></div>
 </div></div>
@@ -2429,6 +2431,8 @@ const FIREBASE_CONFIG = {
   appId: "1:839449042394:web:5a87c72ce6a157f860f4e3"
 };
 const MOCK = new URLSearchParams(location.search).has("mock");   // prova locale tra schede, senza server
+const EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("emu");   // prova con il server finto di Firebase (regole vere)
+const TESTQ = MOCK ? "?mock=1" : EMU ? "?emu=1" : "";
 let MODE = "menu";   // menu | single | lobby | mp
 
 const DECK = ["hearts","diamonds","clubs","spades"].flatMap(s => ["A","02","03","04","05","06","07","08","09","10","J","Q","K"].map(r => `card_${s}_${r}`));
@@ -2451,7 +2455,7 @@ const ZUB = n => +n === 1 ? "zubbino" : "zubbini";
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
 // identità del giocatore su questo dispositivo
-const idStore = MOCK ? sessionStorage : localStorage;
+const idStore = MOCK || EMU ? sessionStorage : localStorage;
 let ident = {};
 try{ ident = JSON.parse(idStore.getItem("zubbio-mp") || "{}") || {}; }catch(e){}
 if(!ident.pid) ident.pid = "p" + Math.random().toString(36).slice(2,11);
@@ -2460,23 +2464,57 @@ saveIdent();
 const PID = ident.pid;
 
 // --- collegamento al database (Firebase, oppure finto per le prove) ---
-function loadScript(src){
-  return new Promise((ok,ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.append(s); });
+// il browser accetta questi file solo se sono identici a quelli controllati (impronta sha384)
+const SDK = {app:"AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9", auth:"TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1", database:"1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5"};
+function loadScript(k){
+  return new Promise((ok,ko) => { const s = document.createElement("script"); s.src = `https://www.gstatic.com/firebasejs/10.12.2/firebase-${k}-compat.js`; s.integrity = "sha384-" + SDK[k]; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = ko; document.head.append(s); });
 }
-async function initBackend(){
-  if(MOCK) return mockDB();
-  const v = "10.12.2";
-  await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);
-  await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
-  if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-  const d = firebase.database();
+// i testi scritti da altri giocatori non possono contenere codice: < > " ' diventano segni tipografici innocui
+const cleanS = s => s.replace(/[<>"'`]/g, c => ({"<":"‹", ">":"›", '"':"”", "'":"’", "`":"’"})[c]);
+const clean = v => typeof v === "string" ? cleanS(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [cleanS(k), clean(x)])) : v;
+// quanto si può guadagnare al giorno: lo controlla anche il server (zubbio-firebase/regole.js, stessi numeri)
+const CAPS = {c:15000, k:60, p:1500}, sumCh = o => Object.values(o?.chests || {}).reduce((s, x) => s + (+x || 0), 0);
+// ogni modifica al proprio account porta con sé il registro dei guadagni del giorno, altrimenti il server la rifiuta
+function seal(old, nw){
+  if(!old || !nw) return nw;
+  const fresh = Object.keys(nw.owned || {}).filter(id => !old.owned?.[id]); if(fresh.length === 1) nw.last = fresh[0];
+  if(isAdmin()) return nw;
+  const d = Math.floor(srvNow() / 864e5), b = old.bud?.d >= d ? {c:0, k:0, p:0, ...old.bud} : {d, c:0, k:0, p:0}, o = {c: +old.coins || 0, k: sumCh(old), p: +old.stats?.pts || 0};
+  const gain = {c: (+nw.coins || 0) - o.c, k: sumCh(nw) - o.k, p: (+nw.stats?.pts || 0) - o.p};
+  if(gain.c > CAPS.c - b.c){ if(Date.now() - (seal.t || 0) > 60000){ seal.t = Date.now(); setTimeout(() => mpToast("Hai raggiunto il massimo di zubbini per oggi: domani si ricomincia!"), 1500); } gain.c = Math.max(0, CAPS.c - b.c); nw.coins = o.c + gain.c; }
+  if(gain.k > CAPS.k - b.k){ gain.k = 0; nw.chests = old.chests || null; }
+  if(gain.p > CAPS.p - b.p){ gain.p = Math.max(0, CAPS.p - b.p); nw.stats.pts = o.p + gain.p; }
+  if(Object.values(gain).some(x => x > 0)) nw.bud = {d: b.d, ...Object.fromEntries(["c","k","p"].map(k => [k, b[k] + Math.max(0, gain[k])]))};
+  return nw;
+}
+const sealTx = (path, fn) => ACC.u && path === "users/" + ACC.u ? cur => seal(cur && JSON.parse(JSON.stringify(cur)), fn(cur)) : fn;
+
+// nome account + codice diventano un accesso vero di Firebase: il codice lo controlla solo il server
+const MAIL = "@zubbio.web.app", codeKey = (u, p) => `${u}:${p}:`;
+let backend = null;
+const initBackend = () => backend = backend || (MOCK ? Promise.resolve(mockDB()) : realDB()).catch(e => { backend = null; throw e; });
+async function realDB(){
+  await loadScript("app"); await Promise.all([loadScript("auth"), loadScript("database")]);
+  if(!firebase.apps.length) firebase.initializeApp(EMU ? {...FIREBASE_CONFIG, projectId:"demo-zubbio", databaseURL:"http://127.0.0.1:9000?ns=demo-zubbio-default-rtdb"} : FIREBASE_CONFIG);
+  const d = firebase.database(), a = firebase.auth();
+  if(EMU){ if(!a._emu){ a._emu = 1; a.useEmulator("http://127.0.0.1:9099", {disableWarnings:true}); } await a.setPersistence("session"); }
+  // ognuno ha un'identità verificata, anche chi gioca senza account (anonima)
+  await new Promise(ok => { const off = a.onAuthStateChanged(() => { setTimeout(() => off()); ok(); }); });
+  if(!a.currentUser) await a.signInAnonymously();
   d.ref(".info/serverTimeOffset").on("value", s => { SRV_OFF = s.val() || 0; });
   return {
-    watch(path, cb){ const r = d.ref(path), h = s => cb(s.val()); r.on("value", h); return () => r.off("value", h); },
-    get: async path => (await d.ref(path).get()).val(),
+    auth: {
+      uid: () => a.currentUser?.uid, name: () => a.currentUser?.email?.endsWith(MAIL) ? a.currentUser.email.slice(0, -MAIL.length) : null,
+      signIn: (u, p) => a.signInWithEmailAndPassword(u + MAIL, codeKey(u, p)), signUp: (u, p) => a.createUserWithEmailAndPassword(u + MAIL, codeKey(u, p)),
+      change: (u, p) => a.currentUser.updatePassword(codeKey(u, p)), out: () => a.signOut(),
+      lost: cb => a.onAuthStateChanged(x => { if(!x) cb(); })
+    },
+    watch(path, cb){ const r = d.ref(path), h = s => cb(clean(s.val())); r.on("value", h, e => dbgLog("Lettura rifiutata " + path)); return () => r.off("value", h); },
+    get: async path => clean((await d.ref(path).get()).val()),
     set: (path, v) => d.ref(path).set(v),
     update: (path, v) => d.ref(path).update(v),
-    tx: async (path, fn) => { const r = await d.ref(path).transaction(fn); return {committed: r.committed, value: r.snapshot.val()}; },
+    // prima si scaricano i dati veri, poi si modificano: così il server non vede mai una scrittura "a vuoto"
+    tx: async (path, fn) => { const r = d.ref(path); let h; try{ await new Promise((ok, ko) => { h = r.on("value", ok, ko); }); const x = await r.transaction(sealTx(path, fn)); return {committed: x.committed, value: clean(x.snapshot.val())}; } finally { r.off("value", h); } },
     presence(path){
       d.ref(".info/connected").on("value", s => { if(s.val()){ d.ref(path).onDisconnect().set(false); d.ref(path).set(true); } });
     },
@@ -2495,18 +2533,27 @@ function mockDB(){
     const last = ks[ks.length-1];
     if(v === null || v === undefined) delete o[last]; else o[last] = JSON.parse(JSON.stringify(v));
   };
+  const MA = "zubbio-mockauth", cur = () => sessionStorage.getItem(MA), er = code => { throw Object.assign(new Error(code), {code}); };
+  const auth = {
+    uid: () => "mock" + PID, name: cur,
+    signIn: async (u, p) => { if((load().pw || {})[u] !== codeKey(u, p)) er("auth/invalid-credential"); sessionStorage.setItem(MA, u); },
+    signUp: async (u, p) => { const t = load(); if(t.pw?.[u]) er("auth/email-already-in-use"); setAt(t, "pw/" + u, codeKey(u, p)); localStorage.setItem(KEY, JSON.stringify(t)); sessionStorage.setItem(MA, u); },
+    change: async (u, p) => { const t = load(); setAt(t, "pw/" + u, codeKey(u, p)); localStorage.setItem(KEY, JSON.stringify(t)); },
+    out: async () => sessionStorage.removeItem(MA), lost(){}
+  };
   const watchers = new Set();
-  const fire = () => { const t = load(); watchers.forEach(w => w.cb(getAt(t, w.path))); };
+  const fire = () => { const t = load(); watchers.forEach(w => w.cb(clean(getAt(t, w.path)))); };
   const store = t => { localStorage.setItem(KEY, JSON.stringify(t)); setTimeout(fire); };
   addEventListener("storage", e => { if(e.key === KEY) fire(); });
   return {
-    watch(path, cb){ const w = {path, cb}; watchers.add(w); setTimeout(() => cb(getAt(load(), path))); return () => watchers.delete(w); },
-    get: async p => getAt(load(), p),
+    auth,
+    watch(path, cb){ const w = {path, cb}; watchers.add(w); setTimeout(() => cb(clean(getAt(load(), path)))); return () => watchers.delete(w); },
+    get: async p => clean(getAt(load(), p)),
     set: async (p,v) => { const t = load(); setAt(t,p,v); store(t); },
     update: async (p,obj) => { const t = load(); for(const k in obj) setAt(t, p + "/" + k, obj[k]); store(t); },
     tx: async (p,fn) => {
       const t = load(), cur = getAt(t,p);
-      const nv = fn(cur == null ? null : JSON.parse(JSON.stringify(cur)));
+      const nv = sealTx(p, fn)(cur == null ? null : JSON.parse(JSON.stringify(cur)));
       if(nv === undefined) return {committed:false, value:cur};
       setAt(t,p,nv); store(t); return {committed:true, value:nv};
     },
@@ -2584,7 +2631,8 @@ async function createRoom(){
     code = Array.from({length:4}, () => L[Math.floor(Math.random()*L.length)]).join("");
     if(!(await MP.db.get(`rooms/${code}/status`))) break;
   }
-  await MP.db.set(`rooms/${code}`, {status:"lobby", created:MP.db.now(), players:{[PID]:{name, joined:MP.db.now(), online:true, look:lookOf()}}});
+  try{ await MP.db.set(`rooms/${code}`, {status:"lobby", created:MP.db.now(), m:{[MP.db.auth.uid()]:PID}, players:{[PID]:{name, joined:MP.db.now(), online:true, look:lookOf()}}}); }
+  catch(e){ mpError("Non riesco a collegarmi, riprova"); return; }
   enterRoom(code);
 }
 
@@ -2602,9 +2650,9 @@ async function joinRoom(code){
   const count = Object.values(room.players || {}).filter(p => p && p.name).length;
   if(!me && room.status !== "lobby"){ mpError("Questa partita è già iniziata: aspetta la prossima"); return; }
   if(!me && count >= 30){ mpError("La partita è piena (massimo 30 giocatori)"); return; }
-  const upd = {[`players/${PID}/name`]: name, [`players/${PID}/online`]: true, [`players/${PID}/look`]: lookOf()};
+  const upd = {[`players/${PID}/name`]: name, [`players/${PID}/online`]: true, [`players/${PID}/look`]: lookOf(), [`m/${MP.db.auth.uid()}`]: PID};
   if(!me) upd[`players/${PID}/joined`] = MP.db.now();
-  await MP.db.update(`rooms/${code}`, upd);
+  try{ await MP.db.update(`rooms/${code}`, upd); }catch(e){ mpError("Non puoi entrare in questa partita"); return; }
   enterRoom(code);
 }
 
@@ -2706,7 +2754,7 @@ function renderLobby(room){
     <h4>Modalità e giri</h4>
     ${lapsBox}
     <h4>Giocatori (${ps.length})</h4>
-    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${avaHTML(p.look?.v, p.name, "sm")}${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}${frAddBtn(id, p)}${room.status === "lobby" ? kickBtn(id, "act") : ""}<span class="tagf">${p.folder ? "Cartella " + p.folder : "sceglie…"}</span></li>`).join("")}</ul>
+    <ul class="plist">${ps.map(([id,p]) => `<li class="${id === PID ? "me" : ""} ${p.online === false ? "off" : ""}"><i class="dot"></i>${avaHTML(p.look?.v, p.name, "sm")}${nameHTML(p.name, p.look, 1)}${id === host ? " · crea la partita" : ""}${frAddBtn(id, p)}${room.status === "lobby" ? kickBtn(id, "act") : ""}<span class="tagf">${p.folder ? "Cartella " + esc(p.folder) : "sceglie…"}</span></li>`).join("")}</ul>
     <h4>Scegli la tua cartella</h4>
     <div class="fgrid">${Array.from({length:Object.keys(FOLDERS).length}, (_,i) => { const n = i+1, o = owner(n);
       return `<button data-act="folder" data-n="${n}" class="${o === PID ? "mine" : ""}" ${o && o !== PID ? "disabled" : ""} aria-label="Cartella ${n}${o ? ", di " + esc(room.players[o].name) : ""}">${n}<small>${o ? esc(room.players[o].name) : ""}</small></button>`; }).join("")}</div>
@@ -2719,7 +2767,7 @@ function renderLobby(room){
 }
 
 // gli inviti usano sempre l'indirizzo bello del gioco (tranne nelle prove locali)
-function shareURL(){ return (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#" + MP.code; }
+function shareURL(){ return (TESTQ ? location.origin + location.pathname + TESTQ : "https://zubbio.web.app/") + "#" + MP.code; }
 function shareLink(){
   const url = shareURL(), out = t => { const m = $("shareMsg"); if(m) m.textContent = t; };
   if(navigator.share){ navigator.share({title:"Zubbio", text:"Gioca a Zubbio con me!", url}).catch(() => {}); return; }
@@ -2792,7 +2840,7 @@ async function joinPub(code){
     const n = Object.keys(ps).filter(id => id !== PID).length;
     if(n >= PUB_MAX) return undefined;
     const f = ps[PID]?.folder || freeFolder(fo);
-    ps[PID] = {name, joined: ps[PID]?.joined || now, online:true, look: lookOf(), folder:f}; fo[f] = PID;
+    ps[PID] = {name, joined: ps[PID]?.joined || now, online:true, look: lookOf(), folder:f}; fo[f] = PID; cur.m = {...(cur.m || {}), [MP.db.auth.uid()]: PID};
     if(!n) cur.t0 = now;   // chi arriva allunga un po' l'attesa, ma mai oltre 75 secondi dal primo
     cur.by = n + 1 >= PUB_MAX ? now + 3000 : n ? Math.max(cur.by || 0, Math.min(now + 12000, (cur.t0 || now) + 75000)) : now + PUB_WAIT;
     return cur;
@@ -3540,8 +3588,8 @@ try{
   const s = JSON.parse(localStorage.getItem("zubbio-shop") || "null");
   if(s) shop = {coins: Math.max(0, +s.coins || 0), owned: Array.isArray(s.owned) ? s.owned : [], equipped: {...DEF_EQ, ...(s.equipped || {})}, credited: s.credited || {}, chests: s.chests || {}, daily: s.daily || null, dragoW: +s.dragoW || 0};
 }catch(e){}
-// account: nome + codice di 4 cifre; i dati stanno sul server, così si ritrovano su ogni dispositivo
-const ACC = {u:null, h:null, user:null, unwatch:null, failed:0};
+// account: nome + codice segreto; i dati stanno sul server, così si ritrovano su ogni dispositivo
+const ACC = {u:null, user:null, unwatch:null, weak:false, old:null};
 const saveShop = () => { if(ACC.u) return; try{ localStorage.setItem("zubbio-shop", JSON.stringify(shop)); }catch(e){} };
 // gli oggetti di famiglia li ha solo chi ha il ruolo Parente (e il capo)
 const isPar = () => !!ACC.user?.par, famOk = () => isPar() || isSuper();
@@ -3906,22 +3954,25 @@ function creditCoins(room, L){
 
 /* ============ ACCOUNT ============ */
 const unameOf = n => String(n || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 20);
-async function sha256(s){
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-}
 async function ensureDb(){
   if(MP.db) return MP.db;
   if(!MOCK && !FIREBASE_CONFIG) throw new Error("Server non disponibile");
   MP.db = await initBackend();
   return MP.db;
 }
-const accError = e => /permission/i.test(String(e && (e.code || e.message)))
-  ? "Il server non accetta ancora gli account: va aggiornata una regola su Firebase."
-  : (e && e.message) || "Qualcosa non ha funzionato, riprova.";
+const AUTH_ERR = {"auth/invalid-credential":"Nome o codice sbagliato", "auth/wrong-password":"Nome o codice sbagliato", "auth/user-not-found":"Nome o codice sbagliato", "auth/invalid-login-credentials":"Nome o codice sbagliato", "auth/invalid-email":"Nome o codice sbagliato",
+  "auth/too-many-requests":"Troppi tentativi sbagliati: aspetta qualche minuto", "auth/email-already-in-use":"Questo nome è già usato: scegline un altro, oppure accedi", "auth/network-request-failed":"Non riesco a collegarmi, riprova"};
+const accError = e => AUTH_ERR[e?.code] || (e?.code || /permission/i.test(e?.message || "") ? "Qualcosa non ha funzionato, riprova." : e?.message || "Qualcosa non ha funzionato, riprova.");
+// un codice nuovo deve essere difficile da indovinare
+function codeBad(p, u){
+  if(p.length < 6) return "Il codice deve avere almeno 6 caratteri";
+  const l = p.toLowerCase();
+  if(/^(.)\1+$/.test(l) || "01234567890123456789".includes(l) || "98765432109876543210".includes(l) || "abcdefghijklmnopqrstuvwxyz".includes(l) || /^(..)\1+$/.test(l) || /^(...)\1+$/.test(l) || ["qwerty","password","zubbio","ciaociao"].some(x => l.startsWith(x) && l.length < x.length + 4) || l.replace(/[^a-z0-9]/g, "").includes(u.replace(/-/g, ""))) return "Questo codice è troppo facile da indovinare: scegline un altro";
+  return "";
+}
 
 function onProfile(p){
-  if(!p || p.pinHash !== ACC.h){ logout(); return; }
+  if(!p){ logout(); return; }
   ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par}; MIDA.map = {...(p.mida || {})};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, dragoW: +p.dragoW || 0};
   applyTheme(); refundKing(p); midaCheck();
@@ -3931,15 +3982,19 @@ function onProfile(p){
   // chi apre il link di una sfida prima che arrivi l'account: si ridisegna con il suo nome già pronto
   if($("duel").classList.contains("on") && !$("duel").classList.contains("play") && $("duName") && $("duName").type !== "hidden") duelSetup(null, (location.hash.match(/^#([A-Z]{4})$/i) || [])[1]);
 }
-async function startSession(u, h){
+const accMark = () => { try{ idStore.setItem("zubbio-acc", JSON.stringify({u: ACC.u, weak: ACC.weak ? 1 : 0})); }catch(e){} };
+async function startSession(u){
   const db = await ensureDb();
-  ACC.u = u; ACC.h = h;
-  if(ACC.unwatch) ACC.unwatch();
+  ACC.u = u;
+  if(ACC.unwatch) ACC.unwatch(); else db.auth.lost(() => logout());   // codice cambiato da un altro dispositivo: qui si esce
   ACC.unwatch = db.watch(`users/${u}`, onProfile);
-  try{ localStorage.setItem("zubbio-acc", JSON.stringify({u, h})); }catch(e){}
+  accMark();
 }
-function logout(){
-  try{ localStorage.removeItem("zubbio-acc"); }catch(e){}
+let goingOut = false;
+async function logout(){
+  if(goingOut) return; goingOut = true;
+  try{ idStore.removeItem("zubbio-acc"); }catch(e){}
+  try{ await MP.db?.auth.out(); }catch(e){}
   location.reload();
 }
 // il salvadanaio di chi giocava senza account passa nell'account (una volta sola)
@@ -3948,69 +4003,95 @@ function takeGuestShop(){
   try{ localStorage.setItem("zubbio-shop", JSON.stringify({coins:0, owned:[], equipped:{...DEF_EQ}, credited:{}, chests:{}, daily: shop.daily})); }catch(e){}
   return g;
 }
+// il server accetta da un dispositivo al massimo 5.000 zubbini e 20 casse, e mai poteri o super leggendari
+const guestOk = id => ALL_ITEMS[id]?.price > 0 && !ALL_ITEMS[id].fam && !["poteri","super"].includes(CAT_OF[id]);
+function newProfile(name){
+  const ch = {}; let left = 20; for(const k of CHEST_ORDER){ const n = Math.min(left, Math.max(0, Math.floor(+shop.chests?.[k] || 0))); if(n) ch[k] = n; left -= n; }
+  return {name, coins: Math.min(5000, Math.max(0, Math.floor(+shop.coins || 0))), owned: Object.fromEntries(shop.owned.filter(guestOk).map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: ch, daily: shop.daily || null, dragoW: 0, created: Date.now()};
+}
 async function createAccount(name, pin){
-  name = name.trim().replace(/\s+/g, " ").slice(0, 16);
+  name = cleanS(name.trim().replace(/\s+/g, " ").slice(0, 16));
   const u = unameOf(name);
   if(u.length < 2) throw new Error("Il nome deve avere almeno 2 lettere");
-  if(!/^\d{4}$/.test(pin)) throw new Error("Il codice deve essere di 4 cifre");
+  const bad = codeBad(pin, u); if(bad) throw new Error(bad);
   const db = await ensureDb();
-  const salt = Math.random().toString(36).slice(2, 12);
-  const h = await sha256(u + ":" + pin + ":" + salt);
-  const prof = {name, salt, pinHash: h, coins: shop.coins, owned: Object.fromEntries(shop.owned.map(id => [id, true])), equipped: {...shop.equipped}, credited: {...shop.credited}, chests: {...(shop.chests || {})}, daily: shop.daily || null, dragoW: shop.dragoW || 0, created: Date.now()};
-  const r = await db.tx(`users/${u}`, cur => cur ? undefined : prof);
-  if(!r.committed) throw new Error("Questo nome è già usato: scegline un altro, oppure accedi");
+  await db.auth.signUp(u, pin);
+  await db.set(`users/${u}`, newProfile(name));
   takeGuestShop();
-  ident.name = name; saveIdent();
-  await startSession(u, h);
+  ident.name = name; saveIdent(); ACC.weak = false;
+  await startSession(u);
 }
 async function login(name, pin){
-  if(ACC.failed >= 5) throw new Error("Troppi tentativi sbagliati: aspetta un minuto");
   const u = unameOf(name);
   if(!u) throw new Error("Scrivi il nome del tuo account");
+  if(!pin) throw new Error("Scrivi il tuo codice");
   const db = await ensureDb();
-  const p = await db.get(`users/${u}`);
-  if(!p) throw new Error("Non esiste un account con questo nome");
-  const h = await sha256(u + ":" + pin + ":" + p.salt);
-  if(h !== p.pinHash){ ACC.failed++; setTimeout(() => { ACC.failed = 0; }, 60000); throw new Error("Codice sbagliato"); }
-  // gli zubbini e gli oggetti di questo dispositivo si aggiungono all'account
-  const g = (shop.coins || shop.owned.length || Object.values(shop.chests || {}).some(n => n > 0)) ? takeGuestShop() : null;
-  if(g){
-    await db.tx(`users/${u}`, cur => {
-      if(!cur) return null;
-      cur.coins = (cur.coins || 0) + g.coins;
-      cur.owned = {...(cur.owned || {}), ...Object.fromEntries(g.owned.map(id => [id, true]))};
-      cur.chests = {...(cur.chests || {})}; for(const k in g.chests) cur.chests[k] = (cur.chests[k] || 0) + g.chests[k];
-      return cur;
-    });
-  }
+  await db.auth.signIn(u, pin);
+  let p = await db.get(`users/${u}`);
+  // account creato ma rimasto a metà (per esempio è caduta la linea): si completa adesso
+  if(!p){ p = newProfile(cleanS(name.trim().replace(/\s+/g, " ").slice(0, 16))); await db.set(`users/${u}`, p); takeGuestShop(); }
+  ACC.u = u;
+  // gli zubbini e le casse di questo dispositivo si aggiungono all'account; gli oggetti diventano zubbini, come i doppioni
+  const items = shop.owned.filter(guestOk), g = (shop.coins || items.length || sumCh(shop) > 0) ? takeGuestShop() : null;
+  if(g) await db.tx(`users/${u}`, cur => {
+    if(!cur) return null;
+    cur.coins = (cur.coins || 0) + Math.min(5000, g.coins + items.reduce((s, id) => s + dupCoins(ALL_ITEMS[id]), 0));
+    cur.chests = {...(cur.chests || {})}; for(const k of CHEST_ORDER) if(g.chests[k] > 0) cur.chests[k] = (cur.chests[k] || 0) + Math.min(20, g.chests[k]);
+    return cur;
+  }).catch(() => {});
   ident.name = p.name; saveIdent();
-  await startSession(u, h);
+  ACC.weak = !!codeBad(pin, u); ACC.old = ACC.weak ? pin : null;
+  await startSession(u);
+}
+// i vecchi codici di 4 cifre si possono indovinare: si chiede di cambiarli, e chi è admin deve farlo
+function weakAsk(){
+  if(!ACC.weak || !ACC.user || !$("home").classList.contains("on") || document.querySelector(".modal.on,#dialog.on")) return;
+  if(isAdmin()){ openAccount("change"); return; }
+  if(ACC.asked) return; ACC.asked = true;
+  dialog("Rinforza il tuo codice", "I codici di 4 cifre si indovinano facilmente. Scegline uno nuovo, di almeno 6 caratteri: ci vuole un attimo.", [["Più tardi"], ["Cambia codice", () => openAccount("change"), 1]]);
+}
+setInterval(weakAsk, 1500);
+async function changeCode(old, pin){
+  const db = await ensureDb(), u = ACC.u, bad = codeBad(pin, u);
+  if(bad) throw new Error(bad);
+  if(old === pin) throw new Error("Il codice nuovo è uguale a quello vecchio");
+  await db.auth.signIn(u, old); await db.auth.change(u, pin);
+  ACC.weak = false; ACC.old = null; accMark();
 }
 
 let accMode = "login";
 function openAccount(mode){
-  accMode = mode === "new" ? "new" : "login";
+  accMode = mode === "new" || mode === "change" ? mode : "login";
   $("accName").value = accMode === "login" ? "" : (ident.name || "");
-  $("accPin").value = ""; $("accPin2").value = "";
+  $("accPin").value = ""; $("accPin2").value = ""; $("accOld").value = ACC.old || "";
   renderAccSheet();
   $("accSheet").classList.add("on");
-  setTimeout(() => $("accName").focus(), 50);
+  setTimeout(() => $(accMode === "change" ? (ACC.old ? "accPin" : "accOld") : "accName").focus(), 50);
 }
 function renderAccSheet(){
   document.querySelectorAll("#accTabs button").forEach(b => b.classList.toggle("on", b.dataset.acc === accMode));
-  $("accPin2Row").style.display = accMode === "new" ? "" : "none";
-  $("accGo").textContent = accMode === "new" ? "Crea account" : "Accedi";
+  const chg = accMode === "change", sh = (id, on) => { $(id).style.display = on ? "" : "none"; };
+  sh("accPin2Row", accMode !== "login"); sh("accTabs", !chg); sh("accNameRow", !chg); sh("accOldRow", chg && !ACC.old); sh("accCancel", !(chg && ACC.weak && isAdmin()));
+  $("accTitle").textContent = chg ? "Cambia codice" : "Il tuo account"; $("accPinL").textContent = chg ? "Codice nuovo" : "Codice segreto";
+  $("accPin").autocomplete = accMode === "login" ? "current-password" : "new-password";
+  $("accGo").textContent = chg ? "Cambia codice" : accMode === "new" ? "Crea account" : "Accedi";
   const has = shop.coins || shop.owned.length;
-  $("accNote").textContent = accMode === "new"
-    ? `Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi zubbini e personalizzazioni su telefono, tablet e computer.${has ? ` I ${shop.coins} zubbini e gli oggetti di questo dispositivo passano nel nuovo account.` : ""}`
+  $("accNote").textContent = chg ? (ACC.weak && isAdmin() ? "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri." : "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.")
+    : accMode === "new" ? `Scegli un nome e un codice di almeno 6 caratteri, numeri o lettere. Segnatelo: con questi ritrovi tutto su telefono, tablet e computer.${has ? ` I ${shop.coins} zubbini e gli oggetti di questo dispositivo passano nel nuovo account.` : ""}`
+    : ACC.back ? "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente."
     : `Scrivi il nome e il codice del tuo account.${has ? ` I ${shop.coins} zubbini di questo dispositivo si aggiungeranno al tuo account.` : ""}`;
   $("accErr").textContent = "";
 }
 async function submitAccount(){
   const name = $("accName").value, pin = $("accPin").value.trim();
   const go = $("accGo");
-  go.disabled = true;
+  go.disabled = true; $("accErr").textContent = "";
   try{
+    if(accMode === "change"){
+      if(pin !== $("accPin2").value.trim()) throw new Error("I due codici non sono uguali");
+      await changeCode($("accOld").value.trim(), pin);
+      $("accSheet").classList.remove("on"); play("point", 2); mpToast("Codice cambiato: ora il tuo account è più sicuro!"); return;
+    }
     if(accMode === "new"){
       if(pin !== $("accPin2").value.trim()) throw new Error("I due codici non sono uguali");
       await createAccount(name, pin);
@@ -4028,7 +4109,7 @@ function renderAccount(){
   const bar = $("accBar"), sa = $("shopAcc");
   if(ACC.u){
     const nm = nameHTML(ACC.user?.name || "…", lookOf());
-    if(bar) bar.innerHTML = `<span>Ciao ${nm}</span><span class="wallet"></span><button class="linkbtn" data-accout>Esci</button>`;
+    if(bar) bar.innerHTML = `<span>Ciao ${nm}</span><span class="wallet"></span><button class="linkbtn" data-accopen="change">Cambia codice</button><button class="linkbtn" data-accout>Esci</button>`;
     if(sa) sa.innerHTML = `Account: ${nm} · i tuoi zubbini e i tuoi oggetti sono salvati su tutti i dispositivi.`;
   } else {
     if(bar) bar.innerHTML = `<button class="accbtn" data-accopen="login">Accedi</button><button class="accbtn gold" data-accopen="new">Crea il tuo account</button>`;
@@ -4045,12 +4126,18 @@ $("accTabs").addEventListener("click", e => { const b = e.target.closest("[data-
 $("accGo").onclick = submitAccount;
 $("accCancel").onclick = () => $("accSheet").classList.remove("on");
 $("accSheet").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); submitAccount(); } });
-["accPin","accPin2"].forEach(id => $(id).addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); }));
+
 async function initAccount(){
   let s = null;
-  try{ s = JSON.parse(localStorage.getItem("zubbio-acc") || "null"); }catch(e){}
-  if(s && s.u && s.h){ ACC.u = s.u; ACC.h = s.h; renderAccount(); startSession(s.u, s.h).catch(() => {}); }
-  else renderAccount();
+  try{ s = JSON.parse(idStore.getItem("zubbio-acc") || "null"); }catch(e){}
+  if(!s?.u){ renderAccount(); return; }
+  ACC.u = s.u; ACC.weak = !!s.weak; renderAccount();
+  let db; try{ db = await ensureDb(); }catch(e){ return; }   // senza linea: si riprova alla prossima apertura
+  if(db.auth.name() === s.u){ startSession(s.u).catch(() => {}); return; }
+  // accesso di prima della nuova sicurezza, o codice cambiato da un altro dispositivo
+  ACC.u = null; try{ idStore.removeItem("zubbio-acc"); }catch(e){}
+  renderAccount(); renderWallets();
+  if($("home").classList.contains("on")){ $("dailySheet").classList.remove("on"); dailyAuto = true; ACC.back = true; openAccount("login"); $("accName").value = s.u; }
 }
 
 /* ============ 1 CONTRO 1 ============ */
@@ -4389,7 +4476,7 @@ $("duExit").onclick = () => {
 
 // --- online contro un amico ---
 const duelIds = room => Object.entries(room?.players || {}).filter(([,p]) => p && p.name).sort((a,b) => (a[1].joined || 0) - (b[1].joined || 0)).map(([id]) => id);
-const duelURL = () => (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#" + D.code;
+const duelURL = () => (TESTQ ? location.origin + location.pathname + TESTQ : "https://zubbio.web.app/") + "#" + D.code;
 async function duelDb(){
   try{ return MP.db = MP.db || await initBackend(); }
   catch(e){ duErr("Non riesco a collegarmi. Controlla la connessione e riprova."); return null; }
@@ -4401,7 +4488,8 @@ async function duelCreate(){
   const db = await duelDb(); if(!db) return;
   const L = "ABCDEFGHJKLMNPQRSTUVWXYZ"; let code;
   for(let k=0;k<20;k++){ code = Array.from({length:4}, () => L[Math.floor(Math.random()*L.length)]).join(""); if(!(await db.get(`rooms/${code}/status`))) break; }
-  await db.set(`rooms/${code}`, {kind:"duel", status:"lobby", speed:1, created:db.now(), players:{[PID]:{name, look:lookOf(), joined:db.now(), online:true}}});
+  try{ await db.set(`rooms/${code}`, {kind:"duel", status:"lobby", speed:1, created:db.now(), m:{[db.auth.uid()]:PID}, players:{[PID]:{name, look:lookOf(), joined:db.now(), online:true}}}); }
+  catch(e){ duErr("Non riesco a collegarmi, riprova"); return; }
   duelEnter(code);
 }
 async function duelJoin(code){
@@ -4419,9 +4507,9 @@ async function duelJoin(code){
   if(room.banned?.[PID]){ duErr("Un admin ti ha tolto da questa sfida"); return; }
   if(!me && count >= 2){ duErr("Questa sfida ha già due giocatori"); return; }
   if(!me && room.status !== "lobby"){ duErr("Questa sfida è già iniziata"); return; }
-  const upd = {[`players/${PID}/name`]: name, [`players/${PID}/look`]: lookOf(), [`players/${PID}/online`]: true};
+  const upd = {[`players/${PID}/name`]: name, [`players/${PID}/look`]: lookOf(), [`players/${PID}/online`]: true, [`m/${db.auth.uid()}`]: PID};
   if(!me) upd[`players/${PID}/joined`] = db.now();
-  await db.update(`rooms/${code}`, upd);
+  try{ await db.update(`rooms/${code}`, upd); }catch(e){ duErr("Non puoi entrare in questa sfida"); return; }
   duelEnter(code);
 }
 function duelEnter(code){
@@ -4749,7 +4837,7 @@ addEventListener("keydown", e => { if(e.key === "\\" && isSuper() && !/INPUT|TEX
 // Il codice amico è il nome dell'account. Le richieste stanno in users/<lui>/freq, gli amici in users/<io>/friends,
 // e ognuno pubblica in users/<io>/pres se è online e in quale partita si trova.
 const FR = {me:null, pres:{}, watches:{}, link:null, pushed:false};
-const friendURL = u => (MOCK ? location.origin + location.pathname + "?mock=1" : "https://zubbio.web.app/") + "#amico-" + u;
+const friendURL = u => (TESTQ ? location.origin + location.pathname + TESTQ : "https://zubbio.web.app/") + "#amico-" + u;
 const isFriend = u => !!FR.me?.friends?.[u];
 function frAddBtn(id, p){
   const u = p?.look?.u;
@@ -4841,21 +4929,23 @@ async function sendFriendReq(raw){
   try{ other = await MP.db.get(`users/${u}/name`); }catch(e){ frErr("Non riesco a collegarmi, riprova"); return; }
   if(!other){ frErr("Non esiste un account con questo codice"); return; }
   if(FR.me?.freq?.[u]){ acceptFriend(u); return; }
-  await MP.db.update(`users/${u}/freq`, {[ACC.u]: {name: ACC.user.name, at: Date.now()}});
+  try{ await MP.db.set(`users/${u}/freq/${ACC.u}`, {name: ACC.user.name, at: Date.now()}); }catch(e){ frErr("Non riesco a collegarmi, riprova"); return; }
   play("lock"); mpToast(`Richiesta di amicizia mandata a <b>${esc(other)}</b>`);
   const i = $("frIn"); if(i) i.value = "";
 }
 async function acceptFriend(u){
   const name = FR.me?.freq?.[u]?.name || (await MP.db.get(`users/${u}/name`)) || u, now = Date.now();
+  // prima da lui (il server controlla che me l'abbia chiesto), poi da me
+  try{ await MP.db.set(`users/${u}/friends/${ACC.u}`, {name: ACC.user.name, since: now}); }catch(e){ frErr("Questa richiesta non vale più"); }
   await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: {name, since: now}, [`freq/${u}`]: null});
-  await MP.db.update(`users/${u}`, {[`friends/${ACC.u}`]: {name: ACC.user.name, since: now}, [`freq/${ACC.u}`]: null});
+  MP.db.set(`users/${u}/freq/${ACC.u}`, null).catch(() => {});
   play("point", 2); burst(innerWidth/2, innerHeight*.35, 80);
   mpToast(`Ora tu e <b>${esc(name)}</b> siete amici!`);
 }
 async function inviteFriend(u){
   const w = myWhere();
   if(!w.room){ frErr("Prima crea o entra in una partita"); return; }
-  await MP.db.update(`users/${u}`, {inv: {from: ACC.u, name: ACC.user.name, room: w.room, kind: w.kind, at: Date.now()}});
+  try{ await MP.db.set(`users/${u}/inv`, {from: ACC.u, name: ACC.user.name, room: w.room, kind: w.kind, at: Date.now()}); }catch(e){ frErr("Puoi invitare solo chi ti ha tra gli amici"); return; }
   play("lock"); mpToast(`Invito mandato a <b>${esc(FR.me?.friends?.[u]?.name || u)}</b>`);
 }
 async function setAdminFlag(u, on){
@@ -4872,7 +4962,7 @@ $("friendBox").addEventListener("click", e => {
   else if(a === "copy"){ const url = friendURL(ACC.u); if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => mpToast("Link copiato! Incollalo nella chat."), () => mpToast(esc(url))); else mpToast(esc(url)); }
   else if(a === "accept") acceptFriend(u);
   else if(a === "decline"){ MP.db.update(`users/${ACC.u}`, {[`freq/${u}`]: null}); play("click"); }
-  else if(a === "remove") dialog("Togliere dagli amici?", `${b.dataset.name} non sarà più tuo amico.`, [["Annulla"], ["Togli", async () => { await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: null}); await MP.db.update(`users/${u}`, {[`friends/${ACC.u}`]: null}); }, 1]]);
+  else if(a === "remove") dialog("Togliere dagli amici?", `${b.dataset.name} non sarà più tuo amico.`, [["Annulla"], ["Togli", async () => { await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: null}); await MP.db.set(`users/${u}/friends/${ACC.u}`, null); }, 1]]);
   else if(a === "join"){ play("click"); goRoom(b.dataset.room); }
   else if(a === "invite") inviteFriend(u);
   else if(a === "admin") setAdminFlag(u, b.dataset.on !== "1");
@@ -4923,20 +5013,23 @@ function applyGame(cur, kind, res, key){
 async function recordGame(kind, res, key){
   if(!ACC.u || !MP.db) return "";
   try{
-    const r = await MP.db.tx(`users/${ACC.u}/stats`, cur => applyGame(cur, kind, res, key));
-    if(!r.committed || !r.value) return "";
-    const s = r.value[kind].s, p = RK_PTS[kind][res];
+    const r = await MP.db.tx(`users/${ACC.u}`, cur => { if(!cur) return null; const st = applyGame(cur.stats, kind, res, key); if(!st) return undefined; cur.stats = st; return cur; });
+    if(!r.committed || !r.value?.stats) return "";
+    const s = r.value.stats[kind].s, p = RK_PTS[kind][res];
     return `<span>+${p} punti in classifica</span>` + (res === "win" && s > 1 ? `<span class="st">${s} vittorie di fila!</span>` : "");
   }catch(e){ return ""; }
 }
-function pushRank(p){
+// la riga deve essere uguale all'account sul server: si manda quando il profilo si è fermato, e se arriva troppo presto si riprova
+function pushRank(p){ RK.p = p; clearTimeout(RK.t); RK.t = setTimeout(sendRank, 700); }
+function sendRank(){
+  const p = RK.p;
   const st = p.stats || {}, eq = p.equipped || {};
   const row = {name: p.name, c: eq.nome || null, b: (eq.distintivo || "d-nessuno") + (p.par ? "|p" : ""), a: p.admin || ACC.u === ADMIN ? 1 : null, coins: Math.max(0, +p.coins || 0), pts: st.pts || 0,
     mpS: st.mp?.s || 0, mpB: st.mp?.b || 0, duS: st.du?.s || 0, duB: st.du?.b || 0};
   const sig = JSON.stringify(row);
   if(RK.sig === sig) return;
   RK.sig = sig;
-  MP.db.set(`lb/${ACC.u}`, row).catch(() => { RK.sig = null; });
+  MP.db.set(`lb/${ACC.u}`, row).then(() => { RK.n = 0; }, () => { RK.sig = null; RK.n = (RK.n || 0) + 1; if(RK.n < 5){ clearTimeout(RK.t); RK.t = setTimeout(sendRank, 1500 * RK.n); } });
 }
 const RK = {tab:"pts", rows:null, unwatch:null, sig:null, err:false};
 const RK_TABS = {
@@ -4989,6 +5082,7 @@ async function kickPlayer(pid, where){
   const code = where === "duel" ? D.code : MP.code, room = where === "duel" ? D.room : MP.room;
   if(!code || !room) return;
   const upd = {[`players/${pid}`]: null, [`banned/${pid}`]: true};
+  for(const [uid, who] of Object.entries(room.m || {})) if(who === pid) upd[`banned/${uid}`] = true;
   for(const [n, who] of Object.entries(room.folders || {})) if(who === pid) upd[`folders/${n}`] = null;
   if(Array.isArray(room.order) && room.status === "lobby") upd.order = null;
   await MP.db.update(`rooms/${code}`, upd);
@@ -5007,7 +5101,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-19n";
+const BUILD = "2026-12-20a";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5345,11 +5439,20 @@ const EN = {
   "Bianco":"White", "Giallo oro":"Gold yellow", "Azzurro":"Sky blue", "Verde smeraldo":"Emerald green", "Rosso fuoco":"Fire red", "Rosa":"Pink", "Arcobaleno":"Rainbow", "Ghiaccio":"Ice", "Oro brillante":"Shiny gold", "Insegna al neon":"Neon sign", "Fuoco vivo":"Living fire",
   "Nessuno":"None", "Quadrifoglio":"Four-leaf clover", "Ferro di cavallo":"Horseshoe", "Stella":"Star", "Cuore":"Heart", "Dado":"Die", "Asso di picche":"Ace of spades", "Diamante":"Diamond", "Fulmine":"Lightning", "Trofeo":"Trophy", "Corona":"Crown", "Fiamma viva":"Living flame", "Corona leggendaria":"Legendary crown",
   // account
-  "Il tuo account":"Your account", "Codice segreto (4 cifre)":"Secret code (4 digits)", "Ripeti il codice":"Repeat the code", "Codice sbagliato":"Wrong code", "I due codici non sono uguali":"The two codes don't match",
-  "Il codice deve essere di 4 cifre":"The code must have 4 digits", "Il nome deve avere almeno 2 lettere":"The name must have at least 2 letters", "Non esiste un account con questo nome":"There's no account with this name",
+  "Il tuo account":"Your account", "Codice segreto":"Secret code", "Codice nuovo":"New code", "Codice di adesso":"Current code", "Cambia codice":"Change code", "Più tardi":"Later", "Rinforza il tuo codice":"Make your code stronger",
+  "I codici di 4 cifre si indovinano facilmente. Scegline uno nuovo, di almeno 6 caratteri: ci vuole un attimo.":"4-digit codes are easy to guess. Choose a new one with at least 6 characters: it only takes a moment.",
+  "Sei un admin: il tuo account va protetto con un codice più forte, di almeno 6 caratteri.":"You're an admin: your account needs a stronger code, with at least 6 characters.",
+  "Almeno 6 caratteri, numeri o lettere. Gli altri dispositivi dovranno rientrare con il codice nuovo.":"At least 6 characters, numbers or letters. Your other devices will have to log in again with the new code.",
+  "Abbiamo reso gli account più sicuri: rientra una volta con il tuo solito codice. Non hai perso niente.":"We made accounts safer: log in once with your usual code. You haven't lost anything.",
+  "Hai raggiunto il massimo di zubbini per oggi: domani si ricomincia!":"You reached today's limit of zubbini: come back tomorrow!",
+  "Codice cambiato: ora il tuo account è più sicuro!":"Code changed: your account is safer now!", "Nome o codice sbagliato":"Wrong name or code", "Scrivi il tuo codice":"Type your code",
+  "Troppi tentativi sbagliati: aspetta qualche minuto":"Too many wrong attempts: wait a few minutes", "Questo codice è troppo facile da indovinare: scegline un altro":"This code is too easy to guess: choose another one",
+  "Il codice nuovo è uguale a quello vecchio":"The new code is the same as the old one", "Qualcosa non ha funzionato, riprova.":"Something went wrong, try again.", "Questa richiesta non vale più":"This request is no longer valid",
+  "Puoi invitare solo chi ti ha tra gli amici":"You can only invite people who have you as a friend", "Non puoi entrare in questa partita":"You can't join this game", "Non puoi entrare in questa sfida":"You can't join this duel", "Ripeti il codice":"Repeat the code", "Codice sbagliato":"Wrong code", "I due codici non sono uguali":"The two codes don't match",
+  "Il codice deve avere almeno 6 caratteri":"The code must have at least 6 characters", "Il nome deve avere almeno 2 lettere":"The name must have at least 2 letters", "Non esiste un account con questo nome":"There's no account with this name",
   "Questo nome è già usato: scegline un altro, oppure accedi":"This name is taken: choose another one, or log in", "Scrivi il nome del tuo account":"Type your account name", "Troppi tentativi sbagliati: aspetta un minuto":"Too many wrong tries: wait a minute",
   "Il server non accetta ancora gli account: va aggiornata una regola su Firebase.":"The server doesn't accept accounts yet: a Firebase rule needs updating.", "Qualcosa non ha funzionato, riprova.":"Something went wrong, try again.", "Server non disponibile":"Server unavailable",
-  "Scrivi il nome e il codice del tuo account.":"Type your account name and code.", "Scegli un nome e un codice di 4 cifre da ricordare: con questi ritrovi zubbini e personalizzazioni su telefono, tablet e computer.":"Choose a name and a 4-digit code to remember: with them you'll find your zubbini and items on phone, tablet and computer.",
+  "Scrivi il nome e il codice del tuo account.":"Type your account name and code.", "Scegli un nome e un codice di almeno 6 caratteri, numeri o lettere. Segnatelo: con questi ritrovi tutto su telefono, tablet e computer.":"Choose a name and a code with at least 6 characters, numbers or letters. Write it down: with them you'll find everything on phone, tablet and computer.",
   "Uscire dall'account?":"Log out?", "I tuoi zubbini restano salvati: rientri con nome e codice.":"Your zubbini stay saved: log back in with name and code.", "Account creato: benvenuto":"Account created: welcome", "Bentornato":"Welcome back",
   // amministratore
   "Pannello admin":"Admin panel", "Aggiungi zubbini":"Add zubbini", "Zubbini da aggiungere":"Zubbini to add", "Aggiunti":"Added", "Fai un regalo":"Give a gift", "Regalo":"Gift",
@@ -6045,9 +6148,9 @@ async function sendFb(){
   if(Date.now() - lsNum("zubbio-fb-last") < 60000) return err("Hai appena mandato un messaggio: aspetta un minuto");
   $("fbSend").disabled = true; $("fbErr").textContent = "";
   try{
-    const db = await ensureDb(), id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const db = await ensureDb(), w = Math.floor(srvNow() / 60000), id = db.auth.uid() + "_" + w;
     const info = `${BUILD} · ${innerWidth}x${innerHeight} · ${LANG.cur} · ${navigator.userAgent}`.slice(0, 300);
-    await db.update(`users/${ADMIN}/fb`, {[id]: {t: FB.type, m: m.slice(0, 800), n: (ACC.user?.name || ident.name || "Ospite").slice(0, 16), u: ACC.u || null, at: Date.now(), info, err: DEBUG.log.slice(-3).join(" | ").slice(0, 400) || null}});
+    await db.set(`users/${ADMIN}/fb/${id}`, {w, min: String(w), t: FB.type, m: m.slice(0, 800), n: (ACC.user?.name || ident.name || "Ospite").slice(0, 16), u: ACC.u || null, at: db.now(), info, err: DEBUG.log.slice(-3).join(" | ").slice(0, 400) || null});
     lsSet("zubbio-fb-last", Date.now());
     $("fbText").value = ""; $("fbSheet").classList.remove("on"); play("point", 1); dialog("Segnala", "Messaggio inviato: grazie!", [["Ok", null, 1]]);
   }catch(e){ err("Non riesco a collegarmi: riprova tra poco."); }
