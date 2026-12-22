@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ub+n6GrQAoww2RDUlqFJlkgmjFbbdKhTOLz23dk2ze4=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-45MqX9N0Zq0ArNmwKGCHa1v7eGA7GCSFC6wvOZ9EjGY=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -2504,12 +2504,13 @@ const cleanS = s => s.replace(/[<>"'`]/g, c => ({"<":"‹", ">":"›", '"':"”"
 const clean = v => typeof v === "string" ? cleanS(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [cleanS(k), clean(x)])) : v;
 // L'ARBITRO: un server che mescola, estrae, controlla le mosse e dà i premi (zubbio-arbitro/arbitro.mjs). Il telefono chiede e basta
 const ARBITRO = EMU ? "http://127.0.0.1:8787" : "https://zubbio-arbitro.zubbio-arbitro.workers.dev";
+const attesa = () => 1500 * 2 ** Math.min(3, (MP.ko = (MP.ko || 0) + 1) - 1);   // 1,5 - 3 - 6 - 12 secondi
 async function arbitro(op, dati = {}){
   const db = await ensureDb(); if(!db.auth.token) throw new Error("In questa prova l'arbitro non c'è");
   const c = new AbortController(), k = setTimeout(() => c.abort(), 12000);
   try{
     const r = await fetch(ARBITRO, {method:"POST", headers:{"content-type":"application/json", authorization:"Bearer " + await db.auth.token()}, body:JSON.stringify({op, ...dati}), signal:c.signal}), j = await r.json();
-    if(!r.ok) throw new Error(j.err || "L'arbitro non risponde: riprova"); return clean(j);
+    if(!r.ok) throw new Error(j.err || "L'arbitro non risponde: riprova"); MP.ko = 0; return clean(j);
   }catch(e){ dbgLog("arbitro " + op + ": " + e.message); throw /fetch|abort|JSON|load/i.test(e.message) ? new Error("L'arbitro non risponde: riprova") : e; } finally { clearTimeout(k); }
 }
 // i premi li ha già scritti l'arbitro nell'account: qui si aggiorna solo quello che si vede
@@ -2882,7 +2883,7 @@ function pubTick(room){
   for(const id of room.order || []){
     const p = room.players?.[id]; if(!p?.bot) continue;
     const fl = g.flips?.[id] || {}, manca = FOLDERS[p.folder].some((nm, i) => set.has(nm) && !fl["c" + i] && (nm !== last || el > 900 + ((i*37 + n*53 + id.charCodeAt(3)*91) % 17)*100 + rk*2000));
-    if(manca && Date.now() - (PUB.bot || 0) > 900){ PUB.bot = Date.now(); arbitro("bot", {code: MP.code}).catch(() => {}); return; }
+    if(manca && Date.now() - (PUB.bot || 0) > 900){ PUB.bot = Date.now(); arbitro("bot", {code: MP.code}).catch(() => { PUB.bot = Date.now() + attesa(); }); return; }
   }
 }
 setInterval(() => { const room = MP.room; if(!room?.pub || !MP.code) return; if(room.status === "lobby") queueTick(room); else if(room.status === "playing") pubTick(room); }, 250);
@@ -3015,7 +3016,7 @@ function checkMine(room){
   const manca = [...got].some(k => { const pk = `r${r}_${k}`; return g.mode === "punti" ? !pts[pk]?.[PID] : !pots[pk] || (pots[pk].at === n && !pots[pk].by?.[PID]); }) || (pokeno && g.laps > 1 && !g.pokeno) || (zubbio && g.laps === 1);
   if(manca){
     const sig = `${r}@${n}:${miei}:${[...got].sort()}`, code = MP.code;
-    if(!MP.claiming[sig]){ MP.claiming[sig] = true; Promise.resolve(MP.flipP).then(() => arbitro("combo", {code})).catch(() => setTimeout(() => { delete MP.claiming[sig]; if(MP.room && MP.code === code) checkMine(MP.room); }, 1500)); }
+    if(!MP.claiming[sig]){ MP.claiming[sig] = true; Promise.resolve(MP.flipP).then(() => arbitro("combo", {code})).catch(() => setTimeout(() => { delete MP.claiming[sig]; if(MP.room && MP.code === code) checkMine(MP.room); }, attesa())); }
   }
   if(zubbio && g.laps === 1) return;
   if(pokeno && g.laps === 1 && MP.lastLapWarned !== r){
@@ -3059,7 +3060,7 @@ function pokenoPrize(room, L){
 
 function nextRound(r){
   if(!MP.room) return;
-  if(MP.room.game?.round === r) arbitro("giro", {code: MP.code, r}).catch(() => {}).then(() => setTimeout(() => { if(MP.room?.game?.round === r && MP.room.status === "playing") nextRound(r); }, 1500));
+  if(MP.room.game?.round === r) arbitro("giro", {code: MP.code, r}).then(() => 1500, attesa).then(ms => setTimeout(() => { if(MP.room?.game?.round === r && MP.room.status === "playing") nextRound(r); }, ms));
 }
 
 // --- zubbini: tutto si ricava dalle puntate e da chi ha preso le poste ---
@@ -3246,7 +3247,7 @@ async function drawCard(){
   const g = gameOf(room);
   if(g.pokeno) return;
   $("drawBtn").disabled = true;
-  try{ const x = await arbitro("carta", {code: MP.code, n: g.n || 0}); if(!x.ok && MP.room) setTimeout(() => MP.room && renderDrawPanel(MP.room), 600); }catch(e){ if(!room.pub) mpToast(esc(e.message)); if(MP.room) renderDrawPanel(MP.room); }
+  try{ const x = await arbitro("carta", {code: MP.code, n: g.n || 0}); if(!x.ok && MP.room) setTimeout(() => MP.room && renderDrawPanel(MP.room), 600); }catch(e){ if(!room.pub) mpToast(esc(e.message)); else PUB.drew = Date.now() + attesa(); if(MP.room) renderDrawPanel(MP.room); }
 }
 
 // griglia con tutte le carte uscite nel giro, ordinate per seme
@@ -4116,6 +4117,8 @@ const duelNow = () => Date.now() + (D.mode === "online" ? SRV_OFF : 0);
 // --- poteri: se ne porta uno solo per sfida e si usa una volta ---
 const DUEL_PW = SHOP_ITEMS.poteri.items.filter(it => it.duel);
 const myPw = () => { const it = ALL_ITEMS[shop.equipped.poteri]; return it && it.duel && owns(it) ? it.id : null; };
+// online il server accetta i poteri solo da chi ha un account: senza, rifiuterebbe anche tutte le mosse dopo
+const pwPer = (mode, nopw) => mode === "online" && (nopw || !ACC.u) ? null : myPw();
 const pwSvg = it => `<svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>`;
 function pwBoxHTML(){
   const sel = myPw();
@@ -4144,7 +4147,7 @@ function duelCarte(t){
   const have = (D.deck || []).length, rk = duelIds(D.room)[0] === PID ? 0 : 450, futuro = D.me.u === "p-futuro" && D.n <= D.me.f && D.futN !== D.n && D.n > 0;
   if((have < 52 && t > (have - 0)*D.iv - 1150 + rk || futuro) && Date.now() - (D.ask || 0) > 450){
     D.ask = Date.now(); const n = D.n, t0 = D.t0;
-    arbitro("dcarta", {code: D.code, da: Math.max(0, have)}).then(x => { if(D.t0 === t0 && x.fut){ D.fut = x.fut; D.futN = n; renderPower(); } }).catch(() => {});
+    arbitro("dcarta", {code: D.code, da: Math.max(0, have)}).then(x => { if(D.t0 === t0 && x.fut){ D.fut = x.fut; D.futN = n; renderPower(); } }).catch(() => { D.ask = Date.now() + attesa(); });
   }
 }
 function usePower(){
@@ -4212,7 +4215,7 @@ function duelBegin(cfg){
   $("howSheet").classList.remove("on"); $("chatSheet").classList.remove("on"); $("chatPeek").classList.remove("on"); $("duEmo").classList.remove("on");
   D.cpuT.forEach(clearTimeout);
   Object.assign(D, cfg, {n:0, cd:null, over:false, cpuT:[], on:true, result:null, paid:false, note:0, sent:{}, fut:null, futN:-1, ask:0, log:[], pwt:0});
-  D.pw = D.mode === "online" && D.room?.nopw ? null : myPw();
+  D.pw = pwPer(D.mode, D.room?.nopw);
   if(DUEL_FAST) D.iv = 400;
   D.deck = D.deck || []; D.pos = Object.fromEntries(D.deck.map((c,i) => [c, i]));
   const tag = p => `${p.look ? avaHTML(p.look.v, p.name, "sm") : ""}<span class="dun">${nameHTML(p.name, p.look)}</span><small>Cartella ${p.folder}</small>`;
@@ -4495,7 +4498,7 @@ function onDuelRoom(room){
     if(D.on && !D.over){
       duelStop(); $("duEnd").className = "duend on left"; $("duEndT").textContent = "FINE"; $("duEndP").textContent = "L'avversario ha lasciato la sfida."; duelAgainBtn();
       arbitro("dfine", {code: D.code}).then(x => { if(x.v) takeProfile(x.v); const y = (x.r || []).find(z => z.k === "du"); if(x.res === "win"){ $("duEndT").textContent = "HAI VINTO!"; $("duEndP").innerHTML = "L'avversario ha lasciato la sfida." + (y ? `<br>${rewardHTML({coins: y.c, chests: y.ch || {}})}<span class="rkline">${rigaPunti(y)}</span>` : ""); dragoWin(); } }).catch(() => {});
-    }
+    } else if($("duEnd").classList.contains("on")) duelAgainBtn();
     return;
   }
   if(D.mode === "online" && room.t0 === D.t0 && (room.deck || []).length > (D.deck || []).length){
@@ -4539,7 +4542,7 @@ function renderDuelLobby(room, ids){
     <h4>Velocità delle carte</h4>
     <div class="duspeed">${SPEEDS.map((s,i) => `<button data-du="speed" data-s="${i}" class="${sp === i ? "on" : ""}" ${host ? "" : "disabled"}>${s.name}<br><small>ogni ${String(s.iv/1000).replace(".", ",")} s</small></button>`).join("")}</div>
     ${host ? `<button class="lockb ${room.nopw ? "" : "on"}" data-du="nopw">${room.nopw ? "Poteri: spenti" : "Poteri: permessi"}</button>` : ""}
-    ${room.nopw ? `<p class="note">In questa sfida i poteri sono spenti.</p>` : `<h4>Il tuo potere</h4><p class="note">Ne porti uno solo e lo usi una volta per sfida.</p><div class="pwbox" data-pwbox>${pwBoxHTML()}</div>`}
+    ${room.nopw ? `<p class="note">In questa sfida i poteri sono spenti.</p>` : !ACC.u ? `<p class="note">Per usare i poteri contro un amico serve un account.</p>` : `<h4>Il tuo potere</h4><p class="note">Ne porti uno solo e lo usi una volta per sfida.</p><div class="pwbox" data-pwbox>${pwBoxHTML()}</div>`}
     ${host ? `<button class="big gold" data-du="start" ${ps.length < 2 ? "disabled" : ""}>${ps.length < 2 ? "Aspetta l'avversario…" : "Inizia la sfida!"}</button>` : `<p class="note">Aspetta che ${esc(ps[0].name)} faccia iniziare la sfida.</p>`}
     <button class="big ghost" data-du="home">Esci</button>`;
 }
@@ -4662,7 +4665,7 @@ function showGift(g){
 /* ============ CONSOLE DEL CAPO ============ */
 // avviso personale mandato dalla console: chi lo riceve lo vede una volta sola, anche se era scollegato
 function showMsg(m){
-  if(!m || !m.at || !m.t) return;
+  if(!m || !m.at || !m.t || staGiocando()) return;
   const k = "zubbio-msg-" + ACC.u; if(m.at <= lsNum(k)) return;
   try{ localStorage.setItem(k, m.at); }catch(e){}
   if(Date.now() - m.at > 7*864e5) return;
@@ -4827,6 +4830,7 @@ setInterval(pushPresence, 45000);
 addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") pushPresence(); });
 const lsNum = k => { try{ return +localStorage.getItem(k) || 0; }catch(e){ return 0; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+const staGiocando = () => (D.on && !D.over && $("duel").classList.contains("play")) || (MODE === "mp" && MP.room?.status === "playing");
 function friendsOnProfile(p){
   FR.me = p;
   const fs = Object.keys(p.friends || {});
@@ -4839,7 +4843,7 @@ function friendsOnProfile(p){
   if(maxQ > seenQ) lsSet(kq, maxQ);
   // inviti a una partita
   const inv = p.inv, ki = "zubbio-inv-" + ACC.u;
-  if(inv && inv.at > lsNum(ki)){
+  if(inv && inv.at > lsNum(ki) && !staGiocando()){
     lsSet(ki, inv.at);
     if(Date.now() - inv.at < 15 * 60000 && inv.room !== myWhere().room){
       play("point", 1);
@@ -4904,7 +4908,7 @@ async function sendFriendReq(raw){
 async function acceptFriend(u){
   const name = FR.me?.freq?.[u]?.name || (await MP.db.get(`users/${u}/name`)) || u, now = Date.now();
   // prima da lui (il server controlla che me l'abbia chiesto), poi da me
-  try{ await MP.db.set(`users/${u}/friends/${ACC.u}`, {name: ACC.user.name, since: now}); }catch(e){ frErr("Questa richiesta non vale più"); }
+  try{ await MP.db.set(`users/${u}/friends/${ACC.u}`, {name: ACC.user.name, since: now}); }catch(e){ frErr("Non riuscito, riprova"); return; }
   await MP.db.update(`users/${ACC.u}`, {[`friends/${u}`]: {name, since: now}, [`freq/${u}`]: null});
   MP.db.set(`users/${u}/freq/${ACC.u}`, null).catch(() => {});
   play("point", 2); burst(innerWidth/2, innerHeight*.35, 80);
@@ -5041,7 +5045,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-20m";
+const BUILD = "2026-12-22a";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5110,7 +5114,8 @@ const MP_WIN = {coins:500, chests:{leggendaria:1}}, MP_PLAY = {chests:{comune:1}
 let chestUid = 0;
 function chestSVG(type, st = 0){ return `<img class="chimg" src="art/${CHESTS[type] ? type : "comune"}${st}.webp" alt="" draggable="false">`; }
 // --- dare premi (zubbini e casse), una volta sola per chiave ---
-const today = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const GIORNO = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Rome", year:"numeric", month:"2-digit", day:"2-digit"});
+const today = (off = 0) => GIORNO.format(Date.now() + (SRV_OFF || 0) + off*864e5);   // lo stesso giorno dell'arbitro, anche dall'estero
 function applyReward(cur, rw, key){
   if(key){
     cur.credited = {...(cur.credited || {})};
@@ -5670,6 +5675,7 @@ function lvDraw(cv, id, t, mode = 0){
   const c = cv._c ??= cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(LV.off, 0, 0, cv.width, cv.height); return true;
 }
 (function lvLoop(ms){
+  if(!document.querySelector("canvas.dgc,.lvw canvas")){ setTimeout(() => requestAnimationFrame(lvLoop), 400); return; }   // niente da animare: il telefono riposa
   requestAnimationFrame(lvLoop);
   if(ms - LV.last < (LITE ? 55 : 40) || document.hidden || LV.bad || RM.matches) return; LV.last = ms;
   const t = ms/1000, vis = c => { if(!c.offsetParent) return false; const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 8; };
@@ -5976,6 +5982,7 @@ const chatOpen = () => $("chatSheet").classList.contains("on");
 function chatHere(){ const w = myWhere(); return w.room ? {code: w.room, room: w.kind === "duel" ? D.room : MP.room} : null; }
 const CHATP = [...CHATQ, "Ciao!", "Buona fortuna!", "Bella partita!", "Grazie!"];
 const chatMsgs = room => Object.entries(room?.chat || {}).filter(([,m]) => m && m.t && (!room.pub || CHATP.includes(m.t))).sort((a,b) => (a[1].at || 0) - (b[1].at || 0));
+const chatNome = (room, m) => room?.players?.[m.p]?.name || m.n;
 const chatSeen = code => ident.chat?.c === code ? ident.chat.at : 0;
 function chatCount(){
   const h = chatHere(), n = h ? chatMsgs(h.room).filter(([,m]) => m.p !== PID && m.at > chatSeen(h.code)).length : 0;
@@ -5988,7 +5995,7 @@ function chatSync(room, code){
   if(CHAT.code !== code){ CHAT.code = code; CHAT.peek = m?.at || 0; }
   if(chatOpen()){ renderChat(); chatMark(); }
   else if(m && m.at > CHAT.peek && m.p !== PID && !(D.on && !D.over && $("duel").classList.contains("play"))){
-    const b = $("chatPeek"); b.innerHTML = `<b translate="no">${esc(m.n)}</b> <span translate="no">${esc(m.t)}</span>`;
+    const b = $("chatPeek"); b.innerHTML = `<b translate="no">${esc(chatNome(room, m))}</b> <span translate="no">${esc(m.t)}</span>`;
     b.classList.add("on"); play("click"); clearTimeout(CHAT.t); CHAT.t = setTimeout(() => b.classList.remove("on"), 3800);
   }
   if(m) CHAT.peek = Math.max(CHAT.peek, m.at || 0);
@@ -5999,7 +6006,7 @@ function renderChat(){
   const h = chatHere(); if(!h) return;
   const l = chatMsgs(h.room), sig = h.code + l.map(x => x[0]).join(); if(sig === chatSig) return; chatSig = sig;
   const box = $("chatList");
-  box.innerHTML = l.map(([id,m]) => `<div class="cm ${m.p === PID ? "me" : ""}">${isAdmin() ? `<button data-chatdel="${esc(id)}" aria-label="Elimina">✕</button>` : ""}<b>${nameHTML(m.n, h.room.players?.[m.p]?.look)}</b><span translate="no">${esc(m.t)}</span></div>`).join("") || `<p class="note">Ancora nessun messaggio: scrivi tu il primo!</p>`;
+  box.innerHTML = l.map(([id,m]) => `<div class="cm ${m.p === PID ? "me" : ""}">${isAdmin() ? `<button data-chatdel="${esc(id)}" aria-label="Elimina">✕</button>` : ""}<b>${nameHTML(chatNome(h.room, m), h.room.players?.[m.p]?.look)}</b><span translate="no">${esc(m.t)}</span></div>`).join("") || `<p class="note">Ancora nessun messaggio: scrivi tu il primo!</p>`;
   box.scrollTop = box.scrollHeight;
 }
 function openChat(){
@@ -6106,7 +6113,7 @@ Object.assign(EN, {
   "Uovo di drago":"Dragon egg", "Cucciolo di drago":"Baby dragon", "Drago adulto":"Adult dragon", "Drago d'oro":"Golden dragon", "Ancora 1 vittoria per crescere":"1 more win to grow", "È cresciuto del tutto!":"Fully grown!", "Il tuo drago è cresciuto!":"Your dragon has grown!",
   "L'abbiamo tolta dal gioco: ti abbiamo ridato 30000 zubbini.":"We removed it from the game: we gave you back 30000 zubbini.",
   "Chat":"Chat", "Scrivi un messaggio…":"Write a message…", "Ancora nessun messaggio: scrivi tu il primo!":"No messages yet: write the first one!", "Messaggio non inviato, riprova":"Message not sent, try again", "Manda una faccina":"Send an emoji", "Il tuo potere":"Your power", "Ne porti uno solo e lo usi una volta per sfida.":"You bring just one and use it once per duel.",
-  "usa il potere":"uses the power", "Dopo:":"Next:", "PARATO!":"BLOCKED!", "1 CONTRO 1":"1 VS 1", "Poteri: spenti":"Powers: off", "Poteri: permessi":"Powers: allowed", "In questa sfida i poteri sono spenti.":"Powers are off in this duel.",
+  "usa il potere":"uses the power", "Dopo:":"Next:", "PARATO!":"BLOCKED!", "1 CONTRO 1":"1 VS 1", "Poteri: spenti":"Powers: off", "Poteri: permessi":"Powers: allowed", "In questa sfida i poteri sono spenti.":"Powers are off in this duel.", "Per usare i poteri contro un amico serve un account.":"You need an account to use powers against a friend.",
   "Non hai ancora perso nessuna carta":"You haven't lost any card yet", "Tocca una carta con la X per recuperarla":"Tap a card with the X to get it back", "La prossima combinazione vale doppio!":"Your next combination counts double!", "Scudo alzato: il prossimo colpo non conta":"Shield up: the next hit doesn't count",
   "Come si gioca":"How to play", "Avanti":"Next", "Ho capito!":"Got it!", "Segnala":"Feedback", "Segnalazioni":"Feedback inbox", "Invia":"Send", "Problema":"Bug", "Da cambiare":"To change", "Consiglio":"Idea",
   "Hai trovato un problema o hai un'idea? Scrivila qui: arriva subito a chi ha creato il gioco.":"Found a problem or have an idea? Write it here: it goes straight to the game's creator.",
