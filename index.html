@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ROAfRBSjuwtJngBWrMtNtQAVzgWt9UUZ3HbZ0dvN4io=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eujR2V76kTT6kmDfAbEsSnmTNX5Pec+M7HQioYrYW1I=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -942,7 +942,7 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 .endbox p{margin:0;font-size:22px}
 .endbox h3{margin:4px 0 0;font:400 22px/1 'Lilita One',sans-serif;color:var(--gold)}
 #endList li{font-size:17px;background:#0008}
-#mpToast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));translate:-50% 0;z-index:66;max-width:92vw;padding:12px 18px;border-radius:16px;text-align:center;
+#mpToast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));translate:-50% 0;z-index:120;pointer-events:none;width:max-content;max-width:92vw;padding:12px 18px;border-radius:16px;text-align:center;
   background:linear-gradient(#3a7bff,#1a3fb3);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:16px;transform:translateY(-180%);transition:transform .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
 #mpToast.on{transform:none}
 #mpToast span{font:400 20px/1 'Lilita One',sans-serif;color:#ffe066;margin-left:6px}
@@ -1402,7 +1402,9 @@ body.zlive #home,body.zlive #mpScreen,body.zlive #duel{background:none}body.zliv
 #eterno .tit{position:absolute;left:16px;right:16px;bottom:max(26px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;text-align:center;font-size:20px;font-weight:900;animation:pagein .8s 2.6s both}#eterno .tit b{font:400 clamp(44px,12vw,96px)/1 'Lilita One',sans-serif;color:#ffe27a;text-shadow:0 4px 0 #6b3a00,0 0 40px #ffb62e}#eterno em{font-style:normal;color:#ffe27a}#eterno .big{width:min(340px,100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* ================= PRIVACY, BLOCCHI ================= */
-.privdlg{display:grid;gap:12px}.privdlg h4{margin:8px 0 0}.privdlg .friendbtn{justify-content:center;text-decoration:none}#privApp{display:grid;gap:12px}#privApp:empty{display:none}.privdlg label{display:grid;gap:6px;font-weight:800}
+.privdlg{display:grid;gap:12px}.privdlg h4{margin:8px 0 0}.privdlg .friendbtn{justify-content:center;text-decoration:none}#privApp{display:grid;gap:12px}#privApp:empty{display:none}.privdlg label{display:grid;gap:6px;font-weight:800}.privdlg input{font:800 20px Nunito,sans-serif;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:#0006;color:#fff;width:100%;min-width:0;box-sizing:border-box}
+/* i tre puntini dicono che il giocatore si può toccare */
+.lobpl button:not(.me)::after,.cm b[data-chi]::after,#scoreList li[data-chi] .nm::after{content:"⋯";font:900 20px/1 Nunito,sans-serif;color:#ffe066}.lobpl button:not(.me)::after{margin-left:auto}.cm b[data-chi]{display:flex;align-items:center;gap:10px;min-height:32px}.cm b[data-chi]::after{margin-left:auto}#scoreList li[data-chi] .nm::after{margin-left:8px}
 [data-chi]{cursor:pointer}.chibtn{min-width:44px}#dB:has(> :nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
 </style>
 </head>
@@ -2485,7 +2487,7 @@ const POT_ORDER = POSTA_KEYS;
 const POT_OF = {coppia:"coppia", doppia:"doppia", tris:"tris", full:"full", poker:"poker", col0:"colore", col1:"colore", col2:"reale", col3:"scala", col4:"scala", centro:"centro", angoli:"angoli", diag1:"diagonali", diag2:"diagonali"};
 const potTitle = k => (POSTA_NAME[k] || k).toUpperCase();
 // parolacce: PAROLE vale ovunque (anche per il server, vedi regole.js), PAROLE1 solo se è una parola intera
-const PAROLE = "cazz|coglion|stronz|puttan|vaffan|minchi|ricchion|frocio|bastard|pompin|zoccola|merda|merdos|handicappat|mongoloid|porcodio|diocane|dioporco|hitler|fuck|bitch|nigger|nigga|faggot|whore|cunt|porno", PAROLE1 = "troia|troie|figa|fica|culo|negro|negra|negre|nazi|sesso|shit|rape|dick|cock|scopare|scopami";
+const PAROLE = "cazzon|cazzat|cazzut|incazz|coglion|stronz|puttan|vaffan|minchi|ricchion|frocio|pompin|zoccola|merda|merdos|handicappat|mongoloid|porcodio|diocane|dioporco|hitler|fuck|bitch|nigger|nigga|faggot|whore|porno", PAROLE1 = "cazzo|cazzi|cazzetto|bastardo|bastarda|cunt|troia|troie|figa|fica|culo|negro|negra|negre|nazi|sesso|shit|rape|dick|cock|scopare|scopami";
 const lett = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[013457@$]/g, c => ({0:"o",1:"i",3:"e",4:"a",5:"s",7:"t","@":"a",$:"s"})[c]);
 const RE_P = new RegExp(PAROLE), RE_P1 = new RegExp("^(" + PAROLE1 + ")$"), RE_B = /(porco\s*dio|dio\s*(cane|porco|merda)|porca\s*madonna|madonna\s*puttana)/gi;
 const brutta = w => { const l = lett(w).replace(/[^a-z]/g, ""); return RE_P.test(l) || RE_P1.test(l); };
@@ -2779,11 +2781,11 @@ function renderLobby(room){
 }
 // toccando un giocatore si apre quello che si può fare con lui
 function lobChi(pid){
-  const h = chatHere(), p = h?.room?.players?.[pid]; if(!p || pid === PID || p.bot) return; play("click"); const u = p.look?.u, b = [["Chiudi"]], bl = bloccato(h.room, pid);
+  const h = chatHere(), ms = Object.values(h?.room?.chat || {}).find(m => m?.p === pid), p = h?.room?.players?.[pid] || (ms && {name:ms.n, via:1}); if(!p || pid === PID || p.bot) return; play("click"); const u = p.look?.u, b = [["Chiudi"]], bl = bloccato(h.room, pid);
   b.push(["Segnala", () => segnalaChi(h.code, pid, p.name)], [bl ? "Sblocca" : "Blocca", () => bl ? sblocca(u, pid) : bloccaChi(u, pid, p.name)]);
   if(isAdmin()) b.push(["Caccia", () => kickAsk(pid, D.mode === "online" ? "duel" : "mp")]); if(isAdmin() && u && u !== ACC.u) b.push(["Fai un regalo", () => { const g = document.createElement("button"); g.dataset.gift = u; g.dataset.gname = p.name; giftClick({target:g, preventDefault(){}, stopPropagation(){}}); }]);
   if(u && ACC.user && u !== ACC.u && !isFriend(u)) b.push(["+ amico", () => sendFriendReq(u), 1]);
-  dialog(p.name, bl ? "L'hai bloccato: non vedi quello che scrive." : p.folder ? `Cartella ${p.folder}` : "Sta scegliendo la cartella", b);
+  dialog(p.name, bl ? "L'hai bloccato: non vedi quello che scrive." : p.via ? "È uscito dalla stanza" : h.room.kind === "duel" ? "Il tuo avversario" : p.folder ? `Cartella ${p.folder}` : "Sta scegliendo la cartella", b);
 }
 const lobRidisegna = () => { if(MP.lobDopo && MP.room?.status === "lobby" && !MP.room.pub && document.activeElement?.id !== "lobF") renderLobby(MP.room); };
 $("mpBox").addEventListener("change", e => {
@@ -3298,7 +3300,7 @@ function rankList(room, L){
 function renderScores(room, L){
   const did = dealerIdOf(room);
   $("scoreList").innerHTML = rankList(room, L).map((r,i) =>
-    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${r.p.auto && room.status === "playing" ? `<i class="autotag">AUTO</i>` : ""}${r.id === did && room.status === "playing" && !room.pub ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
+    `<li class="${r.id === PID ? "me" : ""} ${r.p.online === false ? "off" : ""}" data-pid="${esc(r.id)}" ${r.id === PID || r.p.bot ? "" : `data-chi="${esc(r.id)}"`}><span class="pos">${i+1}</span><span class="nm">${nameHTML(r.p.name, r.p.look, 1)}${r.p.auto && room.status === "playing" ? `<i class="autotag">AUTO</i>` : ""}${r.id === did && room.status === "playing" && !room.pub ? `<i class="dl">mazziere</i>` : ""}<small>Cartella ${esc(r.p.folder)}</small></span><span class="pt">${r.pts}</span></li>`).join("");
 }
 
 function showEnd(room){
@@ -5104,7 +5106,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-22b";
+const BUILD = "2026-12-22c";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -6150,7 +6152,7 @@ const HOW = {
 const HW = {k:"single", i:0, all:false};   // all = aperto dal menu: si può scegliere la modalità
 (function learn(x){ if(Array.isArray(x) && x.length === 2 && x.every(v => typeof v === "string")) EN[x[0]] ??= x[1]; else if(x && typeof x === "object") Object.values(x).forEach(learn); })(HOW);
 Object.assign(EN, {
-  "Scegli un altro nome: questo non va bene":"Choose another name: this one isn't allowed", "Blocca":"Block", "Sblocca":"Unblock", "Sblocca tutti":"Unblock all", "Sbloccato":"Unblocked", "Altro":"Other", "Offese":"Insults", "Nome offensivo":"Offensive name", "Imbroglia":"Cheating", "Privacy e account":"Privacy and account", "Informativa sulla privacy":"Privacy policy", "Termini d'uso":"Terms of use", "Giocatori bloccati":"Blocked players", "è bloccato":"is blocked", "Elimina account":"Delete account", "Il tuo codice":"Your code", "Elimina il mio account":"Delete my account", "Eliminare per sempre?":"Delete forever?", "Account eliminato":"Account deleted", "Scrivi il tuo codice":"Type your code",
+  "È uscito dalla stanza":"They left the room", "Il tuo avversario":"Your opponent", "Scegli un altro nome: questo non va bene":"Choose another name: this one isn't allowed", "Blocca":"Block", "Sblocca":"Unblock", "Sblocca tutti":"Unblock all", "Sbloccato":"Unblocked", "Altro":"Other", "Offese":"Insults", "Nome offensivo":"Offensive name", "Imbroglia":"Cheating", "Privacy e account":"Privacy and account", "Informativa sulla privacy":"Privacy policy", "Termini d'uso":"Terms of use", "Giocatori bloccati":"Blocked players", "è bloccato":"is blocked", "Elimina account":"Delete account", "Il tuo codice":"Your code", "Elimina il mio account":"Delete my account", "Eliminare per sempre?":"Delete forever?", "Account eliminato":"Account deleted", "Scrivi il tuo codice":"Type your code",
   "L'hai bloccato: non vedi quello che scrive.":"You blocked them: you don't see what they write.", "Non vedrai più quello che scrive e non potrà chiederti l'amicizia. Lui non riceve nessun avviso.":"You won't see what they write and they can't send you friend requests. They are not notified.", "Scegli il motivo: mandiamo anche i suoi ultimi messaggi.":"Choose the reason: we also send their latest messages.", "Segnalazione inviata: la guardiamo al più presto. Grazie!":"Report sent: we'll look at it as soon as possible. Thank you!",
   "Nessuno. Per bloccare qualcuno tocca il suo nome nella stanza o in chat.":"Nobody. To block someone, tap their name in the room or in the chat.", "Cancella per sempre zubbini, oggetti, amici e classifica. Non si può tornare indietro.":"Permanently deletes zubbini, items, friends and ranking. This cannot be undone.", "Per eliminare un account prima accedi.":"Log in first to delete an account.", "L'account e tutto quello che hai vinto spariscono subito.":"The account and everything you won disappear right away.", "Abbiamo cancellato i tuoi dati.":"We deleted your data.",
   "In arrivo":"Coming soon", "Tocco di Mida":"Midas Touch", "Le mie carte d'oro":"My gold cards", "Il tuo Mazzo Eterno è completo!":"Your Eternal Deck is complete!", "MAZZO ETERNO":"ETERNAL DECK", "52 carte d'oro di":"52 gold cards by", "Che meraviglia!":"Wonderful!",
