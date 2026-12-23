@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eujR2V76kTT6kmDfAbEsSnmTNX5Pec+M7HQioYrYW1I=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zp6t42CNKxeo/g9/mGnfMWinrB6DUMlHXNNyCpPQs8o=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -3949,7 +3949,7 @@ function codeBad(p, u){
 
 function onProfile(p){
   if(!p){ logout(); return; }
-  const luce0 = ACC.user?.luce; ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par, luce: !!p.luce};
+  const luce0 = ACC.user?.luce; ACC.user = {name: p.name, admin: !!p.admin, par: !!p.par, luce: !!p.luce, test: p.test ? Object.fromEntries(testIds(p).map(id => [id, true])) : null};
   if(luce0 !== undefined && luce0 !== ACC.user.luce && MODE === "mp" && MP.room) renderGame(MP.room);   // vale subito, anche a partita iniziata
   MIDA.map = {...(p.mida || {})};
   shop = {coins: Math.max(0, +p.coins || 0), owned: Object.keys(p.owned || {}), equipped: {...DEF_EQ, ...(p.equipped || {})}, credited: p.credited || {}, chests: p.chests || {}, daily: p.daily || null, gio: p.gio || p.stats?.mp?.p || p.stats?.du?.p || 0, vinte: p.vinte ?? p.stats?.du?.w ?? 0, dragoW: +p.dragoW || 0};
@@ -4656,7 +4656,7 @@ async function sendGift(kind){
       what = "una " + CHESTS[k].name;
     } else {
       const ids = kind === "all" ? Object.keys(ALL_ITEMS).filter(id => !ALL_ITEMS[id].all && !ALL_ITEMS[id].dono && !ALL_ITEMS[id].vinte) : [$("giftItem").value];
-      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; return cur; });
+      const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; cur.owned = {...(cur.owned || {}), ...Object.fromEntries(ids.map(id => [id, true]))}; testVero(cur, ids); return cur; });
       if(!r.committed || !r.value) throw new Error("Questo account non esiste più");
       what = kind === "all" ? "tutta la collezione" : ALL_ITEMS[ids[0]].name;
     }
@@ -4708,6 +4708,18 @@ async function conUser(name){
 // modifica sicura di un account: se nel frattempo cambia, riprova con i dati nuovi
 async function conEdit(u, fn){ const r = await MP.db.tx(`users/${u}`, cur => { if(!cur) return null; fn(cur); return cur; }); if(!r.committed || !r.value) conErr("Non riuscito, riprova."); return r.value; }
 const conGift = (cur, what) => { cur.gift = {from: ACC.user.name, what, at: Date.now()}; };
+// ruolo Tester: tutto il negozio in prestito. In users/<u>/test c'è cosa è prestato: togliendo il ruolo sparisce solo quello.
+// è un testo ("_ s-mida p-scudo") e non un elenco: le regole del server sanno confrontare solo valori semplici
+const testIds = p => String(p.test || "").split(" ").filter(id => id && id !== "_");
+function testDai(cur){ const own = cur.owned || {}, ids = Object.values(ALL_ITEMS).filter(it => !it.fam && !it.soon && it.price > 0 && !own[it.id]).map(it => [it.id, true]); cur.owned = {...own, ...Object.fromEntries(ids)}; cur.test = ["_", ...testIds(cur), ...ids.map(([id]) => id)].join(" "); return ids.length; }
+function testTogli(cur){
+  const ids = testIds(cur), own = {...(cur.owned || {})}, e = {...(cur.equipped || {})};
+  for(const id of ids){ delete own[id]; const c = CAT_OF[id]; if(c && e[c] === id) e[c] = DEF_EQ[c] || null; if(e[id]) e[id] = null; }
+  if(ids.includes("s-mida")) cur.mida = null;   // le carte d'oro fatte per prova
+  cur.owned = own; cur.equipped = e; cur.test = null;
+}
+// un oggetto regalato davvero, o tolto, non è più in prestito
+const testVero = (cur, ids) => { if(cur.test) cur.test = ["_", ...testIds(cur).filter(id => !ids.includes(id))].join(" "); };
 const conLb = (u, o) => MP.db.get(`lb/${u}/name`).then(n => n ? MP.db.update(`lb/${u}`, o) : null).catch(() => {});
 const conItem = t => { const n = unameOf(t), l = Object.values(ALL_ITEMS).filter(it => !it.fam); return l.find(it => it.id === t.trim() || unameOf(it.name) === n) || (n.length > 2 && l.filter(it => unameOf(it.name).includes(n)).length === 1 ? l.find(it => unameOf(it.name).includes(n)) : null); };
 const conChest = t => ({comune:"comune", normale:"comune", cassa:"comune", epica:"epica", leggendaria:"leggendaria", leggenda:"leggendaria"})[unameOf(t || "")];
@@ -4732,7 +4744,7 @@ const CMD = {
     const now = srvNow(), l = (await Promise.all((await conAll()).map(async x => ({...x, p: await MP.db.get(`users/${x.u}/pres`).catch(() => null)})))).filter(x => x.p && now - x.p.seen < 120000);
     conSay(l.map(x => `${x.name} · ${x.p.room ? (x.p.kind === "duel" ? "sfida " : "partita ") + x.p.room : "nel menu"}`).join("\n") || "Nessuno collegato."); }},
   info: {a:"<nome>", h:"tutto su un account", async f(a){ const {u, p} = await conUser(a), c = p.chests || {}, st = p.stats || {};
-    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nsfide vinte: ${p.vinte ?? st.du?.w ?? 0}\nluce segreta: ${p.luce ? "sì" : "no"}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
+    conSay(`${p.name} (${u})\nruolo: ${u === ADMIN ? "capo" : [p.admin && "admin", p.par && "parente", p.test && "tester"].filter(Boolean).join(", ") || "giocatore"}\nzubbini: ${conNum(p.coins || 0)}\noggetti: ${Object.keys(p.owned || {}).length}\ncasse: ${CHEST_ORDER.map(k => k + " " + (c[k] || 0)).join(", ")}\npunti in classifica: ${st.pts || 0}\nsfide vinte: ${p.vinte ?? st.du?.w ?? 0}\nluce segreta: ${p.luce ? "sì" : "no"}\nultimo accesso: ${p.pres?.seen ? new Date(p.pres.seen).toLocaleString("it-IT") : "non si sa"}`); }},
   parente: {a:"<nome> [no]", h:"dà il ruolo Parente (con regalo di benvenuto), o lo toglie con no", async f(a){
     const off = /\s(no|togli)$/i.test(a), name = a.replace(/\s(no|togli|si|sì)$/i, ""), {u, p} = await conUser(name); let first = false;
     if(!off && p.par) conErr(`${p.name} è già un parente.`); if(off && !p.par) conErr(`${p.name} non è un parente.`);
@@ -4745,14 +4757,19 @@ const CMD = {
     const d = (await MP.db.get(`users/${u}/equipped/distintivo`)) || "d-nessuno"; conLb(u, {b: d + (off ? "" : "|p")});
     conSay(off ? `${p.name} non è più un parente. Zubbini e cassa ricevuti restano suoi.` : `${p.name} ora è un PARENTE.${first ? ` Regalo di benvenuto: ${conNum(FAM_GIFT)} zubbini e una Cassa leggendaria.` : " Il regalo di benvenuto l'aveva già avuto."}`); }},
   parenti: {h:"elenco dei parenti", async f(){ const l = (await Promise.all((await conAll()).map(async x => (await MP.db.get(`users/${x.u}/par`).catch(() => 0)) ? x.name : null))).filter(Boolean); conSay(l.join("\n") || "Ancora nessun parente."); }},
+  tester: {a:"<nome> [no]", h:"presta tutto il negozio, con poteri e super leggendari, per provarlo; con no torna come prima. Senza nome: chi lo è", async f(a){
+    if(!a.trim()){ const l = (await Promise.all((await conAll()).map(async x => (await MP.db.get(`users/${x.u}/test`).catch(() => 0)) ? x.name : null))).filter(Boolean); conSay(l.length ? "Tester: " + l.join(", ") : "Ancora nessun tester."); return; }
+    const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(off && !p.test) conErr(`${p.name} non è un tester.`);
+    let n = 0; await conEdit(u, cur => { if(off) return testTogli(cur); n = testDai(cur); if(!p.test) conGift(cur, "il ruolo Tester: tutto il negozio in prova"); });
+    conSay(off ? `${p.name} non è più un tester: gli oggetti in prestito sono spariti, i suoi sono rimasti.` : p.test ? `${p.name} era già un tester: ${n ? `aggiunti ${n} oggetti nuovi` : "ha già tutto"}.` : `${p.name} ora è un TESTER: ${n} oggetti in prestito. Per lui il drago cresce a ogni vittoria e il Tocco di Mida non ha limiti. Per togliere tutto: tester ${p.name} no`); }},
   admin: {a:"<nome> [no]", h:"rende admin, o lo toglie con no", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(u === ADMIN) conErr("Il capo resta sempre capo."); await conEdit(u, cur => { cur.admin = off ? null : true; }); conSay(`${p.name} ${off ? "non è più" : "ora è"} admin.`); }},
   zubbini: {a:"<nome> <quanti>", h:"dà zubbini; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q.replace(/\./g, "")) ? +q.replace(/\./g, "") : NaN; if(!name || !n || Math.abs(n) > 1e7) conErr("Scrivi così: zubbini rosa 500 (al massimo 10.000.000)");
     const what = n > 0 ? `${conNum(n)} ${ZUB(n)}` : `${conNum(n)} zubbini`; await conMany(name, what, async u => { const v = await conEdit(u, cur => { cur.coins = Math.max(0, (cur.coins || 0) + n); if(n > 0) conGift(cur, what); }); conLb(u, {coins: v.coins}); }); }},
   cassa: {a:"<nome> <comune|epica|leggendaria> [quante]", h:"dà una o più casse", async f(a){ let w = a.trim().split(/\s+/), n = 1; if(/^\d+$/.test(w[w.length - 1])) n = +w.pop(); const k = conChest(w.pop()), name = w.join(" "); if(!name || !k || n < 1 || n > 100) conErr("Scrivi così: cassa rosa epica, oppure: cassa rosa leggendaria 3");
     const what = n === 1 ? "una " + CHESTS[k].name : `${n} × ${CHESTS[k].name}`; await conMany(name, what, u => conEdit(u, cur => { applyReward(cur, {chests: {[k]: n}}); conGift(cur, what); })); }},
-  oggetto: {a:"<nome> <oggetto>", h:"dà un oggetto del negozio, per esempio: oggetto rosa mazzo reale", async f(a){ const r = await conNameItem(a); await conMany(r.name, `"${r.it.name}"`, u => conEdit(u, cur => { cur.owned = {...(cur.owned || {}), [r.it.id]: true}; conGift(cur, r.it.name); })); }},
-  togli: {a:"<nome> <oggetto>", h:"toglie un oggetto a un account", async f(a){ const r = await conNameItem(a); if(/^tutti$/i.test(r.name)) conErr("Togli gli oggetti a un account per volta."); const {u, p} = await conUser(r.name); if(!p.owned?.[r.it.id]) conErr(`${p.name} non ha "${r.it.name}".`); await conEdit(u, cur => { delete cur.owned[r.it.id]; const e = cur.equipped || {}, c = CAT_OF[r.it.id]; if(e[c] === r.it.id) e[c] = DEF_EQ[c] || null; if(e[r.it.id]) e[r.it.id] = null; }); conSay(`Tolto "${r.it.name}" a ${p.name}.`); }},
-  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && !it.dono && !it.vinte && it.price > 0).map(it => [it.id, true]))}; conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
+  oggetto: {a:"<nome> <oggetto>", h:"dà un oggetto del negozio, per esempio: oggetto rosa mazzo reale", async f(a){ const r = await conNameItem(a); await conMany(r.name, `"${r.it.name}"`, u => conEdit(u, cur => { cur.owned = {...(cur.owned || {}), [r.it.id]: true}; testVero(cur, [r.it.id]); conGift(cur, r.it.name); })); }},
+  togli: {a:"<nome> <oggetto>", h:"toglie un oggetto a un account", async f(a){ const r = await conNameItem(a); if(/^tutti$/i.test(r.name)) conErr("Togli gli oggetti a un account per volta."); const {u, p} = await conUser(r.name); if(!p.owned?.[r.it.id]) conErr(`${p.name} non ha "${r.it.name}".`); await conEdit(u, cur => { delete cur.owned[r.it.id]; testVero(cur, [r.it.id]); const e = cur.equipped || {}, c = CAT_OF[r.it.id]; if(e[c] === r.it.id) e[c] = DEF_EQ[c] || null; if(e[r.it.id]) e[r.it.id] = null; }); conSay(`Tolto "${r.it.name}" a ${p.name}.`); }},
+  collezione: {a:"<nome>", h:"dà tutti gli oggetti, tranne i super leggendari", async f(a){ const {u, p} = await conUser(a); await conEdit(u, cur => { cur.owned = {...(cur.owned || {}), ...Object.fromEntries(Object.values(ALL_ITEMS).filter(it => !it.all && !it.fam && !it.dono && !it.vinte && it.price > 0).map(it => [it.id, true]))}; testVero(cur, Object.values(ALL_ITEMS).filter(it => !it.all && !it.dono && !it.vinte).map(it => it.id)); conGift(cur, "tutta la collezione"); }); conSay(`Fatto: tutta la collezione a ${p.name}.`); }},
   punti: {a:"<nome> <quanti>", h:"aggiunge punti in classifica; con un numero negativo li toglie", async f(a){ const [name, q] = conSplit(a), n = /^[+-]?\d+$/.test(q) ? +q : 0; if(!name || !n || Math.abs(n) > 1e6) conErr("Scrivi così: punti rosa 50"); const {u, p} = await conUser(name), v = await conEdit(u, cur => { cur.stats = {...(cur.stats || {}), pts: Math.max(0, (cur.stats?.pts || 0) + n)}; }); conLb(u, {pts: v.stats.pts}); conSay(`${p.name} ora ha ${v.stats.pts} punti.`); }},
   messaggio: {a:"<nome> <testo>", h:"fa comparire un avviso sullo schermo di un giocatore, anche se lo leggerà dopo", async f(a){ const r = await conNameText(a); await conMany(r.name, "il messaggio", u => MP.db.update(`users/${u}`, {msg: {from: ACC.user.name, t: r.t.slice(0, 200), at: Date.now()}})); }},
   termina: {a:"[codice]", h:"chiude subito la partita: vince chi è in testa; una sfida torna alla stanza d'attesa", async f(a){
@@ -4765,7 +4782,7 @@ const CMD = {
     if(!a.trim()){ const l = (await Promise.all((await conAll()).map(async x => (await MP.db.get(`users/${x.u}/luce`).catch(() => 0)) ? x.name : null))).filter(Boolean); conSay(l.length ? "Hanno la luce: " + l.join(", ") : "Nessuno ha la luce."); return; }
     const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.luce) conErr(`${p.name} ce l'ha già.`); if(off && !p.luce) conErr(`${p.name} non ce l'ha.`);
     await conEdit(u, cur => { cur.luce = off ? null : true; }); conSay(off ? `Tolta la luce a ${p.name}.` : `Da adesso a ${p.name} le carte brillano, agli altri no. Nessun avviso, né a lui né agli altri: lo sai solo tu. (Se accendi \"Carte che brillano\" nella partita, brillano a tutti.)`); }},
-  automatico: {a:"<nome> [no]", h:"dà il Gioco automatico, o lo toglie con no: puoi farlo solo tu", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.owned?.["p-auto"]) conErr(`${p.name} ce l'ha già.`); if(off && !p.owned?.["p-auto"]) conErr(`${p.name} non ce l'ha.`); await conEdit(u, cur => { if(off){ delete cur.owned["p-auto"]; return; } cur.owned = {...(cur.owned || {}), "p-auto": true}; conGift(cur, "il Gioco automatico"); }); conSay(off ? `Tolto il Gioco automatico a ${p.name}.` : `${p.name} ora ha il Gioco automatico.`); }},
+  automatico: {a:"<nome> [no]", h:"dà il Gioco automatico, o lo toglie con no: puoi farlo solo tu", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(!off && p.owned?.["p-auto"] && !testIds(p).includes("p-auto")) conErr(`${p.name} ce l'ha già.`); if(off && !p.owned?.["p-auto"]) conErr(`${p.name} non ce l'ha.`); await conEdit(u, cur => { testVero(cur, ["p-auto"]); if(off){ delete cur.owned["p-auto"]; return; } cur.owned = {...(cur.owned || {}), "p-auto": true}; conGift(cur, "il Gioco automatico"); }); conSay(off ? `Tolto il Gioco automatico a ${p.name}.` : `${p.name} ora ha il Gioco automatico.`); }},
   sospendi: {a:"<nome> [no]", h:"gli toglie chat e richieste di amicizia; con no gliele ridà", async f(a){ const off = /\s(no|togli)$/i.test(a), {u, p} = await conUser(a.replace(/\s(no|togli|si|sì)$/i, "")); if(u === ADMIN) conErr("Il capo non si può sospendere."); await conEdit(u, cur => { cur.sosp = off ? null : true; }); conSay(`${p.name} ${off ? "può di nuovo scrivere" : "non può più scrivere in chat né chiedere amicizie"}.`); }},
   copie: {h:"copie di sicurezza degli account: quante sono e l'ultima", async f(){ const x = await arbitro("copie"); conSay(x.ultima ? `Ultima copia: ${new Date(x.ultima.at).toLocaleString("it-IT")} · ${x.ultima.account} account\nCopie conservate: ${x.l.length}` : "Ancora nessuna copia automatica."); conSay("Per ripristinare un account chiedi a Claude.", "hint"); }},
   segnalazioni: {h:"apre le segnalazioni ricevute", f(){ closeConsole(); $("goInbox").click(); }},
@@ -5106,7 +5123,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-22c";
+const BUILD = "2026-12-23a";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5878,7 +5895,7 @@ function midaPour(el, done){
 function midaCombo(els){
   if(!supOn("s-mida") || SUP.try || !inGame()) return;
   const du = $("duel").classList.contains("play"), m = {}, hit = [], gk = String(du ? D.start : MP.startedAt); if(MIDA.gk !== gk){ MIDA.gk = gk; MIDA.q = 0; }
-  for(const e of shuffle([...els])){ if(hit.length || MIDA.q >= 3) break; const i = du ? D.els.indexOf(e) : cardEls.indexOf(e), n = i < 0 ? null : du ? D.me.cards[i] : cards[i].name; if(n && !MIDA.map[n] && !m[n]){ m[n] = Date.now(); hit.push([e, n, i]); } }
+  for(const e of shuffle([...els])){ if(!ACC.user?.test?.["s-mida"] && (hit.length || MIDA.q >= 3)) break; const i = du ? D.els.indexOf(e) : cardEls.indexOf(e), n = i < 0 ? null : du ? D.me.cards[i] : cards[i].name; if(n && !MIDA.map[n] && !m[n]){ m[n] = Date.now(); hit.push([e, n, i]); } }
   const k = hit.length; if(!k) return; MIDA.q += k; midaSave(m); MIDA.sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || "");
   hit.forEach(([e, n, i], j) => setTimeout(() => midaPour(e, () => { midaMark(e, n); const f = e.querySelector(".front"); if(f) f.innerHTML = cardSVG(n, du ? D.small : bigCards); }), 250 + j*110));
   try{ ac(); [1318,1568,2093,2637].forEach((f, i) => tone(f, AC.currentTime + .5 + i*.08, .9, {vol:.05, rev:1})); }catch(e){}
@@ -5958,7 +5975,8 @@ function supSound(name, t){
 // --- il drago ---
 const DR_AT = [3, 12, 30], DR_NAME = ["Uovo di drago","Cucciolo di drago","Drago adulto","Drago d'oro"];
 const DR = {last:0, st:-1, tip:null};
-const dragoStage = w => DR_AT.filter(n => w >= n).length;
+const drAt = () => ACC.user?.test?.["s-drago"] ? [1, 2, 3] : DR_AT;   // al tester cresce a ogni vittoria
+const dragoStage = w => drAt().filter(n => w >= n).length;
 function dragoSVG(st){ return `<div class="dgb st${st}"><img src="art/drago${st}.webp" alt="" draggable="false">${st ? `<canvas class="dgc" data-f="drago${st}" width="${st === 1 ? 250 : 300}" height="${st === 1 ? 276 : 298}"></canvas>` : ""}<span class="dg-z" translate="no">z z</span></div>`; }
 const dragoKey = () => $("duel").classList.contains("play") ? "zubbio-drago-du" : document.body.classList.contains("mp") ? "zubbio-drago-mp" : "zubbio-drago";
 function renderDrago(){
@@ -6010,7 +6028,7 @@ setInterval(() => { if(supOn("s-drago") && DR.st > 0 && Date.now() - DR.last > 1
     // se sotto c'è una carta, il tocco è per la carta
     e.style.visibility = "hidden"; const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".card,button"); e.style.visibility = "";
     if(under){ under.click(); return; }
-    const m = midOf(e), w = shop.dragoW || 0, next = DR_AT[dragoStage(w)];
+    const m = midOf(e), w = shop.dragoW || 0, next = drAt()[dragoStage(w)];
     withFx({shape:"h", small:true, colors:["#ff2a55","#ff6b8b","#ffb3c4"]}, () => burst(m.x, m.y - 20, 14)); play("chips", 3);
     e.querySelector(".dtip").innerHTML = `<b>${DR_NAME[dragoStage(w)]}</b><span>${next ? (next - w === 1 ? "Ancora 1 vittoria per crescere" : `Ancora ${next - w} vittorie per crescere`) : "È cresciuto del tutto!"}</span>`;
     e.classList.add("tipon"); clearTimeout(DR.tip); DR.tip = setTimeout(() => e.classList.remove("tipon"), 2600);
