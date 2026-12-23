@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kBZNbwJxZm4386Rh5z3oruzybD7lk/d2hV7bc8mAu60=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-CaL5nGFxzB8MQhpugxB6JsNj4pQHRTvrCyUpUXj64ME=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -1408,7 +1408,6 @@ body.zlive #home,body.zlive #mpScreen,body.zlive #duel{background:none}body.zliv
 [data-chi]{cursor:pointer}.chibtn{min-width:44px}#dB:has(> :nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
 /* ---------- tabellone per la TV ---------- */
 body.tv #app,body.tv #home,body.tv #mpScreen,body.tv #bgArt,body.tv #nav,body.tv #drago,body.tv #dbgBtn{display:none!important}
-body.tv .flychip{scale:2}
 body.tv.fermo{cursor:none}
 @media (max-width:479px){.lobtop{gap:6px}.lobtop .wa,.lobtop .lobic{width:44px;min-width:44px;padding:0}.lobtop>b{font-size:clamp(26px,8.6vw,40px)}}
 #tv{position:fixed;inset:0;z-index:79;overflow:hidden;overflow:clip;background:#04140f;color:#fff;font:800 min(1vw,1.7778vh)/1.2 Nunito,system-ui,sans-serif;--or:linear-gradient(#fff8cf,#ffd23f 48%,#e58a00)}
@@ -1456,11 +1455,23 @@ body.tv.fermo{cursor:none}
 @keyframes tvcarta{0%{transform:translate(38em,-26em) rotateZ(50deg) rotateY(-180deg) scale(.4)}55%{transform:translate(2em,-2em) rotateZ(-6deg) rotateY(-170deg) scale(1.28)}100%{transform:none}}
 #tvCartaN{font:400 2.3em/1.15 'Lilita One',sans-serif;margin:.55em 0 .1em;min-height:1.2em}#tvConta{font-size:1.35em;color:#cfe9dc}
 #tvUlt{display:flex;justify-content:center;gap:.5em;margin-top:1em;height:8.2em}#tvUlt span{width:4em;flex:none}#tvUlt svg{width:100%;display:block;border-radius:.3em;filter:drop-shadow(0 .2em .3em #0009)}#tvUlt span:first-child{animation:tvult .6s ease-out}@keyframes tvult{from{transform:translateY(-6em) scale(1.8);opacity:0}}
-#tvTab{position:absolute;left:28em;top:8.4em;width:41em;font-size:1em;grid-template-rows:repeat(4,minmax(0,1fr))}
-#tvTab.tbl{left:calc(28em/1.12);top:calc(8.4em/1.12);width:calc(41em/1.12);height:calc(45.4em/1.12);font-size:1.12em;gap:.55em}
-#tvTab .po{min-height:0;height:100%;gap:.12em;padding:.3em .2em}#tvTab .pn{font-size:1.32em}#tvTab .amt{font-size:2.35em}#tvTab .pz{aspect-ratio:auto;align-self:stretch}#tvTab .pz .zt{font-size:3.9em}#tvTab .pz .amt{font-size:4.6em}#tvTab .pz .lockz{font-size:1.15em;max-width:9em}#tvTab .stk{font-size:.86em}#tvTab .pz .stk{font-size:1.3em}
-#tvTab .po.won{animation:tvwin 1.5s ease;z-index:3}@keyframes tvwin{20%,60%{transform:scale(1.22);box-shadow:0 0 0 .45em #ffe066,0 0 4em 1.4em #ffd640;filter:brightness(1.5)}40%{transform:scale(1.1)}}
-#tvGente{position:absolute;right:3em;top:8.4em;width:25em;height:45.4em}
+#tvTab{position:absolute;left:24.4em;top:8.6em;width:48.6em;height:42.77em;perspective:95em}
+#tvTab.intro{animation:t3in 1.3s cubic-bezier(.2,1.1,.35,1) both}@keyframes t3in{from{transform:translateY(-40em) scale(.4);opacity:0}}
+.t3b{position:absolute;inset:0;transform-style:preserve-3d;animation:t3b 13s ease-in-out infinite}@keyframes t3b{0%,100%{transform:rotateY(-4deg) rotateX(1deg)}25%{transform:rotateY(0) rotateX(4deg)}50%{transform:rotateY(4deg) rotateX(1deg)}75%{transform:rotateY(0) rotateX(-2deg)}}
+.t3b>img{position:absolute;inset:0;width:100%;height:100%}.t3o{position:absolute;left:2%;right:2%;top:12%;bottom:-3%;border-radius:4em;background:#000;opacity:.6;filter:blur(2em);transform:translateZ(-3em)}
+.t3l{position:absolute;width:1.9em;height:1.9em;margin:-.95em;border-radius:50%;background:radial-gradient(#fffbe0,#ffc64a 28%,#ff9a1e88 45%,#ff9a1e00 70%);animation:t3l 1.56s linear infinite;animation-delay:calc(var(--i)*-.39s)}@keyframes t3l{0%,22%{opacity:1}40%,85%{opacity:.08}}
+#tv.ultimo .t3l{background:radial-gradient(#fff,#ff6a6a 28%,#ff2a3d99 45%,#ff2a3d00 70%);animation-duration:.8s;animation-delay:calc(var(--i)*-.2s)}
+.p3{position:absolute;transform-style:preserve-3d}.p3>.lu{position:absolute;inset:0;background-image:url(art/tv-luce.webp);background-repeat:no-repeat;opacity:0;transition:opacity .5s}
+.p3>div{position:absolute;transform:translate(-50%,-50%) translateZ(.35em)}.p3 .nm{width:8.4em;text-align:center;font:900 1.36em/1 Nunito,sans-serif;color:#fff6d8;text-shadow:0 .08em 0 #00230f,0 .1em .3em #000c}
+.p3 .am{margin-top:.09em;font:400 3.7em/1 'Lilita One',sans-serif;color:#fff;text-shadow:0 .06em 0 #06331a,0 .1em .2em #000b;white-space:nowrap}.p3 .am small{font-size:.45em}
+.p3 .gt{width:4.1em;height:4.1em}.p3 .gt i{position:absolute;inset:0;bottom:auto;height:100%;background:url(art/tv-gettoni.webp) calc(var(--g)*100%/12) 0/1300% 100%;transform:translateY(calc(var(--j)*-.5em));filter:drop-shadow(0 .16em .1em #0007)}
+.p3 .gt i.cade{animation:t3c .75s var(--d,0ms) both}@keyframes t3c{0%{transform:translateY(-22em) rotate(-200deg) scale(1.7);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.7)}15%{opacity:1}62%{transform:translateY(calc(var(--j)*-.5em));animation-timing-function:ease-out}78%{transform:translateY(calc(var(--j)*-.5em - 1em)) rotate(8deg);animation-timing-function:ease-in}100%{transform:translateY(calc(var(--j)*-.5em))}}
+.p3.zero .am{opacity:.35}.p3.arriva>.lu{animation:t3a .7s}@keyframes t3a{30%{opacity:.8}}
+.p3.won{z-index:3}.p3.won>.lu{animation:t3w 2.4s both}@keyframes t3w{0%,20%,40%,60%{opacity:1;transform:translateZ(3em) scale(1.12)}10%,30%,50%{opacity:.25;transform:translateZ(3em) scale(1.12)}100%{opacity:0;transform:none}}
+.p3z .gt{width:6em;height:6em}.p3z .am{font-size:5.4em}.p3z .nm{font-size:1.45em;color:#d5f5dd;width:13em}.p3z.glowz>.lu{animation:t3z 1.7s ease-in-out infinite}@keyframes t3z{0%,100%{opacity:.25}50%{opacity:.95}}
+body.tv .flychip{scale:2.6;border:0;box-shadow:none;background:url(art/tv-gettoni.webp) calc(var(--g)*100%/12) 0/1300% 100%}
+#tv.lite .t3b,#tv.lite .t3l{animation:none}#tv.lite .t3o{filter:none;opacity:.3}#tv.lite .t3l:nth-child(odd){opacity:.1}#tv.lite .p3 .gt i{filter:none}
+#tvGente{position:absolute;right:2em;top:8.4em;width:25em;height:45.4em}
 .tvr{position:absolute;left:0;top:0;height:calc(var(--h)*1em - .5em);width:calc(100%/var(--c) - .3em);transform:translate(var(--x),var(--y));transition:transform .9s cubic-bezier(.3,1.2,.4,1);display:flex;align-items:center;gap:.6em;padding:0 .9em 0 .5em;border-radius:1.1em;background:linear-gradient(#0f4a37e8,#06271cf0);border:.1em solid #ffe3a050;overflow:hidden}
 .tvr .q{font-size:calc(var(--h)*.36em);display:flex;align-items:center;gap:.4em;width:100%;position:relative;z-index:1}.tvr .q{--a:1.75}
 .tvr .pn2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
@@ -1469,9 +1480,9 @@ body.tv.fermo{cursor:none}
 .tvr.primo{border-color:#ffd25a;box-shadow:0 0 1.4em #ffd64055}.tvr.off{opacity:.45}.tvr.caldo{animation:tvcaldo .9s infinite}.tvr.caldo>i{background:linear-gradient(90deg,#ff9f1c,#ff2a3d)}@keyframes tvcaldo{50%{border-color:#ff5e3a;box-shadow:0 0 2em #ff2a3dcc}}
 .tvr.preso{animation:tvpreso 1s}@keyframes tvpreso{40%{filter:brightness(1.9);border-color:#fff}}
 /* annunci */
-#tvBan{position:absolute;left:50%;top:50%;width:74em;margin-left:-37em;transform:translateY(-50%);display:none;padding:1.8em 3em;text-align:center;border-radius:2em;border:.25em solid #fff3b0;background:#14503a;background:linear-gradient(color-mix(in srgb,var(--c) 82%,#000),color-mix(in srgb,var(--c) 42%,#000));box-shadow:0 0 0 100vmax #0006,0 1.5em 4em #000c}
+#tvBan{position:absolute;left:50%;top:81%;width:66em;margin-left:-33em;transform:translateY(-50%);display:none;padding:1em 2.4em 1.2em;text-align:center;border-radius:2em;border:.25em solid #fff3b0;background:#14503a;background:linear-gradient(color-mix(in srgb,var(--c) 82%,#000),color-mix(in srgb,var(--c) 42%,#000));box-shadow:0 1.5em 4em #000c}
 #tvBan.on{display:block;animation:tvban var(--t,2.6s) both}@keyframes tvban{0%{transform:translateY(-50%) scale(.2) rotate(-8deg);opacity:0}12%{transform:translateY(-50%) scale(1.08) rotate(1deg);opacity:1}18%,86%{transform:translateY(-50%);opacity:1}100%{transform:translateY(-50%) scale(1.25);opacity:0}}
-#tvBan b{display:block;font:400 9em/1 'Lilita One',sans-serif;color:#fff;text-shadow:0 .05em 0 #0009,0 .1em .2em #000a}#tvBan p{margin:.25em 0 0;font-size:3.4em;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;--a:1.7;text-shadow:0 .06em .1em #000c}#tvBan em{font:400 1.3em 'Lilita One',sans-serif;color:#ffe066}
+#tvBan b{display:block;font:400 7em/1 'Lilita One',sans-serif;color:#fff;text-shadow:0 .05em 0 #0009,0 .1em .2em #000a}#tvBan p{margin:.25em 0 0;font-size:3.4em;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;--a:1.7;text-shadow:0 .06em .1em #000c}#tvBan em{font:400 1.3em 'Lilita One',sans-serif;color:#ffe066}
 #tvScena{position:absolute;inset:0;display:none;place-items:center;align-content:center;text-align:center;background:radial-gradient(circle,#0a3d2bd9,#010805f2)}#tvScena.on{display:grid;animation:tvin .35s both}@keyframes tvin{from{opacity:0}}
 #tvScena.rosso{background:radial-gradient(circle,#8a0d22e6,#1c0208f5)}#tvScena.oro{background:radial-gradient(circle,#8a5a04eb,#1a0d00f7)}
 #tvScena .raggi{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(#ffe08a00 0 6deg,#ffe08a2e 9deg 13deg,#ffe08a00 16deg);animation:tvgira 40s linear infinite}@keyframes tvgira{to{transform:rotate(1turn)}}
@@ -3021,7 +3032,7 @@ function renderGame(room){
   if(newRound){
     const first = MP.round == null;
     MP.round = g.round; MP.lastN = -1; done = {};
-    if(!first && room.pub) mpToast(`Giro ${g.round}: si punta di nuovo!`); else if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. ${isPunti(room) ? "Si ricomincia!" : "Si punta di nuovo!"}`); }
+    if(!first && room.pub) mpToast(`Giro ${g.round}: uno zubbino in più su ogni posta!`); else if(!first){ mpToast(`Giro ${g.round}: fa il mazziere <b>${esc(room.players?.[dealerIdOf(room)]?.name || "")}</b>. ${isPunti(room) ? "Si ricomincia!" : "Uno zubbino in più su ogni posta!"}`); }
     requestAnimationFrame(() => deal());
     if(room.status === "playing" && (!first || (g.round === 1 && !g.n))) MP.seedNext = true;
   }
@@ -3155,8 +3166,8 @@ function pokenoPrize(room, L){
   const shared = w.ids.length > 1, h = Math.min(w.amt, 10);
   const chips = Array.from({length: h}, (_, j) => `<i style="background-color:${POSTA_COLOR.pokeno};bottom:${j * .34}em"></i>`).join("");
   box.innerHTML = `<div class="pkpile" id="pkPile"><div class="stk" style="--h:${h}">${chips}</div></div>` +
-    `<div><b id="pkWho">${w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ")}</b> ${L.punti ? "fa POKENO" : shared ? "si dividono la posta del Pokeno" : "vince la posta del Pokeno"}<br>` +
-    `<em>+${w.each} ${L.punti ? "punti" : ZUB(w.each)}${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`;
+    `<div><b id="pkWho">${w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ")}</b> ${L.punti ? "fa POKENO" : shared ? "si dividono la posta del Pokeno" : "vince la posta del Pokeno"}<br>` + (
+    nonDiviso(w, L) ? `<em>${PARI}</em></div>` : `<em>+${w.each} ${L.punti ? "punti" : ZUB(w.each)}${shared ? " a testa" : ""}</em>${w.rem ? ` <small>(${w.rem} allo ZUBBIO)</small>` : ""}</div>`);
   requestAnimationFrame(() => { flyChips($("pkPile"), $("pkWho"), w.amt, POSTA_COLOR.pokeno, 250); play("chips", w.amt); });
 }
 
@@ -3165,17 +3176,19 @@ function nextRound(r){
   if(MP.room.game?.round === r) arbitro("giro", {code: MP.code, r}).then(() => 1500, attesa).then(ms => setTimeout(() => { if(MP.room?.game?.round === r && MP.room.status === "playing") nextRound(r); }, ms));
 }
 
+// in due sulla stessa posta da uno: non si può dividere, va tutto allo ZUBBIO
+const PARI = "Pari: va allo ZUBBIO", nonDiviso = (w, L) => !L.punti && w.each === 0;
 // --- zubbini: tutto si ricava dalle puntate e da chi ha preso le poste ---
 function ledger(room){
   if(isPunti(room)) return ledgerPunti(room);
-  const g = gameOf(room), players = (room.order || []).length, cpp = g.cpp || 1;
+  const g = gameOf(room), cpp = g.cpp || 1;
   const board = Object.fromEntries(POSTA_KEYS.map(k => [k, 0])), won = {}, wins = {};
   const pots = Object.entries(room.pots || {}).map(([pk, v]) => {
     const m = /^r(\d+)_(\w+)$/.exec(pk);
     return m && v ? {pk, r: +m[1], key: m[2], at: +v.at || 0, by: v.by || {}} : null;
   }).filter(Boolean);
   for(let r = 1; r <= (g.round || 1); r++){
-    POSTA_KEYS.forEach(k => board[k] += cpp * players);      // ognuno punta su ogni posta
+    POSTA_KEYS.forEach(k => board[k] += cpp);      // a ogni giro se ne aggiunge uno in tutto (cpp), quanti che siano i giocatori
     pots.filter(p => p.r === r).sort((a,b) => a.at - b.at || POSTA_KEYS.indexOf(a.key) - POSTA_KEYS.indexOf(b.key)).forEach(p => {
       const ids = Object.keys(p.by);
       if(!ids.length || board[p.key] == null) return;
@@ -3220,8 +3233,8 @@ function announcePots(room, L){
     const who = w.ids.map(id => nameHTML(w.names[id], room.players?.[id]?.look)).join(" e ");
     const extra = w.rem ? ` · ${w.rem} allo ZUBBIO` : "";
     const unit = L.punti ? "punti" : ZUB(w.each);
-    if(mine && !before) enqueue({k: w.key, sub: `+${w.each} ${unit} per te!${shared ? " (divisa)" : ""}`});
-    else mpToast(`<b>${who}</b> ${L.punti ? "fa" : shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>+${w.each}</span>${extra}`);
+    if(mine && !before) enqueue({k: w.key, sub: nonDiviso(w, L) ? PARI : `+${w.each} ${unit} per te!${shared ? " (divisa)" : ""}`});
+    else mpToast(`<b>${who}</b> ${L.punti ? "fa" : shared ? "si dividono" : "prende"} ${potTitle(w.key)} <span>${nonDiviso(w, L) ? PARI : "+" + w.each}</span>${nonDiviso(w, L) ? "" : extra}`);
   }
   MP.primed = true;
 }
@@ -3255,7 +3268,7 @@ function renderTabBig(room, L, html){
   $("tabPlayers").innerHTML = rankList(room, L).map(r => `<span class="${r.id === PID ? "me" : ""}" data-pid="${esc(r.id)}">${nameHTML(r.p.name, r.p.look)} <b>${r.pts}</b></span>`).join("");
   $("tabNote").textContent = L.punti
     ? `Modalità a punti: ogni combinazione vale i punti scritti, a chiunque la faccia (una volta per giro). Quelle con la spunta le hai già fatte in questo giro. Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`
-    : `A ogni giocata ognuno mette ${g.cpp || 1} ${ZUB(g.cpp || 1)} su ogni posta (${(g.cpp || 1) * 13} a testa). Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
+    : `A ogni giro su ogni posta si aggiunge ${g.cpp || 1} ${ZUB(g.cpp || 1)}: quelle che nessuno vince crescono. Restano ${g.laps} ${g.laps === 1 ? "giro" : "giri"}.`;
 }
 function openTab(){
   if(!MP.room) return;
@@ -3285,7 +3298,7 @@ function flyChips(fromEl, toEl, count, color, delay = 0){
   const k = Math.max(1, Math.min(count, 10));
   for(let i=0;i<k;i++){
     const c = document.createElement("i");
-    c.className = "flychip"; c.style.setProperty("--c", color);
+    c.className = "flychip"; c.style.setProperty("--c", color); if(TV.on) c.style.setProperty("--g", T3IDX[POSTA_KEYS.find(k => POSTA_COLOR[k] === color)] ?? 12);
     document.body.append(c);
     const x0 = a.left + a.width/2 - 10 + (Math.random()-.5)*12, y0 = a.top + a.height/2 - 10 + (Math.random()-.5)*8;
     const x1 = b.left + b.width/2 - 10 + (Math.random()-.5)*16, y1 = b.top + b.height/2 - 10 + (Math.random()-.5)*6;
@@ -3310,13 +3323,13 @@ function flyWin(w){
   play("chips", w.amt);
 }
 function seedAnim(room){
-  // all'inizio di ogni giocata ognuno mette i suoi zubbini sulle poste
+  // all'inizio di ogni giro si aggiunge uno zubbino su ogni posta
   setTimeout(() => {
     const ids = room.order || [];
     POSTA_KEYS.forEach((k, i) => {
       const id = ids[i % (ids.length || 1)];
       const src = playerEl(id) || visible("#drawBtn");
-      flyChips(src, postaEl(k), 2, POSTA_COLOR[k], i * 70);
+      flyChips(src, postaEl(k), gameOf(room).cpp || 1, POSTA_COLOR[k], i * 70);
     });
     play("chips", 13);
     setTimeout(() => document.querySelectorAll("#tabMini .po, #tabBig .po").forEach(e => { e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); }), 1100);
@@ -5211,7 +5224,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-23b";
+const BUILD = "2026-12-23c";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5527,11 +5540,11 @@ const EN = {
   "Impostazioni bloccate":"Settings locked", "Vince chi fa più punti alla fine dei giri. Ogni combinazione vale una volta per giro, a ognuno che la fa:":"Whoever has the most points after the last round wins. Each combination counts once per round, for everyone who makes it:",
   "Giocatori":"Players", "Scegli la tua cartella":"Choose your board", "· crea la partita":"· created the game", "sceglie…":"choosing…", "Inizia la partita":"Start the game", "Tutti devono scegliere una cartella":"Everyone must choose a board", "Scegli i giri e bloccali per iniziare":"Choose the rounds and lock them to start",
   "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Ogni combinazione che fai ti dà i suoi punti, anche se l'ha già fatta qualcun altro (una volta per giro). Chi fa POKENO chiude il giro e si ricomincia con le cartelle vuote; all'ultimo giro si continua fino allo ZUBBIO. Vince chi ha più punti.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Every combination you make gives you its points, even if someone else already made it (once per round). Whoever makes POKENO ends the round and everyone starts again with empty boards; the last round goes on until the ZUBBIO. Most points wins.",
-  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutti gli zubbini della sua posta; se la fanno in due con la stessa carta si dividono, e lo zubbino che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e si punta di nuovo. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Whoever makes a combination takes all the zubbini in its pot; if two players make it with the same card they split it, and any leftover zubbino goes to the ZUBBIO. Whoever makes POKENO ends the round: boards are cleared and everyone bets again. Pots nobody takes keep growing. The ZUBBIO can only be won in the last round, which goes on to the end.",
+  "Le regole sono quelle del gioco singolo. A ogni giro un giocatore diverso fa il mazziere ed estrae le carte. Quando esce una carta che hai, nella tua cartella brilla: toccala per girarla. Chi fa una combinazione prende tutti gli zubbini della sua posta; se la fanno in due con la stessa carta si dividono, e lo zubbino che avanza va allo ZUBBIO. Chi fa POKENO chiude il giro: si svuotano le cartelle e su ogni posta si aggiunge uno zubbino. Le poste non prese crescono. Lo ZUBBIO si può vincere solo all'ultimo giro, che continua fino alla fine.":"Same rules as single player. Each round a different player is the dealer and draws the cards. When a card you have comes out, it glows on your board: tap it to flip it. Whoever makes a combination takes all the zubbini in its pot; if two players make it with the same card they split it, and any leftover zubbino goes to the ZUBBIO. Whoever makes POKENO ends the round: boards are cleared and one more zubbino is added to every pot. Pots nobody takes keep growing. The ZUBBIO can only be won in the last round, which goes on to the end.",
   "Estrai carta":"Draw a card", "Nessuna carta":"No card", "Nessuna carta estratta":"No card drawn yet", "nessuna carta":"no card", "Carte uscite":"Drawn cards", "Tabellone":"Pot board", "Classifica":"Ranking", "Zubbini vinti":"Zubbini won", "Apri il tabellone":"Open the pot board",
   "Mazzo finito":"Deck finished", "Gira le carte che ti mancano":"Flip the cards you still need", "Questa carta non è ancora uscita":"This card hasn't come out yet", "mazziere":"dealer", "Mazziere":"Dealer",
   "Uscire dalla partita?":"Leave the game?", "Potrai rientrare aprendo di nuovo lo stesso link.":"You can come back by opening the same link again.", "Nuova partita":"New game", "Partita finita":"Game over", "Partita finita!":"Game over!",
-  "Si contano gli zubbini…":"Counting the zubbini…", "Nuovo giro tra poco…":"New round soon…", "Si ricomincia!":"Starting again!", "Si punta di nuovo!":"Bet again!", "ha completato una riga: si passa al giro successivo":"completed a row: on to the next round",
+  "Si contano gli zubbini…":"Counting the zubbini…", "Nuovo giro tra poco…":"New round soon…", "Si ricomincia!":"Starting again!", "Uno zubbino in più su ogni posta!":"One more zubbino on every pot!", "ha completato una riga: si passa al giro successivo":"completed a row: on to the next round",
   "fa POKENO":"makes POKENO", "si dividono la posta del Pokeno":"split the Pokeno pot", "vince la posta del Pokeno":"wins the Pokeno pot", "si vince all'ultimo giro":"won in the last round", "si fa all'ultimo giro":"made in the last round",
   "e":"and", "ha fatto ZUBBIO!":"made ZUBBIO!", "a testa":"each", "punti":"points", "pt":"pt", "Punti":"Points", "Restano":"Left", "Vince":"Wins", "Pareggio tra":"Tie between",
   // negozio
@@ -5632,7 +5645,7 @@ const plural = (n, one, many) => +n === 1 ? one : many;
 const EN_RX = [
   [/^Le mie carte d'oro · (.+)$/, (m,n) => "My gold cards · " + n], [/^(\d+) su 52\. Fai combinazioni.*$/, (m,n) => n + " of 52. Make combinations in games and duels to win the others."],
   [/^Messaggio da (.+)$/, (m,n) => "Message from " + n],
-  [/^Siete in (\d+)!$/, (m,n) => "You are " + n + "!"], [/^Giro (\d+): si punta di nuovo!$/, (m,n) => "Round " + n + ": everyone bets again!"],
+  [/^Siete in (\d+)!$/, (m,n) => "You are " + n + "!"], [/^Giro (\d+): uno zubbino in più su ogni posta!$/, (m,n) => "Round " + n + ": one more zubbino on every pot!"],
   [/^Ancora (\d+) vittorie per crescere$/, (m,n) => `${n} more wins to grow`],
   [/^Prima compra: (.+)$/, (m,w) => `Buy first: ${EN[w] || w}`],
   [/^Ti manca(?:no)? (\d+) cosmetic[io]$/, (m,n) => `You still need ${n} ${plural(n,"cosmetic","cosmetics")}`],
@@ -5682,13 +5695,13 @@ const EN_RX = [
   [/^Non trovo nessuna partita con il codice (\w+)$/, (m,c) => `I can't find any game with code ${c}`],
   [/^Non trovo nessuna sfida con il codice (\w+)$/, (m,c) => `I can't find any duel with code ${c}`],
   [/^A ogni giocata ognuno punta (\d+) zubbin[io]: (\d+) su ciascuna delle 13 poste\.$/, (m,a,b) => `Each play everyone bets ${a} ${ZUB(a)}: ${b} on each of the 13 pots.`],
-  [/^A ogni giocata ognuno mette (\d+) zubbin[io] su ogni posta \((\d+) a testa\)\. Restano (\d+) gir[oi]\.$/, (m,a,b,c) => `Each play everyone puts ${a} ${ZUB(a)} on each pot (${b} each). ${c} ${plural(c,"round","rounds")} left.`],
+  [/^A ogni giro su ogni posta si aggiunge (\d+) zubbin[io]: quelle che nessuno vince crescono\. Restano (\d+) gir[oi]\.$/, (m,a,c) => `Each round ${a} ${ZUB(a)} is added to every pot: pots nobody wins keep growing. ${c} ${plural(c,"round","rounds")} left.`],
   [/^Modalità a punti: .* Restano (\d+) gir[oi]\.$/, (m,c) => `Points mode: each combination is worth the points shown, for anyone who makes it (once per round). The ticked ones you've already made this round. ${c} ${plural(c,"round","rounds")} left.`],
   [/^(.+) sta scegliendo le impostazioni$/, (m,w) => `${w} is choosing the settings`],
   [/^Aspetta che (.+) inizi la partita…$/, (m,w) => `Wait for ${w} to start the game…`],
   [/^Aspetta che (.+) faccia iniziare la sfida\.$/, (m,w) => `Wait for ${w} to start the duel.`],
   [/^Giocatori \((\d+)\)$/, (m,n) => `Players (${n})`],
-  [/^\. (Si ricomincia!|Si punta di nuovo!)$/, (m,s) => `. ${EN[s]}`],
+  [/^\. (Si ricomincia!|Uno zubbino in più su ogni posta!)$/, (m,s) => `. ${EN[s]}`],
   [/^\+(\d+) (zubbin[io]|punti)( a testa)?$/, (m,n,u,e) => `+${n} ${u === "punti" ? "points" : u}${e ? " each" : ""}`],
   [/^\+(\d+) (zubbin[io]|punti) per te!( \(divisa\))?$/, (m,n,u,d) => `+${n} ${u === "punti" ? "points" : u} for you!${d ? " (split)" : ""}`],
   [/^(fa|si dividono|prende) (.+)$/, (m,v,t) => `${({fa:"makes", "si dividono":"split", prende:"takes"})[v]} ${EN[t] || t}`],
@@ -6243,7 +6256,7 @@ const HOW = {
     {t:["I giri","The rounds"], h:() => hbd([0,1,2,3,4], [0,1,2,3,4]), p:["In alto scegli quanti giri fare con − e +, poi chiudi il lucchetto. Quando giri una riga intera fai POKENO: le carte tornano scoperte e si passa al giro dopo.","At the top choose how many rounds to play with − and +, then close the lock. When you turn a whole row you make POKENO: the cards turn face up again and the next round begins."]},
     {t:["Lo ZUBBIO","The ZUBBIO"], h:() => hbd([], FOLDERS[1].map((_,i) => i)), p:["All'ultimo giro non ci si ferma al POKENO: si continua finché hai girato tutte e 25 le carte. Quello è lo ZUBBIO!","In the last round you don't stop at POKENO: keep going until you've turned all 25 cards. That's the ZUBBIO!"]}]},
   mp: {t:["Insieme: classica","Together: classic"], s:[HOW_INVITE, HOW_DRAW, HOW_ROWS, HOW_COLS,
-    {t:["Si vincono gli zubbini","Win the zubbini"], h:() => `<div class="cocoins">${chipIcon(64)}</div>`, p:["A ogni giro ognuno mette degli zubbini sulle 13 poste del tabellone, una per combinazione. Chi fa per primo una combinazione prende tutta la sua posta. Le poste che nessuno prende crescono. Quello che vinci va nel salvadanaio e lo spendi nel negozio.","Each round everyone puts zubbini on the 13 pots of the pot board, one for each combination. The first to make a combination takes its whole pot. Pots nobody takes keep growing. What you win goes into your piggy bank to spend in the shop."]},
+    {t:["Si vincono gli zubbini","Win the zubbini"], h:() => `<div class="cocoins">${chipIcon(64)}</div>`, p:["Al primo giro c'è uno zubbino su ognuna delle 13 poste del tabellone, una per combinazione. A ogni giro se ne aggiunge un altro. Chi fa per primo una combinazione prende tutta la sua posta. Le poste che nessuno prende crescono. Quello che vinci va nel salvadanaio e lo spendi nel negozio.","In the first round there is one zubbino on each of the 13 pots of the pot board, one for each combination. Every round adds another. The first to make a combination takes its whole pot. Pots nobody takes keep growing. What you win goes into your piggy bank to spend in the shop."]},
     HOW_END]},
   punti: {t:["Insieme: a punti","Together: points"], s:[HOW_INVITE, HOW_DRAW, HOW_ROWS, HOW_COLS,
     {t:["Vince chi fa più punti","Most points wins"], h:() => hptab(PUNTI), p:["Ogni combinazione vale punti a chiunque la faccia, una volta per giro, anche se l'ha già fatta un altro.","Every combination is worth points to anyone who makes it, once per round, even if someone else already made it."]},
@@ -6392,7 +6405,7 @@ function tvApri(code){
   t.innerHTML = `<div class="tvbg"></div><div class="tvluci">${[0,1,2,3,4].map(i => `<i style="--i:${i}"></i>`).join("")}</div><div class="tvw">
     <section class="tvp" id="tvCodice"><div class="tvbox"><div class="tvtit" translate="no">ZUBBIO</div><p>Scrivi il codice della partita</p><input id="tvIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice della partita"><p class="err" id="tvErr"></p></div></section>
     <section class="tvp" id="tvLob"><div class="tvinv tvbox"><div class="tvtit" translate="no">ZUBBIO</div><p>Inquadra per giocare</p><div class="tvqr" id="tvQr"></div><p>oppure scrivi il codice</p><b id="tvCod" translate="no"></b></div><div class="tvlg"><h2 id="tvQuanti"></h2><div id="tvEntrati"></div><div id="tvAttesa" class="tvbox"></div></div></section>
-    <section class="tvp" id="tvGioco"><div class="tvtop"><span class="tvtit" translate="no">ZUBBIO</span><span class="gi" id="tvGiro"></span><span class="co"><span>Partita</span> <b id="tvCod2" translate="no"></b></span></div><div class="tvsx"><div id="tvCarta"></div><div id="tvCartaN"></div><div id="tvConta"></div><div id="tvUlt"></div></div><div class="tbl big" id="tvTab"></div><div id="tvGente"></div></section>
+    <section class="tvp" id="tvGioco"><div class="tvtop"><span class="tvtit" translate="no">ZUBBIO</span><span class="gi" id="tvGiro"></span><span class="co"><span>Partita</span> <b id="tvCod2" translate="no"></b></span></div><div class="tvsx"><div id="tvCarta"></div><div id="tvCartaN"></div><div id="tvConta"></div><div id="tvUlt"></div></div><div id="tvTab"></div><div id="tvGente"></div></section>
     <section class="tvp" id="tvFine"></section></div><div id="tvScena"></div><div id="tvBan"></div><button id="tvAvvia">Tocca per audio e schermo intero</button>`;
   document.body.append(t);
   t.addEventListener("scroll", () => { t.scrollTop = t.scrollLeft = 0; });   // scrivendo il codice qualche browser fa scorrere lo schermo
@@ -6418,6 +6431,7 @@ function tvStanza(room){
   if(room.status === "lobby") tvLobby(room); else tvGioco(room);
 }
 const tvAva = p => `<span class="avb">${avaHTML(p?.look?.v, p?.name)}</span>`, tvChi = (w, room) => w.ids.slice(0, 3).map(id => tvAva({...room.players?.[id], name:w.names[id]}) + nameHTML(w.names[id], room.players?.[id]?.look)).join(" ") + (w.ids.length > 3 ? ` +${w.ids.length - 3}` : "");
+const tvPremio = (w, L) => nonDiviso(w, L) ? PARI : `+${w.each} ${tvUnita(w.each, L)}${w.ids.length > 1 ? " a testa" : ""}`;
 const tvUnita = (n, L) => L.punti ? (n === 1 ? "punto" : "punti") : ZUB(n);
 function tvLobby(room){
   if(tvStato("lob")){ tvPulisci(); TV.start = null; TV.visti = null; TV.lsig = ""; }
@@ -6433,19 +6447,18 @@ function tvAnnuncia(x){ TV.q.push(x); if(!TV.busy) tvProssimo(); }
 function tvProssimo(){
   const x = TV.q.shift(), b = $("tvBan"); b.className = ""; if(!x){ TV.busy = false; return; } TV.busy = true; const ms = TV.q.length > 2 ? 1300 : 2600;
   b.style.setProperty("--c", x.c); b.style.setProperty("--t", ms + "ms"); b.innerHTML = x.h; void b.offsetWidth; b.className = "on";
-  play("point", 3); shock(innerWidth/2, innerHeight/2, innerWidth*.5); burst(innerWidth/2, innerHeight/2, 90, [x.c === "#222222" ? "#ffffff" : x.c, "#ffd23f", "#ffffff"]); quake(document.querySelector("#tv .tvw"), 8); TV.tb = setTimeout(tvProssimo, ms);
+  play("point", 3); shock(innerWidth/2, innerHeight*.8, innerWidth*.5); burst(innerWidth/2, innerHeight*.72, 90, [x.c === "#222222" ? "#ffffff" : x.c, "#ffd23f", "#ffffff"]); quake(document.querySelector("#tv .tvw"), 8); TV.tb = setTimeout(tvProssimo, ms);
 }
 function tvGioco(room){
   const g = gameOf(room), L = ledger(room), ds = drawnOf(g), n = ds.length, inizio = TV.start !== room.startedAt;
-  if(inizio){ tvPulisci(); Object.assign(TV, {start:room.startedAt, round:0, n:-1, seen:null, jo:null, pk:0, fine:false, pt:{}, dalLobby:$("tv").dataset.st === "lob"}); $("tvTab").innerHTML = ""; $("tvGente").innerHTML = ""; $("tvCarta").innerHTML = ""; }
+  if(inizio){ tvPulisci(); Object.assign(TV, {start:room.startedAt, round:0, n:-1, seen:null, jo:null, pk:0, hold:0, fine:false, pt:{}, dalLobby:$("tv").dataset.st === "lob"}); $("tvTab").innerHTML = ""; $("tvGente").innerHTML = ""; $("tvCarta").innerHTML = ""; }
   if(room.status === "ended"){ tvFinale(room, L, inizio); return; }
   if(tvStato("gioco")) tvMisura(); const mz = room.players?.[dealerIdOf(room)], ultimo = g.laps === 1; $("tv").classList.toggle("ultimo", ultimo);
   if(g.round !== TV.round){
     const primo = !TV.round; TV.round = g.round; TV.n = primo ? -1 : 0; TV.jo = null;
     if(!n && (!primo || TV.dalLobby)){
       tvScena(`${tvLett(ultimo ? "ULTIMO GIRO" : "GIRO " + g.round)}${ultimo ? "<p>Adesso si può fare ZUBBIO!</p>" : ""}${mz && !room.pub ? `<p><span>Mazziere:</span> ${tvAva(mz)}${nameHTML(mz.name, mz.look)}</p>` : ""}`, ultimo ? "rosso" : "", 3000); play(ultimo ? "pokeno" : "deal");
-      // ognuno mette i suoi zubbini sulle poste
-      if(!L.punti) setTimeout(() => { const ids = room.order || []; POSTA_KEYS.forEach((k, i) => flyChips(playerEl(ids[i % (ids.length || 1)]), postaEl(k), 3, POSTA_COLOR[k], i*80)); play("chips", 13); }, 3200);
+      if(!L.punti){ TV.hold = Date.now() + 3000; clearTimeout(TV.th); TV.th = setTimeout(tvSemina, 3050); }
     }
   }
   $("tvGiro").innerHTML = `<span>${ultimo ? "Ultimo giro" : "Giro " + g.round}</span>${mz && !room.pub ? `<small><span>Mazziere:</span> <span translate="no">${esc(mz.name)}</span></small>` : ultimo ? "" : `<small>${g.laps - 1 === 1 ? "Il prossimo è l'ultimo giro" : `Restano ${g.laps - 1} giri`}</small>`}`;
@@ -6455,26 +6468,45 @@ function tvGioco(room){
   const primi = !TV.seen; TV.seen = TV.seen || {};
   for(const [pk, w] of Object.entries(L.wins)){
     const sig = w.ids.slice().sort().join(); if(TV.seen[pk] === sig) continue; TV.seen[pk] = sig; if(primi || w.key === "zubbio" || (w.key === "pokeno" && g.pokeno)) continue; flyWin(w);
-    tvAnnuncia({c:POSTA_COLOR[w.key], h:`<b>${potTitle(w.key)}!</b><p>${tvChi(w, room)} <em>+${w.each} ${tvUnita(w.each, L)}${w.ids.length > 1 ? " a testa" : ""}</em></p>`});
+    tvAnnuncia({c:POSTA_COLOR[w.key], h:`<b>${potTitle(w.key)}!</b><p>${tvChi(w, room)} <em>${tvPremio(w, L)}</em></p>`});
   }
   const jo = Object.keys(g.jo || {}); if(TV.jo) jo.filter(id => !TV.jo.includes(id)).forEach(id => tvAnnuncia({c:"#7b2cff", h:`<b>JOLLY!</b><p>${tvChi({ids:[id], names:{[id]:room.players?.[id]?.name || "?"}}, room)}</p>`})); TV.jo = jo;
   // POKENO: tutto schermo finché non parte il giro nuovo
   const p = g.pokeno; if(p && p.round === g.round){
-    const w = L.punti ? L.wins[`r${g.round}_pokeno:${p.pid}`] : L.wins[`r${g.round}_pokeno`], premio = w ? `<p>${w.ids.length > 1 ? tvChi(w, room) : ""} <em>+${w.each} ${tvUnita(w.each, L)}${w.ids.length > 1 ? " a testa" : ""}</em></p>` : "";
+    const w = L.punti ? L.wins[`r${g.round}_pokeno:${p.pid}`] : L.wins[`r${g.round}_pokeno`], premio = w ? `<p>${w.ids.length > 1 ? tvChi(w, room) : ""} <em>${tvPremio(w, L)}</em></p>` : "";
     if(TV.pk !== g.round){ TV.pk = g.round; clearTimeout(TV.tb); TV.q = []; TV.busy = false; $("tvBan").className = ""; tvScena(`${tvLett("POKENO!")}<p>${tvChi({ids:[p.pid], names:{[p.pid]:p.name}}, room)}</p><div id="tvPk"></div>`, "rosso", 9000); play("pokeno"); burst(innerWidth/2, innerHeight/2, 200, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]); shock(innerWidth/2, innerHeight/2, innerWidth*.7, "#ff2a3d"); quake($("tvScena"), 22); }
     if($("tvPk") && TV.pkh !== premio + g.round){ TV.pkh = premio + g.round; $("tvPk").innerHTML = premio; if(w) play("chips", w.amt); }
   }
 }
+function tvSemina(){ TV.hold = 1; const r = TV.room; if(r?.status === "playing" && r.startedAt === TV.start) tvTabellone(r, ledger(r)); }
 function tvCarta(ds, n, nuova){
   TV.n = n; const c = ds[n-1], f = `<div>${c ? cardSVG(c, false, {...DSTYLE, fig:1, id:"tv"}) : ""}</div><div>${backSVG(ALL_ITEMS["b-rosso"], "tv")}</div>`;
   $("tvCarta").innerHTML = c ? `<div class="tvc ${nuova ? "new" : ""}">${f}</div>` : `<div class="tvc" style="transform:rotateY(180deg)">${f}</div>`; $("tvCartaN").textContent = c ? cardName(c) : ""; $("tvConta").textContent = n ? `carta ${n} di 52` : "nessuna carta";
-  $("tvUlt").innerHTML = ds.slice(Math.max(0, n - 6), Math.max(0, n - 1)).reverse().map(x => `<span>${cardSVG(x, true)}</span>`).join("");
-  if(nuova){ if(TV.pk !== TV.round) $("tvScena").className = ""; play("flip"); setTimeout(() => { const m = midOf($("tvCarta")); if(!m.w || TV.n !== n) return; play("lock"); shock(m.x, m.y, m.w*1.5); sparks(m.x, m.y, 46, 13, m.w*.2); }, 800); }
+  $("tvUlt").innerHTML = ds.slice(Math.max(0, n - 5), Math.max(0, n - 1)).reverse().map(x => `<span>${cardSVG(x, true)}</span>`).join("");
+  if(nuova){ if(TV.pk !== TV.round) $("tvScena").className = ""; if(TV.hold > Date.now()){ clearTimeout(TV.th); setTimeout(tvSemina, 0); } play("flip"); setTimeout(() => { const m = midOf($("tvCarta")); if(!m.w || TV.n !== n) return; play("lock"); shock(m.x, m.y, m.w*1.5); sparks(m.x, m.y, 46, 13, m.w*.2); }, 800); }
 }
-// il tabellone si aggiorna casella per casella, così le animazioni non si interrompono
+// --- tabellone 3D, disegnato con Blender (disegni-3d/tabellone.py) ---
+// per ogni casella: riquadro, posto dei gettoni, del numero e del nome, misura, contorno. Tutto in frazioni dell'immagine
+const T3 = {"coppia":[[0.1543,0.1198,0.3368,0.2843],[0.2273,0.1814],[0.286,0.1792],[0.2442,0.2368],0.1411,"10.6% 3.6%,97.8% 3.6%,93.5% 96.4%,2.2% 96.4%"],"doppia":[[0.3266,0.1198,0.5013,0.2843],[0.3951,0.1814],[0.4536,0.1792],[0.4147,0.2368],0.141,"6.6% 3.6%,97.7% 3.6%,97.7% 96.4%,2.3% 96.4%"],"tris":[[0.4987,0.1198,0.6734,0.2843],[0.5628,0.1814],[0.6212,0.1792],[0.5853,0.2368],0.141,"2.3% 3.6%,93.4% 3.6%,97.7% 96.4%,2.3% 96.4%"],"full":[[0.6632,0.1198,0.8457,0.2843],[0.7305,0.1814],[0.7889,0.1792],[0.7558,0.2368],0.1411,"2.2% 3.6%,89.4% 3.6%,97.8% 96.4%,6.5% 96.4%"],"poker":[[0.6713,0.2777,0.8632,0.4578],[0.742,0.3453],[0.8032,0.3429],[0.7688,0.4064],0.148,"2.1% 3.3%,89.1% 3.3%,97.9% 96.7%,6.6% 96.7%"],"pokeno":[[0.6803,0.4517,0.8825,0.65],[0.7547,0.5264],[0.8191,0.5237],[0.7831,0.594],0.1559,"2.0% 3.0%,88.8% 3.0%,98.0% 97.0%,6.7% 97.0%"],"centro":[[0.6903,0.6446,0.9041,0.864],[0.7687,0.7274],[0.8367,0.7244],[0.7991,0.8029],0.1645,"1.9% 2.7%,88.4% 2.7%,98.1% 97.3%,6.9% 97.3%"],"angoli":[[0.4991,0.6446,0.7024,0.864],[0.5732,0.7274],[0.6413,0.7244],[0.5997,0.8029],0.1645,"2.0% 2.7%,92.9% 2.7%,98.0% 97.3%,2.1% 97.3%"],"diagonali":[[0.2976,0.6446,0.5009,0.864],[0.3777,0.7274],[0.4459,0.7244],[0.4003,0.8029],0.1645,"7.1% 2.7%,98.0% 2.7%,97.9% 97.3%,2.0% 97.3%"],"colore":[[0.0959,0.6446,0.3097,0.864],[0.1821,0.7274],[0.2505,0.7244],[0.2009,0.8029],0.1645,"11.6% 2.7%,98.1% 2.7%,93.1% 97.3%,1.9% 97.3%"],"scala":[[0.1175,0.4517,0.3197,0.65],[0.1988,0.5264],[0.2636,0.5237],[0.2169,0.594],0.1559,"11.2% 3.0%,98.0% 3.0%,93.3% 97.0%,2.0% 97.0%"],"reale":[[0.1368,0.2777,0.3287,0.4578],[0.2138,0.3453],[0.2753,0.3429],[0.2312,0.4064],0.148,"10.9% 3.3%,97.9% 3.3%,93.4% 96.7%,2.1% 96.7%"],"zubbio":[[0.3138,0.2498,0.6862,0.65],[0.4557,0.4804],[0.5545,0.4804],[0.5,0.5625],0.1518,""]};
+const T3L = [[19.05,9.45],[24.2,9.45],[29.36,9.45],[34.52,9.45],[39.68,9.45],[44.84,9.45],[50,9.45],[55.16,9.45],[60.32,9.45],[65.48,9.45],[70.64,9.45],[75.8,9.45],[80.95,9.45],[86.84,14.36],[87.4,19.25],[87.97,24.29],[88.56,29.49],[89.16,34.85],[89.79,40.38],[90.43,46.09],[91.1,51.99],[91.79,58.09],[92.5,64.4],[93.24,70.92],[94.01,77.68],[94.8,84.68],[88.94,92.18],[82.45,92.18],[75.96,92.18],[69.47,92.18],[62.98,92.18],[56.49,92.18],[50,92.18],[43.51,92.18],[37.02,92.18],[30.53,92.18],[24.04,92.18],[17.55,92.18],[11.06,92.18],[5.2,84.68],[5.99,77.68],[6.76,70.92],[7.5,64.4],[8.21,58.09],[8.9,51.99],[9.57,46.09],[10.21,40.38],[10.84,34.85],[11.44,29.49],[12.03,24.29],[12.6,19.25],[13.16,14.36]];
+const T3IDX = Object.fromEntries(POSTA_KEYS.map((k, i) => [k, i]));
+function tvCostruisci(t){
+  const pc = (v, a, b) => ((v - a)/(b - a)*100).toFixed(2) + "%", posto = ([x, y], b) => `left:${pc(x, b[0], b[2])};top:${pc(y, b[1], b[3])}`;
+  t.innerHTML = `<div class="t3b"><div class="t3o"></div><img src="art/tv-tavola.webp" alt="">${T3L.map(([x, y], i) => `<i class="t3l" style="left:${x}%;top:${y}%;--i:${i % 4}"></i>`).join("")}${POSTA_KEYS.map(k => {
+    const [b, c, n, nm, l, cp] = T3[k], w = b[2] - b[0], h = b[3] - b[1], z = k === "zubbio";
+    return `<div class="p3 ${z ? "p3z" : ""}" data-k="${k}" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${w*100}%;height:${h*100}%;font-size:${(l*48.6/9).toFixed(3)}em"><span class="lu" style="background-size:${100/w}% ${100/h}%;background-position:${b[0]/(1 - w)*100}% ${b[1]/(1 - h)*100}%;clip-path:${z ? "ellipse(50% 50%)" : `polygon(${cp})`}"></span><div class="gt" style="${posto(c, b)}"></div><div class="am" style="${posto(n, b)}"></div><div class="nm" style="${posto(nm, b)}">${z ? "" : `<span>${POSTA_NAME[k]}</span>`}</div></div>`; }).join("")}</div>`;
+}
+// si aggiorna casella per casella, così le animazioni non si interrompono; a inizio giro i gettoni cadono quando si toglie la scritta
 function tvTabellone(room, L){
-  const t = $("tvTab"), k = document.createElement("div"); k.innerHTML = tabHTML(L, room); if(!t.childElementCount){ t.innerHTML = k.innerHTML; t.classList.add("intro"); setTimeout(() => t.classList.remove("intro"), 1500); return; }
-  [...k.children].forEach((a, i) => { const b = t.children[i]; for(const c of ["zero","glowz","done"]) b.classList.toggle(c, a.classList.contains(c)); if(b.innerHTML !== a.innerHTML) b.innerHTML = a.innerHTML; });
+  const t = $("tvTab"), g = gameOf(room), primo = !t.childElementCount; if(primo){ tvCostruisci(t); t.classList.add("intro"); setTimeout(() => t.classList.remove("intro"), 1500); }
+  const ferma = TV.hold > Date.now(); let r = 0;
+  for(const k of POSTA_KEYS){
+    const e = t.querySelector(`[data-k="${k}"]`), q = e.querySelector(".gt"), v = ferma ? (primo ? 0 : Math.min(+e.dataset.v || 0, L.board[k])) : L.board[k], voglio = L.punti ? 1 : Math.min(v, 9), ho = q.childElementCount;
+    if(e.dataset.v !== String(v)){ e.dataset.v = v; e.querySelector(".am").innerHTML = v + (L.punti ? "<small> pt</small>" : ""); e.classList.toggle("zero", !v); }
+    if(voglio < ho) while(q.childElementCount > voglio) q.lastChild.remove();
+    else if(voglio > ho){ const cade = !primo || TV.hold; for(let j = ho; j < voglio; j++){ const c = document.createElement("i"); c.style.cssText = `--g:${T3IDX[k]};--j:${j};--d:${r*90 + (j - ho)*140}ms`; if(cade) c.className = "cade"; q.append(c); } if(cade){ const d = r*90 + 460; setTimeout(() => { e.classList.remove("arriva"); void e.offsetWidth; e.classList.add("arriva"); play("chips", 2); }, d); } r++; }
+    if(k === "zubbio"){ e.classList.toggle("glowz", g.laps === 1); const n = e.querySelector(".nm"), x = g.laps > 1 ? (L.punti ? "si fa all'ultimo giro" : "si vince all'ultimo giro") : ""; if(n.dataset.x !== x){ n.dataset.x = x; n.innerHTML = x ? `<span>${x}</span>` : ""; } }
+  }
 }
 function tvGente(room, L, g){
   const box = $("tvGente"), l = rankList(room, L), N = l.length || 1, col = N > 10 ? 2 : 1, righe = Math.ceil(N/col), h = Math.min(6, 45.4/righe), did = dealerIdOf(room), ids = new Set(l.map(r => r.id)); box.style.setProperty("--c", col); box.style.setProperty("--h", h);
@@ -6491,7 +6523,7 @@ function tvGente(room, L, g){
 function tvFinale(room, L, subito){
   if(TV.fine) return; TV.fine = true; tvPulisci(); const w = Object.values(L.wins).find(x => x.key === "zubbio");
   if(!w || subito){ tvPodio(room, L); return; }
-  if(!L.punti) flyWin(w); zubbioOn = true; play("zubbio"); tvScena(`${tvLett("ZUBBIO!")}<p>${tvChi(w, room)}</p><p><em>+${w.each} ${tvUnita(w.each, L)}${w.ids.length > 1 ? " a testa" : ""}</em></p>`, "oro", 8000, () => tvPodio(room, L));
+  if(!L.punti) flyWin(w); zubbioOn = true; play("zubbio"); tvScena(`${tvLett("ZUBBIO!")}<p>${tvChi(w, room)}</p><p><em>${tvPremio(w, L)}</em></p>`, "oro", 8000, () => tvPodio(room, L));
   bigWin(); quake($("tvScena"), 24); runFx(); [1500, 3500, 5500].forEach(t => setTimeout(() => { if(TV.fine) bigWin(); }, t));
 }
 function tvPodio(room, L){
@@ -6503,7 +6535,7 @@ function tvPodio(room, L){
 // se la TV è lenta si spengono luci e raggi
 function tvMisura(){ if(TV.mis) return; TV.mis = true; setTimeout(() => { let n = 0, t0 = 0; const f = t => { t0 = t0 || t; if(++n < 60){ requestAnimationFrame(f); return; } if((t - t0)/59 > 40) $("tv").classList.add("lite"); }; requestAnimationFrame(f); }, 4500); }
 addEventListener("hashchange", () => { if(/^#tv([a-z]{4})?$/i.test(location.hash) || TV.on) location.reload(); });
-Object.assign(EN, {"Scrivi il codice della partita":"Type the game code", "Inquadra per giocare":"Scan to play", "oppure scrivi il codice":"or type the code", "Partita":"Game", "Tocca per audio e schermo intero":"Tap for sound and full screen", "Sta scegliendo":"Choosing a board", "Si parte tra poco":"Starting soon", "Manca una cartella da scegliere":"One board still to choose", "Tutti pronti! Può iniziare":"Everyone's ready! Can start:", "Adesso si può fare ZUBBIO!":"Now ZUBBIO can be won!", "Mazziere:":"Dealer:", "Ultimo giro":"Last round", "Classifica finale":"Final ranking", 'Per rigiocare toccate "Nuova partita" sul telefono':'To play again tap "New game" on your phone', "Le sfide 1 contro 1 sulla TV non ci sono ancora":"1 vs 1 duels aren't on TV yet", "Tabellone sulla TV":"Board on the TV", "Apri qui":"Open here"});
+Object.assign(EN, {"Pari: va allo ZUBBIO":"Tie: goes to the ZUBBIO", "Scrivi il codice della partita":"Type the game code", "Inquadra per giocare":"Scan to play", "oppure scrivi il codice":"or type the code", "Partita":"Game", "Tocca per audio e schermo intero":"Tap for sound and full screen", "Sta scegliendo":"Choosing a board", "Si parte tra poco":"Starting soon", "Manca una cartella da scegliere":"One board still to choose", "Tutti pronti! Può iniziare":"Everyone's ready! Can start:", "Adesso si può fare ZUBBIO!":"Now ZUBBIO can be won!", "Mazziere:":"Dealer:", "Ultimo giro":"Last round", "Classifica finale":"Final ranking", 'Per rigiocare toccate "Nuova partita" sul telefono':'To play again tap "New game" on your phone', "Le sfide 1 contro 1 sulla TV non ci sono ancora":"1 vs 1 duels aren't on TV yet", "Tabellone sulla TV":"Board on the TV", "Apri qui":"Open here"});
 
 /* ============ AVVIO ============ */
 const tvLink = /^#tv([a-z]{4})?$/i.exec(location.hash) || (/\/tv\/?$/.test(location.pathname) ? /^#?([a-z]{4})?$/i.exec(location.hash) : null);
