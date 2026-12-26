@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ZMWmgOHS1xOL8AALDt7cv74Ic4lkv8oJB+nn+RTWSjI=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hco+WrVVXPDt5zf5y3rN6vzhrqoY3sYJ7ZXtaq3eYKU=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -139,9 +139,8 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 .face svg{width:100%;height:100%}
 .back{transform:rotateY(180deg)}
 .back::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%) -150% 0/250% 100% no-repeat}
-/* da soli col proprio mazzo: sulla carta girata un cartellino dice che carta e', il dorso resta */
-body:not(.mp) #board .card:not(.oro) .back::before{content:attr(data-k);position:absolute;z-index:1;left:7%;right:7%;bottom:5%;height:33%;display:grid;place-items:center;border-radius:calc(var(--cw,60px)*.09);background:#fffdf6;box-shadow:0 0 0 1.5px #c98f22,0 2px 5px #0007;color:#1c1d26;font:900 calc(var(--cw,60px)*.38)/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
-body #board .card .back[data-r="1"]::before{color:#c81e34!important}
+/* da soli col proprio mazzo: sotto il dorso si vede la carta in trasparenza */
+.tra{display:none}body:not(.mp) #board .card.vedo:not(.oro) .tra{display:block;position:absolute;inset:0}body:not(.mp) #board .card.vedo:not(.oro) .back>svg{position:absolute;inset:0;opacity:.5}
 .card.down .back::after{animation:sheen 1s .25s ease-out}
 @keyframes sheen{to{background-position:150% 0}}
 .card.lift{animation:lift .6s ease;z-index:3}
@@ -211,8 +210,8 @@ body #board .card .back[data-r="1"]::before{color:#c81e34!important}
 @keyframes fade{to{opacity:1}}
 
 #toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));translate:-50% 0;z-index:65;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:18px;max-width:92vw;
-  background:linear-gradient(#ff3d52,#b3001b);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:16px;transform:translateY(180%);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-#toast.on{transform:none}
+  background:linear-gradient(#ff3d52,#b3001b);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:16px;transform:translateY(180%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s}
+#toast.on{transform:none;visibility:visible;transition-delay:0s}
 #toast b{font:400 22px/1 'Lilita One',sans-serif}
 
 .modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -946,8 +945,8 @@ body.anim-twinkle::after{content:"";position:fixed;inset:0;pointer-events:none;z
 .endbox h3{margin:4px 0 0;font:400 22px/1 'Lilita One',sans-serif;color:var(--gold)}
 #endList li{font-size:17px;background:#0008}
 #mpToast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));translate:-50% 0;z-index:120;pointer-events:none;width:max-content;max-width:92vw;padding:12px 18px;border-radius:16px;text-align:center;
-  background:linear-gradient(#3a7bff,#1a3fb3);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:16px;transform:translateY(-180%);transition:transform .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
-#mpToast.on{transform:none}
+  background:linear-gradient(#3a7bff,#1a3fb3);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:16px;transform:translateY(-180%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s;pointer-events:none}
+#mpToast.on{transform:none;visibility:visible;transition-delay:0s}
 #mpToast span{font:400 20px/1 'Lilita One',sans-serif;color:#ffe066;margin-left:6px}
 @media (max-aspect-ratio:1/1){
   .mpside{width:auto;flex-direction:row;justify-content:center;align-items:stretch}
@@ -2326,12 +2325,20 @@ function buildBoard(){
   $("board").innerHTML = h;
   cardEls = [...document.querySelectorAll(".card")];
 }
+// col proprio mazzo: la carta girata si riconosce ancora, in trasparenza sotto il dorso
+function traspare(el, c){
+  if(c.up || MODE === "mp") return;
+  const b = el.querySelector(".back"), k = DSTYLE.id + "|" + c.name + "|" + bigCards; let v = b.querySelector(".tra");
+  if(!v){ v = document.createElement("div"); v.className = "tra"; b.prepend(v); }
+  if(v.dataset.t !== k){ v.dataset.t = k; v.innerHTML = cardSVG(c.name, bigCards); }
+  el.classList.add("vedo");
+}
 function syncCards(){
   cardEls.forEach((el,i) => {
     const c = cards[i];
     const key = c.name + (bigCards ? "|big" : "");
     if(el.dataset.n !== key){ el.dataset.n = key; el.querySelector(".front").innerHTML = cardSVG(c.name, bigCards); }
-    el.classList.toggle("down", !c.up); midaMark(el, c.name);
+    el.classList.toggle("down", !c.up); midaMark(el, c.name); traspare(el, c);
     el.setAttribute("aria-label", cardName(c.name) + (c.up ? "" : ", girata"));
   });
 }
@@ -2389,7 +2396,7 @@ function flip(i){
   if(MODE !== "single"){ if(MODE === "mp") mpFlip(i); return; }
   if(pokenoOn || zubbioOn) return;
   const c = cards[i], el = cardEls[i];
-  c.up = !c.up;
+  c.up = !c.up; traspare(el, c);
   el.classList.toggle("down", !c.up);
   el.classList.remove("lift","deal"); void el.offsetWidth; el.classList.add("lift");
   el.setAttribute("aria-label", cardName(c.name) + (c.up ? "" : ", girata"));
@@ -5281,7 +5288,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-26c";
+const BUILD = "2026-12-26d";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -6040,7 +6047,7 @@ const zBlu = glowOf(["#f2fbff","#8fd0ff","#2f7dff88","#0a2cff00"]);
 // una combinazione fatta: els sono le carte che la formano
 const inGame = () => $("duel").classList.contains("play") || MODE === "mp";
 // dorso d'oro con inciso il valore: si riconosce anche girata
-function midaMark(el, name){ const g = midaHas(name); el.classList.toggle("oro", g); const {s, r} = parse(name), b = el.querySelector(".back").dataset; b.k = r + {hearts:"♥",diamonds:"♦",clubs:"♣",spades:"♠"}[s] + "\uFE0E"; b.r = isRed(s) ? 1 : 0; }
+function midaMark(el, name){ const g = midaHas(name); el.classList.toggle("oro", g); const {s, r} = parse(name), b = el.querySelector(".back").dataset; if(g) b.k = r + {hearts:"♥",diamonds:"♦",clubs:"♣",spades:"♠"}[s] + "\uFE0E"; }
 function midaRefresh(){
   const sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || ""); if(MIDA.sig === sig) return; MIDA.sig = sig;
   if(cardEls.length){ cardEls.forEach(e => { e.dataset.n = ""; }); syncCards(); }
