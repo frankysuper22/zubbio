@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7Nil0yoYDtKs9+ojBfVuoG6UUJln2Z9/hIcCxg5dHCE=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ZMWmgOHS1xOL8AALDt7cv74Ic4lkv8oJB+nn+RTWSjI=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -139,6 +139,9 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
 .face svg{width:100%;height:100%}
 .back{transform:rotateY(180deg)}
 .back::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%) -150% 0/250% 100% no-repeat}
+/* da soli col proprio mazzo: sulla carta girata un cartellino dice che carta e', il dorso resta */
+body:not(.mp) #board .card:not(.oro) .back::before{content:attr(data-k);position:absolute;z-index:1;left:7%;right:7%;bottom:5%;height:33%;display:grid;place-items:center;border-radius:calc(var(--cw,60px)*.09);background:#fffdf6;box-shadow:0 0 0 1.5px #c98f22,0 2px 5px #0007;color:#1c1d26;font:900 calc(var(--cw,60px)*.38)/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+body #board .card .back[data-r="1"]::before{color:#c81e34!important}
 .card.down .back::after{animation:sheen 1s .25s ease-out}
 @keyframes sheen{to{background-position:150% 0}}
 .card.lift{animation:lift .6s ease;z-index:3}
@@ -1905,10 +1908,12 @@ function figImg(st, r, s, x, y, w, clip){
   const dark = st.frame === "neon" || st.frame === "deco";
   return `<g clip-path="url(#${clip})"><rect width="250" height="350" fill="${dark ? "#0c0d18" : st.frame === "mida" ? "url(#oroF)" : st.frame === "zeus" ? "url(#zeuF)" : st.chiaro ? "#f8efd6" : `url(#fb-${s})`}"${st.frame === "vintage" ? ' opacity=".5"' : ""}/><g fill="#fff" opacity="${dark ? .05 : st.frame === "mida" ? .22 : st.chiaro ? .5 : .1}">${ray}</g><image class="fig" href="art/z-${figId(r, s)}${px ? "p.png" : ".webp"}" x="${x}" y="${y}" width="${w}" height="${w*1.25}"${px ? ' style="image-rendering:pixelated"' : ""}${f ? ` filter="url(#${f})"` : ""}/></g>`;
 }
-let DSTYLE = {...DECKS.classic, id:"f-classico"};
+const TRAD = {paper:["#ffffff","#ffffff"], trad:1};   // mazzo Classico: carta bianca e figure tradizionali (art/t-*.webp, di Dmitry Fomin, pubblico dominio)
+let DSTYLE = {...DECKS.classic, ...TRAD, id:"f-classico"};
 function deckOf(it){
   const base = DECKS[it?.deck || "classic"] || DECKS.classic;
-  return {...base, ...(it?.paper ? {paper: it.paper} : {}), id: it?.id || "f-classico"};
+  const id = it?.id || "f-classico";
+  return {...base, ...(it?.paper ? {paper: it.paper} : {}), ...(id === "f-classico" ? TRAD : {}), id};
 }
 // con il Tocco di Mida le carte non ancora conquistate sono quasi bianche: così quelle d'oro si riconoscono subito
 const midaBase = st => supOn("s-mida") && (st.frame === "palazzo" || st.id === "f-oro") ? {...st, paper:["#fffefb","#fbf5e6"], edge:"#d9c48f", chiaro:1, id:st.id + "-chiaro"} : st;
@@ -2013,7 +2018,10 @@ function courtS(st, r, s, x, y, w, h, z){
 // i semi al loro posto, come nelle carte vere, spostati a destra per lasciare spazio al numero grande
 const PIPX = {[L]:114, [C]:161, [R]:208};
 const bigPips = (st, r, s) => r === "A" ? pipS(st, s, 158, 196, 138) : PIPS[r].map(([x, y]) => pipS(st, s, PIPX[x], 175 + (y - 175)*1.18, +r < 4 ? 78 : +r < 7 ? 62 : 50, y > 175)).join("");
+// figura tradizionale: il disegno e' largo 302 e alto 482, con l'angolo libero per numero e seme
+const tradImg = (r, s, x, y, k) => `<image href="art/t-${figId(r, s)}.webp" x="${x}" y="${y}" width="${(302*k).toFixed(1)}" height="${(482*k).toFixed(1)}"/>`;
 function faceArtS(st, r, s, col){
+  if(st.trad) return tradImg(r, s, 30.6, 24.4, .625) + pipS(st, s, 69, 64, 42) + pipS(st, s, 181, 286, 42, true);
   const p = facePanel(st, s);
   if(!st.fig) return courtS(st, r, s, 54, 30, 142, 290, "N");
   return figImg(st, r, s, 24, 60, 202, "cpN") + `<rect x="53" y="38" width="144" height="274" rx="${st.frame === "pixel" ? 2 : 13}" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : p.stroke}" stroke-width="5"/>`;
@@ -2027,6 +2035,7 @@ function bigCardSVG(name, st = DSTYLE){
   const key = st.id + "|" + name + "|big";
   if(svgCache[key]) return svgCache[key];
   const {s,r} = parse(name), col = st.ink[s], face = "JQK".includes(r);
+  if(face && st.trad) return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${paperS(st, col).start}${tradImg(r, s, 38, 10.5, .682)}<path d="M4 14h72v108H4z" fill="#fff"/>${rankText(st, r, 41, r === "J" ? 65 : 73, r === "J" ? 80 : 86, col)}${pipS(st, s, 41, 99, 44)}${pipS(st, s, 203, 298, 46, true)}</svg>`;
   const ten = r === "10", pp = paperS(st, col);
   if(face && st.fig) return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${figImg(st, r, s, 30, 58, 226, "cpB")}<rect x="11" y="11" width="228" height="328" rx="13" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : "url(#goldG)"}" stroke-width="6"/>${bigIdx(st, r, s)}${pp.over}</svg>`;
   return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}` + (face ? courtS(st, r, s, 82, 14, 156, 322, "B") : bigPips(st, r, s)) +
@@ -5272,7 +5281,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-26b";
+const BUILD = "2026-12-26c";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -6031,7 +6040,7 @@ const zBlu = glowOf(["#f2fbff","#8fd0ff","#2f7dff88","#0a2cff00"]);
 // una combinazione fatta: els sono le carte che la formano
 const inGame = () => $("duel").classList.contains("play") || MODE === "mp";
 // dorso d'oro con inciso il valore: si riconosce anche girata
-function midaMark(el, name){ const g = midaHas(name); el.classList.toggle("oro", g); if(g){ const {s, r} = parse(name); el.querySelector(".back").dataset.k = r + {hearts:"♥",diamonds:"♦",clubs:"♣",spades:"♠"}[s] + "\uFE0E"; } }
+function midaMark(el, name){ const g = midaHas(name); el.classList.toggle("oro", g); const {s, r} = parse(name), b = el.querySelector(".back").dataset; b.k = r + {hearts:"♥",diamonds:"♦",clubs:"♣",spades:"♠"}[s] + "\uFE0E"; b.r = isRed(s) ? 1 : 0; }
 function midaRefresh(){
   const sig = supOn("s-mida") + ":" + midaN() + ":" + (ACC.user?.name || ""); if(MIDA.sig === sig) return; MIDA.sig = sig;
   if(cardEls.length){ cardEls.forEach(e => { e.dataset.n = ""; }); syncCards(); }
