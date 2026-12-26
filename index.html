@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Q6S72glGJjUk4IKVo0E2NaBGr/VQKoe6N4nT/fnyH/I=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7Nil0yoYDtKs9+ojBfVuoG6UUJln2Z9/hIcCxg5dHCE=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://zubbio-arbitro.zubbio-arbitro.workers.dev; frame-src 'self' https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zubbio</title>
 <meta name="claude:search" content="Zubbio is a card game played on a 5x5 grid of playing cards on a green casino felt table, similar to Pokeno or card bingo. Tap cards to turn them over and score combinations like pair, three of a kind, full house, poker, flush, straight, royal straight, center, corners and diagonals, with animated banners, confetti, falling chips and synthesized sounds. It has ten preset boards, a lap counter with a lock and a history of turned cards.">
@@ -1550,7 +1550,7 @@ body.tv .flychip{scale:2.6;border:0;box-shadow:none;background:url(art/tv-getton
   <radialGradient id="fb-diamonds" cx=".5" cy=".36" r=".75"><stop offset="0" stop-color="#ffc064"/><stop offset=".5" stop-color="#cf5a12"/><stop offset="1" stop-color="#5a1c02"/></radialGradient>
   <radialGradient id="fb-clubs" cx=".5" cy=".36" r=".75"><stop offset="0" stop-color="#6fdc95"/><stop offset=".5" stop-color="#127245"/><stop offset="1" stop-color="#04291a"/></radialGradient>
   <radialGradient id="fb-spades" cx=".5" cy=".36" r=".75"><stop offset="0" stop-color="#8ea6ff"/><stop offset=".5" stop-color="#2b3796"/><stop offset="1" stop-color="#0b0f38"/></radialGradient>
-  <clipPath id="cpN"><rect x="53" y="38" width="144" height="274" rx="13"/></clipPath><clipPath id="cpB"><rect x="11" y="11" width="228" height="328" rx="13"/></clipPath>
+  <clipPath id="ctN"><rect x="54" y="30" width="142" height="145"/></clipPath><clipPath id="ctB"><rect x="82" y="14" width="156" height="161"/></clipPath><clipPath id="cpN"><rect x="53" y="38" width="144" height="274" rx="13"/></clipPath><clipPath id="cpB"><rect x="11" y="11" width="228" height="328" rx="13"/></clipPath>
   <filter id="f-vintage" color-interpolation-filters="sRGB"><feColorMatrix values=".42 .5 .14 0 .02 .34 .46 .12 0 0 .22 .34 .1 0 -.02 0 0 0 1 0"/></filter>
   <filter id="f-comic" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.5"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncG type="discrete" tableValues="0 .3 .55 .8 1"/><feFuncB type="discrete" tableValues="0 .3 .55 .8 1"/></feComponentTransfer></filter>
   <radialGradient id="zeuF" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".5" stop-color="#2b55b8"/><stop offset="1" stop-color="#0d1c4e"/></radialGradient>
@@ -1995,15 +1995,7 @@ function paperS(st, col){
   return {start: `<defs>${defs}</defs><rect x="1" y="1" width="248" height="348" rx="${rx}" fill="url(#${P})" stroke="${st.edge}" stroke-width="2"/>${under}`, over};
 }
 const rankText = (st, r, x, y, size, col, anchor = "middle", extra = "") =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${st.font.replace(/"/g, "'")}" font-weight="${st.fw}" font-size="${(size * st.rk).toFixed(1)}"${r === "10" ? ` letter-spacing="${st.suits === "pixel" ? -2 : -3}"` : ""} fill="${col}"${st.suits === "neon" ? ` filter="url(#neonGlow)"` : ""}${extra}>${r}</text>`;
-function crownS(r, col){
-  const gem = `fill="url(#goldG)" stroke="#7a4a0c" stroke-width="3" stroke-linejoin="round"`;
-  return r === "K"
-    ? `<path d="M86 124 80 80l23 22 22-32 22 32 23-22-6 44z" ${gem}/><circle cx="80" cy="78" r="6" fill="${col}"/><circle cx="125" cy="68" r="6" fill="${col}"/><circle cx="170" cy="78" r="6" fill="${col}"/>`
-    : r === "Q"
-    ? `<path d="M90 124q-4-28 10-40 12 14 25-12 13 26 25 12 14 12 10 40z" ${gem}/><circle cx="125" cy="98" r="7" fill="${col}"/>`
-    : `<path d="M92 124q4-36 33-40 29 4 33 40z" ${gem}/><path d="M150 92q26-18 22-44-8 24-30 34z" fill="${col}"/>`;
-}
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${st.font.replace(/"/g, "'")}" font-weight="${st.fw}" font-size="${(size * st.rk).toFixed(1)}"${r === "10" ? ` letter-spacing="${st.suits === "pixel" ? -2 : -3}"` : ""} style="font-variant-numeric:lining-nums" fill="${col}"${st.suits === "neon" ? ` filter="url(#neonGlow)"` : ""}${extra}>${r}</text>`;
 function facePanel(st, s){
   if(st.dark) return {fill:"rgba(255,255,255,.07)", stroke: st.frame === "neon" ? st.ink[s] : "url(#goldG)"};
   if(st.frame === "vintage") return {fill:"rgba(120,80,30,.12)", stroke:st.edge};
@@ -2011,26 +2003,34 @@ function facePanel(st, s){
   if(st.frame === "pixel") return {fill:"rgba(38,54,26,.08)", stroke:st.edge};
   return {fill: isRed(s) ? "url(#tintR)" : "url(#tintB)", stroke:"url(#goldG)"};
 }
+// re, donna e jack a doppia figura, come nelle carte vere (mazzi normali)
+function courtS(st, r, s, x, y, w, h, z){
+  const id = "ct" + z, my = y + h/2, cx = x + w/2, f = FIG_F[st.frame], col = st.ink[s], iw = Math.min(w*1.04, h/2/.8/1.25);
+  const meta = `<g clip-path="url(#${id})"><image class="fig" href="art/z-${figId(r, s)}.webp" x="${(cx - iw/2).toFixed(1)}" y="${y + 4}" width="${iw.toFixed(1)}" height="${(iw*1.25).toFixed(1)}"${f ? ` filter="url(#${f})"` : ""}/></g>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${isRed(s) ? "#fff3d6" : "#e8f0fb"}"/>` +
+    meta + `<g transform="rotate(180 ${cx} ${my})">${meta}</g><path d="M${x} ${my}h${w}" stroke="#c98f22" stroke-width="5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${col}" stroke-width="3.500"/>`;
+}
+// i semi al loro posto, come nelle carte vere, spostati a destra per lasciare spazio al numero grande
+const PIPX = {[L]:114, [C]:161, [R]:208};
+const bigPips = (st, r, s) => r === "A" ? pipS(st, s, 158, 196, 138) : PIPS[r].map(([x, y]) => pipS(st, s, PIPX[x], 175 + (y - 175)*1.18, +r < 4 ? 78 : +r < 7 ? 62 : 50, y > 175)).join("");
 function faceArtS(st, r, s, col){
   const p = facePanel(st, s);
-  if(!st.fig) return `<rect x="53" y="38" width="144" height="274" rx="13" fill="${p.fill}" stroke="${p.stroke}" stroke-width="4"/>` + crownS(r, col) + rankText(st, r, 125, 236, 124, col) + pipS(st, s, 125, 274, 50);
+  if(!st.fig) return courtS(st, r, s, 54, 30, 142, 290, "N");
   return figImg(st, r, s, 24, 60, 202, "cpN") + `<rect x="53" y="38" width="144" height="274" rx="${st.frame === "pixel" ? 2 : 13}" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : p.stroke}" stroke-width="5"/>`;
 }
 const svgCache = {};
 // numero e seme bianchi col bordo del colore del seme, sopra la figura
 const IDXC = {hearts:"#7d0c22", diamonds:"#8a3500", clubs:"#07452a", spades:"#171f66"};
 const bigIdx = (st, r, s) => `<g stroke="${IDXC[s]}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${rankText(st, r, 26, 108, 104, "#fff", "start", ' paint-order="stroke"')}<use href="#${st.suits === "pixel" ? "px" : "s"}-${s}" x="28" y="120" width="62" height="62" fill="#fff" stroke-width="${st.suits === "pixel" ? 1 : 16}"/></g>`;
-// carta "a numeri grandi": per gli schermi piccoli (telefono, storico)
+// carta per gli schermi piccoli (telefono, storico): numero grande in alto e semi veri accanto
 function bigCardSVG(name, st = DSTYLE){
   const key = st.id + "|" + name + "|big";
   if(svgCache[key]) return svgCache[key];
   const {s,r} = parse(name), col = st.ink[s], face = "JQK".includes(r);
-  const ten = r === "10", pp = paperS(st, col), p = facePanel(st, s);
+  const ten = r === "10", pp = paperS(st, col);
   if(face && st.fig) return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${figImg(st, r, s, 30, 58, 226, "cpB")}<rect x="11" y="11" width="228" height="328" rx="13" fill="none" stroke="${st.frame === "comic" || st.frame === "pixel" ? st.edge : "url(#goldG)"}" stroke-width="6"/>${bigIdx(st, r, s)}${pp.over}</svg>`;
-  const frame = face ? `<g transform="translate(112 2) scale(.68)">${crownS(r, col)}</g>` : "";
-  return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}${frame}` +
-    rankText(st, r, ten ? 14 : 24, 132, ten ? 108 : 132, col, "start") +
-    pipS(st, s, 68, 186, 84) + pipS(st, s, 166, 268, 124) + pp.over + `</svg>`;
+  return svgCache[key] = `<svg viewBox="0 0 250 350" aria-hidden="true">${pp.start}` + (face ? courtS(st, r, s, 82, 14, 156, 322, "B") : bigPips(st, r, s)) +
+    rankText(st, r, face ? 42 : 44, ten ? 88 : 98, ten ? 74 : face ? 88 : 104, col, "middle") + pipS(st, s, 42, 134, face || r === "A" ? 56 : 40) + pp.over + `</svg>`;
 }
 // Tocco di Mida: MIDA.map tiene le carte d'oro conquistate (carta -> quando)
 var MIDA = {map:{}, sig:""};
@@ -2450,12 +2450,15 @@ function checkPokeno(){
   if(![0,1,2,3,4].some(r => allDown(row(r)))) return;
   if(laps > 1){
     pokenoOn = true;
-    setTimeout(() => { if(!pokenoOn) return;
+    // prima si vedono gli altri punti fatti con la stessa carta (per esempio il full), poi il POKENO
+    const apri = () => { if(!pokenoOn) return;
+      if(bannerBusy || queue.length){ pokenoTimer = setTimeout(apri, 120); return; }
       const ov = $("pokeno"); ov.classList.remove("on"); void ov.offsetWidth; ov.classList.add("on");
       $("app").classList.remove("shake"); void $("app").offsetWidth; $("app").classList.add("shake");
       play("pokeno"); burst(innerWidth/2, innerHeight/2, 120, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]);
       pokenoTimer = setTimeout(endPokeno, 5000);
-    }, bannerBusy ? 700 : 150);
+    };
+    pokenoTimer = setTimeout(apri, 150);
   } else if(!lastLapWarned){
     lastLapWarned = true;
     $("toast").classList.add("on"); play("point",0);
@@ -3044,7 +3047,7 @@ function enterGameUI(room){
   if(room.startedAt !== MP.startedAt){
     $("howSheet").classList.remove("on");
     MP.startedAt = room.startedAt; MP.round = null; MP.lastN = -1; MP.seen = {}; MP.primed = false; MP.ended = false;
-    MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.lastLapWarned = null;
+    MP.claiming = {}; MP.myFolder = null; MP.pokenoRound = null; MP.pkOn = null; MP.pkSig = null; MP.lastLapWarned = null;
     zubbioOn = false; $("mpEnd").classList.remove("on"); $("pokeno").classList.remove("on"); done = {}; queue = [];
   }
   if(MODE !== "mp"){ MODE = "mp"; document.body.classList.add("mp"); document.body.classList.toggle("sola", !!room.sola); renderDrago(); $("roomCode").textContent = MP.code; requestAnimationFrame(sizeBoard); }
@@ -3092,7 +3095,7 @@ function renderGame(room){
   creditCoins(room, L);
   announcePots(room, L);
   if(MP.seedNext){ MP.seedNext = false; if(!L.punti) seedAnim(room); }
-  showPokeno(room);
+  showPokeno(room, L);
   pokenoPrize(room, L);
   if(room.status === "ended") showEnd(room);
 }
@@ -3172,11 +3175,22 @@ function checkMine(room){
   }
 }
 
-function showPokeno(room){
+// quanto si aspetta prima del POKENO: il tempo di vedere gli altri punti fatti con la stessa carta (uguale per tutti)
+function pokenoAttesa(room, L){
+  const g = gameOf(room), k = new Set();
+  for(const [pk, w] of Object.entries(L.wins)){ const p = pk.split(":")[0], at = L.punti ? room.pts?.[p]?.[w.ids[0]]?.at : room.pots?.[p]?.at; if(p.startsWith(`r${g.round}_`) && w.key !== "pokeno" && w.key !== "zubbio" && at === g.n) k.add(w.key); }
+  return k.size ? 300 + 2300*Math.min(k.size, 4) : 100;
+}
+function showPokeno(room, L){
   const g = gameOf(room), pk = g.pokeno, ov = $("pokeno");
   if(!pk || pk.round !== g.round || room.status !== "playing"){ ov.classList.remove("on"); return; }
   if(MP.pokenoRound === g.round) return;
-  MP.pokenoRound = g.round;
+  MP.pokenoRound = g.round; MP.pkOn = null;
+  const giro = g.round, inizio = room.startedAt;
+  setTimeout(() => { const q = MP.room, h = q && gameOf(q); if(MODE === "mp" && q?.startedAt === inizio && q.status === "playing" && h.pokeno && h.round === giro) apriPokeno(q); }, pokenoAttesa(room, L));
+}
+function apriPokeno(room){
+  const g = gameOf(room), pk = g.pokeno, ov = $("pokeno"); MP.pkOn = g.round;
   ov.querySelector("p").innerHTML = `<b>${nameHTML(pk.name, room.players?.[pk.pid]?.look)}</b> ha completato una riga: si passa al giro successivo`;
   ov.querySelector("small").textContent = g.laps - 1 === 1 ? "Il prossimo è l'ultimo giro" : `Restano ${g.laps - 1} giri`;
   ov.classList.remove("on"); void ov.offsetWidth; ov.classList.add("on");
@@ -3184,13 +3198,14 @@ function showPokeno(room){
   play("pokeno");
   burst(innerWidth/2, innerHeight/2, 120, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]);
   const r = g.round;
+  pokenoPrize(room, ledger(room));
   setTimeout(() => nextRound(r), 5000);
 }
 
 // nella schermata POKENO si vede chi vince la posta e gli zubbini gli volano sul nome
 function pokenoPrize(room, L){
   const g = gameOf(room), pk = g.pokeno, box = $("pkPrize");
-  if(!pk || pk.round !== g.round || room.status !== "playing") return;
+  if(!pk || pk.round !== g.round || room.status !== "playing" || MP.pkOn !== g.round) return;
   const w = L.punti ? Object.entries(L.wins).find(([k]) => k.startsWith(`r${g.round}_pokeno:`))?.[1] : L.wins[`r${g.round}_pokeno`];
   if(!w){ if(MP.pkSig !== "wait:" + g.round){ MP.pkSig = "wait:" + g.round; box.innerHTML = `<span class="pkwait">Si contano gli zubbini…</span>`; } return; }
   const sig = g.round + ":" + w.ids.slice().sort().join(",");
@@ -5257,7 +5272,7 @@ $("giftAdm").addEventListener("click", async e => {
   await setAdminFlag(giftTo.u, b.dataset.admset === "1"); renderGiftAdmin(giftTo.u);
 });
 // pannello debug: lo vedono solo gli admin
-const BUILD = "2026-12-26a";
+const BUILD = "2026-12-26b";
 const DEBUG = {log: [], timer: null};
 const dbgLog = m => { DEBUG.log.push(`${new Date().toLocaleTimeString()} ${m}`); if(DEBUG.log.length > 40) DEBUG.log.shift(); };
 addEventListener("error", e => dbgLog(`${e.message} @${(e.filename || "").split("/").pop()}:${e.lineno}`));
@@ -5551,8 +5566,8 @@ const EN = {
   "Ottimo!":"Great!", "Tutto ok! I giri sono stati impostati e bloccati.":"All good! The rounds are set and locked.", "Attenzione":"Careful", "Non abbiamo impostato i giri: il lucchetto è aperto.":"The rounds are not set: the lock is open.",
   "Nuovo giro?":"New round?", "Le carte tornano scoperte. Sei già all'ultimo giro.":"The cards turn face up again. This is already the last round.",
   // combinazioni
-  "Coppia":"Pair", "Doppia coppia":"Two pair", "Tris":"Trips", "Full":"Full house", "Poker":"Quads", "Colore":"Flush", "Scala":"Straight", "Scala reale":"Royal flush", "Centro":"Center", "Angoli":"Corners", "Trasversale":"Diagonal", "Pokeno":"Pokeno",
-  "COPPIA":"PAIR", "DOPPIA COPPIA":"TWO PAIR", "TRIS":"TRIPS", "FULL":"FULL HOUSE", "POKER":"QUADS", "COLORE":"FLUSH", "SCALA":"STRAIGHT", "SCALA REALE":"ROYAL FLUSH", "CENTRO":"CENTER", "ANGOLI":"CORNERS", "DIAGONALE":"DIAGONAL", "TRASVERSALE":"DIAGONAL",
+  "Coppia":"Pair", "Doppia coppia":"Two pair", "Tris":"Tris", "Full":"Full house", "Poker":"Poker", "Colore":"Flush", "Scala":"Straight", "Scala reale":"Royal flush", "Centro":"Center", "Angoli":"Corners", "Trasversale":"Diagonal", "Pokeno":"Pokeno",
+  "COPPIA":"PAIR", "DOPPIA COPPIA":"TWO PAIR", "TRIS":"TRIS", "FULL":"FULL HOUSE", "POKER":"POKER", "COLORE":"FLUSH", "SCALA":"STRAIGHT", "SCALA REALE":"ROYAL FLUSH", "CENTRO":"CENTER", "ANGOLI":"CORNERS", "DIAGONALE":"DIAGONAL", "TRASVERSALE":"DIAGONAL",
   "Prima riga":"First row", "Seconda riga":"Second row", "Terza riga":"Third row", "Quarta riga":"Fourth row", "Quinta riga":"Fifth row", "Colonna completa":"Full column", "Colonna centrale":"Middle column",
   "La carta di mezzo":"The middle card", "I quattro angoli":"The four corners", "Da angolo ad angolo":"Corner to corner", "Riga completa":"Full row", "Diag. ↘":"Diag. ↘", "Diag. ↙":"Diag. ↙",
   "Riga completata: si passa al giro successivo":"Row completed: on to the next round", "Tocca per continuare subito":"Tap to continue now", "Hai fatto ZUBBIO!":"You made ZUBBIO!", "Tocca per una nuova partita":"Tap for a new game",
@@ -5634,7 +5649,7 @@ const EN = {
   "Due cartelle e un solo mazzo. Esce una carta alla volta: se ce l'hai, toccala prima che esca la prossima, altrimenti è persa! La carta non si illumina: devi trovarla tu. Ogni combinazione che completi toglie vita all'avversario: chi lo manda K.O. vince.":"Two boards and one deck. One card comes out at a time: if you have it, tap it before the next one comes out, or it's lost! The card doesn't light up: you have to find it yourself. Every combination you complete takes life from your opponent: knock them out to win.",
   "Contro il computer":"Against the computer", "Contro un amico":"Against a friend", "Crea una sfida":"Create a duel", "oppure entra con il codice":"or join with a code", "Codice della sfida":"Duel code",
   "Nonno Pino":"Grandpa Pino", "Zia Carmela":"Aunt Carmela", "Il Professore":"The Professor", "Facile":"Easy", "Normale":"Normal", "Difficile":"Hard", "Tranquilla":"Relaxed",
-  "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ogni tocco sbagliato toglie 1 a te. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Trips 4 · Full house 6 · Quads 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Every wrong tap costs you 1. Everyone starts with 30 life.",
+  "Danni: Coppia 2 · Doppia coppia 3 · Tris 4 · Full 6 · Poker 6 · Colore 5 · Scala 5 · Scala reale 8 · Centro 1 · Angoli 4 · Trasversale 6. Ogni tocco sbagliato toglie 1 a te. Ognuno parte con 30 di vita.":"Damage: Pair 2 · Two pair 3 · Tris 4 · Full house 6 · Poker 6 · Flush 5 · Straight 5 · Royal flush 8 · Center 1 · Corners 4 · Diagonal 6. Every wrong tap costs you 1. Everyone starts with 30 life.",
   "Sei stato sfidato!":"You've been challenged!", "Sfida 1 contro 1":"1 vs 1 duel", "Accetta la sfida":"Accept the duel", "Si comincia…":"Here we go…", "Ce l'hai? Cercala in fretta!":"Got it? Find it fast!", "SBAGLIATA":"WRONG",
   "HAI VINTO!":"YOU WIN!", "HAI PERSO":"YOU LOSE", "PAREGGIO":"DRAW", "FINE":"OVER", "VIA!":"GO!", "Rivincita":"Rematch", "Aspetta la rivincita…":"Waiting for the rematch…", "L'avversario è uscito":"Your opponent left", "L'avversario ha lasciato la sfida.":"Your opponent left the duel.",
   "Abbandonare la sfida?":"Leave the duel?", "Se esci, la sfida finisce anche per l'altro giocatore e la tua serie di vittorie si azzera.":"If you leave, the duel ends for the other player too and your winning streak goes back to zero.", "La partita contro il computer andrà persa.":"The game against the computer will be lost.",
@@ -6270,8 +6285,8 @@ $("duEmo").addEventListener("click", e => {
 const hbd = (hit, down = []) => `<div class="hbd" aria-hidden="true">${FOLDERS[1].map((n,i) => `<div class="${hit.includes(i) ? "hit" : hit.length ? "off" : ""}">${down.includes(i) ? BACK : cardSVG(n, true)}</div>`).join("")}</div>`;
 const hptab = pts => `<div class="ptab">${Object.entries(pts).sort((a,b) => a[1] - b[1]).map(([k,v]) => `<span><i>${POSTA_NAME[k]}</i><b>${v}</b></span>`).join("")}</div>`;
 const HOW_ROWS = {t:["Le righe","The rows"], h:() => hbd([1,3,5,6,8,9,10,12,13,15,16,17,18,19,20,21,22,24]), l:[
-  [["Coppia","Pair"], ["1ª riga: 2 carte uguali","Row 1: 2 of the same"]], [["Doppia coppia","Two pair"], ["2ª riga: due coppie","Row 2: two pairs"]], [["Tris","Trips"], ["3ª riga: 3 carte uguali","Row 3: 3 of the same"]],
-  [["Full","Full house"], ["4ª riga: tutta la riga","Row 4: the whole row"]], [["Poker","Quads"], ["5ª riga: 4 carte uguali","Row 5: 4 of the same"]]]};
+  [["Coppia","Pair"], ["1ª riga: 2 carte uguali","Row 1: 2 of the same"]], [["Doppia coppia","Two pair"], ["2ª riga: due coppie","Row 2: two pairs"]], [["Tris","Tris"], ["3ª riga: 3 carte uguali","Row 3: 3 of the same"]],
+  [["Full","Full house"], ["4ª riga: tutta la riga","Row 4: the whole row"]], [["Poker","Poker"], ["5ª riga: 4 carte uguali","Row 5: 4 of the same"]]]};
 const HOW_COLS = {t:["Colonne, angoli e centro","Columns, corners and center"], h:() => hbd([0,4,12,20,24]), l:[
   [["Colore","Flush"], ["1ª o 2ª colonna intera","All of column 1 or 2"]], [["Scala reale","Royal flush"], ["3ª colonna intera","All of column 3"]], [["Scala","Straight"], ["4ª o 5ª colonna intera","All of column 4 or 5"]],
   [["Angoli","Corners"], ["i quattro angoli","the four corners"]], [["Centro","Center"], ["la carta di mezzo","the middle card"]], [["Trasversale","Diagonal"], ["da angolo ad angolo","corner to corner"]]]};
@@ -6506,6 +6521,7 @@ function tvGioco(room){
   const jo = Object.keys(g.jo || {}); if(TV.jo) jo.filter(id => !TV.jo.includes(id)).forEach(id => tvAnnuncia({c:"#7b2cff", h:`<b>JOLLY!</b><p>${tvChi({ids:[id], names:{[id]:room.players?.[id]?.name || "?"}}, room)}</p>`})); TV.jo = jo;
   // POKENO: tutto schermo finché non parte il giro nuovo
   const p = g.pokeno; if(p && p.round === g.round){
+    if(TV.pk !== g.round && (TV.busy || TV.q.length)){ clearTimeout(TV.tk); TV.tk = setTimeout(() => { const r = TV.room; if(TV.on && r?.status === "playing" && r.startedAt === TV.start) tvGioco(r); }, 200); return; }   // prima gli altri punti
     const w = L.punti ? L.wins[`r${g.round}_pokeno:${p.pid}`] : L.wins[`r${g.round}_pokeno`], premio = w ? `<p>${w.ids.length > 1 ? tvChi(w, room) : ""} <em>${tvPremio(w, L)}</em></p>` : "";
     if(TV.pk !== g.round){ TV.pk = g.round; clearTimeout(TV.tb); TV.q = []; TV.busy = false; $("tvBan").className = ""; tvScena(`${tvLett("POKENO!")}<p>${tvChi({ids:[p.pid], names:{[p.pid]:p.name}}, room)}</p><div id="tvPk"></div>`, "rosso", 9000); play("pokeno"); burst(innerWidth/2, innerHeight/2, 200, ["#ff2a3d","#ffffff","#ffd23f","#b3001b"]); shock(innerWidth/2, innerHeight/2, innerWidth*.7, "#ff2a3d"); quake($("tvScena"), 22); }
     if($("tvPk") && TV.pkh !== premio + g.round){ TV.pkh = premio + g.round; $("tvPk").innerHTML = premio; if(w) play("chips", w.amt); }
@@ -6513,7 +6529,7 @@ function tvGioco(room){
 }
 function tvSemina(){ TV.hold = 1; const r = TV.room; if(r?.status === "playing" && r.startedAt === TV.start) tvTabellone(r, ledger(r)); }
 function tvCarta(ds, n, nuova){
-  TV.n = n; const c = ds[n-1], f = `<div>${c ? cardSVG(c, false, {...DSTYLE, fig:1, id:"tv"}) : ""}</div><div>${backSVG(ALL_ITEMS["b-rosso"], "tv")}</div>`;
+  TV.n = n; const c = ds[n-1], f = `<div>${c ? cardSVG(c, false, {...DSTYLE, id:"tv"}) : ""}</div><div>${backSVG(ALL_ITEMS["b-rosso"], "tv")}</div>`;
   $("tvCarta").innerHTML = c ? `<div class="tvc ${nuova ? "new" : ""}">${f}</div>` : `<div class="tvc" style="transform:rotateY(180deg)">${f}</div>`; $("tvCartaN").textContent = c ? cardName(c) : ""; $("tvConta").textContent = n ? `carta ${n} di 52` : "nessuna carta";
   $("tvUlt").innerHTML = ds.slice(Math.max(0, n - 5), Math.max(0, n - 1)).reverse().map(x => `<span>${cardSVG(x, true)}</span>`).join("");
   if(nuova){ if(TV.pk !== TV.round) $("tvScena").className = ""; if(TV.hold > Date.now()){ clearTimeout(TV.th); setTimeout(tvSemina, 0); } play("flip"); setTimeout(() => { const m = midOf($("tvCarta")); if(!m.w || TV.n !== n) return; play("lock"); shock(m.x, m.y, m.w*1.5); sparks(m.x, m.y, 46, 13, m.w*.2); }, 800); }
